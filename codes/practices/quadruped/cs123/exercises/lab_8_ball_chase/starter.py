@@ -35,8 +35,8 @@ if str(_LAB7_DIR / "tools") not in sys.path:
 
 from robot_tools import RobotState, PHYS_DT, CONTROL_DT, CONTROL_RATIO  # noqa: E402
 
-from perception.ball_detector import detect_red_ball  # noqa: E402
-from perception.tracker_fsm import TrackerFSM, FSMState  # noqa: E402
+from lab_8_ball_chase.perception.ball_detector import detect_red_ball  # noqa: E402
+from lab_8_ball_chase.perception.tracker_fsm import TrackerFSM, FSMState  # noqa: E402
 
 GIF_FPS = 10
 GIF_WIDTH = 480
@@ -51,18 +51,14 @@ BALL_MOVE_INTERVAL = 3.0
 
 
 class ChaseRobotState(RobotState):
-    """Lab 7 RobotState 的子类，唯一区别是加载 pupper_chase.xml。
+    """复用 Lab 7 控制循环，默认加载追球场景，也接受兼容的 MuJoCo 模型。"""
 
-    _settle / _policy_tick / step_cmd / is_fallen / get_pose 全部继承，
-    不做任何修改——这是 prompt 里最重要的约束。
-    """
-
-    def __init__(self, policy_name: str = "test"):
+    def __init__(self, policy_name: str = "test", *, model: mujoco.MjModel | None = None):
         from shared.upstream.lab_5_mujoco import load_policy, OBS_TOTAL  # noqa: F811
 
         self.policy = load_policy(policy_name)
 
-        self.model = mujoco.MjModel.from_xml_path(str(MODEL_CHASE))
+        self.model = model if model is not None else mujoco.MjModel.from_xml_path(str(MODEL_CHASE))
         self.model.opt.timestep = PHYS_DT
         self.model.actuator_gainprm[:, 0] = self.policy.kp
         self.model.actuator_biasprm[:, 1] = -self.policy.kp
@@ -342,7 +338,7 @@ def plot_detection_vs_distance(timeline: list[dict], out_path: Path) -> None:
 
     fig, ax = plt.subplots(figsize=(6, 4))
     ax.scatter(dists, box_hs, s=8, alpha=0.6, label="detections")
-    from perception.tracker_fsm import H_REF
+    from lab_8_ball_chase.perception.tracker_fsm import H_REF
     ax.axhline(H_REF, color="red", linewidth=1.0, linestyle="--", label=f"H_REF={H_REF}")
     ax.set_xlabel("distance to ball (m)")
     ax.set_ylabel("bbox height (px)")

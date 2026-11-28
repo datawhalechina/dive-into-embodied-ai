@@ -13,6 +13,7 @@
 | Ch6 RL | `lab_6_rl_pupper` | `rl_pupper_commands.gif` + PPO checkpoint |
 | Ch7 LLM | `lab_7_llm_control` | 5 张任务卡 GIF + 消息轨迹 |
 | Ch8 视觉 | `lab_8_ball_chase` | `ball_chase.gif` |
+| Ch7–8 延伸 | [四足巡检与故障恢复](inspection_harness/README.md) | 轨迹回放、相机证据与故障对照 |
 
 ## 命名约定
 
