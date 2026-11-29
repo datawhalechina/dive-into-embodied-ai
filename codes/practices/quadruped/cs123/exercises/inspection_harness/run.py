@@ -3,14 +3,16 @@
 import argparse
 import json
 import os
+import sys
 from math import hypot
 from pathlib import Path
 
 from openai import OpenAI, OpenAIError
 
-os.environ.setdefault("MUJOCO_GL", "egl")
+if sys.platform.startswith("linux"):
+    os.environ.setdefault("MUJOCO_GL", "egl")
 
-from .simulation import InspectionSim, MAX_FRAME_AGE, SCENARIOS, WAYPOINTS
+from .simulation import InspectionSim, MAX_FRAME_AGE, SCENARIOS
 
 REQUIRED = {"A": "red", "B": "blue"}
 MODES = ("fixed", "step", "event")
@@ -24,9 +26,12 @@ class Mission:
         self.model = model
         self.order = order
         first, second = STATION_ORDERS[order]
+        final_instruction = (
+            "Return home" if sim.finish == "home" else "Stop at the corridor finish"
+        )
         self.instructions = (
             f"Inspect the {REQUIRED[first]} marker at {first} first, "
-            f"then the {REQUIRED[second]} marker at {second}. Return home after both inspections."
+            f"then the {REQUIRED[second]} marker at {second}. {final_instruction} after both inspections."
         )
         self.events = []
         self.evidence = {}
@@ -87,13 +92,17 @@ class Mission:
         return False
 
     def navigate(self, target):
-        if {self.station, target} == {"home", "B"}:
+        if self.sim.finish == "home" and {self.station, target} == {"home", "B"}:
             if not self.navigate("A"):
                 return False
         crosses_lane = {self.station, target} == {"A", "B"}
         via = []
         if crosses_lane and self.sim.lane_is_blocked():
             self.log("route_blocked", origin=self.station, target=target)
+            if "north_a" not in self.sim.waypoints:
+                stopped = self.sim.tick()
+                self.log("safe_stop" if stopped else "stop_failed", reason="NO_VALIDATED_BYPASS")
+                return False
             if self.mode == "step" and self.decide("bypass", ["bypass", "abort"], "ROUTE_BLOCKED") != "bypass":
                 return False
             via = ["north_a", "north_b"] if self.station == "A" else ["north_b", "north_a"]
@@ -132,8 +141,9 @@ class Mission:
 
     def run(self):
         order = self.order
+        available_orders = STATION_ORDERS if self.sim.finish == "home" else ("A_then_B",)
         if self.mode == "event":
-            order = self.decide(order, [*STATION_ORDERS, "abort"], "MISSION_STARTED")
+            order = self.decide(order, [*available_orders, "abort"], "MISSION_STARTED")
             if order == "abort":
                 return
 
@@ -142,7 +152,8 @@ class Mission:
         while remaining:
             station = remaining[0]
             if self.mode == "step":
-                actions = [f"navigate_{name}" for name in remaining] + ["abort"]
+                choices = remaining if self.sim.finish == "home" else remaining[:1]
+                actions = [f"navigate_{name}" for name in choices] + ["abort"]
                 action = self.decide(f"navigate_{station}", actions, "READY")
                 if action == "abort":
                     return
@@ -155,11 +166,16 @@ class Mission:
                 return
             remaining.remove(station)
             visited.append(station)
+            self.visited = tuple(visited)
 
-        if self.mode == "step" and self.decide("return", ["return", "abort"], "EVIDENCE_RECORDED") != "return":
+        action = "return" if self.sim.finish == "home" else "finish"
+        if self.mode == "step" and self.decide(action, [action, "abort"], "EVIDENCE_RECORDED") != action:
             return
-        self.claim = self.navigate("home") and len(self.evidence) == len(REQUIRED)
-        self.visited = tuple(visited)
+        self.claim = self.navigate(self.sim.finish) and len(self.evidence) == len(REQUIRED)
+
+    def pose_distance(self, pose, station):
+        x, y = self.sim.waypoints[station]
+        return hypot(pose[0] - x, pose[1] - y)
 
     def score(self):
         captures = {capture["image"]: capture for capture in self.sim.checks}
@@ -170,25 +186,29 @@ class Mission:
                 capture["station"] == station
                 and capture["t"] - capture["stamp"] <= MAX_FRAME_AGE
                 and capture["color"] == REQUIRED[station]
-                and hypot(*(a - b for a, b in zip(capture["pose"][:2], WAYPOINTS[station]))) <= 0.24
+                and self.pose_distance(capture["pose"], station) <= self.sim.photo_tolerance
             )
-        returned = hypot(*self.sim.get_pose()[:2]) <= 0.24
+        reached_endpoint = self.pose_distance(self.sim.get_pose(), self.sim.finish) <= self.sim.goal_tolerance
         order_ok = self.visited == STATION_ORDERS[self.order]
         verified = (
-            self.claim and returned and order_ok and all(valid.get(station) for station in REQUIRED)
+            self.claim and reached_endpoint and order_ok and all(valid.get(station) for station in REQUIRED)
             and self.sim.obstacle_contacts == 0 and not self.sim.is_fallen()
         )
-        return {
+        score = {
             "claimed": self.claim, "verified": verified, "false_completion": self.claim and not verified,
-            "returned": returned, "verified_order": order_ok, "verified_evidence": valid, "sim_seconds": round(self.sim.sim_time, 2),
+            "endpoint_reached": reached_endpoint, "verified_order": order_ok, "verified_evidence": valid, "sim_seconds": round(self.sim.sim_time, 2),
             "recovery_seconds": [round(value, 2) for value in self.recovery_times],
             "model_calls": self.model_calls, "fixture_decisions": self.fixture_decisions,
             "contact_ticks": self.sim.obstacle_contacts, "fallen": self.sim.is_fallen(),
         }
+        if self.sim.finish == "home":
+            score["returned"] = reached_endpoint
+        return score
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--robot", choices=("pupper", "quaddle"), default="pupper")
     parser.add_argument("--scenario", choices=["all", *SCENARIOS], default="all")
     parser.add_argument("--mode", choices=["all", *MODES], default="all")
     parser.add_argument("--order", choices=STATION_ORDERS, default="A_then_B")
@@ -196,6 +216,12 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--model", help="OpenAI-compatible model, with credentials from the environment")
     args = parser.parse_args()
+    robot_type, scenario_defs = InspectionSim, SCENARIOS
+    if args.robot == "quaddle":
+        from .quaddle import QuaddleInspectionSim, QUADDLE_SCENARIOS
+        robot_type, scenario_defs = QuaddleInspectionSim, QUADDLE_SCENARIOS
+        if args.order != "A_then_B":
+            parser.error("Quaddle corridor only supports A_then_B")
     if len(args.seeds) != len(set(args.seeds)):
         parser.error("--seeds must be unique")
     if args.output.exists() and (not args.output.is_dir() or any(args.output.iterdir())):
@@ -203,14 +229,14 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     records = []
     replays = []
-    scenarios = SCENARIOS if args.scenario == "all" else [args.scenario]
+    scenarios = scenario_defs if args.scenario == "all" else [args.scenario]
     modes = MODES if args.mode == "all" else [args.mode]
     for scenario in scenarios:
         for seed in args.seeds:
             for mode in modes:
                 run_dir = args.output / f"{scenario}-{seed}-{mode}"
                 run_dir.mkdir()
-                sim = InspectionSim(SCENARIOS[scenario], seed, run_dir)
+                sim = robot_type(scenario_defs[scenario], seed, run_dir)
                 try:
                     mission = Mission(sim, mode, args.model, args.order)
                     mission.run()
@@ -220,6 +246,7 @@ def main():
                     trace = {
                         "run": run, "events": mission.events, "track": sim.track,
                         "captures": sim.checks, "evidence": mission.evidence,
+                        "command_units": sim.command_units,
                     }
                     (run_dir / "trace.json").write_text(json.dumps(trace, indent=2) + "\n")
                     records.append(run)
@@ -228,7 +255,7 @@ def main():
                 finally:
                     sim.close()
     template = Path(__file__).with_name("replay.html").read_text(encoding="utf-8")
-    replay_data = json.dumps({"runs": replays, "waypoints": WAYPOINTS}).replace("<", "\\u003c")
+    replay_data = json.dumps({"runs": replays, "waypoints": robot_type.waypoints, "robot": args.robot}).replace("<", "\\u003c")
     (args.output / "index.html").write_text(template.replace("__RUN_DATA__", replay_data), encoding="utf-8")
     (args.output / "summary.json").write_text(json.dumps(records, indent=2) + "\n")
 

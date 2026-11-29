@@ -41,16 +41,23 @@
 </div>
 <script type="application/json" id="data">__RUN_DATA__</script>
 <script>
-const {runs, waypoints} = JSON.parse(document.querySelector("#data").textContent);
+const {runs, waypoints, robot} = JSON.parse(document.querySelector("#data").textContent);
 const ui = Object.fromEntries(["runs", "score", "map", "time", "cursor", "play", "events", "captures"]
   .map(id => [id, document.getElementById(id)]));
 const modes = {fixed: "固定规则", step: "逐步调度", event: "事件驱动"};
 const scenarios = {nominal: "无故障", blocked: "路线阻断", drift: "ODO 漂移", stale: "图像过期", combined: "组合故障"};
 const events = {route_blocked: "路线阻断", route: "选择路线", navigation: "导航结果",
   inspection: "拍摄", relocalizing: "暂停并等待定位恢复", relocalized: "定位恢复",
-  evidence_rejected: "拒绝证据", finished: "任务结束", model_error: "模型调用失败"};
+  evidence_rejected: "拒绝证据", safe_stop: "停车并结束任务", stop_failed: "停车失败", finished: "任务结束", model_error: "模型调用失败"};
 const ctx = ui.map.getContext("2d");
-const pixel = ([x, y]) => [115 + 168 * x, 231 - 168 * y];
+const quaddle = robot === "quaddle";
+const corridor = quaddle ? [["home", "A", "B", "finish"]] :
+  [["home", "A", "B"], ["A", "north_a", "north_b", "B"]];
+const pixel = ([x, y]) => quaddle ? [95 - 735 * y, 172 - 735 * x] : [115 + 168 * x, 231 - 168 * y];
+if (quaddle) {
+  document.title = "Quaddle 巡检回放";
+  document.querySelector("h1").textContent = document.title;
+}
 let timer = null;
 
 for (const [index, {run}] of runs.entries()) {
@@ -77,12 +84,12 @@ function draw() {
   ui.time.textContent = `${time.toFixed(1)} s`;
   ctx.clearRect(0, 0, ui.map.width, ui.map.height);
   ctx.setLineDash([6, 5]);
-  for (const path of [["home", "A", "B"], ["A", "north_a", "north_b", "B"]]) {
+  for (const path of corridor) {
     line(path.map(name => waypoints[name]), "#b5c0ce", 2);
   }
   ctx.setLineDash([]);
-  if (["blocked", "combined"].includes(run.scenario)) {
-    const [x, y] = pixel([1.5, 0]);
+  if (run.scenario === "blocked" || (!quaddle && run.scenario === "combined")) {
+    const [x, y] = pixel(quaddle ? [0, -0.36] : [1.5, 0]);
     ctx.fillStyle = "#9a381d";
     ctx.fillRect(x - 8, y - 42, 16, 84);
   }
@@ -93,7 +100,7 @@ function draw() {
     ctx.fillStyle = "#142639";
     ctx.font = "16px system-ui";
     ctx.fillRect(x - 3, y - 3, 6, 6);
-    ctx.fillText(name === "home" ? "起点" : name, x + 8, y - 11);
+    ctx.fillText(({home: "起点", finish: "终止线"})[name] ?? name, x + 8, y - 11);
   }
   if (frames.length) {
     ctx.beginPath();

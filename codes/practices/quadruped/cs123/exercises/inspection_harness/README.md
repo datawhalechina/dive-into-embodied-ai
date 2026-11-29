@@ -38,3 +38,12 @@ uv run python -m inspection_harness.run --scenario stale --order B_then_A \
 - 独立评分器检查真实拍摄位置、访问顺序、图像来源与帧龄、是否回到起点、是否摔倒和障碍接触。任务声称完成而独立校验失败时，计为误报完成。
 
 先对比同一工况下 `fixed` 与 `event` 是否达到相同恢复结果，再比较 `step` 的误报。离线运行比较的是两种执行方式。本练习采用已知路线和理想化定位参考，真机接入需要另外验证定位质量信号、通道状态、停止行为和传感器接口。
+
+## Quaddle 巡检
+
+传入 `--robot quaddle` 使用四舵机 MuJoCo 模型和现有 Quaddle 走停控制器。路线为平地 A→B→终点区域，拍摄由仿真机载相机完成。组合工况注入里程计漂移与旧帧，独立的封路工况在 A 站后停车。Pupper 的路线支持返航和预置绕行，两套场景的完成标准随机器人适配器变化。
+
+```bash
+OPENBLAS_NUM_THREADS=1 uv run python -m inspection_harness.run \
+  --robot quaddle --seeds 0 1 --output inspection_harness/portfolio/quaddle-first
+```
