@@ -67,6 +67,7 @@ displayed_sidebar: practicesQuadrupedSidebar
 | :--- | :--- |
 | [入门：让四足机器人走起来](./quaddle-mujoco/) | 网页实时 MuJoCo 仿真器、本地 `mjpython` 运行、无限棋盘地面渲染与 32 维残差 PPO 训练流程 |
 | [多场景实验：结果与失败分析](./quaddle-mujoco/experiments) | 平地停走转向、3°/5° 上下坡、4 mm 下台阶、2 mm 上台阶、坑洼地形与跑步候选的对比视频及复跑命令 |
+| [Robot Harness：巡检与 Sim2Real](./quaddle-mujoco/robot-harness) | 两站巡检、定位和帧龄故障注入、对照实验，以及同任务迁移真机 |
 
 ### 3. Petoi Quaddle VLA 导航训练 \{#quaddle-vla}
 
