@@ -175,9 +175,34 @@ Qualsiasi contributo è benvenuto, sia da chi sta iniziando sia da chi lavora su
 * YirongZheng [@Yirzzzz](https://github.com/Yirzzzz), collaboratore alla riproduzione di RECAP su attività a lungo orizzonte in LIBERO e alla visualizzazione della funzione di ricompensa.
 * Ariestar [@Ariestar](https://github.com/Ariestar), collaboratore alle correzioni della formattazione delle formule MDP e dei blocchi di avviso di Docusaurus.
 
-## 📣 Seguici
+<a id="seguici"></a>
 
-<div align="center"><p>Scansiona il codice QR per seguire Datawhale su WeChat.</p><img src="https://raw.githubusercontent.com/datawhalechina/pumpkin-book/master/res/qrcode.jpeg" width="180" height="180" alt="Codice QR di Datawhale su WeChat" /></div>
+## 🤝 Collaborazioni e contatti
+
+**ID WeChat per collaborazioni**: `HeZiJun0816`
+
+<table align="center">
+  <tr>
+    <th align="center" scope="col" width="50%">Gruppo di discussione su WeChat</th>
+    <th align="center" scope="col" width="50%">Datawhale su WeChat</th>
+  </tr>
+  <tr>
+    <td align="center" valign="middle">
+      <a href="assets/wechat-group.webp">
+        <img src="assets/wechat-group.webp" width="280" alt="Codice QR del gruppo WeChat sull'IA incarnata; fai clic per vedere l'immagine a dimensione intera" />
+      </a>
+    </td>
+    <td align="center" valign="middle">
+      <img src="https://raw.githubusercontent.com/datawhalechina/pumpkin-book/master/res/qrcode.jpeg" width="180" height="180" alt="Codice QR di Datawhale su WeChat" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center"><p align="center">Scansiona per discutere di studio e pratica dell'IA incarnata</p></td>
+    <td align="center"><p align="center">Scansiona il codice QR per seguire Datawhale su WeChat.</p></td>
+  </tr>
+</table>
+
+Se il codice QR del gruppo è scaduto, aggiungi l'ID WeChat indicato sopra per chiedere come entrare.
 
 ## 📄 Licenza
 

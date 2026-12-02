@@ -181,12 +181,34 @@ Contributions of all kinds are welcome—whether you are learning embodied AI fo
 * YirongZheng [@Yirzzzz](https://github.com/Yirzzzz), contributor to RECAP reproduction on LIBERO long-horizon tasks and reward-function visualization.
 * Ariestar [@Ariestar](https://github.com/Ariestar), contributor to MDP formula formatting and Docusaurus admonition fixes.
 
-## 📣 Follow us
+<a id="follow-us"></a>
 
-<div align="center">
-  <p>Scan the QR code to follow Datawhale on WeChat.</p>
-  <img src="https://raw.githubusercontent.com/datawhalechina/pumpkin-book/master/res/qrcode.jpeg" width="180" height="180" alt="Datawhale WeChat QR code" />
-</div>
+## 🤝 Collaboration & Contact
+
+**WeChat ID for collaboration**: `HeZiJun0816`
+
+<table align="center">
+  <tr>
+    <th align="center" scope="col" width="50%">WeChat discussion group</th>
+    <th align="center" scope="col" width="50%">Datawhale on WeChat</th>
+  </tr>
+  <tr>
+    <td align="center" valign="middle">
+      <a href="assets/wechat-group.webp">
+        <img src="assets/wechat-group.webp" width="280" alt="QR code for the Embodied AI WeChat group; click to view the full-size image" />
+      </a>
+    </td>
+    <td align="center" valign="middle">
+      <img src="https://raw.githubusercontent.com/datawhalechina/pumpkin-book/master/res/qrcode.jpeg" width="180" height="180" alt="Datawhale WeChat QR code" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center"><p align="center">Scan to discuss embodied AI learning and practice</p></td>
+    <td align="center"><p align="center">Scan to follow Datawhale on WeChat.</p></td>
+  </tr>
+</table>
+
+If the group QR code has expired, add the WeChat ID above to ask about joining.
 
 ## 📄 License
 

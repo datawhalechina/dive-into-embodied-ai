@@ -197,13 +197,34 @@ sh local-build.sh
 * Ariestar [@Ariestar](https://github.com/Ariestar)，MDP 章节公式排版与 Docusaurus 提示块修复贡献者。
 
 <a id="关注我们"></a>
+<a id="合作联系"></a>
 
-## 📣 关注我们
+## 🤝 合作联系
 
-<div align=center>
-<p>扫描下方二维码关注公众号:Datawhale</p>
-<img src="https://raw.githubusercontent.com/datawhalechina/pumpkin-book/master/res/qrcode.jpeg" width = "180" height = "180">
-</div>
+**合作联系微信号**：`HeZiJun0816`
+
+<table align="center">
+  <tr>
+    <th align="center" scope="col" width="50%">微信交流群</th>
+    <th align="center" scope="col" width="50%">Datawhale 公众号</th>
+  </tr>
+  <tr>
+    <td align="center" valign="middle">
+      <a href="assets/wechat-group.webp">
+        <img src="assets/wechat-group.webp" width="280" alt="具身交流群微信入群二维码，点击查看原图" />
+      </a>
+    </td>
+    <td align="center" valign="middle">
+      <img src="https://raw.githubusercontent.com/datawhalechina/pumpkin-book/master/res/qrcode.jpeg" width="180" height="180" alt="Datawhale 微信公众号二维码" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center"><p align="center">扫码交流具身智能学习与实践</p></td>
+    <td align="center"><p align="center">扫码关注 Datawhale 公众号。</p></td>
+  </tr>
+</table>
+
+若群二维码过期，请添加上述微信咨询入群。
 
 <a id="license"></a>
 
