@@ -189,7 +189,8 @@ for (const locale of locales) {
     assert(!hasHan(content.textContent), `${locale}/${file}: translated page contains Chinese text`);
     assert.deepEqual(sectionAnchors(content), sectionAnchors(source.querySelector('[data-markdown-content]')), `${locale}/${file}: section anchors differ`);
     for (const href of attributes(content, 'a[href]', 'href')) {
-      if (href.startsWith(baseUrl)) assert(href.startsWith(`${baseUrl}${locale}/`), `${locale}/${file}: link loses locale: ${href}`);
+      const isSharedAsset = href.startsWith(`${baseUrl}assets/images/`) || href.startsWith(`${baseUrl}assets/medias/`);
+      if (href.startsWith(baseUrl) && !isSharedAsset) assert(href.startsWith(`${baseUrl}${locale}/`), `${locale}/${file}: link loses locale: ${href}`);
     }
     const sourcePath = new URL(source.querySelector('link[rel="canonical"]').href).pathname;
     for (const alternate of locales) {

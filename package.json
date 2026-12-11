@@ -14,6 +14,7 @@
     "typecheck": "tsc",
     "check:i18n": "node scripts/check-i18n.cjs",
     "check:page-markdown": "node scripts/check-page-markdown.mjs",
+    "dedupe:build-assets": "node scripts/dedupe-pages-assets.mjs",
     "check:doc-assets": "node scripts/check-doc-assets.cjs",
     "check:math-refs": "node scripts/check-math-refs.cjs",
     "check:doc-sidebars": "node scripts/check-doc-sidebars.cjs",
