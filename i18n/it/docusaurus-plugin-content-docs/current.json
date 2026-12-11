@@ -164,6 +164,9 @@
   "sidebar.practicesQuadrupedSidebar.doc.优化进展与瓶颈": {
     "message": "Miglioramenti e limiti"
   },
+  "sidebar.practicesQuadrupedSidebar.doc.手柄全指令：46 项技能与残差 PPO": {
+    "message": "Controller completo: 46 abilità e PPO residuo"
+  },
   "sidebar.practicesHumanoidSidebar.category.Unitree G1 人形运控实战": {
     "message": "Locomozione umanoide Unitree G1"
   },

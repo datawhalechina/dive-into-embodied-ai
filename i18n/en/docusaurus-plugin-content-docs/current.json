@@ -165,6 +165,9 @@
   "sidebar.practicesQuadrupedSidebar.doc.优化进展与瓶颈": {
     "message": "Optimization and bottlenecks"
   },
+  "sidebar.practicesQuadrupedSidebar.doc.手柄全指令：46 项技能与残差 PPO": {
+    "message": "Full controller: 46 skills & residual PPO"
+  },
   "sidebar.practicesHumanoidSidebar.category.Unitree G1 人形运控实战": {
     "message": "Unitree G1 humanoid locomotion"
   },

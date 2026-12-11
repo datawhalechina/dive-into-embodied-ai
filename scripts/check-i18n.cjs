@@ -44,6 +44,7 @@ const sources = [
   'src/components/PageMarkdown/index.tsx',
   'src/components/TranslationNotice/index.tsx',
   'src/components/SimulationLab/messages.ts',
+  'src/components/QuaddleSimulator/messages.ts',
   'src/components/LearningHub/messages.ts',
   ...walk('src/theme/DocItem/TOC').filter(file => /\.tsx?$/.test(file)),
   ...walk('src/components/docs/introduction').filter(file => /\.tsx?$/.test(file)),
@@ -110,6 +111,7 @@ const translatedPages = [
   'build/docs/overview/embodied-ai-roadmap.html',
   'build/docs/foundations/rl-for-robotics/quick-reference.html',
   'build/docs/foundations/robotics-and-ros2/intro.html',
+  'build/docs/practices/quadruped/quaddle-mujoco/controller-skills.html',
 ];
 assert(translatedPages.length > 2, 'Missing introduction pages');
 for (const locale of locales) {

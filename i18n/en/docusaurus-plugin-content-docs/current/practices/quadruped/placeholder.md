@@ -67,6 +67,7 @@ Based on Petoi's official Quaddle model, with MuJoCo closed-loop linkage constra
 | :--- | :--- |
 | [Introduction: make a quadruped walk](/docs/practices/quadruped/quaddle-mujoco/) | Real-time MuJoCo in the browser, local `mjpython`, an infinite ground plane, and a 32-dimensional residual PPO training workflow |
 | [Experiments: results and failure analysis](/docs/practices/quadruped/quaddle-mujoco/experiments) | Recorded comparisons and reproduction commands for stopping and turning, 3°/5° slopes, 4 mm descents, 2 mm ascents, uneven ground, and candidate running policies |
+| [Full controller: 46 skills & residual PPO](/docs/practices/quadruped/quaddle-mujoco/controller-skills) | All 46 Petoi controller commands, live browser deck with Web Gamepad API / OLED eyes / 48-step macros, 52D command residual PPO, and 9/9 4 mm × 3 stair climbing PPO |
 
 ### 3. Petoi Quaddle VLA navigation training \{#quaddle-vla}
 

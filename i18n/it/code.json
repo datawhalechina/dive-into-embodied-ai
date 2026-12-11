@@ -2446,5 +2446,273 @@
   },
   "hub.meta.notes": {
     "message": "Note sperimentali"
-  }
+  },
+  "quaddle.sim.sectionLabel": {
+    "message": "Simulatore fisico Quaddle in tempo reale e controller"
+  },
+  "quaddle.sim.eyebrow": {
+    "message": "MUJOCO WASM · 46 COMANDI DEL CONTROLLER"
+  },
+  "quaddle.sim.heading": {
+    "message": "Controlla Quaddle dal vivo nel browser"
+  },
+  "quaddle.sim.badge": {
+    "message": "46 abilità + Gamepad API"
+  },
+  "quaddle.sim.canvasLabel": {
+    "message": "Vista della simulazione fisica Quaddle in tempo reale. Trascina per ruotare e scorri per ingrandire."
+  },
+  "quaddle.sim.loadingTitle": {
+    "message": "Caricamento motore MuJoCo e modello Quaddle…"
+  },
+  "quaddle.sim.errorTitle": {
+    "message": "Impossibile avviare la simulazione"
+  },
+  "quaddle.sim.idleTitle": {
+    "message": "Esegui la fisica reale di MuJoCo nel browser"
+  },
+  "quaddle.sim.idleDesc": {
+    "message": "Azionato solo da quattro servomotori, leveraggi passivi e contatto al suolo: camminata classica, tutti i 46 comandi Petoi, espressioni OLED e supporto gamepad Bluetooth."
+  },
+  "quaddle.sim.reloadBtn": {
+    "message": "Ricarica"
+  },
+  "quaddle.sim.loadBtn": {
+    "message": "Avvia simulatore"
+  },
+  "quaddle.sim.idleSize": {
+    "message": "Il primo avvio scarica circa 20 MB; non richiede Python."
+  },
+  "quaddle.sim.webglLost": {
+    "message": "Contesto WebGL interrotto. Ricarica la simulazione."
+  },
+  "quaddle.sim.workerError": {
+    "message": "Caricamento fallito. Controlla la rete o il supporto WebAssembly e WebGL del browser."
+  },
+  "quaddle.sim.stageHint": {
+    "message": "Trascina per ruotare · Scorri per zoom · Camera automatica"
+  },
+  "quaddle.sim.controlsGroup": {
+    "message": "Controlli principali della simulazione"
+  },
+  "quaddle.sim.walkBtn": {
+    "message": "Camminata classica"
+  },
+  "quaddle.sim.standBtn": {
+    "message": "Ferma e in piedi"
+  },
+  "quaddle.sim.pauseBtn": {
+    "message": "Pausa fisica"
+  },
+  "quaddle.sim.resumeBtn": {
+    "message": "Riprendi"
+  },
+  "quaddle.sim.resetBtn": {
+    "message": "Ripristina"
+  },
+  "quaddle.sim.resetViewBtn": {
+    "message": "Reimposta vista"
+  },
+  "quaddle.sim.gyroOn": {
+    "message": "Giroscopio: ON"
+  },
+  "quaddle.sim.gyroOff": {
+    "message": "Giroscopio: OFF"
+  },
+  "quaddle.sim.statusSuspended": {
+    "message": "Sospeso automaticamente fuori schermo; riprende al ritorno."
+  },
+  "quaddle.sim.statusIdle": {
+    "message": "Carica il simulatore per provare tutti i 46 comandi con mouse, tasti WASD o gamepad Bluetooth."
+  },
+  "quaddle.sim.statusPaused": {
+    "message": "Fisica in pausa"
+  },
+  "quaddle.sim.statusWalking": {
+    "message": "Camminata periodica classica attiva"
+  },
+  "quaddle.sim.statusStanding": {
+    "message": "In piedi · fisica attiva"
+  },
+  "quaddle.sim.statusSkillPrefix": {
+    "message": "Comando attivo: "
+  },
+  "quaddle.sim.statusSupineLimit": {
+    "message": "Rilevato ribaltamento supino: con il limite ±1.2 rad le ruote restano 11,3 mm sopra il suolo e il raddrizzamento autonomo è irraggiungibile. Premi Ripristina."
+  },
+  "quaddle.sim.metricTime": {
+    "message": "Tempo sim"
+  },
+  "quaddle.sim.metricSkill": {
+    "message": "Comando"
+  },
+  "quaddle.sim.metricDistance": {
+    "message": "Avanzamento"
+  },
+  "quaddle.sim.metricSpeed": {
+    "message": "Velocità"
+  },
+  "quaddle.sim.metricAttitude": {
+    "message": "Beccheggio / Rollio"
+  },
+  "quaddle.sim.tabNavLabel": {
+    "message": "Pannello controller Petoi"
+  },
+  "quaddle.sim.tabPad": {
+    "message": "Pad e posture"
+  },
+  "quaddle.sim.tabGaits": {
+    "message": "Andature e combo (26)"
+  },
+  "quaddle.sim.tabStunts": {
+    "message": "Acrobazie e OLED"
+  },
+  "quaddle.sim.tabMacro": {
+    "message": "Gamepad e macro"
+  },
+  "quaddle.sim.pad8Title": {
+    "message": "Stick sinistro · 8 direzioni e rotazione"
+  },
+  "quaddle.sim.posturesTitle": {
+    "message": "Posture rapide e recupero"
+  },
+  "quaddle.sim.bodyPoseTitle": {
+    "message": "Stick destro · Beccheggio / Rollio"
+  },
+  "quaddle.sim.bodyPoseHint": {
+    "message": "Trascina o clicca per inclinare il corpo"
+  },
+  "quaddle.sim.centerBtn": {
+    "message": "Centra (kup)"
+  },
+  "quaddle.sim.phase1CombosTitle": {
+    "message": "Fase 1 · Strisciamento / Trotto / Laterale"
+  },
+  "quaddle.sim.phase2GaitsTitle": {
+    "message": "Fase 2 · Andature estese, danza e gradini"
+  },
+  "quaddle.sim.stuntsTitle": {
+    "message": "Equilibrio e impulsi acrobatici"
+  },
+  "quaddle.sim.stuntsNote": {
+    "message": "Nota: verticale e postura bipede rispettano il limite ≤10 rad/s. Gli impulsi di salto e capriola restano entro ±0.245 N·m e atterrano dritti, ma non completano un giro di 360° con il vincolo ±1.2 rad."
+  },
+  "quaddle.sim.oledTitle": {
+    "message": "LT + Stick destro · Occhi OLED simulati"
+  },
+  "quaddle.sim.oledColorsLabel": {
+    "message": "Colori occhi"
+  },
+  "quaddle.sim.oledMoodsLabel": {
+    "message": "Espressioni occhi"
+  },
+  "quaddle.sim.oledListenBtn": {
+    "message": "Ascolto (veL)"
+  },
+  "quaddle.sim.oledTalkBtn": {
+    "message": "Parlato (veT)"
+  },
+  "quaddle.sim.moodSquint": {
+    "message": "Stretto (veP)"
+  },
+  "quaddle.sim.moodHappy": {
+    "message": "Felice (veH)"
+  },
+  "quaddle.sim.moodSad": {
+    "message": "Triste (veS)"
+  },
+  "quaddle.sim.moodNormal": {
+    "message": "Normale (ves)"
+  },
+  "quaddle.sim.gamepadTitle": {
+    "message": "Gamepad Bluetooth / USB (Web Gamepad API)"
+  },
+  "quaddle.sim.gamepadConnected": {
+    "message": "Gamepad connesso: "
+  },
+  "quaddle.sim.gamepadDisconnected": {
+    "message": "Nessun gamepad fisico rilevato. Collega un Petoi Q34B / Q37 / BM769 o un controller standard e premi un pulsante."
+  },
+  "quaddle.sim.gamepadProfile": {
+    "message": "Layout pulsanti:"
+  },
+  "quaddle.sim.gamepadQ37Hint": {
+    "message": "La modalità Q37 scambia automaticamente A↔B e X↔Y per seguire le etichette stampate; alla disconnessione invia kup."
+  },
+  "quaddle.sim.macroTitle": {
+    "message": "Registratore macro Program (48 passi) e Copy"
+  },
+  "quaddle.sim.macroRecord": {
+    "message": "Registra"
+  },
+  "quaddle.sim.macroStopRec": {
+    "message": "Ferma registrazione"
+  },
+  "quaddle.sim.macroPlay": {
+    "message": "Riproduci macro"
+  },
+  "quaddle.sim.macroStopPlay": {
+    "message": "Ferma riproduzione"
+  },
+  "quaddle.sim.macroClear": {
+    "message": "Cancella"
+  },
+  "quaddle.sim.macroCopy": {
+    "message": "Copy ultima combo"
+  },
+  "quaddle.sim.macroEmpty": {
+    "message": "Premi Registra e poi seleziona i comandi sopra per salvare fino a 48 passi temporizzati."
+  },
+  "quaddle.sim.keyboardHint": {
+    "message": "Clicca nel riquadro per usare la tastiera: WASD/Frecce 8 direzioni e rotazione, Q/E laterale, H saluta, X riposo, P finto morto, G recupero, O giroscopio, Spazio pausa, R ripristina."
+  },
+  "quaddle.sim.caption": {
+    "message": "Tutti i 46 comandi inviano solo bersagli di posizione [-1.2, 1.2] rad ai quattro servo, senza forze esterne. Il browser esegue la libreria verificata Fase 1+2 (skills_phase2.json); via CLI sono disponibili anche le politiche PPO residue multi-comando e per gradini."
+  },
+  "quaddle.skill.kup": { "message": "In piedi" },
+  "quaddle.skill.calib": { "message": "Zero calib" },
+  "quaddle.skill.krest": { "message": "Riposo" },
+  "quaddle.skill.khi": { "message": "Saluta" },
+  "quaddle.skill.kpd": { "message": "Finto morto" },
+  "quaddle.skill.krc": { "message": "Recupero" },
+  "quaddle.skill.body_pose": { "message": "Posa corpo" },
+  "quaddle.skill.kwkF": { "message": "Avanti" },
+  "quaddle.skill.kbkF": { "message": "Indietro" },
+  "quaddle.skill.kwkL": { "message": "Avanti sx" },
+  "quaddle.skill.kwkR": { "message": "Avanti dx" },
+  "quaddle.skill.kbkL": { "message": "Indietro sx" },
+  "quaddle.skill.kbkR": { "message": "Indietro dx" },
+  "quaddle.skill.kvtL": { "message": "Ruota sx" },
+  "quaddle.skill.kvtR": { "message": "Ruota dx" },
+  "quaddle.skill.kcrF": { "message": "Striscia av." },
+  "quaddle.skill.kcrL": { "message": "Striscia sx" },
+  "quaddle.skill.kcrR": { "message": "Striscia dx" },
+  "quaddle.skill.ktrF": { "message": "Trotto av." },
+  "quaddle.skill.ktrL": { "message": "Trotto sx" },
+  "quaddle.skill.ktrR": { "message": "Trotto dx" },
+  "quaddle.skill.ksideL": { "message": "Laterale sx" },
+  "quaddle.skill.ksideR": { "message": "Laterale dx" },
+  "quaddle.skill.kpaceF": { "message": "Ambio" },
+  "quaddle.skill.kbdF": { "message": "Balzo" },
+  "quaddle.skill.ktiptoeF": { "message": "In punta" },
+  "quaddle.skill.kmarchF": { "message": "Marcia" },
+  "quaddle.skill.kdragWkF": { "message": "Passo trasc." },
+  "quaddle.skill.kslide": { "message": "Scivolata" },
+  "quaddle.skill.kqFrontScoot": { "message": "Spinta ant." },
+  "quaddle.skill.kbackScoot": { "message": "Spinta post." },
+  "quaddle.skill.kglide": { "message": "Planata" },
+  "quaddle.skill.ktriCatF": { "message": "Tri-Cat av." },
+  "quaddle.skill.ktriCatL": { "message": "Tri-Cat sx" },
+  "quaddle.skill.ktriCatR": { "message": "Tri-Cat dx" },
+  "quaddle.skill.kvt2L": { "message": "Ruota2 sx" },
+  "quaddle.skill.kvt2R": { "message": "Ruota2 dx" },
+  "quaddle.skill.kqDance": { "message": "Danza" },
+  "quaddle.skill.kqStepHalf": { "message": "Mezzo grad." },
+  "quaddle.skill.kqStep": { "message": "Gradini" },
+  "quaddle.skill.khds": { "message": "Verticale" },
+  "quaddle.skill.kqBiped": { "message": "Bipede" },
+  "quaddle.skill.kjumpSlide": { "message": "Salto sciv." },
+  "quaddle.skill.kbf": { "message": "Impulso ind." },
+  "quaddle.skill.kff": { "message": "Impulso av." },
+  "quaddle.skill.kflipRoll": { "message": "Rotolamento" }
 }

@@ -23,11 +23,30 @@ MUJOCO_GL=egl .venv/bin/python evaluate_cadence.py --controller optimized --suit
 
 ## 网页交互
 
-仓库根目录运行 `npm install` 和 `npm run dev`，进入网站的“项目实战 → 仿真实战 → Petoi Quaddle 四足步行仿真”。加载后可以行走、停止站立、暂停物理、重置和调整视角，无需本地 Python 服务。
+仓库根目录运行 `npm install` 和 `npm run dev`，进入网站的“项目实战 → 仿真实战 → Petoi Quaddle 四足步行仿真”或“[手柄全指令：46 项技能与残差 PPO](../../../../docs/practices/quadruped/quaddle-mujoco/controller-skills.md)”。加载后可运行经典行走与全部 46 项 Petoi 手柄指令，支持键盘 WASD、蓝牙/USB 实体手柄（Web Gamepad API，含 Q37 丝印互换）、仿真 OLED 眼睛与 48 步宏录制，无需本地 Python 服务。
 
-网页用官方 `@mujoco/mujoco@3.16.0` 在 Web Worker 内模拟相同的 MJCF，Three.js 只渲染引擎给出的几何体变换。`web/controller.mjs` 对应 Python 控制器，`web/simulation.mjs` 同时供浏览器和 Node 验证使用。网站构建插件 `scripts/docusaurus-quaddle.cjs` 从这里的模型、步态、Worker 源码以及锁定的 npm 包生成同源静态资源，不依赖 CDN。生成的 `static/quaddle/` 不进 Git；修改源文件后重新构建即可。
+网页用官方 `@mujoco/mujoco@3.16.0` 在 Web Worker 内模拟相同的 MJCF，Three.js 只渲染引擎给出的几何体变换。`web/controller.mjs` 对应经典周期控制器，`web/skills.mjs` 与 `web/gamepad.mjs` 对应 46 项手柄技能控制器与 Q34B/Q37/BM769 状态机，`web/simulation.mjs` 同时供浏览器和 Node 验证使用。网站构建插件 `scripts/docusaurus-quaddle.cjs` 从这里的模型、步态、`reference/skills_phase2.json`、Worker 源码以及锁定的 npm 包生成同源静态资源，不依赖 CDN。生成的 `static/quaddle/` 不进 Git；修改源文件后重新构建即可。
 
-在仓库根目录运行 `npm run check:quaddle-web` 可用真实 WASM 引擎验证 60 秒行走、停止、重置和无外加力。`reports/web_validation.json` 保存一次结果；60 秒包含控制器的 2 秒起步等待，与下方原生验证的“额外站立 2 秒 + 行走 60 秒”计时口径不同。
+在仓库根目录运行 `npm run check:quaddle-web` 可用真实 WASM 引擎验证经典 60 秒行走、停止、重置、轮角限位、无外加力，以及全部 46 项技能加载、方向/恢复校验与 JS 手柄状态机。`reports/web_validation.json` 保存经典步态基线结果；60 秒包含控制器的 2 秒起步等待，与下方原生验证的“额外站立 2 秒 + 行走 60 秒”计时口径不同。
+
+## Petoi 手柄全指令（Phase 1 + Phase 2：46 项技能与残差 PPO）
+
+参照 [Petoi Quaddle 官方手柄文档](https://guide.petoi.com/product/quaddle-under-construction/control-and-program/controller)，在不改动 `models/scene.xml` 与默认 `gait.json` 的前提下，新增：
+
+- **手柄状态机与交互**：`gamepad_mapper.py`（Q34B/Q37/BM769、8 向/4 向滞回、组合优先、`LT` 屏控与抑制、48 步宏、`Copy`、断连发 `kup`）与 `play_controller.py`（被动查看器交互试玩，支持 `--scene stairs_up` 与可选残差策略）。
+- **参数化技能库**：`controller_skills.py`、`reference/skills_phase1.json`（22 项核心技能）与 `reference/skills_phase2.json`（完整 46 项技能）。搜索脚本为 `search_skills.py`、`search_skills_phase2.py`、`search_acrobatics_phase2.py`、`search_stairs_phase2.py`。
+- **残差 PPO 链路**：`command_rl_env.py` / `train_command_ppo.py` / `evaluate_command_ppo.py`（52 维观测、±0.12 rad 残差，802,816 步训练在 17 项移动/站立指令上 15/17 优于基线且 15/15 随机切换零摔倒，训练/部署 `max|Δqpos| = 0.00e+00`）；`stairs_rl_env.py` / `train_stairs_ppo.py`（44 维观测含仿真地形前瞻，704,512 步将 2/3/4 mm 台阶与偏航/横偏/摩擦扰动测试从 Base 5/9 提升至 **9/9 通过**）。
+- **校验套件与归档报告**：`validate_skills.py`（Phase 1 **25/25 PASS**，`reports/phase1_controller_skills.json`）与 `validate_phase2.py`（Phase 2 **25/25 PASS**，`reports/phase2_controller_skills.json`）。完全仰躺翻背受 `±1.2 rad` 行程几何约束（轮底最低悬空 11.3 mm）由 `krc` 显式标记 `unreachable_supine`；`kjumpSlide`/`kbf`/`kff`/`kflipRoll` 为满足原生力矩限幅的安全直立着陆爆发脉冲，不构成 360° 空中翻转。
+
+```bash
+# 交互查看器（全部 46 项指令 + 宏 + OLED 状态）
+.venv-rl/bin/python launch.py --script play_controller.py
+.venv-rl/bin/python launch.py --script play_controller.py --scene stairs_up
+
+# 确定性回归校验
+.venv-rl/bin/python validate_skills.py
+.venv-rl/bin/python validate_phase2.py
+```
 
 ## 残差 PPO 实验
 

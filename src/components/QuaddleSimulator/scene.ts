@@ -2,14 +2,28 @@ import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 
 export type Geometry = {id: number; mesh: number; vertices: Float32Array; faces: Int32Array; color: Float32Array};
-export type Snapshot = {time: number; mode: 'walk' | 'stand'; paused: boolean; position: Float64Array; speed: number; upright: number; positions: Float64Array; rotations: Float64Array};
+export type Snapshot = {
+  time: number;
+  mode: 'walk' | 'stand';
+  skill?: string | null;
+  gyroEnabled?: boolean;
+  recoveryStatus?: string;
+  pitchDeg?: number;
+  rollDeg?: number;
+  paused: boolean;
+  position: Float64Array;
+  speed: number;
+  upright: number;
+  positions: Float64Array;
+  rotations: Float64Array;
+};
 
-export function createScene(host: HTMLElement, onLost: () => void) {
+export function createScene(host: HTMLElement, onLost: () => void, ariaLabel = 'Quaddle real-time physics simulation') {
   const renderer = new THREE.WebGLRenderer({antialias: true});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setClearColor('#e8edf3');
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.domElement.setAttribute('aria-label', 'Quaddle 实时物理仿真，拖动旋转视角，滚轮缩放');
+  renderer.domElement.setAttribute('aria-label', ariaLabel);
   renderer.domElement.setAttribute('role', 'img');
   host.appendChild(renderer.domElement);
   renderer.domElement.addEventListener('webglcontextlost', onLost);
@@ -23,7 +37,8 @@ export function createScene(host: HTMLElement, onLost: () => void) {
   controls.minDistance = .15;
   controls.maxDistance = 1.5;
   controls.maxPolarAngle = Math.PI / 2 - .02;
-  scene.add(new THREE.AmbientLight(0xffffff, .9));
+  const ambient = new THREE.AmbientLight(0xffffff, .9);
+  scene.add(ambient);
   const key = new THREE.DirectionalLight(0xfff8ed, 2.2);
   key.position.set(.5, -.4, 1);
   scene.add(key);
@@ -31,18 +46,24 @@ export function createScene(host: HTMLElement, onLost: () => void) {
   fill.position.set(-.4, .5, .4);
   scene.add(fill);
 
-  const tile = document.createElement('canvas');
-  tile.width = tile.height = 2;
-  const ctx = tile.getContext('2d')!;
-  ctx.fillStyle = '#b6c4d1'; ctx.fillRect(0, 0, 2, 2);
-  ctx.fillStyle = '#d2dce5'; ctx.fillRect(0, 0, 1, 1); ctx.fillRect(1, 1, 1, 1);
-  const texture = new THREE.CanvasTexture(tile);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
-  texture.magFilter = THREE.NearestFilter;
-  texture.repeat.set(2500, 2500);
-  texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshStandardMaterial({map: texture, roughness: 1}));
+  const buildTile = (a: string, b: string) => {
+    const tile = document.createElement('canvas');
+    tile.width = tile.height = 2;
+    const ctx = tile.getContext('2d')!;
+    ctx.fillStyle = a; ctx.fillRect(0, 0, 2, 2);
+    ctx.fillStyle = b; ctx.fillRect(0, 0, 1, 1); ctx.fillRect(1, 1, 1, 1);
+    const tex = new THREE.CanvasTexture(tile);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    tex.magFilter = THREE.NearestFilter;
+    tex.repeat.set(2500, 2500);
+    tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    return tex;
+  };
+  const lightTexture = buildTile('#b6c4d1', '#d2dce5');
+  const darkTexture = buildTile('#1d2735', '#273446');
+  const floorMat = new THREE.MeshStandardMaterial({map: lightTexture, roughness: 1});
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), floorMat);
   scene.add(floor);
   const robot = new Map<number, THREE.Mesh>();
   const geometries = new Map<number, THREE.BufferGeometry>();
@@ -72,6 +93,14 @@ export function createScene(host: HTMLElement, onLost: () => void) {
   return {
     resetView,
     setVisible(value: boolean) { active = value; },
+    setDark(dark: boolean) {
+      const bg = dark ? '#111824' : '#e8edf3';
+      renderer.setClearColor(bg);
+      scene.fog = new THREE.Fog(bg, 1.8, 8);
+      floorMat.map = dark ? darkTexture : lightTexture;
+      floorMat.needsUpdate = true;
+      ambient.intensity = dark ? 1.05 : 0.9;
+    },
     load(meshes: Geometry[]) {
       for (const item of meshes) {
         let geo = geometries.get(item.mesh);
@@ -111,7 +140,7 @@ export function createScene(host: HTMLElement, onLost: () => void) {
       renderer.domElement.removeEventListener('webglcontextlost', onLost);
       for (const geo of geometries.values()) geo.dispose();
       for (const material of materials) material.dispose();
-      floor.geometry.dispose(); floor.material.dispose(); texture.dispose();
+      floor.geometry.dispose(); floorMat.dispose(); lightTexture.dispose(); darkTexture.dispose();
       renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove();
     },
   };

@@ -11,13 +11,13 @@ import QuaddleSimulator from '@site/src/components/QuaddleSimulator';
 
 这个实验使用 [Petoi 官方 Quaddle 模型](https://huggingface.co/petoi/quaddle)，补充 MuJoCo 的闭环约束、驱动器和接触配置，让四个舵机驱动机器人向前行走。控制器采用周期关节目标和方向反馈，没有使用强化学习或 Petoi 官方固件。
 
-本项目分为两篇：本页学习运行与控制基础；[多场景实验](./experiments.md)查看最新结果、成功与失败视频，以及复现和训练过程。
+本项目现包含入门基础、[多场景实验](./experiments.md)、[优化进展与瓶颈](/docs/practices/quadruped/quaddle-mujoco/optimization)、[手柄全指令（46 项技能与残差 PPO）](/docs/practices/quadruped/quaddle-mujoco/controller-skills)与 [Robot Harness](./robot-harness.md)。
 
 ## 在线运行
 
 <QuaddleSimulator />
 
-点击“加载在线仿真”，再点击“行走”。起步会先稳定 2 秒，然后逐渐加大步幅。“停止并站立”保留重力和接触计算；“暂停物理”才会冻结整个世界。切换到其他标签页或滚动离开仿真区域时会自动挂起，返回后继续。
+点击“加载在线仿真”，再点击“经典行走”体验基础 2 秒起步周期步态，或在下方 **Petoi 手柄面板**直接试玩全部 46 项手柄指令（8 向行走、招手/趴下/倒立/双足立、右摇杆机身姿态、仿真 OLED 眼睛、48 步宏录制与蓝牙手柄接入）。“停止并站立”保留重力和接触计算；“暂停物理”才会冻结整个世界。切换到其他标签页或滚动离开仿真区域时会自动挂起，返回后继续。完整设计与验证指标见[手柄全指令：46 项技能与残差 PPO](/docs/practices/quadruped/quaddle-mujoco/controller-skills)。
 
 网页使用官方 MuJoCo 3.16.0 WebAssembly，在后台线程中运行同一份 MJCF 模型和步态参数；Three.js 根据物理引擎输出的几何体位置绘制画面。它不依赖 Python 服务，也不从视频读取动作。性能不足时仿真时间会比现实时间慢，界面显示的是仿真时间。[官方 JavaScript 绑定说明](https://github.com/google-deepmind/mujoco/blob/main/wasm/README.md)
 

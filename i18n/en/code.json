@@ -2401,5 +2401,273 @@
   },
   "hub.meta.notes": {
     "message": "Experiment notes"
-  }
+  },
+  "quaddle.sim.sectionLabel": {
+    "message": "Quaddle real-time physics simulator and controller"
+  },
+  "quaddle.sim.eyebrow": {
+    "message": "MUJOCO WASM · 46 CONTROLLER COMMANDS"
+  },
+  "quaddle.sim.heading": {
+    "message": "Control Quaddle Live in Your Browser"
+  },
+  "quaddle.sim.badge": {
+    "message": "46 Skills + Gamepad API"
+  },
+  "quaddle.sim.canvasLabel": {
+    "message": "Quaddle real-time physics simulation viewport. Drag to orbit and scroll to zoom."
+  },
+  "quaddle.sim.loadingTitle": {
+    "message": "Loading MuJoCo engine and Quaddle model…"
+  },
+  "quaddle.sim.errorTitle": {
+    "message": "Unable to start simulation"
+  },
+  "quaddle.sim.idleTitle": {
+    "message": "Run real MuJoCo physics directly in your browser"
+  },
+  "quaddle.sim.idleDesc": {
+    "message": "Driven solely by four thigh servos, passive linkages, and ground contact: classic walking, all 46 Petoi controller commands, OLED expressions, and Bluetooth gamepad support."
+  },
+  "quaddle.sim.reloadBtn": {
+    "message": "Reload"
+  },
+  "quaddle.sim.loadBtn": {
+    "message": "Load live simulator"
+  },
+  "quaddle.sim.idleSize": {
+    "message": "First load downloads about 20 MB; no Python installation required."
+  },
+  "quaddle.sim.webglLost": {
+    "message": "WebGL context was lost. Please reload the simulation."
+  },
+  "quaddle.sim.workerError": {
+    "message": "Simulation failed to load. Check your network or verify WebAssembly and WebGL support."
+  },
+  "quaddle.sim.stageHint": {
+    "message": "Drag to orbit · Scroll to zoom · Camera follows"
+  },
+  "quaddle.sim.controlsGroup": {
+    "message": "Core simulation controls"
+  },
+  "quaddle.sim.walkBtn": {
+    "message": "Classic walk"
+  },
+  "quaddle.sim.standBtn": {
+    "message": "Stop & stand"
+  },
+  "quaddle.sim.pauseBtn": {
+    "message": "Pause physics"
+  },
+  "quaddle.sim.resumeBtn": {
+    "message": "Resume"
+  },
+  "quaddle.sim.resetBtn": {
+    "message": "Reset"
+  },
+  "quaddle.sim.resetViewBtn": {
+    "message": "Reset view"
+  },
+  "quaddle.sim.gyroOn": {
+    "message": "Gyro: ON"
+  },
+  "quaddle.sim.gyroOff": {
+    "message": "Gyro: OFF"
+  },
+  "quaddle.sim.statusSuspended": {
+    "message": "Automatically paused while off-screen; resumes when you return."
+  },
+  "quaddle.sim.statusIdle": {
+    "message": "Load the simulator to test all 46 commands with mouse, WASD keys, or a Bluetooth gamepad."
+  },
+  "quaddle.sim.statusPaused": {
+    "message": "Physics paused"
+  },
+  "quaddle.sim.statusWalking": {
+    "message": "Walking with classic periodic gait"
+  },
+  "quaddle.sim.statusStanding": {
+    "message": "Standing · physics still running"
+  },
+  "quaddle.sim.statusSkillPrefix": {
+    "message": "Active skill: "
+  },
+  "quaddle.sim.statusSupineLimit": {
+    "message": "Flat supine flip detected: under the model's ±1.2 rad joint clamp, wheels stay 11.3 mm off the ground and self-righting is geometrically unreachable. Click Reset."
+  },
+  "quaddle.sim.metricTime": {
+    "message": "Sim time"
+  },
+  "quaddle.sim.metricSkill": {
+    "message": "Command"
+  },
+  "quaddle.sim.metricDistance": {
+    "message": "Forward"
+  },
+  "quaddle.sim.metricSpeed": {
+    "message": "Speed"
+  },
+  "quaddle.sim.metricAttitude": {
+    "message": "Pitch / Roll"
+  },
+  "quaddle.sim.tabNavLabel": {
+    "message": "Petoi controller deck"
+  },
+  "quaddle.sim.tabPad": {
+    "message": "Pad & Postures"
+  },
+  "quaddle.sim.tabGaits": {
+    "message": "Gaits & Combos (26)"
+  },
+  "quaddle.sim.tabStunts": {
+    "message": "Stunts & OLED"
+  },
+  "quaddle.sim.tabMacro": {
+    "message": "Gamepad & Macro"
+  },
+  "quaddle.sim.pad8Title": {
+    "message": "Left Stick · 8-Direction Walk & Spin"
+  },
+  "quaddle.sim.posturesTitle": {
+    "message": "Single-Button Postures & Recovery"
+  },
+  "quaddle.sim.bodyPoseTitle": {
+    "message": "Right Stick · Whole-Body Pitch / Roll"
+  },
+  "quaddle.sim.bodyPoseHint": {
+    "message": "Drag or click to tilt body"
+  },
+  "quaddle.sim.centerBtn": {
+    "message": "Center (kup)"
+  },
+  "quaddle.sim.phase1CombosTitle": {
+    "message": "Phase 1 · Crawl / Trot / Sideways"
+  },
+  "quaddle.sim.phase2GaitsTitle": {
+    "message": "Phase 2 · Extended Gaits, Dance & Stepping"
+  },
+  "quaddle.sim.stuntsTitle": {
+    "message": "Balance Poses & Dynamic Bursts"
+  },
+  "quaddle.sim.stuntsNote": {
+    "message": "Note: Handstand and Biped Stand pass within the ≤10 rad/s joint-speed limit. Flip and jump bursts stay within native ±0.245 N·m torque limits and land upright, but cannot perform a full 360° somersault under the ±1.2 rad actuator clamp."
+  },
+  "quaddle.sim.oledTitle": {
+    "message": "LT + Right Stick · Simulated OLED Eyes"
+  },
+  "quaddle.sim.oledColorsLabel": {
+    "message": "Eye colors"
+  },
+  "quaddle.sim.oledMoodsLabel": {
+    "message": "Eye expressions"
+  },
+  "quaddle.sim.oledListenBtn": {
+    "message": "Listening (veL)"
+  },
+  "quaddle.sim.oledTalkBtn": {
+    "message": "Talking (veT)"
+  },
+  "quaddle.sim.moodSquint": {
+    "message": "Squint (veP)"
+  },
+  "quaddle.sim.moodHappy": {
+    "message": "Happy (veH)"
+  },
+  "quaddle.sim.moodSad": {
+    "message": "Sad (veS)"
+  },
+  "quaddle.sim.moodNormal": {
+    "message": "Normal (ves)"
+  },
+  "quaddle.sim.gamepadTitle": {
+    "message": "Bluetooth / USB Gamepad (Web Gamepad API)"
+  },
+  "quaddle.sim.gamepadConnected": {
+    "message": "Connected gamepad: "
+  },
+  "quaddle.sim.gamepadDisconnected": {
+    "message": "No physical gamepad detected. Pair a Petoi Q34B / Q37 / BM769 or standard controller and press any button to activate."
+  },
+  "quaddle.sim.gamepadProfile": {
+    "message": "Button layout:"
+  },
+  "quaddle.sim.gamepadQ37Hint": {
+    "message": "Q37 mode automatically swaps raw A↔B and X↔Y to match printed labels; disconnecting safely triggers kup."
+  },
+  "quaddle.sim.macroTitle": {
+    "message": "Program 48-Step Macro Recorder & Copy Shortcut"
+  },
+  "quaddle.sim.macroRecord": {
+    "message": "Record"
+  },
+  "quaddle.sim.macroStopRec": {
+    "message": "Stop recording"
+  },
+  "quaddle.sim.macroPlay": {
+    "message": "Replay macro"
+  },
+  "quaddle.sim.macroStopPlay": {
+    "message": "Stop replay"
+  },
+  "quaddle.sim.macroClear": {
+    "message": "Clear"
+  },
+  "quaddle.sim.macroCopy": {
+    "message": "Copy last combo"
+  },
+  "quaddle.sim.macroEmpty": {
+    "message": "Click Record and press skill buttons above to capture up to 48 timed steps."
+  },
+  "quaddle.sim.keyboardHint": {
+    "message": "Click inside to use keyboard: WASD / Arrows for 8-dir walk & spin, Q/E sideways, H wave hi, X rest, P play dead, G recover, O gyro, Space pause, R reset."
+  },
+  "quaddle.sim.caption": {
+    "message": "All 46 commands write only [-1.2, 1.2] rad thigh position targets with zero external forces. The browser runs the verified Phase 1+2 parameter library (skills_phase2.json); CLI scripts additionally support command-conditioned and stair-climbing residual PPO policies."
+  },
+  "quaddle.skill.kup": { "message": "Stand" },
+  "quaddle.skill.calib": { "message": "Zero Calib" },
+  "quaddle.skill.krest": { "message": "Rest" },
+  "quaddle.skill.khi": { "message": "Wave Hi" },
+  "quaddle.skill.kpd": { "message": "Play Dead" },
+  "quaddle.skill.krc": { "message": "Recover" },
+  "quaddle.skill.body_pose": { "message": "Body Pose" },
+  "quaddle.skill.kwkF": { "message": "Forward" },
+  "quaddle.skill.kbkF": { "message": "Backward" },
+  "quaddle.skill.kwkL": { "message": "Fwd Left" },
+  "quaddle.skill.kwkR": { "message": "Fwd Right" },
+  "quaddle.skill.kbkL": { "message": "Back Left" },
+  "quaddle.skill.kbkR": { "message": "Back Right" },
+  "quaddle.skill.kvtL": { "message": "Spin Left" },
+  "quaddle.skill.kvtR": { "message": "Spin Right" },
+  "quaddle.skill.kcrF": { "message": "Crawl Fwd" },
+  "quaddle.skill.kcrL": { "message": "Crawl Left" },
+  "quaddle.skill.kcrR": { "message": "Crawl Right" },
+  "quaddle.skill.ktrF": { "message": "Trot Fwd" },
+  "quaddle.skill.ktrL": { "message": "Trot Left" },
+  "quaddle.skill.ktrR": { "message": "Trot Right" },
+  "quaddle.skill.ksideL": { "message": "Side Left" },
+  "quaddle.skill.ksideR": { "message": "Side Right" },
+  "quaddle.skill.kpaceF": { "message": "Pace" },
+  "quaddle.skill.kbdF": { "message": "Bound" },
+  "quaddle.skill.ktiptoeF": { "message": "Tiptoe" },
+  "quaddle.skill.kmarchF": { "message": "March" },
+  "quaddle.skill.kdragWkF": { "message": "Drag Walk" },
+  "quaddle.skill.kslide": { "message": "Slide" },
+  "quaddle.skill.kqFrontScoot": { "message": "Front Scoot" },
+  "quaddle.skill.kbackScoot": { "message": "Back Scoot" },
+  "quaddle.skill.kglide": { "message": "Glide" },
+  "quaddle.skill.ktriCatF": { "message": "Tri-Cat Fwd" },
+  "quaddle.skill.ktriCatL": { "message": "Tri-Cat Left" },
+  "quaddle.skill.ktriCatR": { "message": "Tri-Cat Right" },
+  "quaddle.skill.kvt2L": { "message": "Spin2 Left" },
+  "quaddle.skill.kvt2R": { "message": "Spin2 Right" },
+  "quaddle.skill.kqDance": { "message": "Dance" },
+  "quaddle.skill.kqStepHalf": { "message": "Half Step" },
+  "quaddle.skill.kqStep": { "message": "Step Climb" },
+  "quaddle.skill.khds": { "message": "Handstand" },
+  "quaddle.skill.kqBiped": { "message": "Biped Stand" },
+  "quaddle.skill.kjumpSlide": { "message": "Jump Slide" },
+  "quaddle.skill.kbf": { "message": "Backflip Burst" },
+  "quaddle.skill.kff": { "message": "Frontflip Burst" },
+  "quaddle.skill.kflipRoll": { "message": "Flip Roll" }
 }

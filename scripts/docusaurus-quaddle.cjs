@@ -9,7 +9,14 @@ module.exports = function quaddleAssets(context) {
   const source = path.join(root, 'codes/practices/quadruped/quaddle-mujoco');
   return {
     name: 'quaddle-browser-assets',
-    getPathsToWatch() { return [path.join(source, 'web/*.mjs'), path.join(source, 'models/**/*'), path.join(source, 'gait.json')]; },
+    getPathsToWatch() {
+      return [
+        path.join(source, 'web/*.mjs'),
+        path.join(source, 'models/**/*'),
+        path.join(source, 'gait.json'),
+        path.join(source, 'reference/skills_phase2.json'),
+      ];
+    },
     async loadContent() {
       const output = path.join(root, 'static/quaddle');
       const engine = path.dirname(require.resolve('@mujoco/mujoco'));
@@ -29,7 +36,10 @@ module.exports = function quaddleAssets(context) {
         files.push(`assets/${name}`);
       }
       copy(path.join(source, 'gait.json'), 'gait.json');
-      for (const file of ['controller.mjs', 'simulation.mjs', 'worker.mjs']) copy(path.join(source, 'web', file), file);
+      copy(path.join(source, 'reference/skills_phase2.json'), 'skills_phase2.json');
+      for (const file of ['controller.mjs', 'skills.mjs', 'gamepad.mjs', 'simulation.mjs', 'worker.mjs']) {
+        copy(path.join(source, 'web', file), file);
+      }
       for (const file of ['mujoco.js', 'mujoco.wasm']) copy(path.join(engine, file), file);
       copy(path.join(source, 'original/LICENSE'), 'Petoi-LICENSE');
       for (const file of ['MuJoCo-LICENSE', 'MuJoCo-THIRD-PARTY.md']) copy(path.join(source, 'web/licenses', file), file);

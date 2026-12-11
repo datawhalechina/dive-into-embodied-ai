@@ -1,7 +1,8 @@
 import {JointController} from './controller.mjs';
+import {SkillController, bodyPitchRoll} from './skills.mjs';
 
 // Shared by the browser Worker and the real-WASM Node regression check.
-export function createSimulation(mj, files, config) {
+export function createSimulation(mj, files, config, skillLibrary = null) {
   const vfs = new mj.MjVFS();
   let model;
   try {
@@ -11,6 +12,8 @@ export function createSimulation(mj, files, config) {
   const data = new mj.MjData(model);
   const bodyId = mj.mj_name2id(model, 1, 'body');
   let controller = new JointController(config, bodyId);
+  let skillController = skillLibrary ? new SkillController(skillLibrary, bodyId) : null;
+  let activeEngine = 'legacy';
   mj.mj_forward(model, data);
   const geometry = [];
   // Render the visual meshes only. Ground is drawn by the frontend; collision
@@ -26,20 +29,46 @@ export function createSimulation(mj, files, config) {
   }
   return {
     model, data, geometry,
-    get mode() { return controller.mode; },
+    get availableSkills() { return skillController ? skillController.supportedTokens : []; },
+    get mode() {
+      if (activeEngine === 'skills' && skillController) {
+        return skillController.token === 'kup' || skillController.token === 'calib' ? 'stand' : 'walk';
+      }
+      return controller.mode;
+    },
+    get skill() { return activeEngine === 'skills' && skillController ? skillController.token : null; },
+    get gyroEnabled() { return skillController ? skillController.gyroEnabled : true; },
+    get recoveryStatus() { return skillController ? skillController.recoveryStatus : 'idle'; },
     setMode(mode) {
       if (!['walk', 'stand'].includes(mode)) throw new Error('Unknown control mode');
+      activeEngine = 'legacy';
       controller.mode = mode;
+    },
+    setSkill(token, bodyPose = [0, 0]) {
+      if (!skillController) throw new Error('Skill library not loaded');
+      if (activeEngine !== 'skills') {
+        skillController.syncFromCtrl(data.ctrl, data.time);
+        activeEngine = 'skills';
+      }
+      const ok = skillController.setCommand(token, data, bodyPose);
+      if (!ok) throw new Error(`Unknown skill token: ${token}`);
+      return true;
+    },
+    setGyro(enabled) {
+      if (skillController) skillController.gyroEnabled = Boolean(enabled);
     },
     reset() {
       mj.mj_resetData(model, data);
       mj.mj_forward(model, data);
       controller = new JointController(config, bodyId);
+      if (skillLibrary) skillController = new SkillController(skillLibrary, bodyId);
+      activeEngine = 'legacy';
     },
     step(count = 1) {
       for (let i = 0; i < count; i++) {
         const before = data.time;
-        controller.update(data);
+        if (activeEngine === 'skills' && skillController) skillController.update(data);
+        else controller.update(data);
         mj.mj_step(model, data);
         if (data.time <= before || !data.qpos.every(Number.isFinite)) throw new Error('仿真状态异常，请重置后重试。');
       }
@@ -47,10 +76,23 @@ export function createSimulation(mj, files, config) {
       mj.mj_forward(model, data);
     },
     snapshot() {
-      return {time: data.time, mode: controller.mode, position: data.qpos.slice(0, 3),
+      const [pitch, roll] = bodyPitchRoll(data, bodyId);
+      return {
+        time: data.time,
+        mode: activeEngine === 'skills' && skillController
+          ? (skillController.token === 'kup' || skillController.token === 'calib' ? 'stand' : 'walk')
+          : controller.mode,
+        skill: activeEngine === 'skills' && skillController ? skillController.token : null,
+        gyroEnabled: skillController ? skillController.gyroEnabled : true,
+        recoveryStatus: skillController ? skillController.recoveryStatus : 'idle',
+        pitchDeg: (pitch * 180) / Math.PI,
+        rollDeg: (roll * 180) / Math.PI,
+        position: data.qpos.slice(0, 3),
         speed: Math.hypot(data.qvel[0], data.qvel[1]),
         upright: data.xmat[bodyId * 9 + 8],
-        positions: data.geom_xpos.slice(), rotations: data.geom_xmat.slice()};
+        positions: data.geom_xpos.slice(),
+        rotations: data.geom_xmat.slice(),
+      };
     },
     dispose() { data.delete(); model.delete(); },
   };

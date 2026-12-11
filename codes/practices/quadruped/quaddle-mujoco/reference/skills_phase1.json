@@ -1,0 +1,675 @@
+{
+  "version": 1,
+  "support_u": [
+    0.2,
+    0.2,
+    -0.4,
+    -0.4
+  ],
+  "skills": {
+    "kup": {
+      "kind": "posture",
+      "u_target": [
+        0.2,
+        0.2,
+        -0.4,
+        -0.4
+      ],
+      "slew_rad_s": 3.0,
+      "low_posture": false
+    },
+    "calib": {
+      "kind": "posture",
+      "u_target": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "slew_rad_s": 2.5,
+      "low_posture": false
+    },
+    "krest": {
+      "kind": "posture",
+      "u_target": [
+        1.15,
+        1.15,
+        -1.05,
+        -1.05
+      ],
+      "slew_rad_s": 2.4,
+      "low_posture": true
+    },
+    "kpd": {
+      "kind": "posture",
+      "u_target": [
+        1.18,
+        -0.5,
+        -0.95,
+        1.18
+      ],
+      "slew_rad_s": 2.8,
+      "low_posture": true
+    },
+    "khi": {
+      "kind": "keyframe",
+      "low_posture": true,
+      "slew_rad_s": 5.5,
+      "keyframes": [
+        {
+          "duration_s": 0.4,
+          "u_target": [
+            0.35,
+            -0.2,
+            0.12,
+            0.85
+          ]
+        },
+        {
+          "duration_s": 0.28,
+          "u_target": [
+            1.18,
+            -0.2,
+            0.12,
+            0.85
+          ]
+        },
+        {
+          "duration_s": 0.24,
+          "u_target": [
+            0.15,
+            -0.2,
+            0.12,
+            0.85
+          ]
+        },
+        {
+          "duration_s": 0.24,
+          "u_target": [
+            1.18,
+            -0.2,
+            0.12,
+            0.85
+          ]
+        },
+        {
+          "duration_s": 0.24,
+          "u_target": [
+            0.15,
+            -0.2,
+            0.12,
+            0.85
+          ]
+        },
+        {
+          "duration_s": 0.24,
+          "u_target": [
+            1.18,
+            -0.2,
+            0.12,
+            0.85
+          ]
+        },
+        {
+          "duration_s": 0.45,
+          "u_target": [
+            0.2,
+            0.2,
+            -0.4,
+            -0.4
+          ]
+        }
+      ],
+      "auto_return": "kup"
+    },
+    "body_pose": {
+      "kind": "body_pose",
+      "base_u": [
+        0.1,
+        0.1,
+        -0.3,
+        -0.3
+      ],
+      "pitch_front_gain": -0.36,
+      "pitch_back_gain": 0.28,
+      "roll_left_gain": -0.45,
+      "roll_right_gain": 0.45,
+      "slew_rad_s": 3.5,
+      "low_posture": false
+    },
+    "kwkF": {
+      "kind": "gait",
+      "amplitude_rad": [
+        0.4049857989839647,
+        0.4049857989839647,
+        0.48095765454404177,
+        0.48095765454404177
+      ],
+      "bias_rad": [
+        -0.42075725226966854,
+        -0.42075725226966854,
+        -0.2219629667859576,
+        -0.2219629667859576
+      ],
+      "phase_rad": [
+        0.0,
+        3.141592653589793,
+        1.5707963267948966,
+        4.71238898038469
+      ],
+      "frequency_hz": 1.9355721346722734,
+      "waveform": "cosine_duty",
+      "sweep_fraction": 0.6232904419964411,
+      "harmonic": 0.0,
+      "ramp_seconds": 0.8,
+      "heading_mode": "hold",
+      "heading_kp": 0.15,
+      "heading_kd": 0.03,
+      "steering_limit": 0.12,
+      "steering_profile": "bias",
+      "max_target_speed_rad_s": 6.5,
+      "heading_ki": 0.05,
+      "steering_sign": 1.0
+    },
+    "kwkL": {
+      "kind": "gait",
+      "amplitude_rad": [
+        0.39107340136653995,
+        0.4607433980992354,
+        0.29792933759395657,
+        0.4095402244487636
+      ],
+      "bias_rad": [
+        0.2145765482909603,
+        -0.34267885418933675,
+        -0.4327060263461596,
+        0.018680234176123245
+      ],
+      "phase_rad": [
+        0.0,
+        1.4064872565679527,
+        4.820799124293705,
+        4.018819639540279
+      ],
+      "frequency_hz": 2.170380300550625,
+      "waveform": "cosine_duty",
+      "sweep_fraction": 0.7103364544305746,
+      "harmonic": 0.0,
+      "ramp_seconds": 0.6,
+      "heading_mode": "none",
+      "heading_kp": 0.0,
+      "heading_kd": 0.0,
+      "heading_ki": 0.0,
+      "steering_limit": 0.0,
+      "steering_profile": "bias",
+      "max_target_speed_rad_s": 6.5
+    },
+    "kwkR": {
+      "kind": "gait",
+      "amplitude_rad": [
+        0.4859829587807576,
+        0.3239886391871718,
+        0.38476612363523344,
+        0.5771491854528501
+      ],
+      "bias_rad": [
+        -0.42075725226966854,
+        -0.42075725226966854,
+        -0.2219629667859576,
+        -0.2219629667859576
+      ],
+      "phase_rad": [
+        0.0,
+        3.141592653589793,
+        1.5707963267948966,
+        4.71238898038469
+      ],
+      "frequency_hz": 1.9355721346722734,
+      "waveform": "cosine_duty",
+      "sweep_fraction": 0.6232904419964411,
+      "harmonic": 0.0,
+      "ramp_seconds": 0.8,
+      "heading_mode": "none",
+      "heading_kp": 0.0,
+      "heading_kd": 0.0,
+      "steering_limit": 0.12,
+      "steering_profile": "bias",
+      "max_target_speed_rad_s": 6.5,
+      "heading_ki": 0.0,
+      "steering_sign": 1.0
+    },
+    "kbkF": {
+      "kind": "gait",
+      "amplitude_rad": [
+        0.3661784092060367,
+        0.3661784092060367,
+        0.5081850934053382,
+        0.5081850934053382
+      ],
+      "bias_rad": [
+        -0.10101346722897059,
+        -0.10101346722897059,
+        -0.555581469623124,
+        -0.555581469623124
+      ],
+      "phase_rad": [
+        0.0,
+        2.589729946075136,
+        6.060026934810514,
+        4.189407357313005
+      ],
+      "frequency_hz": 2.1075351172608143,
+      "waveform": "harmonic",
+      "sweep_fraction": 0.3289983487229978,
+      "harmonic": -0.15414430122735917,
+      "ramp_seconds": 0.6,
+      "heading_mode": "hold",
+      "heading_kp": 0.15,
+      "heading_kd": 0.03,
+      "steering_limit": 0.12,
+      "steering_profile": "bias",
+      "max_target_speed_rad_s": 6.5,
+      "heading_ki": 0.05,
+      "steering_sign": 1.0
+    },
+    "kbkL": {
+      "kind": "gait",
+      "amplitude_rad": [
+        0.3661784092060367,
+        0.3661784092060367,
+        0.5081850934053382,
+        0.5081850934053382
+      ],
+      "bias_rad": [
+        -0.10101346722897059,
+        -0.10101346722897059,
+        -0.555581469623124,
+        -0.555581469623124
+      ],
+      "phase_rad": [
+        0.0,
+        2.589729946075136,
+        6.060026934810514,
+        4.189407357313005
+      ],
+      "frequency_hz": 2.1075351172608143,
+      "waveform": "harmonic",
+      "sweep_fraction": 0.3289983487229978,
+      "harmonic": -0.15414430122735917,
+      "ramp_seconds": 0.6,
+      "heading_mode": "turn_rate",
+      "heading_kp": 0.35,
+      "heading_kd": 0.03,
+      "steering_limit": 0.18,
+      "steering_profile": "bias",
+      "max_target_speed_rad_s": 6.5,
+      "heading_ki": 0.15,
+      "steering_sign": 1.0,
+      "target_yaw_rate_rad_s": 0.25
+    },
+    "kbkR": {
+      "kind": "gait",
+      "amplitude_rad": [
+        0.24900131826010494,
+        0.4833555001519685,
+        0.6708043232950465,
+        0.34556586351562996
+      ],
+      "bias_rad": [
+        -0.10101346722897059,
+        -0.10101346722897059,
+        -0.555581469623124,
+        -0.555581469623124
+      ],
+      "phase_rad": [
+        0.0,
+        2.589729946075136,
+        6.060026934810514,
+        4.189407357313005
+      ],
+      "frequency_hz": 2.1075351172608143,
+      "waveform": "harmonic",
+      "sweep_fraction": 0.3289983487229978,
+      "harmonic": -0.15414430122735917,
+      "ramp_seconds": 0.6,
+      "heading_mode": "none",
+      "heading_kp": 0.0,
+      "heading_kd": 0.03,
+      "steering_limit": 0.12,
+      "steering_profile": "bias",
+      "max_target_speed_rad_s": 6.5,
+      "heading_ki": 0.05,
+      "steering_sign": 1.0
+    },
+    "kvtL": {
+      "kind": "gait",
+      "amplitude_rad": [
+        0.29301815649586505,
+        0.4620812709335119,
+        0.5956478049246,
+        0.27357308971346855
+      ],
+      "bias_rad": [
+        -0.43719210816866405,
+        0.0980138528021497,
+        -0.45260786736484077,
+        -0.020894131729350684
+      ],
+      "phase_rad": [
+        0.0,
+        3.8577101426550215,
+        0.8529104169238741,
+        2.0794650484685824
+      ],
+      "frequency_hz": 2.8104667571719375,
+      "waveform": "cosine_duty",
+      "sweep_fraction": 0.3942169631365286,
+      "harmonic": 0.0,
+      "ramp_seconds": 0.5,
+      "heading_mode": "none",
+      "heading_kp": 0.0,
+      "heading_kd": 0.0,
+      "steering_limit": 0.0,
+      "steering_profile": "amplitude",
+      "max_target_speed_rad_s": 6.5
+    },
+    "kvtR": {
+      "kind": "gait",
+      "amplitude_rad": [
+        0.4620812709335119,
+        0.29301815649586505,
+        0.27357308971346855,
+        0.5956478049246
+      ],
+      "bias_rad": [
+        0.0980138528021497,
+        -0.43719210816866405,
+        -0.020894131729350684,
+        -0.45260786736484077
+      ],
+      "phase_rad": [
+        3.8577101426550215,
+        0.0,
+        2.0794650484685824,
+        0.8529104169238741
+      ],
+      "frequency_hz": 2.8104667571719375,
+      "waveform": "cosine_duty",
+      "sweep_fraction": 0.3942169631365286,
+      "harmonic": 0.0,
+      "ramp_seconds": 0.5,
+      "heading_mode": "none",
+      "heading_kp": 0.0,
+      "heading_kd": 0.0,
+      "steering_limit": 0.0,
+      "steering_profile": "amplitude",
+      "max_target_speed_rad_s": 6.5
+    },
+    "kcrF": {
+      "kind": "gait",
+      "amplitude_rad": [
+        0.48911471007873925,
+        0.48911471007873925,
+        0.5643512479464434,
+        0.5643512479464434
+      ],
+      "bias_rad": [
+        0.6838761159135713,
+        0.6838761159135713,
+        -0.7004841152591473,
+        -0.7004841152591473
+      ],
+      "phase_rad": [
+        0.0,
+        3.141592653589793,
+        6.007754785257236,
+        1.6938531636959553
+      ],
+      "frequency_hz": 1.7416980570357317,
+      "waveform": "cosine_duty",
+      "sweep_fraction": 0.3150726784674218,
+      "harmonic": 0.0,
+      "ramp_seconds": 0.6,
+      "heading_mode": "hold",
+      "heading_kp": 0.3,
+      "heading_kd": 0.03,
+      "steering_limit": 0.12,
+      "steering_profile": "bias",
+      "max_target_speed_rad_s": 5.5,
+      "heading_ki": 0.05,
+      "steering_sign": -1.0
+    },
+    "kcrL": {
+      "kind": "gait",
+      "amplitude_rad": [
+        0.3130334144503931,
+        0.6651960057070853,
+        0.7,
+        0.3611847986857238
+      ],
+      "bias_rad": [
+        0.6838761159135713,
+        0.6838761159135713,
+        -0.7004841152591473,
+        -0.7004841152591473
+      ],
+      "phase_rad": [
+        0.0,
+        3.141592653589793,
+        6.007754785257236,
+        1.6938531636959553
+      ],
+      "frequency_hz": 1.7416980570357317,
+      "waveform": "cosine_duty",
+      "sweep_fraction": 0.3150726784674218,
+      "harmonic": 0.0,
+      "ramp_seconds": 0.6,
+      "heading_mode": "none",
+      "heading_kp": 0.0,
+      "heading_kd": 0.0,
+      "steering_limit": 0.12,
+      "steering_profile": "bias",
+      "max_target_speed_rad_s": 5.5,
+      "heading_ki": 0.0,
+      "steering_sign": -1.0
+    },
+    "kcrR": {
+      "kind": "gait",
+      "amplitude_rad": [
+        0.5869376520944871,
+        0.39129176806299143,
+        0.4514809983571548,
+        0.6772214975357321
+      ],
+      "bias_rad": [
+        0.6838761159135713,
+        0.6838761159135713,
+        -0.7004841152591473,
+        -0.7004841152591473
+      ],
+      "phase_rad": [
+        0.0,
+        3.141592653589793,
+        6.007754785257236,
+        1.6938531636959553
+      ],
+      "frequency_hz": 1.7416980570357317,
+      "waveform": "cosine_duty",
+      "sweep_fraction": 0.3150726784674218,
+      "harmonic": 0.0,
+      "ramp_seconds": 0.6,
+      "heading_mode": "none",
+      "heading_kp": 0.0,
+      "heading_kd": 0.0,
+      "steering_limit": 0.12,
+      "steering_profile": "bias",
+      "max_target_speed_rad_s": 5.5,
+      "heading_ki": 0.0,
+      "steering_sign": -1.0
+    },
+    "ktrF": {
+      "kind": "gait",
+      "amplitude_rad": [
+        0.67717127314882,
+        0.67717127314882,
+        0.3960517750875079,
+        0.3960517750875079
+      ],
+      "bias_rad": [
+        0.47940777344569213,
+        0.47940777344569213,
+        -0.7413343810049661,
+        -0.7413343810049661
+      ],
+      "phase_rad": [
+        0.0,
+        3.141592653589793,
+        -0.3298418859884315,
+        2.8117507676013616
+      ],
+      "frequency_hz": 2.3156045615105763,
+      "waveform": "cosine_duty",
+      "sweep_fraction": 0.5247359457168635,
+      "harmonic": 0.0,
+      "ramp_seconds": 0.6,
+      "heading_mode": "hold",
+      "heading_kp": 0.3,
+      "heading_kd": 0.03,
+      "steering_limit": 0.12,
+      "steering_profile": "bias",
+      "max_target_speed_rad_s": 8.5,
+      "heading_ki": 0.05,
+      "steering_sign": -1.0
+    },
+    "ktrL": {
+      "kind": "gait",
+      "amplitude_rad": [
+        0.2096850116968909,
+        0.4724728204910632,
+        0.503475766633126,
+        0.6072601145370408
+      ],
+      "bias_rad": [
+        -0.08540088823608527,
+        0.3878136399860411,
+        -0.2057114555359032,
+        0.173798454011863
+      ],
+      "phase_rad": [
+        0.0,
+        3.141592653589793,
+        -0.0717234617836871,
+        3.069869191806106
+      ],
+      "frequency_hz": 2.807355969626065,
+      "waveform": "cosine_duty",
+      "sweep_fraction": 0.6340252649845843,
+      "harmonic": 0.0,
+      "ramp_seconds": 0.6,
+      "heading_mode": "none",
+      "heading_kp": 0.0,
+      "heading_kd": 0.0,
+      "steering_limit": 0.0,
+      "steering_profile": "amplitude",
+      "max_target_speed_rad_s": 8.0
+    },
+    "ktrR": {
+      "kind": "gait",
+      "amplitude_rad": [
+        0.49097700537539307,
+        0.3027395444728539,
+        0.2983749268686898,
+        0.4914574339237665
+      ],
+      "bias_rad": [
+        -0.180410815571381,
+        -0.5438306555022017,
+        -0.11237095331610361,
+        0.07641259135431097
+      ],
+      "phase_rad": [
+        0.0,
+        3.141592653589793,
+        0.28303748158803826,
+        3.424630135177831
+      ],
+      "frequency_hz": 2.9663422768622145,
+      "waveform": "cosine_duty",
+      "sweep_fraction": 0.6599647548820023,
+      "harmonic": 0.0,
+      "ramp_seconds": 0.6,
+      "heading_mode": "none",
+      "heading_kp": 0.0,
+      "heading_kd": 0.0,
+      "steering_limit": 0.0,
+      "steering_profile": "amplitude",
+      "max_target_speed_rad_s": 8.0
+    },
+    "ksideL": {
+      "kind": "gait",
+      "amplitude_rad": [
+        0.5928497000985009,
+        0.4007701841313349,
+        0.5888150859172641,
+        0.4718575169854585
+      ],
+      "bias_rad": [
+        0.05322827625914478,
+        0.6841136064010866,
+        -0.35003987031516565,
+        -0.6688491534326593
+      ],
+      "phase_rad": [
+        0.0,
+        0.45229956614427147,
+        2.0781275680968743,
+        3.6198236094858007
+      ],
+      "frequency_hz": 2.2893680112586243,
+      "waveform": "harmonic",
+      "sweep_fraction": 0.6221709828283017,
+      "harmonic": 0.14177364135645068,
+      "ramp_seconds": 0.4,
+      "heading_mode": "none",
+      "heading_kp": 0.0,
+      "heading_kd": 0.0,
+      "steering_limit": 0.0,
+      "steering_profile": "amplitude",
+      "max_target_speed_rad_s": 8.5
+    },
+    "ksideR": {
+      "kind": "gait",
+      "amplitude_rad": [
+        0.18581092722124887,
+        0.498392690122172,
+        0.2541681171602831,
+        0.5940739410368567
+      ],
+      "bias_rad": [
+        0.48217642676712047,
+        -0.04250961917844201,
+        -0.34217944442771947,
+        -0.030876977431758268
+      ],
+      "phase_rad": [
+        0.0,
+        5.76814779615727,
+        5.821926028033285,
+        2.0035977927096056
+      ],
+      "frequency_hz": 3.205655483220721,
+      "waveform": "harmonic",
+      "sweep_fraction": 0.7456341901541419,
+      "harmonic": -0.25190570889883174,
+      "ramp_seconds": 0.4,
+      "heading_mode": "none",
+      "heading_kp": 0.0,
+      "heading_kd": 0.0,
+      "steering_limit": 0.0,
+      "steering_profile": "amplitude",
+      "max_target_speed_rad_s": 8.5
+    }
+  },
+  "model_sha256": "9b7354abaa4193b8baceaab24e1e3453679cb8110aa5c1fffad5dd58921d3840",
+  "note": "Phase-1 Petoi Quaddle controller skills searched on unchanged local MuJoCo model; joint targets only."
+}
