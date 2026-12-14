@@ -1,15 +1,15 @@
 ---
-title: "Quaddle 手柄全指令仿真：46 项技能、残差 PPO 与浏览器交互"
-sidebar_position: 5
-displayed_sidebar: practicesQuadrupedSidebar
-description: "在 MuJoCo 与浏览器中完整复现 Petoi Quaddle 手柄的 46 项运动指令、OLED 表情、48 步宏录制与命令条件 / 爬阶残差 PPO，并坦诚记录机构边界。"
+title: "2. 经典步态与 46 项技能库：手柄状态机与统一 Skill 契约"
+sidebar_position: 3
+displayed_sidebar: practicesQuaddleCourseSidebar
+description: "在 MuJoCo 与浏览器中完整复现 Petoi Quaddle 手柄的 46 项运动指令、OLED 表情、48 步宏录制与统一底层 Skill 契约，并衔接第 5 章残差 PPO 增强。"
 ---
 
-# Quaddle 手柄全指令仿真：46 项技能、残差 PPO 与浏览器交互
+# 2. 经典步态与 46 项技能库：手柄状态机与统一 Skill 契约
 
 import QuaddleSimulator from '@site/src/components/QuaddleSimulator';
 
-参照 [Petoi Quaddle 官方手柄文档](https://guide.petoi.com/product/quaddle-under-construction/control-and-program/controller)，本篇将手柄上的**全部 46 项运动与姿态指令**、**OLED 眼部颜色/表情**、**48 步 `Program` 宏录制**以及 **Q34B / Q37 / BM769 按键状态机**完整带入同一份未修改的 MuJoCo 闭环模型（`models/scene.xml`），并提供网页端实时试玩与 Python 本地训练复现。
+在第 1 章让模型稳定站立与直行之后，本章构建系统栈的 **L1 经典控制与技能原语层**。参照 [Petoi Quaddle 官方手柄文档](https://guide.petoi.com/product/quaddle-under-construction/control-and-program/controller)，我们将手柄上的**全部 46 项运动与姿态指令**、**OLED 眼部颜色/表情**、**48 步 `Program` 宏录制**以及 **Q34B / Q37 / BM769 按键状态机**完整带入同一份未修改的 MuJoCo 闭环模型（`models/scene.xml`），同时向下统一为四舵机安全接口、向上为后续 **VLA（第 6–8 章）**、**具身 Harness（第 9–10 章）** 与 **OpenCat 真机桥接（第 11 章）** 确立统一的离散技能原语（`forward / steer_L / steer_R / stop` 及扩展姿态/恢复令牌）。
 
 所有控制器严格只写四个大腿舵机的 `[-1.2, 1.2] rad` 位置目标，不施加外部推动力、不修改浮动基座状态，也不替换默认步态 `gait.json`。与前序篇章一样，这些仿真通过均针对当前模型和标称/扰动仿真条件，不代表真机已标定或实测通过。
 
@@ -81,7 +81,7 @@ Phase 2 补齐了官方手柄表中的全部剩余 24 项技能，完整报告�
 | `4mm × 3` 摩擦 `×0.9` | ✅ 通过（`1.173 m`） | ✅ 通过（`1.241 m`） | 12.0 mm | `13.63°` | `8.97 rad/s` |
 | `4mm × 3` 摩擦 `×1.1` | ❌ 关节超速 `10.20` | ✅ 通过（`1.267 m`） | 12.0 mm | `15.53°` | `8.96 rad/s` |
 
-注意：44 维台阶残差 PPO 的观测包含仿真器提供的局部前方台阶高度前瞻与世界真值状态，尚未接入实机视觉或里程计估计；且 4 mm × 3 级属于针对该微型四足尺寸设计的探索级台阶，不代表可攀爬家用楼梯。
+注意：44 维台阶残差 PPO 的观测包含仿真器提供的局部前方台阶高度前瞻与世界真值状态，尚未接入实机视觉或里程计估计；且 4 mm × 3 级属于针对该微型四足尺寸设计的探索级台阶，不代表可攀爬家用楼梯。关于 52 维多指令 PPO 与 44 维台阶 PPO 的环境封装、域随机化与完整训练复盘，详见[第 5 章：进阶 RL](./advanced-ppo)。
 
 ### 坦诚的物理与几何边界 \{#recovery-and-limits}
 
@@ -112,4 +112,4 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv-rl/bin/python train_stairs_ppo.py
   --steps 700000 --envs 8 --seed 78 --output outputs/stairs_ppo_v2
 ```
 
-在仓库根目录执行 `npm run check:quaddle-web` 可用真实 `@mujoco/mujoco@3.16.0` WebAssembly 在 Node 中一次性回归验证经典 60 秒步行、全部 46 项技能加载、方向/恢复校验与 JS 手柄状态机。
+在仓库根目录执行 `npm run check:quaddle-web` 可用真实 `@mujoco/mujoco@3.16.0` WebAssembly 在 Node 中一次性回归验证经典 60 秒步行、全部 46 项技能加载、方向/恢复校验与 JS 手柄状态机。更多模型近似与硬边界汇总见[附录 C：物理硬边界与模型近似](./physical-limits)，接下来进入[第 3 章：多地形测试与边界诊断](./experiments)。

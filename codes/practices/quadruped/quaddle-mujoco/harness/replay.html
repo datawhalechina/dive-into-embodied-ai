@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petoi Quaddle Harness 回放</title>
+<style>
+  * { box-sizing: border-box; }
+  body { max-width: 1100px; margin: 32px auto; padding: 0 20px; background: #f5f7fb; color: #142639; font: 16px/1.55 system-ui, sans-serif; }
+  h1, h2 { line-height: 1.2; }
+  h2 { font-size: 1.15rem; }
+  select, button { font: inherit; padding: 6px 9px; }
+  input { width: 100%; }
+  #panels { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 20px; }
+  section { padding: 16px; background: white; border: 1px solid #dce4ef; border-radius: 12px; }
+  canvas { width: 100%; border: 1px solid #dce4ef; }
+  #events { padding-left: 1.5em; max-height: 15em; overflow: auto; font-size: .9em; }
+  figure { margin: 0 0 1em; }
+  img { width: 160px; max-width: 100%; border-radius: 6px; vertical-align: middle; }
+  figcaption { margin-top: 4px; font-size: .9em; }
+  .legend { display: flex; gap: 1em; flex-wrap: wrap; font-size: .92em; }
+  .truth { color: #056957; } .odom { color: #ad4900; }
+  @media (max-width: 740px) { #panels { grid-template-columns: 1fr; } }
+</style>
+<h1>Petoi Quaddle Harness 回放</h1>
+<label>实验 <select id="runs"></select></label>
+<p id="score"></p>
+<div id="panels">
+  <section>
+    <h2>轨迹与事件</h2>
+    <canvas id="map" width="680" height="340" aria-label="位置真值及模拟里程计轨迹"></canvas>
+    <p class="legend"><span class="truth">绿线 · 仿真真值</span><span class="odom">橙线 · 模拟里程计</span></p>
+    <label for="cursor">仿真时间 <output id="time"></output></label>
+    <input id="cursor" type="range" min="0" step="1">
+    <button id="play" type="button">播放</button>
+    <ol id="events"></ol>
+  </section>
+  <section>
+    <h2>机载相机证据</h2>
+    <div id="captures"></div>
+  </section>
+</div>
+<script type="application/json" id="data">__RUN_DATA__</script>
+<script>
+const {runs, waypoints} = JSON.parse(document.querySelector("#data").textContent);
+const ui = Object.fromEntries(["runs", "score", "map", "time", "cursor", "play", "events", "captures"]
+  .map(id => [id, document.getElementById(id)]));
+const modes = {fixed: "固定规则", step: "逐步调度", event: "事件驱动 Harness"};
+const scenarios = {nominal: "无故障", blocked: "通道封闭", drift: "定位漂移", stale: "图像过期", combined: "组合故障"};
+const eventLabels = {
+  route_blocked: "通道封闭", route: "规划路径", navigation: "导航结果",
+  inspection: "采集证据", relocalizing: "停步等待重定位", relocalized: "定位恢复",
+  evidence_rejected: "拒绝证据", safe_stop: "安全停车", stop_failed: "停车失败",
+  finished: "任务结束", model_decision: "LLM 决策", model_error: "LLM 异常兜底",
+  model_invalid_action: "非法动作兜底", fixture_decision: "离线脚本决策"
+};
+const ctx = ui.map.getContext("2d");
+const corridor = [["home", "A", "B", "finish"]];
+const pixel = ([x, y]) => [95 - 735 * y, 172 - 735 * x];
+let timer = null;
+
+for (const [index, {run}] of runs.entries()) {
+  ui.runs.add(new Option(`${scenarios[run.scenario] ?? run.scenario} · ${modes[run.mode] ?? run.mode} · 种子 ${run.seed}`, index));
+}
+const example = runs.findIndex(({run}) => run.scenario === "combined" && run.mode === "event" && run.verified);
+if (example >= 0) ui.runs.value = example;
+
+function line(points, color, width) {
+  if (!points.length) return;
+  ctx.beginPath();
+  ctx.moveTo(...pixel(points[0]));
+  for (const point of points.slice(1)) ctx.lineTo(...pixel(point));
+  ctx.lineWidth = width;
+  ctx.strokeStyle = color;
+  ctx.stroke();
+}
+
+function draw() {
+  const {run, events: timeline, track, captures, evidence, folder} = runs[ui.runs.value];
+  const frames = track.slice(0, Number(ui.cursor.value));
+  const time = frames.at(-1)?.t ?? 0;
+  const rows = timeline.filter(item => item.t <= time + 0.001 && item.event in eventLabels);
+  ui.time.textContent = `${time.toFixed(1)} s`;
+  ctx.clearRect(0, 0, ui.map.width, ui.map.height);
+  ctx.setLineDash([6, 5]);
+  for (const path of corridor) line(path.map(name => waypoints[name]), "#b5c0ce", 2);
+  ctx.setLineDash([]);
+  if (run.scenario === "blocked") {
+    const [x, y] = pixel([0, -0.36]);
+    ctx.fillStyle = "#9a381d";
+    ctx.fillRect(x - 8, y - 42, 16, 84);
+  }
+  line(frames.map(s => s.odom), "#ad4900", 2);
+  line(frames.map(s => s.truth), "#056957", 3);
+  for (const [name, point] of Object.entries(waypoints)) {
+    const [x, y] = pixel(point);
+    ctx.fillStyle = "#142639";
+    ctx.font = "16px system-ui";
+    ctx.fillRect(x - 3, y - 3, 6, 6);
+    ctx.fillText(({home: "起点", finish: "终点"})[name] ?? name, x + 8, y - 11);
+  }
+  if (frames.length) {
+    ctx.beginPath();
+    ctx.arc(...pixel(frames.at(-1).truth), 6, 0, Math.PI * 2);
+    ctx.fillStyle = "#056957";
+    ctx.fill();
+  }
+  ui.events.replaceChildren(...rows.map(item => {
+    const li = document.createElement("li");
+    const detail = item.reason ?? item.status ?? item.action ?? item.waypoints?.join(" → ") ?? "";
+    li.textContent = `${item.t.toFixed(1)} s · ${eventLabels[item.event]} ${detail}`;
+    return li;
+  }));
+  ui.events.scrollTop = ui.events.scrollHeight;
+  ui.captures.replaceChildren(...captures.filter(item => item.t <= time + 0.001).map(item => {
+    const figure = document.createElement("figure");
+    const image = document.createElement("img");
+    image.src = `${folder}/${item.image}`;
+    image.alt = `${item.station} 站拍摄画面`;
+    const kept = Object.values(evidence).includes(item.image) ? "（已采纳）" : "（已拒绝）";
+    const cap = document.createElement("figcaption");
+    cap.textContent = `${item.t.toFixed(1)} s · 来源 ${item.station} · 识别 ${item.color} · 帧龄 ${(item.t - item.stamp).toFixed(2)} s ${kept}`;
+    figure.append(image, cap);
+    return figure;
+  }));
+}
+
+function selectRun() {
+  clearInterval(timer); timer = null; ui.play.textContent = "播放";
+  const {run, track} = runs[ui.runs.value];
+  const verdict = run.verified ? "独立评审通过" : run.false_completion ? "误报完成" : "未完成（已安全停车）";
+  ui.score.textContent = `${verdict} · 耗时 ${run.sim_seconds} s · 碰撞 ${run.contact_ticks} · 摔倒 ${run.fallen ? "是" : "否"}`;
+  ui.cursor.max = track.length;
+  ui.cursor.value = track.length;
+  draw();
+}
+
+ui.runs.addEventListener("change", selectRun);
+ui.cursor.addEventListener("input", draw);
+ui.play.addEventListener("click", () => {
+  if (timer) { clearInterval(timer); timer = null; ui.play.textContent = "播放"; return; }
+  if (Number(ui.cursor.value) >= Number(ui.cursor.max)) ui.cursor.value = 0;
+  ui.play.textContent = "暂停";
+  timer = setInterval(() => {
+    ui.cursor.value = Math.min(Number(ui.cursor.max), Number(ui.cursor.value) + 2);
+    draw();
+    if (Number(ui.cursor.value) >= Number(ui.cursor.max)) {
+      clearInterval(timer); timer = null; ui.play.textContent = "播放";
+    }
+  }, 40);
+});
+selectRun();
+</script>
+</html>

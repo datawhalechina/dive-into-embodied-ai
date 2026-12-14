@@ -5,13 +5,30 @@ Instead of draining a fixed action queue, replan via predict_action_chunk every
 predictions (temporal ensembling). Smoother, more stable actions -> less spin lock.
 """
 from __future__ import annotations
-import argparse, math, os, subprocess
+import argparse, math, os, shutil, subprocess
 from pathlib import Path
 import numpy as np
 import collect_v5 as cv
 from eval_rollout_v5 import quantize
 
 HERE = Path(__file__).resolve().parent
+
+
+def _resolve_ffmpeg() -> str:
+    ff = shutil.which("ffmpeg")
+    if ff:
+        return ff
+    import imageio_ffmpeg
+    return imageio_ffmpeg.get_ffmpeg_exe()
+
+
+def _resolve_scene(scene_arg: str) -> Path:
+    scene_path = Path(scene_arg) if scene_arg else (HERE / "outputs" / "dataset_w0" / "scene.xml")
+    if not scene_path.exists():
+        scene_path = HERE / "outputs" / "vla_scene.xml"
+        scene_path.parent.mkdir(parents=True, exist_ok=True)
+        cv.build_scene(scene_path)
+    return scene_path
 
 
 def main():
@@ -31,6 +48,7 @@ def main():
     ap.add_argument("--gait-amp-scale", type=float, default=1.0, help="scale leg amplitude (speed)")
     ap.add_argument("--servo-kp", type=float, default=0.0, help="override servo kp (0=scene.xml default 0.15)")
     ap.add_argument("--servo-kv", type=float, default=0.0, help="override servo kv (0=default 0.006)")
+    ap.add_argument("--scene", default="", help="optional VLA scene.xml path (auto-built if omitted/missing)")
     args = ap.parse_args()
     os.environ.setdefault("MUJOCO_GL", "egl")
     import torch, mujoco, imageio.v2 as imageio
@@ -46,7 +64,7 @@ def main():
     FREQ = args.gait_freq if args.gait_freq > 0 else cv.FREQ
     AMPS = cv.AMPS * args.gait_amp_scale
 
-    model = mujoco.MjModel.from_xml_path(str(HERE / "outputs/dataset_w0/scene.xml"))
+    model = mujoco.MjModel.from_xml_path(str(_resolve_scene(args.scene)))
     model.opt.timestep = cv.DT_PHYS
     if args.servo_kp > 0:
         model.actuator_gainprm[:, 0] = args.servo_kp
@@ -65,7 +83,7 @@ def main():
     mp4_proc = None; GIF_W = GIF_H = cv.IMG
     if args.mp4_out:
         GIF_W, GIF_H = map(int, args.mp4_size.split("x"))
-        ff = "/workspace/gifopt/ffbin/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2"
+        ff = _resolve_ffmpeg()
         mp4_proc = subprocess.Popen([ff, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
                                      "-s", f"{GIF_W}x{GIF_H}", "-r", str(args.mp4_fps), "-i", "-",
                                      "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",

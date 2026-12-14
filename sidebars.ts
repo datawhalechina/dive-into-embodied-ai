@@ -282,28 +282,7 @@ const sidebars: SidebarsConfig = {
     { type: 'link', label: '← 项目实战', href: '/practices' },
     { type: 'doc', id: 'practices/quadruped/placeholder', label: '四足系列总览' },
     { type: 'link', label: '从零到一搭建四足机器人', href: '/docs/practices/quadruped/cs123/intro' },
-    {
-      type: 'category',
-      label: 'Petoi Quaddle 四足步行仿真',
-      collapsed: false,
-      items: [
-        { type: 'doc', id: 'practices/quadruped/quaddle-mujoco/index', label: '入门：让机器人走起来' },
-        { type: 'doc', id: 'practices/quadruped/quaddle-mujoco/experiments', label: '多场景实验：结果与失败分析' },
-        { type: 'doc', id: 'practices/quadruped/quaddle-mujoco/optimization', label: '优化进展与瓶颈' },
-        { type: 'doc', id: 'practices/quadruped/quaddle-mujoco/controller-skills', label: '手柄全指令：46 项技能与残差 PPO' },
-        { type: 'doc', id: 'practices/quadruped/quaddle-mujoco/robot-harness', label: 'Robot Harness：巡检与 Sim2Real' },
-      ],
-    },
-    {
-      type: 'category',
-      label: 'Petoi Quaddle VLA 导航训练',
-      collapsed: false,
-      items: [
-        { type: 'doc', id: 'practices/vla/quaddle/index', label: 'VLA 导航：10GB 显存训一个策略' },
-        { type: 'doc', id: 'practices/vla/quaddle/experiment-notes', label: '实验记录与 v5 路线图' },
-        { type: 'doc', id: 'practices/vla/quaddle/progress', label: '实施现状与计划' },
-      ],
-    },
+    { type: 'link', label: 'Petoi Quaddle 从零到一（控制 · VLA · Harness）', href: '/docs/practices/quadruped/quaddle-mujoco' },
     { type: 'link', label: 'Unitree Go2 运控（MJX / Sim2Sim）', href: '/docs/practices/amd/unitree-rl-mjx' },
     {
       type: 'category',
@@ -312,6 +291,75 @@ const sidebars: SidebarsConfig = {
       items: [
         'practices/quadruped/sim2sim/placeholder',
         'practices/quadruped/sim2real-guide/placeholder',
+      ],
+    },
+  ],
+
+  practicesQuaddleCourseSidebar: [
+    { type: 'link', label: '← 四足系列', href: '/docs/practices/quadruped/placeholder' },
+    {
+      type: 'category',
+      label: 'Petoi Quaddle 从零到一',
+      link: { type: 'doc', id: 'practices/quadruped/quaddle-mujoco/index' },
+      collapsible: false,
+      items: [
+        {
+          type: 'category',
+          label: '模块 1 · 建模与经典控制',
+          collapsed: false,
+          items: [
+            { type: 'doc', id: 'practices/quadruped/quaddle-mujoco/modeling', label: '1. 数字孪生与闭链建模' },
+            { type: 'doc', id: 'practices/quadruped/quaddle-mujoco/controller-skills', label: '2. 经典步态与 46 项技能库' },
+            { type: 'doc', id: 'practices/quadruped/quaddle-mujoco/experiments', label: '3. 多地形测试与边界诊断' },
+          ],
+        },
+        {
+          type: 'category',
+          label: '模块 2 · 强化学习运控',
+          collapsed: false,
+          items: [
+            { type: 'doc', id: 'practices/quadruped/quaddle-mujoco/residual-ppo', label: '4. 残差 PPO 入门与基线对比' },
+            { type: 'doc', id: 'practices/quadruped/quaddle-mujoco/advanced-ppo', label: '5. 进阶 RL：多指令与 4mm 爬阶' },
+          ],
+        },
+        {
+          type: 'category',
+          label: '模块 3 · VLA 视觉-语言-动作',
+          collapsed: false,
+          items: [
+            { type: 'doc', id: 'practices/quadruped/quaddle-mujoco/vla-data', label: '6. VLA 分层架构与数据工程' },
+            { type: 'doc', id: 'practices/quadruped/quaddle-mujoco/vla-training', label: '7. SmolVLA 微调与时间集成' },
+            { type: 'doc', id: 'practices/quadruped/quaddle-mujoco/vla-decomposition', label: '8. VLA 天花板与任务分解' },
+          ],
+        },
+        {
+          type: 'category',
+          label: '模块 4 · 具身 Harness',
+          collapsed: false,
+          items: [
+            { type: 'doc', id: 'practices/quadruped/quaddle-mujoco/robot-harness', label: '9. Harness 架构与五元分工' },
+            { type: 'doc', id: 'practices/quadruped/quaddle-mujoco/harness-vla-faults', label: '10. 故障注入与 VLA-in-Harness' },
+          ],
+        },
+        {
+          type: 'category',
+          label: '模块 5 · Sim2Real 与真机预备',
+          collapsed: false,
+          items: [
+            { type: 'doc', id: 'practices/quadruped/quaddle-mujoco/sim2real-opencat', label: '11. OpenCat 协议与串口桥接' },
+            { type: 'doc', id: 'practices/quadruped/quaddle-mujoco/sim2real-acceptance', label: '12. 系统辨识、定位与分级验收' },
+          ],
+        },
+        {
+          type: 'category',
+          label: '附录 · 研发复盘与边界',
+          collapsed: true,
+          items: [
+            { type: 'doc', id: 'practices/quadruped/quaddle-mujoco/optimization', label: '附录 A：高频慢行与优化瓶颈' },
+            { type: 'doc', id: 'practices/quadruped/quaddle-mujoco/vla-lab-notes', label: '附录 B：VLA 阴性实验与提速天花板' },
+            { type: 'doc', id: 'practices/quadruped/quaddle-mujoco/physical-limits', label: '附录 C：物理硬边界与模型近似' },
+          ],
+        },
       ],
     },
   ],

@@ -1,13 +1,13 @@
 ---
-title: "Quaddle 优化进展与瓶颈：高频慢行之后"
-sidebar_position: 4
-displayed_sidebar: practicesQuadrupedSidebar
-description: "复跑3.34 Hz高频慢行的方向优化，区分快步、腾空跑与地形通过，理解当前控制与模型边界。"
+title: "附录 A：高频慢行与多地形优化瓶颈复盘"
+sidebar_position: 96
+displayed_sidebar: practicesQuaddleCourseSidebar
+description: "复跑 3.34 Hz 高频慢行的方向优化（2/6 → 6/6），区分快步、腾空跑与地形通过判据，保留仍未通关的控制与模型边界证据。"
 ---
 
-# Quaddle 优化进展与瓶颈：高频慢行之后
+# 附录 A：高频慢行与多地形优化瓶颈复盘
 
-**动作可以更密，前进不必很快。** 2026-11-16的后续研究得到一个约3.34 Hz的仿真慢行候选。同一组六项扰动中，旧控制器2/6通过，新控制器6/6通过；它没有解决原始坑洼、连续上台阶或腾空跑。此前分场景结果见[多场景实验](./experiments.md)。
+**动作可以更密，前进不必很快。** 本附录接续[第 3 章：多地形测试与边界诊断](./experiments)与[第 5 章：进阶 RL](./advanced-ppo)，记录 3.34 Hz 仿真高频慢行候选如何将六项扰动通过率从 `2/6` 提升到 `6/6`，并如实保留原始坑洼、连续上台阶与腾空跑的未通关边界。
 
 这是四关节反馈控制优化，没有新增PPO训练，没有修改默认步态或动力学，也没有真机验证。每项是运动20秒加启动2秒的固定条件回放；6/6不是统计意义上的100%成功率。
 
@@ -90,7 +90,7 @@ frequency = 3.342608 Hz
 
 ## 自己复跑这组对照 \{#reproduce}
 
-按[入门页](./index.md#安装和运行)安装Python依赖，并确认LFS网格已展开。在`codes/practices/quadruped/quaddle-mujoco`执行：
+按[总览页](./index.md#安装和运行)安装 Python 依赖，并确认 LFS 网格已展开。在 `codes/practices/quadruped/quaddle-mujoco` 执行：
 
 ```bash
 # 固定新旧配置，标称+六项复测；每个条件22秒，保留失败

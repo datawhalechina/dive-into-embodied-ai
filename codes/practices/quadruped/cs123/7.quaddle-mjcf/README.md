@@ -1,4 +1,6 @@
-# 7. Quaddle MJCF：四舵机 MuJoCo 步行仿真
+# 7. Quaddle MJCF（历史归档：原 cs123 闭链实验）
+
+> **环境归档提示**：本目录保留早期 `cs123` 线上的 Quaddle MJCF 构建记录（历史归档）。当前《Petoi Quaddle 从零到一》完整课程统一以 `codes/practices/quadruped/quaddle-mujoco/` 作为唯一主代码仓。
 
 Petoi Quaddle（4 舵机全向桌面四足）的 MuJoCo 环境。从官方 URDF
 [HuggingFace `petoi/quaddle`](https://huggingface.co/petoi/quaddle)（MIT 协议）

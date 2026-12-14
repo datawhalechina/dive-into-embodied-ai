@@ -1572,16 +1572,10 @@
     "message": "8 capitoli su attuatori, cinematica, andature, addestramento e percezione."
   },
   "hub.quaddle": {
-    "message": "Quaddle: camminare con quattro servomotori"
+    "message": "Petoi Quaddle da zero a uno: controllo, VLA e Harness"
   },
   "hub.quaddleDescription": {
-    "message": "Esplora controllo periodico, contatti ed esperimenti sul terreno in MuJoCo."
-  },
-  "hub.quaddleVla": {
-    "message": "Navigazione VLA con Quaddle"
-  },
-  "hub.quaddleVlaDescription": {
-    "message": "Collega istruzioni linguistiche e osservazioni visive al controllo dell’andatura."
+    "message": "Corso completo in 12 capitoli: modellazione a catena chiusa, 46 abilità, PPO residuo, SmolVLA con 10GB, Harness e ponte OpenCat."
   },
   "hub.microduck": {
     "message": "MicroDuck: insegna un movimento al robot"

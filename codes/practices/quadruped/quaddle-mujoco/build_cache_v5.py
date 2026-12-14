@@ -6,9 +6,9 @@ per-task language embeddings. One-time cost (~15 min); training then skips the
 vision encoder (266 ms/step) and all image preprocessing entirely.
 """
 import os, time, json, math, argparse
+from pathlib import Path
 
 os.environ.setdefault("HF_HUB_OFFLINE", "1")
-os.environ.setdefault("HF_HOME", "/workspace/.cache/huggingface")
 os.environ.setdefault("PYTHONNOUSERSITE", "1")
 
 import numpy as np
@@ -21,14 +21,16 @@ from lerobot.policies.smolvla.modeling_smolvla import SmolVLAPolicy
 from lerobot.policies.smolvla.processor_smolvla import make_smolvla_pre_post_processors
 from lerobot.utils.constants import ACTION, OBS_STATE, OBS_LANGUAGE_TOKENS, OBS_LANGUAGE_ATTENTION_MASK
 
-QD = "/workspace/dive-into-embodied-ai/codes/practices/quadruped/quaddle-mujoco"
-CKPT = f"{QD}/outputs/smolvla_quaddle_v51_18k/checkpoints/last/pretrained_model"
-MERGED = f"{QD}/outputs/dataset_merged51"
+HERE = Path(__file__).resolve().parent
+QD = str(HERE)
+CKPT = str(HERE / "outputs" / "smolvla_quaddle_v51_18k" / "checkpoints" / "last" / "pretrained_model")
+MERGED = str(HERE / "outputs" / "dataset_merged51")
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="/dataset/mtl_data/quaddle_vla/cache_emb_v51")
+    ap.add_argument("--ckpt", default=CKPT)
+    ap.add_argument("--out", default=str(HERE / "outputs" / "cache_emb_v51"))
     ap.add_argument("--repo-id", default="local/quaddle_nav_352v51")
     ap.add_argument("--dataset-root", default=MERGED)
     ap.add_argument("--batch", type=int, default=64)
@@ -37,7 +39,7 @@ def main():
     os.makedirs(args.out, exist_ok=True)
 
     torch.backends.cuda.matmul.allow_tf32 = True
-    policy = SmolVLAPolicy.from_pretrained(CKPT).to("cuda").eval()
+    policy = SmolVLAPolicy.from_pretrained(args.ckpt).to("cuda").eval()
     cfg = policy.config
     vlm = policy.model.vlm_with_expert
     dim = vlm.config.text_config.hidden_size

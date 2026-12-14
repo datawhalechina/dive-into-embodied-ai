@@ -19,9 +19,8 @@ export function practiceGroups(): PracticeGroup[] {
       overview: '/docs/practices/quadruped/placeholder', image: '/img/pupper-poster.webp', alt: t.pupperAlt,
       courses: [
         {title: t.cs123, to: '/docs/practices/quadruped/cs123/intro', description: t.cs123Description, tags: 'MuJoCo · PD · PPO', meta: t.metaIntroCpu, tone: 'free'},
-        {title: t.quaddle, to: '/docs/practices/quadruped/quaddle-mujoco', description: t.quaddleDescription, tags: 'MuJoCo · CPG', meta: t.metaIntroCpu, tone: 'free'},
+        {title: t.quaddle, to: '/docs/practices/quadruped/quaddle-mujoco', description: t.quaddleDescription, tags: 'MuJoCo · PPO · SmolVLA · Harness', meta: t.metaIntroCpu, tone: 'free'},
         {title: t.go2Mjx, to: '/docs/practices/amd/unitree-rl-mjx', description: t.go2MjxDescription, tags: 'MJX · JAX · Sim2Sim', meta: t.metaGpuRocm, tone: 'gpu'},
-        {title: t.quaddleVla, to: '/docs/practices/vla/quaddle', description: t.quaddleVlaDescription, tags: 'SmolVLA · CPG', meta: t.metaGpu10, tone: 'gpu'},
         {title: t.sim2sim, to: '/docs/practices/quadruped/sim2sim/placeholder', description: t.sim2simDescription, meta: t.metaGuide, tone: 'free'},
         {title: t.sim2real, to: '/docs/practices/quadruped/sim2real-guide/placeholder', description: t.sim2realDescription, meta: t.metaRealGuide, tone: 'real'},
       ]},
@@ -68,7 +67,7 @@ export function practiceGroups(): PracticeGroup[] {
 export function foundationGroups(): FoundationGroup[] {
   const t = hubText();
   return [
-    {id: 'decision', title: t.brain, lead: t.brainLead, description: t.brainDescription, project: '/docs/practices/vla/quaddle', courses: [
+    {id: 'decision', title: t.brain, lead: t.brainLead, description: t.brainDescription, project: '/docs/practices/quadruped/quaddle-mujoco/vla-data', courses: [
       {title: t.rl, to: '/docs/foundations/rl-for-robotics/intro'},
       {title: t.vla, to: '/docs/foundations/vla/vla-intro'},
       {title: t.world, to: '/docs/foundations/world-model/intro'},

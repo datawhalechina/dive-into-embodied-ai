@@ -47,7 +47,7 @@ Verifica ambiente e obiettivi prima di iniziare. Conserva codice, parametri e ri
 | --- | --- | --- |
 | [Quadrupede da zero](/docs/practices/quadruped/cs123/intro) | MuJoCo, PD, cinematica, andature, politiche e percezione | Panoramica e 8 capitoli disponibili |
 | [Locomozione quadrupede Go2 · MJX (ROCm / CUDA)](/docs/practices/amd/unitree-rl-mjx) | MuJoCo MJX / JAX, addestramento multipiattaforma, ONNX e Sim2Sim ufficiale | Panoramica e 3 tutorial disponibili |
-| [Simulazione Petoi Quaddle con quattro servomotori](/docs/practices/quadruped/quaddle-mujoco) | Adattamento dell'URDF ufficiale, controllo dal browser, andature periodiche e addestramento PPO residuo | Disponibile |
+| [Petoi Quaddle da zero a uno: controllo, VLA e Harness](/docs/practices/quadruped/quaddle-mujoco) | Corso completo in 12 capitoli: catena chiusa, 46 abilità, PPO residuo, SmolVLA con 10GB (L1–L4), Harness e ponte OpenCat | Disponibile |
 | [MicroDuck RL](/docs/practices/humanoid/microduck-rl) | mjlab, MuJoCo Warp, PPO parallelo su CUDA e 18 movimenti | Disponibile |
 | [Primi passi con MuJoCo](/docs/practices/robot-arm/mujoco-arm-pick-place) | MJCF, fisica e controllo Python | Disponibile |
 | [DDPG InvertedPendulum](/docs/practices/robot-arm/ddpg-mujoco/invertedpendulum-v5) | Controllo continuo e riferimento DDPG | Disponibile |
@@ -55,7 +55,7 @@ Verifica ambiente e obiettivi prima di iniziare. Conserva codice, parametri e ri
 | [DDPG Pusher](/docs/practices/robot-arm/ddpg-mujoco/pusher-v5) | Contatto e progettazione delle ricompense | Disponibile |
 | [ACT bimanuale](/docs/practices/vla/act) | ALOHA, imitazione e valutazione su più episodi | Disponibile |
 | [π₀.₅ + RECAP: LIBERO](/docs/practices/vla/recap) | Modelli di valore, vantaggi, ACP e valutazione LIBERO | Disponibile |
-| [Navigazione VLA con Petoi Quaddle](/docs/practices/vla/quaddle/) | Fine-tuning di SmolVLA, controllo CPG, temporal ensembling e decomposizione dei compiti | Disponibile |
+| [Petoi Quaddle VLA e Harness incarnato](/docs/practices/quadruped/quaddle-mujoco/vla-data) | Fine-tuning di SmolVLA, accelerazione 8,2×, temporal ensembling, decomposizione dei compiti e VLA-in-Harness | Disponibile |
 | [Guida alla validazione Sim2Sim](/docs/practices/quadruped/sim2sim/placeholder) | Allineamento tra simulatori, checklist diagnostica e casi Go2 / Flamingo | Disponibile |
 | [Locomozione umanoide Unitree G1](/docs/practices/humanoid/unitree-g1/) | Analisi 16 ricompense, 10k iterazioni PPO, Sim2Sim multi-velocità, LSTM nel browser e GR00T WBC | Panoramica e 3 guide disponibili |
 | [Flamingo · Isaac Lab](/docs/practices/humanoid/flamingo-isaaclab/intro) | Equilibrio a 8 DoF, PPO vs CaT, esportazione ONNX e test Sim2Sim in MuJoCo | Panoramica e 6 capitoli disponibili |

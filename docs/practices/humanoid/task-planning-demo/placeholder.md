@@ -51,4 +51,4 @@ flowchart TB
 
 - **LLM Tool Calling + 视觉闭环**：[CS123 第 7 章：语言控制](/docs/practices/quadruped/cs123/llm-control) 与 [第 8 章：视觉感知追球](/docs/practices/quadruped/cs123/perception) —— 完整展示如何将底层步态封装为 Tool API，用 Function Calling / ReAct 循环拆解多步动作。
 - **多技能底层库构建**：[MicroDuck RL（18 个动作模式）](/docs/practices/humanoid/microduck-rl/) —— 训练行走、起身、拾取、踢球与翻滚等独立技能权重，为高层调度提供真实技能池。
-- **端到端轻量 VLA 分层**：[Petoi Quaddle VLA 导航训练](/docs/practices/vla/quaddle/) —— 用 SmolVLA（高层视觉-语言策略）+ 查表 CPG（底层运控）在 10 GB 显存下打通“导航 → 避障 → 组合任务”闭环。
+- **端到端轻量 VLA 分层与 Harness**：[Petoi Quaddle 从零到一 · VLA 与具身 Harness](/docs/practices/quadruped/quaddle-mujoco/vla-data) —— 用 SmolVLA（高层视觉-语言策略）+ 查表 CPG（底层运控）+ 具身 Harness 在 10 GB 显存下打通“导航 → 避障 → 组合任务 → 故障恢复”闭环。

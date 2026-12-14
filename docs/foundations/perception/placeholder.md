@@ -47,5 +47,5 @@ description: "具身智能感知系统全景：本体感知、视觉/深度/LiDA
 ## 关联实战 \{#related-practices}
 
 - [CS123 第 8 章：视觉感知与闭环追球](/docs/practices/quadruped/cs123/perception)
-- [Petoi Quaddle VLA 导航训练](/docs/practices/vla/quaddle/)
+- [Petoi Quaddle 从零到一 · VLA 与视觉定位](/docs/practices/quadruped/quaddle-mujoco/vla-data)
 - [移动操作与导航路线图](/docs/practices/mobile-manipulation/placeholder)

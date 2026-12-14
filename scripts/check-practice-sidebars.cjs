@@ -78,6 +78,7 @@ const sidebars = loadSidebars();
 
 assert.ok(sidebars.practicesOverviewSidebar, 'practicesOverviewSidebar should exist');
 assert.ok(sidebars.practicesCs123CourseSidebar, 'practicesCs123CourseSidebar should exist');
+assert.ok(sidebars.practicesQuaddleCourseSidebar, 'practicesQuaddleCourseSidebar should exist');
 assert.ok(sidebars.practicesLerobotCourseSidebar, 'practicesLerobotCourseSidebar should exist');
 assert.ok(sidebars.practicesSo101CourseSidebar, 'practicesSo101CourseSidebar should exist');
 assert.ok(sidebars.practicesAmdSidebar, 'practicesAmdSidebar should exist');
@@ -140,6 +141,22 @@ assert.deepEqual(
 
 for (const docPath of listDocs(path.join(rootDir, 'docs/practices/quadruped/cs123'))) {
   assertDisplayedSidebar(docPath, 'practicesCs123CourseSidebar');
+}
+
+const quaddleRefs = collectSidebarRefs(sidebars.practicesQuaddleCourseSidebar);
+assert.ok(
+  quaddleRefs.includes('practices/quadruped/quaddle-mujoco/index'),
+  'Quaddle course sidebar should link to its course overview',
+);
+assert.ok(
+  quaddleRefs.every((ref) => !ref.includes('practices/robot-arm')),
+  `Quaddle sidebar must not include robot-arm docs: ${quaddleRefs.join(', ')}`,
+);
+for (const docPath of listDocs(path.join(rootDir, 'docs/practices/quadruped/quaddle-mujoco'))) {
+  assertDisplayedSidebar(docPath, 'practicesQuaddleCourseSidebar');
+}
+for (const docPath of listDocs(path.join(rootDir, 'docs/practices/vla/quaddle'))) {
+  assertDisplayedSidebar(docPath, 'practicesQuaddleCourseSidebar');
 }
 
 const flamingoRefs = collectSidebarRefs(sidebars.practicesFlamingoCourseSidebar);

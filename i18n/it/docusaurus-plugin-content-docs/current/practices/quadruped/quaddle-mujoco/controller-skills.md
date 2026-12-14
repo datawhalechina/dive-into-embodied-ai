@@ -1,15 +1,15 @@
 ---
-title: "Simulazione completa del controller Quaddle: 46 abilità, PPO residuo e deck nel browser"
-sidebar_position: 5
-displayed_sidebar: practicesQuadrupedSidebar
-description: "Riproduci in MuJoCo e nel browser tutti i 46 comandi del controller Petoi Quaddle, le espressioni OLED, le macro da 48 passi e le politiche PPO residue, con i limiti fisici verificati."
+title: "2. Andature e controller da 46 abilità: macchina a stati e contratto Skill"
+sidebar_position: 3
+displayed_sidebar: practicesQuaddleCourseSidebar
+description: "Riproduci in MuJoCo e nel browser tutti i 46 comandi del controller Petoi Quaddle, le espressioni OLED, le macro da 48 passi e il contratto Skill unificato, in continuità con il PPO residuo del capitolo 5."
 ---
 
-# Simulazione completa del controller Quaddle: 46 abilità, PPO residuo e deck nel browser
+# 2. Andature e controller da 46 abilità: macchina a stati e contratto Skill
 
 import QuaddleSimulator from '@site/src/components/QuaddleSimulator';
 
-Seguendo la [guida ufficiale del controller Petoi Quaddle](https://guide.petoi.com/product/quaddle-under-construction/control-and-program/controller), questo capitolo porta **tutti i 46 comandi di movimento e postura**, i **colori ed espressioni degli occhi OLED simulati**, la **registrazione macro `Program` fino a 48 passi** e la **macchina a stati Q34B / Q37 / BM769** sullo stesso modello MuJoCo a catena chiusa non modificato (`models/scene.xml`), sia nel browser via WebAssembly sia in Python.
+Dopo aver stabilito la postura eretta e la camminata di base nel capitolo 1, questo capitolo costruisce il **livello L1 di controllo classico e primitive Skill**. Seguendo la [guida ufficiale del controller Petoi Quaddle](https://guide.petoi.com/product/quaddle-under-construction/control-and-program/controller), portiamo **tutti i 46 comandi di movimento e postura**, i **colori ed espressioni OLED**, la **registrazione macro `Program` da 48 passi** e la **macchina a stati Q34B / Q37 / BM769** sullo stesso modello MuJoCo a catena chiusa non modificato (`models/scene.xml`), definendo il contratto discreto unificato (`forward / steer_L / steer_R / stop` più posture e recupero) usato da **VLA (capitoli 6–8)**, **Harness incarnato (capitoli 9–10)** e dal **ponte hardware OpenCat (capitolo 11)**.
 
 Ogni controllore scrive esclusivamente i quattro bersagli di posizione dei servo entro `[-1.2, 1.2] rad`—senza forze esterne né scritture dello stato della base—e mantiene invariato il `gait.json` predefinito. Come nei capitoli precedenti, i test riguardano il modello simulato in condizioni nominali e perturbate e non certificano l'hardware reale non calibrato.
 
@@ -81,7 +81,7 @@ Mantenendo invariati il modello fisico e tutte le soglie di accettazione (`±0.2
 | `4mm × 3` attrito `×0.9` | ✅ superato (`1.173 m`) | ✅ superato (`1.241 m`) | 12.0 mm | `13.63°` | `8.97 rad/s` |
 | `4mm × 3` attrito `×1.1` | ❌ picco `10.20` | ✅ superato (`1.267 m`) | 12.0 mm | `15.53°` | `8.96 rad/s` |
 
-Nota: la politica residua 44D utilizza il profilo locale del terreno e lo stato vero forniti dal simulatore senza percezione di bordo; inoltre i gradini da 4 mm × 3 sono banchi di prova esplorativi proporzionati al micro-quadrupede e non scale domestiche.
+Nota: la politica residua 44D utilizza il profilo locale del terreno e lo stato vero forniti dal simulatore senza percezione di bordo; inoltre i gradini da 4 mm × 3 sono banchi di prova esplorativi proporzionati al micro-quadrupede e non scale domestiche. Per i dettagli completi sull'addestramento PPO 52D e 44D, vedi [Capitolo 5: RL avanzato](./advanced-ppo).
 
 ### Limiti fisici e geometrici verificati \{#recovery-and-limits}
 
@@ -112,4 +112,4 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv-rl/bin/python train_stairs_ppo.py
   --steps 700000 --envs 8 --seed 78 --output outputs/stairs_ppo_v2
 ```
 
-Dalla radice del repository, `npm run check:quaddle-web` verifica nel vero motore WebAssembly `@mujoco/mujoco@3.16.0` la camminata classica di 60 s, tutte le 46 abilità del browser, i controlli direzionali/di recupero e la macchina a stati JavaScript del gamepad.
+Dalla radice del repository, `npm run check:quaddle-web` verifica nel vero motore WebAssembly `@mujoco/mujoco@3.16.0` la camminata classica di 60 s, tutte le 46 abilità del browser, i controlli direzionali/di recupero e la macchina a stati JavaScript del gamepad. Per la sintesi dei limiti fisici vedi [Appendice C](./physical-limits); prosegui poi con il [Capitolo 3: Test multi-terreno](./experiments).

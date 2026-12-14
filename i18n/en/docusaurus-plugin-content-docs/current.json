@@ -248,5 +248,77 @@
   },
   "sidebar.practicesFlamingoCourseSidebar.link.← 双足与人形": {
     "message": "← Bipeds & humanoids"
+  },
+  "sidebar.practicesQuadrupedSidebar.link.Petoi Quaddle 从零到一（控制 · VLA · Harness）": {
+    "message": "Petoi Quaddle From Zero to One (Control · VLA · Harness)"
+  },
+  "sidebar.practicesQuaddleCourseSidebar.link.← 四足系列": {
+    "message": "← Quadruped series"
+  },
+  "sidebar.practicesQuaddleCourseSidebar.category.Petoi Quaddle 从零到一": {
+    "message": "Petoi Quaddle From Zero to One"
+  },
+  "sidebar.practicesQuaddleCourseSidebar.category.模块 1 · 建模与经典控制": {
+    "message": "Module 1 · Modeling & Control"
+  },
+  "sidebar.practicesQuaddleCourseSidebar.category.模块 2 · 强化学习运控": {
+    "message": "Module 2 · Residual RL Locomotion"
+  },
+  "sidebar.practicesQuaddleCourseSidebar.category.模块 3 · VLA 视觉-语言-动作": {
+    "message": "Module 3 · VLA Policies"
+  },
+  "sidebar.practicesQuaddleCourseSidebar.category.模块 4 · 具身 Harness": {
+    "message": "Module 4 · Embodied Harness"
+  },
+  "sidebar.practicesQuaddleCourseSidebar.category.模块 5 · Sim2Real 与真机预备": {
+    "message": "Module 5 · Sim2Real & Hardware Prep"
+  },
+  "sidebar.practicesQuaddleCourseSidebar.category.附录 · 研发复盘与边界": {
+    "message": "Appendix · Lab Notes & Limits"
+  },
+  "sidebar.practicesQuaddleCourseSidebar.doc.1. 数字孪生与闭链建模": {
+    "message": "1. Digital Twin & Closed-Chain Modeling"
+  },
+  "sidebar.practicesQuaddleCourseSidebar.doc.2. 经典步态与 46 项技能库": {
+    "message": "2. Gaits & 46-Skill Controller Deck"
+  },
+  "sidebar.practicesQuaddleCourseSidebar.doc.3. 多地形测试与边界诊断": {
+    "message": "3. Multi-Terrain Benchmarks & Diagnostics"
+  },
+  "sidebar.practicesQuaddleCourseSidebar.doc.4. 残差 PPO 入门与基线对比": {
+    "message": "4. Residual PPO Foundations & Baselines"
+  },
+  "sidebar.practicesQuaddleCourseSidebar.doc.5. 进阶 RL：多指令与 4mm 爬阶": {
+    "message": "5. Advanced RL: Multi-Command & 4mm Stairs"
+  },
+  "sidebar.practicesQuaddleCourseSidebar.doc.6. VLA 分层架构与数据工程": {
+    "message": "6. VLA Hierarchy & Data Engineering"
+  },
+  "sidebar.practicesQuaddleCourseSidebar.doc.7. SmolVLA 微调与时间集成": {
+    "message": "7. SmolVLA Fine-Tuning & Temporal Ensembling"
+  },
+  "sidebar.practicesQuaddleCourseSidebar.doc.8. VLA 天花板与任务分解": {
+    "message": "8. VLA Ceilings & Task Decomposition"
+  },
+  "sidebar.practicesQuaddleCourseSidebar.doc.9. Harness 架构与五元分工": {
+    "message": "9. Harness Architecture & 5-Layer Roles"
+  },
+  "sidebar.practicesQuaddleCourseSidebar.doc.10. 故障注入与 VLA-in-Harness": {
+    "message": "10. Fault Injection & VLA-in-Harness"
+  },
+  "sidebar.practicesQuaddleCourseSidebar.doc.11. OpenCat 协议与串口桥接": {
+    "message": "11. OpenCat Protocol & Serial Bridge"
+  },
+  "sidebar.practicesQuaddleCourseSidebar.doc.12. 系统辨识、定位与分级验收": {
+    "message": "12. System ID, Localization & Staged Acceptance"
+  },
+  "sidebar.practicesQuaddleCourseSidebar.doc.附录 A：高频慢行与优化瓶颈": {
+    "message": "Appendix A: High-Cadence Walk & Bottlenecks"
+  },
+  "sidebar.practicesQuaddleCourseSidebar.doc.附录 B：VLA 阴性实验与提速天花板": {
+    "message": "Appendix B: VLA Negative Results & Speed Ceiling"
+  },
+  "sidebar.practicesQuaddleCourseSidebar.doc.附录 C：物理硬边界与模型近似": {
+    "message": "Appendix C: Physical Limits & Model Bounds"
   }
 }

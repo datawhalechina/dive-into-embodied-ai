@@ -15,8 +15,7 @@ Explore quadruped modeling, control, reinforcement learning, and multimodal deci
 | :--- | :--- | :--- |
 | Chapter-based course | [Build a quadruped from scratch](/docs/practices/quadruped/cs123/intro) | Eight chapters covering MuJoCo actuators, forward and inverse kinematics, Pupper modeling, open-loop gaits, PPO training, LLM control, and visual ball tracking |
 | Cross-backend locomotion & Sim2Sim | [Unitree Go2 locomotion · MJX (ROCm / CUDA)](/docs/practices/amd/unitree-rl-mjx) | Train Go2 velocity policies with MuJoCo MJX / JAX on an 8GB AMD or NVIDIA GPU and export ONNX directly to the official C++ Sim2Sim stack (also playable in the [browser simulator](/simulation)) |
-| Browser simulation and terrain experiments | [Petoi Quaddle walking simulation](/docs/practices/quadruped/quaddle-mujoco/) | Control a four-servo robot in the browser and explore closed-loop linkage adaptation, residual PPO training, and terrain experiments |
-| Language and vision feedback | [Petoi Quaddle VLA navigation training](/docs/practices/vla/quaddle/) | Navigate using language instructions and camera images: SmolVLA decisions with low-level lookup-table CPG control on a 10GB GPU (L2 navigation 90%, L3 obstacle avoidance 80%, L4 composition 85%) |
+| Flagship full-stack course | [Petoi Quaddle From Zero to One: Control, VLA & Harness](/docs/practices/quadruped/quaddle-mujoco/) | 12 chapters + 3 appendices across a 5-layer stack: browser WASM 46-skill deck, 9/9 stair PPO, 10GB SmolVLA (L2 90% / L3 80% / L4 85%), Embodied Harness fault injection & OpenCat bridge |
 | Cross-simulator validation | [Sim2Sim validation guide](/docs/practices/quadruped/sim2sim/placeholder) | Cross-engine policy transfer alignment, failure diagnostic checklists, and live Go2 / Flamingo walkthroughs |
 | Hardware deployment | [Sim2Real engineering guide](/docs/practices/quadruped/sim2real-guide/placeholder) | End-to-end calibration, system identification, safety guards, and staged bring-up from simulation to quadruped hardware |
 
@@ -31,14 +30,14 @@ Explore quadruped modeling, control, reinforcement learning, and multimodal deci
 | :---: | :---: | :---: |
 | [![Pupper dropping and holding a standing pose](@site/docs/practices/quadruped/cs123/figs/pupper-stand.gif)](/docs/practices/quadruped/cs123/quadruped-mjcf)<br/>**[4. Build a quadruped model](/docs/practices/quadruped/cs123/quadruped-mjcf)**<br/>Pupper v3 MJCF, floating base, and stable landing | [![LLM multi-step language control](@site/docs/practices/quadruped/cs123/figs/lab7_llm_sequence.gif)](/docs/practices/quadruped/cs123/llm-control)<br/>**[7. Language control](/docs/practices/quadruped/cs123/llm-control)**<br/>LLM function calling for multi-step action sequences | [![HSV detection and closed-loop ball tracking](@site/docs/practices/quadruped/cs123/figs/lab8_ball_chase.gif)](/docs/practices/quadruped/cs123/perception)<br/>**[8. Visual perception](/docs/practices/quadruped/cs123/perception)**<br/>Onboard camera detection and ball tracking with an RL gait |
 
-### Petoi Quaddle walking simulation · Scene previews \{#quaddle-demos}
+### Petoi Quaddle From Zero to One · Previews \{#quaddle-demos}
 
-| [![Quaddle walking on an infinite checkerboard](@site/docs/practices/quadruped/quaddle-mujoco/figs/ground-long-walk.webp)](/docs/practices/quadruped/quaddle-mujoco/)<br/>**[Quaddle introduction: browser simulation and residual PPO](/docs/practices/quadruped/quaddle-mujoco/)**<br/>Run MuJoCo WebAssembly in the browser to walk, stand, and pause | [![Quaddle flat-ground stopping and turning](@site/docs/practices/quadruped/quaddle-mujoco/figs/experiments/interaction.webp)](/docs/practices/quadruped/quaddle-mujoco/experiments)<br/>**[Quaddle experiments: results and failure analysis](/docs/practices/quadruped/quaddle-mujoco/experiments)**<br/>Recorded tests and analysis of stopping, turning, slopes, steps, and uneven terrain |
+| [![Quaddle walking on an infinite checkerboard](@site/docs/practices/quadruped/quaddle-mujoco/figs/ground-long-walk.webp)](/docs/practices/quadruped/quaddle-mujoco/)<br/>**[0–2. Closed-chain modeling & 46-skill deck](/docs/practices/quadruped/quaddle-mujoco/)**<br/>Live MuJoCo WebAssembly in the browser with all 46 controller commands | [![Quaddle flat-ground stopping and turning](@site/docs/practices/quadruped/quaddle-mujoco/figs/experiments/interaction.webp)](/docs/practices/quadruped/quaddle-mujoco/experiments)<br/>**[3–5. Multi-terrain benchmarks & residual PPO](/docs/practices/quadruped/quaddle-mujoco/experiments)**<br/>Slopes, steps, uneven ground diagnostics, and 9/9 4mm×3 stair PPO |
 | :---: | :---: |
 
-### Petoi Quaddle VLA navigation · Previews \{#quaddle-vla-demos}
+### Petoi Quaddle VLA & Embodied Harness · Previews \{#quaddle-vla-demos}
 
-| [![L2 language navigation](@site/docs/practices/vla/quaddle/figs/quaddle_L2_nav_silky50.gif)](/docs/practices/vla/quaddle/)<br/>**[VLA navigation: train a policy on a 10GB GPU](/docs/practices/vla/quaddle/)**<br/>SmolVLA with temporal ensembling, 90% over 20 episodes of navigating to a red block | [![Original CPG gait baseline](@site/docs/practices/vla/quaddle/figs/quaddle_gait_orig_smooth.gif)](/docs/practices/vla/quaddle/experiment-notes)<br/>**[Low-level control baseline (without VLA)](/docs/practices/vla/quaddle/experiment-notes)**<br/>Open-loop lookup-table CPG gait, upright at 69.8 mm/s |
+| [![L2 language navigation](@site/docs/practices/vla/quaddle/figs/quaddle_L2_nav_silky50.gif)](/docs/practices/quadruped/quaddle-mujoco/vla-training)<br/>**[6–8. 10GB SmolVLA & task decomposition](/docs/practices/quadruped/quaddle-mujoco/vla-training)**<br/>Temporal ensembling L2 90%, decomposed L3 80% / L4 85% | [![Quaddle combined fault replay](@site/docs/practices/quadruped/quaddle-mujoco/figs/harness/combined-replay.webp)](/docs/practices/quadruped/quaddle-mujoco/harness-vla-faults)<br/>**[9–12. Embodied Harness & OpenCat Sim2Real](/docs/practices/quadruped/quaddle-mujoco/robot-harness)**<br/>Drift/stale/blocked fault injection, VLA-in-Harness & serial bridge |
 | :---: | :---: |
 
 ## 🧭 Course outline \{#outline}
@@ -59,27 +58,21 @@ A Chinese simulation course inspired by Stanford CS123, covering control, kinema
 | [7. Language control](/docs/practices/quadruped/cs123/llm-control) | Tool APIs, function calling / ReAct loops, and voice commands | — |
 | [8. Visual perception](/docs/practices/quadruped/cs123/perception) | Onboard cameras, HSV detection, pixel-to-direction mapping, and closed-loop ball tracking | — |
 
-### 2. Petoi Quaddle walking simulation \{#quaddle}
+### 2. Petoi Quaddle From Zero to One: Control, VLA & Harness \{#quaddle}
 
-Based on Petoi's official Quaddle model, with MuJoCo closed-loop linkage constraints, passive torsion springs, and contact parameters for real-time browser interaction.
+A dedicated 12-chapter full-stack course (+ 3 lab-note appendices) on Petoi's official Quaddle model, stepping bottom-up through closed-chain modeling, 46 controller skills, residual PPO, 10GB SmolVLA, Embodied Harness fault tolerance & VLA-in-Harness, and OpenCat Sim2Real preparation.
 
-| Chapter | Topics |
+| Module | Chapters & highlights |
 | :--- | :--- |
-| [Introduction: make a quadruped walk](/docs/practices/quadruped/quaddle-mujoco/) | Real-time MuJoCo in the browser, local `mjpython`, an infinite ground plane, and a 32-dimensional residual PPO training workflow |
-| [Experiments: results and failure analysis](/docs/practices/quadruped/quaddle-mujoco/experiments) | Recorded comparisons and reproduction commands for stopping and turning, 3°/5° slopes, 4 mm descents, 2 mm ascents, uneven ground, and candidate running policies |
-| [Full controller: 46 skills & residual PPO](/docs/practices/quadruped/quaddle-mujoco/controller-skills) | All 46 Petoi controller commands, live browser deck with Web Gamepad API / OLED eyes / 48-step macros, 52D command residual PPO, and 9/9 4 mm × 3 stair climbing PPO |
+| **Overview** | [0. Course overview, 5-layer stack & browser WASM deck](/docs/practices/quadruped/quaddle-mujoco/) |
+| **Module 1 · Modeling & Control** | [1. Digital twin & closed-chain modeling](/docs/practices/quadruped/quaddle-mujoco/modeling) · [2. Gaits & 46-skill controller deck](/docs/practices/quadruped/quaddle-mujoco/controller-skills) · [3. Multi-terrain benchmarks & diagnostics](/docs/practices/quadruped/quaddle-mujoco/experiments) |
+| **Module 2 · Residual RL** | [4. Residual PPO foundations & baselines](/docs/practices/quadruped/quaddle-mujoco/residual-ppo) · [5. Multi-command & 4mm×3 stair PPO (9/9)](/docs/practices/quadruped/quaddle-mujoco/advanced-ppo) |
+| **Module 3 · VLA Policies** | [6. VLA hierarchy & data engineering](/docs/practices/quadruped/quaddle-mujoco/vla-data) · [7. SmolVLA fine-tuning & temporal ensembling (L2 90%)](/docs/practices/quadruped/quaddle-mujoco/vla-training) · [8. VLA ceilings & task decomposition (L3 80% / L4 85%)](/docs/practices/quadruped/quaddle-mujoco/vla-decomposition) |
+| **Module 4 · Embodied Harness** | [9. Harness architecture & 5-layer roles](/docs/practices/quadruped/quaddle-mujoco/robot-harness) · [10. Fault injection, pluggable LLM & VLA-in-Harness](/docs/practices/quadruped/quaddle-mujoco/harness-vla-faults) |
+| **Module 5 · Sim2Real Prep** | [11. OpenCat protocol & serial bridge](/docs/practices/quadruped/quaddle-mujoco/sim2real-opencat) · [12. System ID, vision localization & staged acceptance](/docs/practices/quadruped/quaddle-mujoco/sim2real-acceptance) |
+| **Appendix · Lab Notes & Limits** | [Appendix A: High-cadence walk & bottlenecks](/docs/practices/quadruped/quaddle-mujoco/optimization) · [Appendix B: VLA negative results & speed ceiling](/docs/practices/quadruped/quaddle-mujoco/vla-lab-notes) · [Appendix C: Physical limits & model bounds](/docs/practices/quadruped/quaddle-mujoco/physical-limits) |
 
-### 3. Petoi Quaddle VLA navigation training \{#quaddle-vla}
-
-Build a VLA pipeline in the Quaddle introduction environment: given "walk to the red block," the robot turns, distinguishes colors, approaches the target, and stops. SmolVLA 450M provides high-level decisions, with lookup-table CPG control and a 10GB GPU memory budget.
-
-| Chapter | Topics |
-| :--- | :--- |
-| [VLA navigation: train a policy on a 10GB GPU](/docs/practices/vla/quaddle/) | Data collection, SmolVLA fine-tuning, and closed-loop evaluation; L2 navigation demos (90%) and capability limits |
-| [Experiment notes and v5 roadmap](/docs/practices/vla/quaddle/experiment-notes) | v4/v5/v6 experiments, including negative results; temporal ensembling and 8.2x faster training |
-| [Implementation status and plans](/docs/practices/vla/quaddle/progress) | L1–L4 evaluation progress, task decomposition (L3 obstacle avoidance 80%, L4 composition 85%), and hardware handoff plans |
-
-### 4. Unitree Go2 locomotion (MJX · ROCm / CUDA) \{#go2-mjx}
+### 3. Unitree Go2 locomotion (MJX · ROCm / CUDA) \{#go2-mjx}
 
 A MuJoCo MJX / JAX port of Unitree's official `unitree_rl_mjlab`, running identical training code on AMD ROCm and NVIDIA CUDA GPUs and exporting ONNX policies directly to the unmodified official `unitree_mujoco` and `go2_ctrl` C++ stack.
 

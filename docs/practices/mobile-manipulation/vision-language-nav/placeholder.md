@@ -36,13 +36,13 @@ SPL 防止策略靠“满屋子瞎转碰运气”刷高成功率；
 
 ### 路线 B：端到端 / 轻分层 VLA 导航（图像 + 语言 → 速度/步态指令）
 - **流程**：微调轻量 VLA 模型（如 SmolVLA 450M），直接从机载 RGB 图像与文本指令输出高层运动意图或离散/连续速度，交给稳定的底层步态控制器执行。
-- **本仓库可复现实测案例 —— [Petoi Quaddle VLA 导航训练](/docs/practices/vla/quaddle/)**：
+- **本仓库可复现实测案例 —— [Petoi Quaddle VLA 导航与任务分解](/docs/practices/quadruped/quaddle-mujoco/vla-data)**：
   - 架构：**SmolVLA 450M（高层视觉语言决策）+ 查表 CPG（低层稳定步态运控）**；
   - 算力门槛：**仅需 10 GB 显存**即可完成完整微调与闭环评估；
   - 实测能力阶梯与关键工程突破：
     - **Temporal Ensembling（时序集成）**：有效抑制单帧视角抖动引发的左右摇摆，将 L2 语言导航推进至 **90%**（20 回合评测）；
     - **任务分解（Task Decomposition）**：将复杂复合任务拆解为子目标，L3 绕障导航达 **80%**、L4 组合导航达 **85%**；
-    - 完整实验记录（含阴性失败案例与 8.2× 训练加速缓存技巧）见 [Quaddle VLA 实验记录](/docs/practices/vla/quaddle/experiment-notes)。
+    - 完整实验记录（含阴性失败案例与 8.2× 训练加速缓存技巧）见 [附录 B：VLA 阴性实验与提速天花板](/docs/practices/quadruped/quaddle-mujoco/vla-lab-notes)。
 
 ## 3. 常见 VLN 失效分析与工程对策 \{#failure-modes}
 
@@ -52,6 +52,6 @@ SPL 防止策略靠“满屋子瞎转碰运气”刷高成功率；
 
 ## 关联理论与实战入口 \{#hands-on}
 
-- **立刻上手复现**：[Petoi Quaddle VLA 导航训练（10 GB 显存完整复现）](/docs/practices/vla/quaddle/) · [CS123 第 7–8 章：LLM 控制与视觉追球](/docs/practices/quadruped/cs123/llm-control)
+- **立刻上手复现**：[Petoi Quaddle 从零到一 · VLA 模块（10 GB 显存完整复现）](/docs/practices/quadruped/quaddle-mujoco/vla-data) · [CS123 第 7–8 章：LLM 控制与视觉追球](/docs/practices/quadruped/cs123/llm-control)
 - **基础理论**：[视觉语言大模型（VLM）](/docs/foundations/vlm/intro) · [VLA 大模型演进](/docs/foundations/vla/vla-intro)
 - **上一步 / 下一步**：[← 建图与自主导航实战](../navigation-basics/placeholder) · [移动底盘 + 机械臂协同操作 →](../mobile-manip-demo/placeholder)

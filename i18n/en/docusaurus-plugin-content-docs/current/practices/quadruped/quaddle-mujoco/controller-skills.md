@@ -1,15 +1,15 @@
 ---
-title: "Quaddle Full Controller Simulation: 46 Skills, Residual PPO & Browser Deck"
-sidebar_position: 5
-displayed_sidebar: practicesQuadrupedSidebar
-description: "Reproduce all 46 Petoi Quaddle controller commands, OLED expressions, 48-step macro recording, and command/stair residual PPO in MuJoCo and the browser, with verified physical boundaries."
+title: "2. Gaits & 46-Skill Controller Deck: Gamepad State Machine & Skill Contract"
+sidebar_position: 3
+displayed_sidebar: practicesQuaddleCourseSidebar
+description: "Reproduce all 46 Petoi Quaddle controller commands, OLED expressions, 48-step macro recording, and the unified low-level Skill Contract in MuJoCo and the browser, connecting to Chapter 5 residual PPO."
 ---
 
-# Quaddle Full Controller Simulation: 46 Skills, Residual PPO & Browser Deck
+# 2. Gaits & 46-Skill Controller Deck: Gamepad State Machine & Skill Contract
 
 import QuaddleSimulator from '@site/src/components/QuaddleSimulator';
 
-Following the [official Petoi Quaddle Controller guide](https://guide.petoi.com/product/quaddle-under-construction/control-and-program/controller), this chapter brings **all 46 motion and posture commands**, **simulated OLED eye colors and moods**, **48-step `Program` macro recording**, and the **Q34B / Q37 / BM769 button state machine** into the unmodified MuJoCo closed-loop model (`models/scene.xml`), both in real-time browser WebAssembly and local Python training workflows.
+After establishing stable standing and walking in Chapter 1, this chapter builds the **L1 Classical Control & Skill Primitive Layer**. Following the [official Petoi Quaddle Controller guide](https://guide.petoi.com/product/quaddle-under-construction/control-and-program/controller), we bring **all 46 motion and posture commands**, **simulated OLED eye colors and moods**, **48-step `Program` macro recording**, and the **Q34B / Q37 / BM769 button state machine** into the unmodified MuJoCo closed-loop model (`models/scene.xml`), establishing the unified discrete skill contract (`forward / steer_L / steer_R / stop` plus posture and recovery tokens) shared by **VLA (Chapters 6–8)**, **Embodied Harness (Chapters 9–10)**, and the **OpenCat hardware bridge (Chapter 11)**.
 
 Every controller writes strictly four thigh position targets clipped to `[-1.2, 1.2] rad`—never external base forces or floating-base state writes—and preserves the original default `gait.json`. As in earlier chapters, these checks verify the simulation model under documented nominal and perturbed cases; they do not certify uncalibrated physical hardware.
 
@@ -81,7 +81,7 @@ Keeping the unmodified model dynamics and strict acceptance limits (`±0.245 N·
 | `4mm × 3` friction `×0.9` | ✅ pass (`1.173 m`) | ✅ pass (`1.241 m`) | 12.0 mm | `13.63°` | `8.97 rad/s` |
 | `4mm × 3` friction `×1.1` | ❌ overspeed `10.20` | ✅ pass (`1.267 m`) | 12.0 mm | `15.53°` | `8.96 rad/s` |
 
-Note: the 44D stairs residual policy observes simulator-provided local step elevation lookahead and ground-truth state without onboard perception, and 4 mm × 3 steps are scaled exploratory benchmarks for this micro-quadruped rather than household stairs.
+Note: the 44D stairs residual policy observes simulator-provided local step elevation lookahead and ground-truth state without onboard perception, and 4 mm × 3 steps are scaled exploratory benchmarks for this micro-quadruped rather than household stairs. For full environment details, domain randomization, and training breakdowns of the 52D and 44D PPO policies, see [Chapter 5: Advanced RL](./advanced-ppo).
 
 ### Verified Physical & Geometric Boundaries \{#recovery-and-limits}
 
@@ -112,4 +112,4 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv-rl/bin/python train_stairs_ppo.py
   --steps 700000 --envs 8 --seed 78 --output outputs/stairs_ppo_v2
 ```
 
-From the repository root, run `npm run check:quaddle-web` to validate the classic 60-second walk, all 46 browser skills, directional/recovery checks, and the JavaScript gamepad state machine inside real `@mujoco/mujoco@3.16.0` WebAssembly.
+From the repository root, run `npm run check:quaddle-web` to validate the classic 60-second walk, all 46 browser skills, directional/recovery checks, and the JavaScript gamepad state machine inside real `@mujoco/mujoco@3.16.0` WebAssembly. See [Appendix C: Physical Limits & Model Bounds](./physical-limits) for a consolidated boundary reference, and continue to [Chapter 3: Multi-Terrain Benchmarks & Diagnostics](./experiments).

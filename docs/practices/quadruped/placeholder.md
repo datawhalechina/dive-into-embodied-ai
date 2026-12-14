@@ -15,8 +15,7 @@ displayed_sidebar: practicesQuadrupedSidebar
 | :--- | :--- | :--- |
 | 分章主线 | [从零到一搭建四足机器人](./cs123/intro) | 沿着 8 章主线，从 MuJoCo 执行器、正逆运动学、Pupper 建模走到开环步态、PPO 训练、LLM 控制与视觉追球 |
 | 跨平台运控与 Sim2Sim | [Unitree Go2 运控｜MJX（ROCm / CUDA）](/docs/practices/amd/unitree-rl-mjx) | 基于 MuJoCo MJX / JAX 在 AMD 与 NVIDIA 单卡（8 GB 显存）上训练 Go2 速度策略，导出 ONNX 直通官方 C++ 仿真部署栈（也可在 [在线仿真](/simulation) 零配置试玩） |
-| 网页与多场景仿真 | [Petoi Quaddle 四足步行仿真](./quaddle-mujoco/) | 在浏览器里直接控制四舵机机器人行走与停止，学习闭环连杆适配、残差 PPO 训练与多地形实验分析 |
-| 语言视觉闭环 | [Petoi Quaddle VLA 导航训练](../vla/quaddle/) | 只凭语言指令与相机画面的自主导航：SmolVLA 高层决策 + 查表 CPG 低层运控，10GB 显存复现（L2 导航 90% / L3 避障 80% / L4 组合 85%） |
+| 旗舰全栈专栏 | [Petoi Quaddle 从零到一：控制 · VLA · Harness](./quaddle-mujoco/) | 12 章 + 3 篇附录贯通五层系统栈：浏览器 WASM 46 项技能、残差 PPO 爬阶（9/9）、10GB 显存 SmolVLA（L2 90% / L3 80% / L4 85%）、具身 Harness 故障注入与 OpenCat 桥接 |
 | 跨仿真验证 | [Sim2Sim 验证指南](./sim2sim/placeholder) | 跨物理引擎策略迁移对齐、五大高频失败排查清单与 Go2 / Flamingo 实战入口 |
 | 真机部署 | [Sim2Real 工程部署指南](./sim2real-guide/placeholder) | 从仿真策略到真实四足硬件的系统辨识、域随机化、安全保护与逐级上线流程 |
 
@@ -31,14 +30,14 @@ displayed_sidebar: practicesQuadrupedSidebar
 | :---: | :---: | :---: |
 | [![Pupper 自由落地并保持站姿](./cs123/figs/pupper-stand.gif)](./cs123/quadruped-mjcf)<br/>**[4. 搭建四足机器人](./cs123/quadruped-mjcf)**<br/>Pupper v3 MJCF 建模、浮动基座与落地站稳 | [![LLM 多步语言指令控制](./cs123/figs/lab7_llm_sequence.gif)](./cs123/llm-control)<br/>**[7. 语言控制](./cs123/llm-control)**<br/>LLM Function Calling 拆解多步动作序列 | [![HSV 视觉检测与闭环追球](./cs123/figs/lab8_ball_chase.gif)](./cs123/perception)<br/>**[8. 视觉感知](./cs123/perception)**<br/>机载相机目标检测 + RL 步态闭环追球 |
 
-### Petoi Quaddle 四足步行仿真 · 场景预览 \{#quaddle-demos}
+### Petoi Quaddle 从零到一 · 场景与闭环预览 \{#quaddle-demos}
 
-| [![Quaddle 长距离步行与无限棋盘地面](./quaddle-mujoco/figs/ground-long-walk.webp)](./quaddle-mujoco/)<br/>**[Quaddle 入门：网页实时仿真与残差 PPO](./quaddle-mujoco/)**<br/>浏览器内直接运行 MuJoCo WebAssembly，控制行走、站立与暂停 | [![Quaddle 平地停走与转向实验](./quaddle-mujoco/figs/experiments/interaction.webp)](./quaddle-mujoco/experiments)<br/>**[Quaddle 多场景实验：结果与失败分析](./quaddle-mujoco/experiments)**<br/>平地停走转向、上下坡、台阶与坑洼地形的实测回放与复盘 |
+| [![Quaddle 长距离步行与无限棋盘地面](./quaddle-mujoco/figs/ground-long-walk.webp)](./quaddle-mujoco/)<br/>**[0–2. 闭链建模与 46 项技能库](./quaddle-mujoco/)**<br/>浏览器内实时运行 MuJoCo WASM，试玩 46 项手柄技能 | [![Quaddle 平地停走与转向实验](./quaddle-mujoco/figs/experiments/interaction.webp)](./quaddle-mujoco/experiments)<br/>**[3–5. 多地形评测与残差 PPO](./quaddle-mujoco/experiments)**<br/>上下坡、台阶与坑洼诊断，4mm×3 台阶残差 PPO（9/9） |
 | :---: | :---: |
 
-### Petoi Quaddle VLA 导航训练 · 效果预览 \{#quaddle-vla-demos}
+### Petoi Quaddle VLA 与 Harness · 效果预览 \{#quaddle-vla-demos}
 
-| [![L2 语言导航丝滑版](../vla/quaddle/figs/quaddle_L2_nav_silky50.gif)](../vla/quaddle/)<br/>**[VLA 导航：10GB 显存训一个策略](../vla/quaddle/)**<br/>SmolVLA + temporal ensembling，"走到红色积木旁" 20eps 90% | [![原始 CPG 步态对照](../vla/quaddle/figs/quaddle_gait_orig_smooth.gif)](../vla/quaddle/experiment-notes)<br/>**[低层运控对照（非 VLA）](../vla/quaddle/experiment-notes)**<br/>查表 CPG 开环步态，upright、69.8mm/s |
+| [![L2 语言导航丝滑版](../vla/quaddle/figs/quaddle_L2_nav_silky50.gif)](./quaddle-mujoco/vla-training)<br/>**[6–8. 10GB 显存 SmolVLA 与任务分解](./quaddle-mujoco/vla-training)**<br/>Temporal Ensembling L2 90%，任务分解 L3 80% / L4 85% | [![Quaddle 组合故障运行的真实轨迹曲线和三张机载相机画面](./quaddle-mujoco/figs/harness/combined-replay.webp)](./quaddle-mujoco/harness-vla-faults)<br/>**[9–12. 具身 Harness 与 OpenCat Sim2Real](./quaddle-mujoco/robot-harness)**<br/>定位漂移/旧帧/封路故障注入、VLA-in-Harness 与串口桥接 |
 | :---: | :---: |
 
 ## 🧭 内容大纲 \{#outline}
@@ -59,28 +58,21 @@ displayed_sidebar: practicesQuadrupedSidebar
 | [7. 语言控制](./cs123/llm-control) | 工具 API 封装、Function Calling / ReAct 循环与语音指令接入 | — |
 | [8. 视觉感知](./cs123/perception) | 机载相机挂载、HSV 检测、像素到方向角映射与追球闭环 | — |
 
-### 2. Petoi Quaddle 四足步行仿真 \{#quaddle}
+### 2. Petoi Quaddle 从零到一：控制 · VLA · Harness \{#quaddle}
 
-基于 Petoi 官方 Quaddle 模型，补充 MuJoCo 闭环连杆约束、被动扭簧与接触参数，支持直接在网页内实时交互运行。
+基于 Petoi 官方 Quaddle 模型构建的独立 12 章全栈系列课（含 3 篇研发复盘附录），自底向上打通“闭链建模 → 经典控制与技能库 → 残差 PPO → 10GB 显存 SmolVLA → 具身 Harness 与 VLA-in-Harness → OpenCat Sim2Real 预备”完整五层架构。
 
-| 篇章 | 内容 |
+| 模块 | 章节与核心内容 |
 | :--- | :--- |
-| [入门：让四足机器人走起来](./quaddle-mujoco/) | 网页实时 MuJoCo 仿真器、本地 `mjpython` 运行、无限棋盘地面渲染与 32 维残差 PPO 训练流程 |
-| [多场景实验：结果与失败分析](./quaddle-mujoco/experiments) | 平地停走转向、3°/5° 上下坡、4 mm 下台阶、2 mm 上台阶、坑洼地形与跑步候选的对比视频及复跑命令 |
-| [手柄全指令：46 项技能与残差 PPO](./quaddle-mujoco/controller-skills) | 复现 Petoi 官方手柄全部 46 项指令、蓝牙手柄/OLED 表情/48 步宏、52 维多指令残差 PPO 与 4 mm × 3 级上台阶 PPO（9/9 通过） |
-| [Robot Harness：巡检与 Sim2Real](./quaddle-mujoco/robot-harness) | 两站巡检、定位和帧龄故障注入、对照实验，以及同任务迁移真机 |
+| **总览与入口** | [0. 课程总览、五层架构与浏览器 WASM 在线仿真](./quaddle-mujoco/) |
+| **模块 1 · 建模与经典控制** | [1. 数字孪生与闭链建模](./quaddle-mujoco/modeling) · [2. 46 项手柄技能库](./quaddle-mujoco/controller-skills) · [3. 多地形测试与边界诊断](./quaddle-mujoco/experiments) |
+| **模块 2 · 强化学习运控** | [4. 残差 PPO 入门与基线对比](./quaddle-mujoco/residual-ppo) · [5. 进阶 RL：多指令与 4mm 爬阶（9/9）](./quaddle-mujoco/advanced-ppo) |
+| **模块 3 · VLA 视觉-语言-动作** | [6. VLA 分层架构与数据工程](./quaddle-mujoco/vla-data) · [7. SmolVLA 微调与时间集成（L2 90%）](./quaddle-mujoco/vla-training) · [8. VLA 天花板与任务分解（L3 80% / L4 85%）](./quaddle-mujoco/vla-decomposition) |
+| **模块 4 · 具身 Harness** | [9. Harness 架构与五元分工](./quaddle-mujoco/robot-harness) · [10. 故障注入、可插拔 LLM 与 VLA-in-Harness](./quaddle-mujoco/harness-vla-faults) |
+| **模块 5 · Sim2Real 预备** | [11. OpenCat 协议与串口桥接](./quaddle-mujoco/sim2real-opencat) · [12. 系统辨识、定位替换与分级验收](./quaddle-mujoco/sim2real-acceptance) |
+| **附录 · 研发复盘与边界** | [附录 A：高频慢行与优化瓶颈](./quaddle-mujoco/optimization) · [附录 B：VLA 阴性实验与提速天花板](./quaddle-mujoco/vla-lab-notes) · [附录 C：物理硬边界与模型近似](./quaddle-mujoco/physical-limits) |
 
-### 3. Petoi Quaddle VLA 导航训练 \{#quaddle-vla}
-
-在《Quaddle 入门》环境上走通 VLA 全链路：只告诉机器人 "walk to the red block"，它自己转向、分辨颜色、走到目标停下——SmolVLA 450M 高层决策 + 查表 CPG 低层运控，10GB 显存预算可复现。
-
-| 篇章 | 内容 |
-| :--- | :--- |
-| [VLA 导航：10GB 显存训一个策略](../vla/quaddle/) | 数据采集 → SmolVLA 微调 → 闭环评估的复现路线；效果预览（L2 导航 90%）与能力边界 |
-| [实验记录与 v5 路线图](../vla/quaddle/experiment-notes) | v4/v5/v6 全部试验（含阴性结果）；temporal ensembling 突破与 8.2x 训练加速 |
-| [实施现状与计划](../vla/quaddle/progress) | L1-L4 验收进度、任务分解（L3 避障 80% / L4 组合 85%）与真机交接计划 |
-
-### 4. Unitree Go2 运控（MJX · ROCm / CUDA） \{#go2-mjx}
+### 3. Unitree Go2 运控（MJX · ROCm / CUDA） \{#go2-mjx}
 
 将宇树官方 `unitree_rl_mjlab` 移植到 MuJoCo MJX / JAX，同一套代码支持 AMD ROCm 与 NVIDIA CUDA 单卡训练，并将 ONNX 策略直接部署到未改动的官方 `unitree_mujoco` 与 `go2_ctrl` C++ 栈。
 

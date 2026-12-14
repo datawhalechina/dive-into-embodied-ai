@@ -48,7 +48,7 @@ displayed_sidebar: practicesOverviewSidebar
 | --- | --- | --- |
 | [从零到一搭建四足机器人](./quadruped/cs123/intro) | MuJoCo、PD 控制、运动学、步态、策略训练与感知 | 总览与 8 章可读 |
 | [Go2 四足运控｜MJX（ROCm / CUDA）](./amd/unitree-rl-mjx) | MuJoCo MJX / JAX、跨平台训练、ONNX 导出与官方栈 Sim2Sim | 总览与 3 篇教程可读 |
-| [Petoi Quaddle 四舵机步行仿真](./quadruped/quaddle-mujoco/) | 官方 URDF 适配、周期控制、接触验证与长距离地面显示 | 可用 |
+| [Petoi Quaddle 从零到一：控制 · VLA · Harness](./quadruped/quaddle-mujoco/) | 12 章全栈课程：闭链建模、46 项技能库、残差 PPO、10GB 显存 SmolVLA（L1–L4）、具身 Harness 与 OpenCat 桥接 | 可用 |
 | [MicroDuck RL：走路、起身和翻滚](./humanoid/microduck-rl/) | mjlab、MuJoCo Warp、CUDA 并行 PPO、18 个动作模式 | 可用 |
 | [MicroDuck 跳墙课程](./humanoid/microduck-rl/wall-curriculum) | 12 步课程学习、跑跳滚翻全链、奖励防套利、GIF 验收 | 可用 |
 | [MuJoCo 仿真入门](./robot-arm/mujoco-arm-pick-place) | MJCF、物理仿真、Python 控制 | 可用 |
@@ -57,7 +57,7 @@ displayed_sidebar: practicesOverviewSidebar
 | [DDPG Pusher](./robot-arm/ddpg-mujoco/pusher-v5) | 机械臂接触操作与奖励设计 | 可用 |
 | [ACT 双臂操作训练](./vla/act) | ALOHA、模仿学习、ACT、多回合评估 | 可用 |
 | [π₀.₅ + RECAP：LIBERO 复现](./vla/recap) | 价值模型、优势标注、ACP、LIBERO 评估 | 可用 |
-| [Petoi Quaddle VLA 导航训练](./vla/quaddle/) | SmolVLA 微调、CPG 低层运控、temporal ensembling、任务分解 | 可用 |
+| [Petoi Quaddle VLA 与 Harness 实战](./quadruped/quaddle-mujoco/vla-data) | SmolVLA 微调、8.2× 缓存提速、Temporal Ensembling、任务分解与 VLA-in-Harness | 可用 |
 | [Sim2Sim 验证指南](./quadruped/sim2sim/placeholder) | 跨物理引擎策略迁移对齐、排查清单与 Go2 / Flamingo 实战 | 可用 |
 | [Unitree G1 人形运控实战](./humanoid/unitree-g1/) | 16 项奖励深挖、万轮 PPO 曲线、多速度 MuJoCo Sim2Sim、浏览器 LSTM 与 GR00T WBC | 总览与 3 篇教程可读 |
 | [两轮足 Flamingo · Isaac Lab](./humanoid/flamingo-isaaclab/intro) | 8-DoF 轮足欠驱动平衡、PPO vs CaT、ONNX 导出与 MuJoCo Sim2Sim 压测 | 总览与 6 章可读 |

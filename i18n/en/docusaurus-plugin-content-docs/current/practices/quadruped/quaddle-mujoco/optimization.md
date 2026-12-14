@@ -1,13 +1,13 @@
 ---
-title: "Quaddle optimization and bottlenecks: beyond faster stepping"
-sidebar_position: 4
-displayed_sidebar: practicesQuadrupedSidebar
-description: "Replay a 3.34 Hz steering improvement and distinguish joint cadence, aerial running, terrain completion, and model limits."
+title: "Appendix A: High-Cadence Walk & Multi-Terrain Bottlenecks"
+sidebar_position: 96
+displayed_sidebar: practicesQuaddleCourseSidebar
+description: "Replay the 3.34 Hz steering improvement (2/6 -> 6/6) and distinguish joint cadence, aerial running, terrain completion, and model limits."
 ---
 
-# Quaddle optimization and bottlenecks: beyond faster stepping
+# Appendix A: High-Cadence Walk & Multi-Terrain Bottlenecks
 
-**The legs can cycle faster without moving forward quickly.** The follow-up study on 2026-11-16 produced a simulation candidate at about 3.34 Hz. On the same six perturbed conditions, the old controller passed 2/6 and the new one passed 6/6. This did not solve the original rough terrain, continuous stair ascent, or aerial-running task. Earlier scene results remain in the [multi-scenario experiments](./experiments).
+**The legs can cycle faster without moving forward quickly.** Continuing from [Chapter 3: Multi-Terrain Benchmarks](./experiments) and [Chapter 5: Advanced RL](./advanced-ppo), this appendix documents the 3.34 Hz high-cadence walk candidate that improved perturbed pass rate from 2/6 to 6/6, while preserving honest evidence for unsolved rough terrain, continuous stairs, and aerial running.
 
 This is four-joint feedback-control optimization: no new PPO training, default-gait replacement, dynamics change, or hardware validation. Each fixed-condition replay contains 20 seconds of motion plus 2 seconds of startup; 6/6 does not establish a statistical 100% success rate.
 

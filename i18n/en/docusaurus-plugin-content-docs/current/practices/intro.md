@@ -47,7 +47,7 @@ Before starting, check the environment and goals. Keep your code, parameters, an
 | --- | --- | --- |
 | [Build a quadruped from scratch](/docs/practices/quadruped/cs123/intro) | MuJoCo, PD control, kinematics, gaits, policy training, and perception | Overview and 8 chapters available |
 | [Go2 quadruped locomotion · MJX (ROCm / CUDA)](/docs/practices/amd/unitree-rl-mjx) | MuJoCo MJX / JAX, cross-backend training, ONNX export, and official Sim2Sim | Overview and 3 tutorials available |
-| [Petoi Quaddle four-servo walking simulation](/docs/practices/quadruped/quaddle-mujoco) | Official URDF adaptation, browser controls, periodic gaits, and residual PPO training | Available |
+| [Petoi Quaddle From Zero to One: Control, VLA & Harness](/docs/practices/quadruped/quaddle-mujoco) | 12-chapter full-stack course: closed-chain modeling, 46 skills, residual PPO, 10GB SmolVLA (L1–L4), Embodied Harness & OpenCat bridge | Available |
 | [MicroDuck RL: walking, standing up, and rolling](/docs/practices/humanoid/microduck-rl) | mjlab, MuJoCo Warp, parallel PPO on CUDA, and 18 motion modes | Available |
 | [Getting started with MuJoCo](/docs/practices/robot-arm/mujoco-arm-pick-place) | MJCF, physics simulation, and Python control | Available |
 | [DDPG InvertedPendulum](/docs/practices/robot-arm/ddpg-mujoco/invertedpendulum-v5) | Continuous-control basics and a DDPG baseline | Available |
@@ -55,7 +55,7 @@ Before starting, check the environment and goals. Keep your code, parameters, an
 | [DDPG Pusher](/docs/practices/robot-arm/ddpg-mujoco/pusher-v5) | Contact manipulation and reward design | Available |
 | [ACT bimanual training](/docs/practices/vla/act) | ALOHA, imitation learning, ACT, and evaluation over multiple episodes | Available |
 | [π₀.₅ + RECAP: LIBERO reproduction](/docs/practices/vla/recap) | Value models, advantage annotation, ACP, and LIBERO evaluation | Available |
-| [Petoi Quaddle VLA navigation training](/docs/practices/vla/quaddle/) | SmolVLA fine-tuning, low-level CPG control, temporal ensembling, and task decomposition | Available |
+| [Petoi Quaddle VLA & Embodied Harness](/docs/practices/quadruped/quaddle-mujoco/vla-data) | SmolVLA fine-tuning, 8.2× cached training, temporal ensembling, task decomposition & VLA-in-Harness | Available |
 | [Sim2Sim validation guide](/docs/practices/quadruped/sim2sim/placeholder) | Cross-simulator policy alignment, diagnostic checklists, and Go2 / Flamingo walkthroughs | Available |
 | [Unitree G1 humanoid locomotion](/docs/practices/humanoid/unitree-g1/) | 16-term reward analysis, 10k-iter PPO curves, multi-speed MuJoCo Sim2Sim, browser LSTM, and GR00T WBC | Overview and 3 guides available |
 | [Flamingo wheeled biped · Isaac Lab](/docs/practices/humanoid/flamingo-isaaclab/intro) | 8-DoF wheeled-biped balance, PPO vs CaT, ONNX export, and MuJoCo Sim2Sim benchmarking | Overview and 6 chapters available |

@@ -10,7 +10,6 @@ import os, time, json, math, argparse
 from pathlib import Path
 
 os.environ.setdefault("HF_HUB_OFFLINE", "1")
-os.environ.setdefault("HF_HOME", "/workspace/.cache/huggingface")
 os.environ.setdefault("PYTHONNOUSERSITE", "1")
 
 import numpy as np
@@ -27,8 +26,9 @@ from lerobot.configs.train import TrainPipelineConfig
 from lerobot.utils.utils import cycle
 from cached_smolvla import CachedSmolVLA
 
-QD = "/workspace/dive-into-embodied-ai/codes/practices/quadruped/quaddle-mujoco"
-MERGED = f"{QD}/outputs/dataset_merged51"
+HERE = Path(__file__).resolve().parent
+QD = str(HERE)
+MERGED = str(HERE / "outputs" / "dataset_merged51")
 
 
 class CacheDataset(Dataset):
@@ -62,11 +62,11 @@ class CacheDataset(Dataset):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--cache", default="/dataset/mtl_data/quaddle_vla/cache_emb_v51")
-    ap.add_argument("--resume", default=f"{QD}/outputs/smolvla_quaddle_v51_18k/checkpoints/last")
+    ap.add_argument("--cache", default=str(HERE / "outputs" / "cache_emb_v51"))
+    ap.add_argument("--resume", default=str(HERE / "outputs" / "smolvla_quaddle_v51_18k" / "checkpoints" / "last"))
     ap.add_argument("--repo-id", default="local/quaddle_nav_352v51")
     ap.add_argument("--dataset-root", default=MERGED)
-    ap.add_argument("--output_dir", default="/dataset/mtl_data/quaddle_vla/runs/v51_30k_fast")
+    ap.add_argument("--output_dir", default=str(HERE / "outputs" / "v51_30k_fast"))
     ap.add_argument("--steps", type=int, default=30000, help="total target step (resume continues from ckpt step)")
     ap.add_argument("--decay", type=int, default=30000)
     ap.add_argument("--batch", type=int, default=32)

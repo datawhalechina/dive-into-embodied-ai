@@ -13,13 +13,30 @@ Success/collision criteria and RNG/scene protocol are byte-identical to
 eval_l3.py (reach target <12cm, no non-target block within 9cm, no fall).
 """
 from __future__ import annotations
-import argparse, math, os, subprocess
+import argparse, math, os, shutil, subprocess
 from pathlib import Path
 import numpy as np
 import collect_v5 as cv
 from eval_rollout_v5 import quantize
 
 HERE = Path(__file__).resolve().parent
+
+
+def _resolve_ffmpeg() -> str:
+    ff = shutil.which("ffmpeg")
+    if ff:
+        return ff
+    import imageio_ffmpeg
+    return imageio_ffmpeg.get_ffmpeg_exe()
+
+
+def _resolve_scene(scene_arg: str) -> Path:
+    scene_path = Path(scene_arg) if scene_arg else (HERE / "outputs" / "dataset_l3" / "scene.xml")
+    if not scene_path.exists():
+        scene_path = HERE / "outputs" / "vla_scene.xml"
+        scene_path.parent.mkdir(parents=True, exist_ok=True)
+        cv.build_scene(scene_path)
+    return scene_path
 
 
 def main():
@@ -36,6 +53,7 @@ def main():
     ap.add_argument("--mp4-size", default="960x720")
     ap.add_argument("--mp4-fps", type=int, default=25)
     ap.add_argument("--out", default=str(HERE / "outputs/rollout_l3_decomposed.gif"))
+    ap.add_argument("--scene", default="", help="optional VLA scene.xml path (auto-built if omitted/missing)")
     args = ap.parse_args()
     os.environ.setdefault("MUJOCO_GL", "egl")
     import torch, mujoco, imageio.v2 as imageio
@@ -48,7 +66,7 @@ def main():
     device = "cuda" if torch.cuda.is_available() else "cpu"
     pre, post = make_pre_post_processors(cfg, policy_cfg_type="smolvla", device=device)
     torch.manual_seed(7000)  # flow 采样噪声种子化：策略输出确定可复现
-    model = mujoco.MjModel.from_xml_path(str(HERE / "outputs/dataset_l3/scene.xml"))
+    model = mujoco.MjModel.from_xml_path(str(_resolve_scene(args.scene)))
     model.opt.timestep = cv.DT_PHYS
     data = mujoco.MjData(model)
     servo_qposadr = [int(model.jnt_qposadr[model.actuator_trnid[i, 0]]) for i in range(model.nu)]
@@ -61,7 +79,7 @@ def main():
     mp4_proc = None; GIF_W = GIF_H = cv.IMG
     if args.mp4_out:
         GIF_W, GIF_H = map(int, args.mp4_size.split("x"))
-        ff = "/workspace/gifopt/ffbin/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2"
+        ff = _resolve_ffmpeg()
         mp4_proc = subprocess.Popen([ff, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
                                      "-s", f"{GIF_W}x{GIF_H}", "-r", str(args.mp4_fps), "-i", "-",
                                      "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",

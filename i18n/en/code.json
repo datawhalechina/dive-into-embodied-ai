@@ -1527,16 +1527,10 @@
     "message": "8 chapters covering actuators, kinematics, gaits, policy training, and perception."
   },
   "hub.quaddle": {
-    "message": "Quaddle four-servo walking"
+    "message": "Petoi Quaddle From Zero to One: Control, VLA & Harness"
   },
   "hub.quaddleDescription": {
-    "message": "Explore periodic control, contacts, and terrain experiments in MuJoCo."
-  },
-  "hub.quaddleVla": {
-    "message": "Quaddle VLA navigation"
-  },
-  "hub.quaddleVlaDescription": {
-    "message": "Connect language instructions and visual observations to low-level gait control."
+    "message": "12-chapter full-stack course: closed-chain modeling, 46 skills, residual PPO, 10GB SmolVLA, Embodied Harness, and OpenCat bridge."
   },
   "hub.microduck": {
     "message": "MicroDuck: teach a robot a movement"

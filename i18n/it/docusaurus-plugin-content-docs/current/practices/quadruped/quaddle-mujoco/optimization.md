@@ -1,13 +1,13 @@
 ---
-title: "Quaddle: miglioramenti e limiti dopo il passo più rapido"
-sidebar_position: 4
-displayed_sidebar: practicesQuadrupedSidebar
-description: "Riproduci il controllo a 3,34 Hz e distingui frequenza articolare, corsa con fase aerea, terreni superati e limiti del modello."
+title: "Appendice A: Camminata rapida e limiti multi-terreno"
+sidebar_position: 96
+displayed_sidebar: practicesQuaddleCourseSidebar
+description: "Riproduci il miglioramento direzionale a 3,34 Hz (2/6 -> 6/6) e distingui frequenza articolare, corsa con fase aerea, terreni superati e limiti del modello."
 ---
 
-# Quaddle: miglioramenti e limiti dopo il passo più rapido
+# Appendice A: Camminata rapida e limiti multi-terreno
 
-**Le zampe possono muoversi più frequentemente senza avanzare velocemente.** Lo studio del 16 novembre 2026 ha prodotto un candidato simulato a circa 3,34 Hz. Nelle stesse sei condizioni perturbate, il vecchio controllore ne supera 2/6 e il nuovo 6/6. Non sono risolti il terreno accidentato originale, la salita continua dei gradini o la corsa con fase aerea. I risultati precedenti sono negli [esperimenti multiscenario](./experiments).
+**Le zampe possono muoversi più frequentemente senza avanzare velocemente.** In continuità con il [Capitolo 3](./experiments) e il [Capitolo 5](./advanced-ppo), questa appendice documenta il candidato a 3,34 Hz che porta i test perturbati da 2/6 a 6/6, conservando evidenze trasparenti sui limiti irrisolti per terreno accidentato, gradini continui e corsa con fase aerea.
 
 È un miglioramento del controllo in retroazione su quattro articolazioni: nessun nuovo addestramento PPO, nessuna sostituzione dell'andatura predefinita, modifica della dinamica o verifica hardware. Ogni prova dura 20 secondi di movimento più 2 di avvio; 6/6 non significa affidabilità statistica del 100%.
 

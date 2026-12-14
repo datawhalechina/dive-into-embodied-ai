@@ -49,6 +49,6 @@ flowchart TB
 ## 4. 组合站内实战快速起步 \{#hands-on}
 
 你可以直接组合本仓库已上线的成熟模块，搭建自己的移动操作闭环：
-- **导航与语义探索**：[建图与自主导航实战](../navigation-basics/placeholder) · [视觉语言导航实战](../vision-language-nav/placeholder) · [Quaddle VLA 导航](/docs/practices/vla/quaddle/)
+- **导航与语义探索**：[建图与自主导航实战](../navigation-basics/placeholder) · [视觉语言导航实战](../vision-language-nav/placeholder) · [Petoi Quaddle VLA 导航与 Harness](/docs/practices/quadruped/quaddle-mujoco/vla-data)
 - **抓取与长时程操作**：[MoveIt 2 规划项目](/docs/foundations/robotics-and-ros2/moveit2_project) · [ACT 双臂操作](/docs/practices/vla/act) · [π₀.₅ + RECAP（LIBERO 复现）](/docs/practices/vla/recap) · [SO-101 真机实战](/docs/practices/robot-arm/data-collection/so101-lerobot-real)
 - **返回总览**：[← 移动操作总览](../placeholder)

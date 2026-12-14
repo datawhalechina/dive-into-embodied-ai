@@ -1,4 +1,6 @@
-# Quaddle VLA 数据管线（W3）：脚本化专家 → LeRobotDataset
+# Quaddle VLA 数据管线（历史归档：原 cs123 基线）
+
+> **环境归档提示**：本目录保留早期基于 `cs123` 环境的 10GB 显存 VLA 基线脚本（历史归档，不再作为课程主线）。当前《Petoi Quaddle 从零到一》统一使用 `codes/practices/quadruped/quaddle-mujoco/`（v5/v6 管线与 Harness 集成）。
 
 阶段三产物：为 SmolVLA 微调生成导航数据集。
 
