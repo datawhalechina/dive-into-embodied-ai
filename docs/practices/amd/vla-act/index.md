@@ -282,7 +282,8 @@ reward 4 表示完成右臂抓取、抬起并交给左臂的完整流程。20 �
 
 ```bash
 uv run python plot_training.py
-uv run python make_eval_artifacts.py
+# 10001 仅适用于本次评测的 checkpoint。步数未知时，省略 --optimizer-steps 10001。
+uv run python make_eval_artifacts.py --optimizer-steps 10001
 ```
 
 `plot_training.py` 从 CSV 生成 WebP 四联曲线。`make_eval_artifacts.py` 读取

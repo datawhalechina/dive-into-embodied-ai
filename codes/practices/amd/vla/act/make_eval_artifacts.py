@@ -23,9 +23,16 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="生成 ACT 评测教程素材")
     parser.add_argument("--eval-info", type=Path, default=DEFAULT_EVAL_INFO)
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_REPORT_DIR)
+    parser.add_argument(
+        "--optimizer-steps",
+        type=int,
+        help="被评测的 checkpoint 已完成的优化器步数。省略时图中不显示，摘要记为 null。",
+    )
     parser.add_argument("--gif-fps", type=float, default=12.5)
     parser.add_argument("--gif-width", type=int, default=480)
     args = parser.parse_args()
+    if args.optimizer_steps is not None and args.optimizer_steps <= 0:
+        parser.error("--optimizer-steps 必须大于 0")
     if args.gif_fps <= 0:
         parser.error("--gif-fps 必须大于 0")
     if args.gif_width < 160:
@@ -121,7 +128,7 @@ def save_evaluation_plot(
     max_rewards: list[float],
     successes: list[bool],
     output_dir: Path,
-    steps: int,
+    steps: int | None,
 ) -> None:
     episodes = np.arange(len(successes))
     success_count = sum(successes)
@@ -161,9 +168,10 @@ def save_evaluation_plot(
         reward_axis.lines[0],
     ]
     axis.legend(handles=handles, loc="upper left", frameon=False, ncols=3)
+    step_label = f"{steps:,} optimizer steps · " if steps is not None else ""
     figure.suptitle(
         "ACT evaluation · ALOHA Transfer Cube\n"
-        f"{steps:,} optimizer steps · {success_count}/{len(successes)} successful "
+        f"{step_label}{success_count}/{len(successes)} successful "
         f"({success_rate:.0f}%)",
         fontsize=17,
         fontweight="bold",
@@ -173,7 +181,13 @@ def save_evaluation_plot(
     plt.close(figure)
 
 
-def build_artifacts(eval_info_path: Path, output_dir: Path, gif_fps: float, gif_width: int) -> dict:
+def build_artifacts(
+    eval_info_path: Path,
+    output_dir: Path,
+    gif_fps: float,
+    gif_width: int,
+    optimizer_steps: int | None = None,
+) -> dict:
     eval_info_path = eval_info_path.resolve()
     if not eval_info_path.is_file():
         raise FileNotFoundError(f"评测结果不存在：{eval_info_path}")
@@ -203,12 +217,12 @@ def build_artifacts(eval_info_path: Path, output_dir: Path, gif_fps: float, gif_
     frames, fps = read_video(source_video)
     save_gif(frames, fps, demo_gif, gif_fps, gif_width)
     save_filmstrip(frames, fps, selected_episode, filmstrip)
-    save_evaluation_plot(sum_rewards, max_rewards, successes, output_dir, steps=10001)
+    save_evaluation_plot(sum_rewards, max_rewards, successes, output_dir, steps=optimizer_steps)
     shutil.copy2(eval_info_path, output_dir / "eval_info.json")
 
     success_count = sum(successes)
     summary = {
-        "optimizer_steps": 10001,
+        "optimizer_steps": optimizer_steps,
         "evaluation_episodes": len(successes),
         "successful_episodes": success_count,
         "success_rate_percent": 100.0 * success_count / len(successes),
@@ -233,7 +247,9 @@ def build_artifacts(eval_info_path: Path, output_dir: Path, gif_fps: float, gif_
 
 def main() -> None:
     args = parse_args()
-    build_artifacts(args.eval_info, args.output_dir, args.gif_fps, args.gif_width)
+    build_artifacts(
+        args.eval_info, args.output_dir, args.gif_fps, args.gif_width, args.optimizer_steps
+    )
 
 
 if __name__ == "__main__":
