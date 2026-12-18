@@ -169,8 +169,12 @@ MP4；`eval_info.json` 保存所有 20 个回合的奖励和成功标志。
 
 ```bash
 uv run python plot_training.py
-uv run python make_eval_artifacts.py
+uv run python make_eval_artifacts.py --optimizer-steps 10001
 ```
+
+这里的 `10001` 是本次评测所用 checkpoint 的优化器步数。更换 checkpoint 时，
+请核对当时保存的 `training_summary.json` 中的 `steps`。如果无法确认，省略
+`--optimizer-steps` 即可，评测图将隐藏步数，JSON 摘要中的 `optimizer_steps` 为 `null`。
 
 两个脚本会在 `reports/` 下生成 WebP 训练与评测图、成功回合 MP4、GIF、关键帧
 拼图和机器可读的 JSON 摘要。`make_eval_artifacts.py` 会从已录制的成功回合里自动选择
