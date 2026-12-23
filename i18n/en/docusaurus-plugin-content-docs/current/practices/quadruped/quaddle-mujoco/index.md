@@ -17,7 +17,7 @@ Every chapter runs on the same unmodified MuJoCo closed-loop model (`codes/pract
 
 <QuaddleSimulator />
 
-Click **Load online simulation**, test the 2-second startup **Classic Walk**, then switch to the **Petoi Controller Deck** below to try all **46 official controller commands** (8-way walking, wave/handstand/biped stand, continuous right-stick pitch/roll posture, simulated OLED eyes, 48-step `Program` macro recorder, and native Bluetooth/USB gamepad support).
+Click **Load live simulator**—the viewport auto-focuses so you can immediately steer with `WASD` / arrow keys, try **Classic Walk**, and explore all **46 official controller commands** in the **Petoi Controller Deck** below (8-way walking, wave/handstand/biped stand, continuous right-stick pitch/roll posture, simulated OLED eyes, 48-step `Program` macro recorder, and native Bluetooth/USB gamepad support).
 
 - **Stop & Stand** keeps gravity and ground contacts active; **Pause physics** freezes the simulation world.
 - The page runs official `@mujoco/mujoco` 3.16.0 WebAssembly in a background worker using the exact same MJCF and skill tables as the local Python stack—no backend server and no pre-baked animation playback.

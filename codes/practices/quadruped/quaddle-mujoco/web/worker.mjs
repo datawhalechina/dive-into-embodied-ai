@@ -26,6 +26,17 @@ function tick() {
     timer = setTimeout(tick, 16);
   } catch (error) { fail(error); }
 }
+const INTERACTIVE_GAITS = new Set(['kwkF', 'kbkF', 'kwkL', 'kwkR', 'kbkL', 'kbkR', 'kvtL', 'kvtR', 'ksideL', 'ksideR']);
+function tuneInteractiveSkills(library) {
+  if (!library?.skills) return library;
+  const skills = {...library.skills};
+  for (const token of INTERACTIVE_GAITS) {
+    if (skills[token]?.ramp_seconds) {
+      skills[token] = {...skills[token], ramp_seconds: Math.min(skills[token].ramp_seconds, .25)};
+    }
+  }
+  return {...library, skills};
+}
 async function initialize() {
   const get = async (name, json = false) => {
     const response = await fetch(new URL(name, import.meta.url));
@@ -39,7 +50,7 @@ async function initialize() {
     get('skills_phase2.json', true).catch(() => null),
   ]);
   const files = await Promise.all(manifest.files.map(async name => [name, await get(name)]));
-  sim = createSimulation(mj, files, config, skillLibrary);
+  sim = createSimulation(mj, files, config, tuneInteractiveSkills(skillLibrary));
   postMessage({type: 'ready', geometry: sim.geometry, version: manifest.version, skills: sim.availableSkills});
   sendState();
   previous = performance.now();

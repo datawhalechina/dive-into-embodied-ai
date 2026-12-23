@@ -27,11 +27,13 @@ export class JointController {
     this.lastTime = data.time;
     const elapsed = data.time - this.start;
     if (this.mode === 'walk') {
-      const tick = Math.floor((elapsed - c.settle_seconds) * c.control_hz + 1e-8);
+      const settleSeconds = this.initializing ? c.settle_seconds : Math.min(c.settle_seconds, Math.max(.25, .6 - this.start));
+      const rampSeconds = this.initializing ? c.ramp_seconds : Math.min(c.ramp_seconds, .6);
+      const tick = Math.floor((elapsed - settleSeconds) * c.control_hz + 1e-8);
       if (tick !== this.tick) {
         this.tick = tick;
         const t = Math.max(0, tick / c.control_hz);
-        const ramp = Math.min(1, t / c.ramp_seconds);
+        const ramp = Math.min(1, t / rampSeconds);
         const r = this.bodyId * 9;
         const yaw = Math.atan2(data.xmat[r + 3], data.xmat[r]);
         const headingError = c.heading_target_rad === undefined ? yaw : Math.atan2(Math.sin(yaw - c.heading_target_rad), Math.cos(yaw - c.heading_target_rad));

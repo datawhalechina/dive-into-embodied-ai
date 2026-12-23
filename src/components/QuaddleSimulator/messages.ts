@@ -16,7 +16,8 @@ export function quaddleMessages() {
     idleSize: translate({id: 'quaddle.sim.idleSize', message: '首次需下载约 20 MB，无需安装 Python。'}),
     webglLost: translate({id: 'quaddle.sim.webglLost', message: '图形上下文已中断，请重新加载仿真。'}),
     workerError: translate({id: 'quaddle.sim.workerError', message: '仿真加载失败，请检查网络或浏览器是否支持 WebAssembly 和 WebGL。'}),
-    stageHint: translate({id: 'quaddle.sim.stageHint', message: '拖动旋转 · 滚轮缩放 · 相机跟随'}),
+    stageHint: translate({id: 'quaddle.sim.stageHint', message: '拖动旋转 · 滚轮缩放 · 点击画面可用方向键'}),
+    stageHintFocused: translate({id: 'quaddle.sim.stageHintFocused', message: '键盘已就绪：WASD / 方向键即按即走 · 拖动旋转 · 滚轮缩放'}),
     controlsGroup: translate({id: 'quaddle.sim.controlsGroup', message: '基础仿真控制'}),
     walkBtn: translate({id: 'quaddle.sim.walkBtn', message: '经典行走'}),
     standBtn: translate({id: 'quaddle.sim.standBtn', message: '停止并站立'}),
@@ -74,7 +75,7 @@ export function quaddleMessages() {
     macroClear: translate({id: 'quaddle.sim.macroClear', message: '清空'}),
     macroCopy: translate({id: 'quaddle.sim.macroCopy', message: 'Copy 重复上次组合'}),
     macroEmpty: translate({id: 'quaddle.sim.macroEmpty', message: '点击“开始录制”后依次点击上方技能按钮，即可按时间间隔录制最多 48 步动作序列。'}),
-    keyboardHint: translate({id: 'quaddle.sim.keyboardHint', message: '键盘聚焦后可用：WASD/方向键 8 向行走与旋转，Q/E 横移，H 招手，X 趴下，P 装死，G 恢复，O 陀螺仪，空格暂停，R 重置。'}),
+    keyboardHint: translate({id: 'quaddle.sim.keyboardHint', message: '加载后自动聚焦即可用键盘（即按即走）：WASD/方向键 8 向行走与原地旋转，Q/E 横移，H 招手，X 趴下，P 装死，G 恢复，O 陀螺仪，空格暂停，R 重置。'}),
     caption: translate({id: 'quaddle.sim.caption', message: '所有 46 项指令均只向四个大腿舵机输出 [-1.2, 1.2] rad 位置目标，不施加外部推动力。网页默认加载已验证的 Phase 1+2 参数库（skills_phase2.json）；命令行下可进一步挂载命令条件残差 PPO 与台阶 PPO 策略。'}),
     skills: {
       kup: translate({id: 'quaddle.skill.kup', message: '站立'}),

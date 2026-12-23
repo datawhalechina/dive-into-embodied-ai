@@ -37,6 +37,7 @@ export default function SimulationLab() {
   const pointers = useRef(new Map<number, string>());
   const pushStep = useRef(0);
   const [pressed, setPressed] = useState<string[]>([]);
+  const [arenaFocused, setArenaFocused] = useState(false);
   const ready = sim.status === 'ready';
   const paused = sim.snapshot?.paused ?? false;
   const manual = mode === 'manual';
@@ -56,10 +57,14 @@ export default function SimulationLab() {
   const commandRef = useRef((active: string[]) => {});
   commandRef.current = active => {
     const has = (key: string) => active.includes(key) ? 1 : 0;
-    const x = duck ? has('forward') - has('back') : policy ? (has('forward') - has('back')) * Math.min(speed, has('back') ? .5 : 1) : has('back') ? 0 : has('forward');
-    const y = duck ? has('strafeLeft') - has('strafeRight') : policy ? (has('strafeLeft') - has('strafeRight')) * Math.min(speed, .5) : 0;
+    const x = policy
+      ? (has('forward') - has('back')) * Math.min(speed, has('back') ? .5 : 1)
+      : has('forward') - has('back');
+    const y = policy
+      ? (has('strafeLeft') - has('strafeRight')) * Math.min(speed, .5)
+      : has('strafeLeft') - has('strafeRight');
     const z = (has('left') - has('right')) * .7;
-    sim.send({type: 'command', value: [x, y, policy || duck || !has('back') ? z : 0]});
+    sim.send({type: 'command', value: [x, y, z]});
   };
   const syncInput = useCallback(() => {
     const active = [...new Set([...keys.current].map(code => keyMap[code]).filter(Boolean).concat([...pointers.current.values()]))];
@@ -75,11 +80,20 @@ export default function SimulationLab() {
     return () => { window.removeEventListener('blur', stopInput); document.removeEventListener('visibilitychange', hidden); };
   }, [stopInput]);
   useEffect(() => { stopInput(); }, [modelId, mode, paused, sim.suspended, ready, stopInput]);
+  useEffect(() => {
+    if (ready && manual) arena.current?.focus({preventScroll: true});
+    else setArenaFocused(false);
+  }, [ready, manual, modelId]);
   useEffect(() => { commandRef.current(pressed); }, [speed]);
   useEffect(() => { if (ready) { sim.send({type: 'rate', value: rate}); sim.scene.current?.setFollow(follow); } }, [ready, rate, follow]);
 
   const chooseMode = (value: Mode) => { if (duck && value === 'showcase') return; stopInput(); setMode(value); };
-  const reset = () => { stopInput(); sim.send({type: 'reset'}); sim.scene.current?.resetView(); };
+  const reset = () => {
+    stopInput();
+    sim.send({type: 'reset'});
+    sim.scene.current?.resetView();
+    if (ready && manual) arena.current?.focus({preventScroll: true});
+  };
   const togglePause = () => { stopInput(); sim.send({type: 'pause', value: !paused}); };
   const applyPush = () => {
     if (!ready || paused || !policy) return;
@@ -90,6 +104,7 @@ export default function SimulationLab() {
   };
   const pointerButton = (direction: string, label: string, icon: React.ReactNode, key: string) => (
     <button type="button" className={styles.direction} aria-label={label} title={label} aria-pressed={pressed.includes(direction)} disabled={!ready || paused || !manual}
+      onMouseDown={event => event.preventDefault()}
       onPointerDown={event => {
         if (event.button !== 0) return;
         event.preventDefault(); event.currentTarget.setPointerCapture(event.pointerId);
@@ -129,7 +144,8 @@ export default function SimulationLab() {
           </div>
           <div ref={sim.surface} className={styles.stage}>
             <div ref={arena} className={styles.arena} tabIndex={ready && manual ? 0 : -1} role="group" aria-label={text.keyboardArea} aria-describedby="simulation-controls-help"
-              onBlur={stopInput}
+              onFocus={() => setArenaFocused(true)}
+              onBlur={() => { setArenaFocused(false); stopInput(); }}
               onPointerDown={() => { if (ready && manual) arena.current?.focus({preventScroll: true}); }}
               onKeyDown={event => {
                 if (event.altKey || event.ctrlKey || event.metaKey || event.target !== event.currentTarget) return;
@@ -151,7 +167,7 @@ export default function SimulationLab() {
                   else workspace.current?.requestFullscreen?.().then(() => arena.current?.focus({preventScroll: true})).catch(() => {});
                 }} aria-label={text.fullscreen} title={text.fullscreen}><Maximize2 size={18} /></button>
               </div>
-              <p className={styles.stageHint}>{manual ? text.focusHint : text.cameraHint}</p>
+              <p className={styles.stageHint}>{manual ? (arenaFocused ? text.keyboardReadyHint : text.focusHint) : text.cameraHint}</p>
             </>}
             {sim.status !== 'ready' && <div className={styles.cover} role="status">
               <Box size={42} strokeWidth={1.3} aria-hidden="true" />
@@ -183,15 +199,15 @@ export default function SimulationLab() {
             <div className={styles.pad} role="group" aria-label={text.directionPad}>
               <span />{pointerButton('forward', duck ? text.headUp : text.forward, <ArrowUp size={20} />, 'W')}<span />
               {pointerButton('left', duck ? text.headLeft : text.left, <ArrowLeft size={20} />, 'A')}
-              <button type="button" className={styles.stop} disabled={!ready || paused} onClick={stopInput} aria-label={text.stop} title={text.stop}><Square size={14} /></button>
+              <button type="button" className={styles.stop} disabled={!ready || paused} onMouseDown={event => event.preventDefault()} onClick={stopInput} aria-label={text.stop} title={text.stop}><Square size={14} /></button>
               {pointerButton('right', duck ? text.headRight : text.right, <ArrowRight size={20} />, 'D')}
-              <span />{pointerButton('back', duck ? text.headDown : policy ? text.back : text.stop, <ArrowDown size={20} />, 'S')}<span />
+              <span />{pointerButton('back', duck ? text.headDown : text.back, <ArrowDown size={20} />, 'S')}<span />
             </div>
-            {(policy || duck) && <div className={styles.strafe}>
+            <div className={styles.strafe}>
               {pointerButton('strafeLeft', duck ? text.rollLeft : text.strafeLeft, <ArrowLeft size={18} />, 'Q')}
               <span>{duck ? text.headRoll : text.strafe}</span>
               {pointerButton('strafeRight', duck ? text.rollRight : text.strafeRight, <ArrowRight size={18} />, 'E')}
-            </div>}
+            </div>
             <p className={styles.small}>{duck ? text.duckKeys : policy ? text.keys : text.quaddleKeys}</p>
             {policy && <label className={styles.speedLabel}>{text.speed}<output>{speed.toFixed(1)} m/s</output><input type="range" min={model.speedRange?.[0] ?? .2} max={model.speedRange?.[1] ?? 1} step=".1" value={speed} onChange={event => setSpeed(Number(event.target.value))} /></label>}
           </> : <div className={styles.showcaseInfo}><Play size={22} aria-hidden="true" /><strong>{infoFor(model).demo}</strong><p>{infoFor(model).demoInfo}</p></div>}

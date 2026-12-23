@@ -1215,7 +1215,7 @@
     "message": "Quadrupede · controllo velocità"
   },
   "simulation.quaddleBrief": {
-    "message": "Quattro servi · andatura periodica"
+    "message": "Quattro servi · andature a 10 direzioni"
   },
   "simulation.libraryNote": {
     "message": "Passa dal controllo alla dimostrazione nella stessa scena."
@@ -1249,6 +1249,9 @@
   },
   "simulation.focusHint": {
     "message": "Clicca la scena per usare la tastiera · trascina per ruotare"
+  },
+  "simulation.keyboardReadyHint": {
+    "message": "Tastiera pronta · WASD / frecce per muovere · trascina per ruotare"
   },
   "simulation.cameraHint": {
     "message": "Trascina per ruotare · scorri per ingrandire"
@@ -1341,7 +1344,7 @@
     "message": "WASD / frecce per muovere, Q / E per traslare. Con la scena attiva, Spazio mette in pausa, R ripristina e P applica una spinta."
   },
   "simulation.quaddleKeys": {
-    "message": "W avanti, A / D per girare camminando, S per fermarti. Funzionano anche le frecce. Nessuna retromarcia o traslazione laterale."
+    "message": "WASD / frecce per camminare e ruotare, Q / E per traslare con risposta immediata; rilascia per tornare in piedi. Con la scena attiva, Spazio mette in pausa e R ripristina."
   },
   "simulation.speed": {
     "message": "Velocità di avanzamento"
@@ -1350,13 +1353,13 @@
     "message": "Go2 · camminata su terreno piano"
   },
   "simulation.gaitDemo": {
-    "message": "Quaddle · andatura periodica"
+    "message": "Quaddle · libreria di andature periodiche"
   },
   "simulation.policyInfo": {
     "message": "Inferenza PPO in tempo reale con obiettivo di 0,6 m/s. Passa al controllo libero per guidarlo."
   },
   "simulation.gaitInfo": {
-    "message": "Esegue un controllore periodico come riferimento. Questo esempio non usa pesi addestrati."
+    "message": "Esegue il controllore verificato di andature periodiche come riferimento senza pesi neurali."
   },
   "simulation.follow": {
     "message": "Segui il robot"
@@ -1368,7 +1371,7 @@
     "message": "Usa i pesi PPO Go2 del repository. La grafica semplificata conserva le collisioni originali; la velocità può differire dal comando."
   },
   "simulation.quaddleInfo": {
-    "message": "Quattro servi muovono collegamenti passivi. Attendi circa 2 secondi di stabilizzazione. Stop interrompe l’andatura, la fisica continua."
+    "message": "Quattro servi azionano leveraggi passivi con la libreria di andature verificata (avanti, indietro, rotazione sul posto e passo laterale) a risposta immediata; rilasciando i tasti torna in piedi mentre la fisica continua."
   },
   "simulation.tutorial": {
     "message": "Tutorial correlato"
@@ -2484,7 +2487,10 @@
     "message": "Caricamento fallito. Controlla la rete o il supporto WebAssembly e WebGL del browser."
   },
   "quaddle.sim.stageHint": {
-    "message": "Trascina per ruotare · Scorri per zoom · Camera automatica"
+    "message": "Trascina per ruotare · Scorri per zoom · Clicca la scena per le frecce"
+  },
+  "quaddle.sim.stageHintFocused": {
+    "message": "Tastiera pronta: WASD / frecce subito attive · Trascina per ruotare · Scorri per zoom"
   },
   "quaddle.sim.controlsGroup": {
     "message": "Controlli principali della simulazione"
@@ -2658,7 +2664,7 @@
     "message": "Premi Registra e poi seleziona i comandi sopra per salvare fino a 48 passi temporizzati."
   },
   "quaddle.sim.keyboardHint": {
-    "message": "Clicca nel riquadro per usare la tastiera: WASD/Frecce 8 direzioni e rotazione, Q/E laterale, H saluta, X riposo, P finto morto, G recupero, O giroscopio, Spazio pausa, R ripristina."
+    "message": "Focus automatico dopo il caricamento con risposta immediata: WASD/Frecce 8 direzioni e rotazione sul posto, Q/E laterale, H saluta, X riposo, P finto morto, G recupero, O giroscopio, Spazio pausa, R ripristina."
   },
   "quaddle.sim.caption": {
     "message": "Tutti i 46 comandi inviano solo bersagli di posizione [-1.2, 1.2] rad ai quattro servo, senza forze esterne. Il browser esegue la libreria verificata Fase 1+2 (skills_phase2.json); via CLI sono disponibili anche le politiche PPO residue multi-comando e per gradini."

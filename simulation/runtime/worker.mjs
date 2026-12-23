@@ -8,9 +8,30 @@ import {extractGeometry} from './geometry.mjs';
 
 let sim, model, data, mj, controller, session, body, entry;
 let mode = 'showcase', paused = false, visible = true, rate = 1, previous = 0, debt = 0;
-let command = [0, 0, 0], heading = 0, gait;
+let command = [0, 0, 0];
 const pending = [];
 let started = false;
+const INTERACTIVE_QUADDLE_GAITS = new Set(['kwkF', 'kbkF', 'kwkL', 'kwkR', 'kbkL', 'kbkR', 'kvtL', 'kvtR', 'ksideL', 'ksideR']);
+function tuneQuaddleSkills(library) {
+  if (!library?.skills) return library;
+  const skills = {...library.skills};
+  for (const token of INTERACTIVE_QUADDLE_GAITS) {
+    if (skills[token]?.ramp_seconds) {
+      skills[token] = {...skills[token], ramp_seconds: Math.min(skills[token].ramp_seconds, .25)};
+    }
+  }
+  return {...library, skills};
+}
+function quaddleSkillForCommand([x, y, z]) {
+  const eps = 1e-3;
+  if (y > eps) return 'ksideL';
+  if (y < -eps) return 'ksideR';
+  if (x > eps) return z > eps ? 'kwkL' : z < -eps ? 'kwkR' : 'kwkF';
+  if (x < -eps) return z > eps ? 'kbkL' : z < -eps ? 'kbkR' : 'kbkF';
+  if (z > eps) return 'kvtL';
+  if (z < -eps) return 'kvtR';
+  return 'kup';
+}
 const get = async (name, json = false) => {
   const response = await fetch(new URL(name, import.meta.url));
   if (!response.ok) throw new Error(`Asset ${name}: HTTP ${response.status}`);
@@ -31,12 +52,11 @@ function sendState() {
 function applyCommand() {
   const desired = mode === 'showcase' ? entry.demoCommand : command;
   if (controller) controller.setCommand(desired);
-  else sim.setMode(desired[0] > 0 || desired[2] !== 0 ? 'walk' : 'stand');
+  else sim.setSkill(quaddleSkillForCommand(desired));
 }
 function reset() {
   if (controller) controller.reset(); else sim.reset();
-  command = [0, 0, 0]; heading = 0;
-  if (gait) gait.heading_target_rad = 0;
+  command = [0, 0, 0];
   debt = 0;
   applyCommand();
 }
@@ -77,13 +97,7 @@ async function tick() {
       const count = Math.floor(debt / model.opt.timestep);
       if (count) {
         if (controller) await controller.step(count);
-        else {
-          for (let i = 0; i < count; i++) {
-            if (mode === 'manual') heading += command[2] * model.opt.timestep;
-            gait.heading_target_rad = heading;
-            sim.step();
-          }
-        }
+        else sim.step(count);
         debt -= count * model.opt.timestep;
       }
     }
@@ -100,10 +114,13 @@ async function initialize(message) {
   mj = await loadMujoco();
   let geometry;
   if (entry.adapter === 'quaddle') {
-    const [manifest, config] = await Promise.all([get('../quaddle/manifest.json', true), get('../quaddle/gait.json', true)]);
+    const [manifest, config, skillLibrary] = await Promise.all([
+      get('../quaddle/manifest.json', true),
+      get('../quaddle/gait.json', true),
+      get('../quaddle/skills_phase2.json', true),
+    ]);
     const files = await Promise.all(manifest.files.map(async name => [name, await get(`../quaddle/${name}`)]));
-    gait = {...config};
-    sim = createSimulation(mj, files, gait);
+    sim = createSimulation(mj, files, {...config}, tuneQuaddleSkills(skillLibrary));
     ({model, data, geometry} = sim);
     geometry = geometry.map(item => ({...item, type: 7}));
   } else if (['go2', 'g1', 'pupper', 'microduck'].includes(entry.adapter)) {

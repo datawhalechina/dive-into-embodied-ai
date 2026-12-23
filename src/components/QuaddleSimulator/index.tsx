@@ -69,6 +69,7 @@ export default function QuaddleSimulator({defaultTab = 'pad'}: QuaddleSimulatorP
   const [error, setError] = useState('');
   const [state, setState] = useState<Snapshot | null>(null);
   const [suspended, setSuspended] = useState(false);
+  const [focused, setFocused] = useState(false);
   const [tab, setTab] = useState<TabKey>(defaultTab);
   const [availableSkills, setAvailableSkills] = useState<Set<string>>(() => new Set());
 
@@ -339,6 +340,27 @@ export default function QuaddleSimulator({defaultTab = 'pad'}: QuaddleSimulatorP
     sendSkill(tok ?? 'kup');
   }, [status, resolveMoveKey, sendSkill]);
 
+  const releaseMoveKeys = useCallback(() => {
+    if (!pressedKeys.current.size) return;
+    pressedKeys.current.clear();
+    if (status === 'ready') sendSkill('kup');
+  }, [status, sendSkill]);
+
+  useEffect(() => {
+    if (status === 'ready') section.current?.focus({preventScroll: true});
+    else setFocused(false);
+  }, [status]);
+
+  useEffect(() => {
+    const onHidden = () => { if (document.hidden) releaseMoveKeys(); };
+    window.addEventListener('blur', releaseMoveKeys);
+    document.addEventListener('visibilitychange', onHidden);
+    return () => {
+      window.removeEventListener('blur', releaseMoveKeys);
+      document.removeEventListener('visibilitychange', onHidden);
+    };
+  }, [releaseMoveKeys]);
+
   // Interactive 2D body-pose pointer handling
   const applyPosePointer = useCallback((clientX: number, clientY: number, el: HTMLDivElement) => {
     const rect = el.getBoundingClientRect();
@@ -434,6 +456,13 @@ export default function QuaddleSimulator({defaultTab = 'pad'}: QuaddleSimulatorP
       className={styles.simulator}
       aria-label={m.sectionLabel}
       tabIndex={0}
+      onFocus={() => setFocused(true)}
+      onBlur={event => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+          setFocused(false);
+          releaseMoveKeys();
+        }
+      }}
       onKeyDown={handleKeyDown}
       onKeyUp={handleKeyUp}
     >
@@ -473,7 +502,7 @@ export default function QuaddleSimulator({defaultTab = 'pad'}: QuaddleSimulatorP
               talking={talking}
               activeToken={state?.skill ?? (state?.mode === 'walk' ? 'kwkF' : 'kup')}
             />
-            <div className={styles.hint}>{m.stageHint}</div>
+            <div className={styles.hint}>{focused ? m.stageHintFocused : m.stageHint}</div>
           </>
         )}
         {status !== 'ready' && (

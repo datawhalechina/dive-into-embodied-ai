@@ -6,6 +6,7 @@ import {Worker, isMainThread, parentPort} from 'node:worker_threads';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import quaddleAssets from './docusaurus-quaddle.cjs';
+import {generateSimulationAssets} from './simulation-assets.cjs';
 
 if (!isMainThread) {
   globalThis.onmessage = null;
@@ -20,6 +21,7 @@ if (!isMainThread) {
 } else {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
   await quaddleAssets({siteDir: root}).loadContent();
+  generateSimulationAssets(root);
   for (const id of ['go2', 'g1', 'h1', 'h1-2', 'pupper-v3', 'microduck', 'quaddle']) {
     const worker = new Worker(new URL(import.meta.url));
     const wait = predicate => new Promise((resolve, reject) => {
@@ -59,6 +61,24 @@ if (!isMainThread) {
         send({type: 'push', value: [0, .25]});
         const pushed = await wait(m => m.type === 'state' && m.time > .05 && Number.isFinite(m.speed));
         assert(pushed.upright > .5, `${id}: must remain valid after push`);
+      }
+      if (id === 'quaddle') {
+        send({type: 'pause', value: false});
+        send({type: 'command', value: [0, 0, 0]});
+        const settled = await wait(m => m.type === 'state' && m.time > .3);
+        const startY = settled.position[1];
+        const tFwd = settled.time;
+        send({type: 'command', value: [1, 0, 0]});
+        const fwd = await wait(m => m.type === 'state' && m.time >= tFwd + 1.1);
+        assert(startY - fwd.position[1] > .03, `quaddle must advance within 1.1s without a 2s wait (got ${((startY - fwd.position[1]) * 100).toFixed(2)} cm)`);
+        assert(fwd.upright > .9, 'quaddle must stay upright while walking forward');
+        const revY = fwd.position[1];
+        const tRev = fwd.time;
+        send({type: 'command', value: [-1, 0, 0]});
+        const rev = await wait(m => m.type === 'state' && m.time >= tRev + 1.2);
+        assert(rev.position[1] - revY > .03, `quaddle must reverse within 1.2s (got ${((rev.position[1] - revY) * 100).toFixed(2)} cm)`);
+        assert(rev.upright > .9, 'quaddle must stay upright while reversing');
+        send({type: 'command', value: [0, 0, 0]});
       }
       send({type: 'visibility', value: false});
       send({type: 'pause', value: false});

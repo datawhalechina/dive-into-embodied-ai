@@ -1170,7 +1170,7 @@
     "message": "Quadruped · velocity tracking"
   },
   "simulation.quaddleBrief": {
-    "message": "Four servos · periodic gait"
+    "message": "Four servos · 10-way gait skills"
   },
   "simulation.libraryNote": {
     "message": "Switch between control and showcase in the same scene."
@@ -1204,6 +1204,9 @@
   },
   "simulation.focusHint": {
     "message": "Click the scene for keyboard control · drag to orbit"
+  },
+  "simulation.keyboardReadyHint": {
+    "message": "Keyboard ready · WASD / arrow keys to move · drag to orbit"
   },
   "simulation.cameraHint": {
     "message": "Drag to orbit · scroll to zoom"
@@ -1296,7 +1299,7 @@
     "message": "WASD / arrow keys move, Q / E strafe. When the scene is focused, Space pauses, R resets, and P applies a push."
   },
   "simulation.quaddleKeys": {
-    "message": "W forward, A / D walking turns, S stop. Arrow keys also work. This gait has no reverse or strafe."
+    "message": "WASD / arrow keys to walk and turn, Q / E to strafe—instant response, release to stand. When focused, Space pauses and R resets."
   },
   "simulation.speed": {
     "message": "Target forward speed"
@@ -1305,13 +1308,13 @@
     "message": "Go2 · flat-ground walking"
   },
   "simulation.gaitDemo": {
-    "message": "Quaddle · periodic gait"
+    "message": "Quaddle · periodic gait skills"
   },
   "simulation.policyInfo": {
     "message": "Live PPO inference with a 0.6 m/s forward target. Switch to free control to steer."
   },
   "simulation.gaitInfo": {
-    "message": "Runs a periodic gait controller as a reference. This example does not use trained weights."
+    "message": "Runs the verified periodic gait skill controller as a reference without neural policy weights."
   },
   "simulation.follow": {
     "message": "Follow robot"
@@ -1323,7 +1326,7 @@
     "message": "Uses the repository’s Go2 PPO weights. Simplified visuals retain the original collision model; actual speed may differ from the command."
   },
   "simulation.quaddleInfo": {
-    "message": "Four servos drive passive linkages. Allow about 2 seconds to settle. Stop retracts the gait while physics keeps running."
+    "message": "Four servos drive passive linkages using the verified gait skill library (forward, reverse, in-place spin, and strafe) with immediate key response; releasing returns smoothly to a standing support pose while physics keeps running."
   },
   "simulation.tutorial": {
     "message": "Related tutorial"
@@ -2439,7 +2442,10 @@
     "message": "Simulation failed to load. Check your network or verify WebAssembly and WebGL support."
   },
   "quaddle.sim.stageHint": {
-    "message": "Drag to orbit · Scroll to zoom · Camera follows"
+    "message": "Drag to orbit · Scroll to zoom · Click scene for arrow keys"
+  },
+  "quaddle.sim.stageHintFocused": {
+    "message": "Keyboard ready: WASD / arrows move immediately · Drag to orbit · Scroll to zoom"
   },
   "quaddle.sim.controlsGroup": {
     "message": "Core simulation controls"
@@ -2613,7 +2619,7 @@
     "message": "Click Record and press skill buttons above to capture up to 48 timed steps."
   },
   "quaddle.sim.keyboardHint": {
-    "message": "Click inside to use keyboard: WASD / Arrows for 8-dir walk & spin, Q/E sideways, H wave hi, X rest, P play dead, G recover, O gyro, Space pause, R reset."
+    "message": "Auto-focused after loading for immediate keyboard control: WASD / Arrows for 8-dir walk & in-place spin, Q/E sideways, H wave hi, X rest, P play dead, G recover, O gyro, Space pause, R reset."
   },
   "quaddle.sim.caption": {
     "message": "All 46 commands write only [-1.2, 1.2] rad thigh position targets with zero external forces. The browser runs the verified Phase 1+2 parameter library (skills_phase2.json); CLI scripts additionally support command-conditioned and stair-climbing residual PPO policies."
