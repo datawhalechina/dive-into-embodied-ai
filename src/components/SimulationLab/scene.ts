@@ -37,7 +37,8 @@ export function createScene(host: HTMLElement, distance: number, label: string, 
   const floorMaterial = new THREE.MeshStandardMaterial({roughness: 1});
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(2000, 2000), floorMaterial);
   floor.position.z = -.0002; floor.receiveShadow = true; scene.add(floor);
-  const grid = new THREE.GridHelper(distance * 80, 160, '#8395aa', '#bcc7d4');
+  const tile = distance <= 0.8 ? distance / 5 : distance / 2;
+  const grid = new THREE.GridHelper(tile * 160, 160, '#788ca2', '#a8b6c7');
   grid.rotation.x = Math.PI / 2; grid.position.z = .0001; scene.add(grid);
   const meshes = new Map<number, THREE.Mesh>();
   const geometries = new Set<THREE.BufferGeometry>();
@@ -55,7 +56,7 @@ export function createScene(host: HTMLElement, distance: number, label: string, 
     renderer.setClearColor(color);
     scene.fog = new THREE.Fog(color, distance * 8, distance * 35);
     floorMaterial.color.set(dark ? '#293548' : '#e4ebf3');
-    (grid.material as THREE.LineBasicMaterial).opacity = dark ? .18 : .35;
+    (grid.material as THREE.LineBasicMaterial).opacity = dark ? .26 : .46;
     (grid.material as THREE.LineBasicMaterial).transparent = true;
   }
   resetView(); setDark(false);
@@ -103,7 +104,6 @@ export function createScene(host: HTMLElement, distance: number, label: string, 
       body = next;
       sun.position.copy(body).add(new THREE.Vector3(distance, -distance, distance * 3));
       sun.target.position.copy(body);
-      const tile = distance / 2;
       grid.position.x = Math.round(body.x / tile) * tile;
       grid.position.y = Math.round(body.y / tile) * tile;
       floor.position.x = body.x; floor.position.y = body.y;

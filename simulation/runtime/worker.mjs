@@ -17,7 +17,7 @@ function tuneQuaddleSkills(library) {
   const skills = {...library.skills};
   for (const token of INTERACTIVE_QUADDLE_GAITS) {
     if (skills[token]?.ramp_seconds) {
-      skills[token] = {...skills[token], ramp_seconds: Math.min(skills[token].ramp_seconds, .25)};
+      skills[token] = {...skills[token], ramp_seconds: Math.min(skills[token].ramp_seconds, .05)};
     }
   }
   return {...library, skills};

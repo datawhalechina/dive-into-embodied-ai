@@ -24,13 +24,19 @@
   outline: none;
 }
 
-[data-theme='dark'] .simulator {
+:global([data-theme='dark']) .simulator {
+  --qs-surface: #202022;
+  --qs-well: #161617;
+  --qs-ink: #f5f5f7;
+  --qs-muted: #b5b5bd;
+  --qs-border: #3c3c40;
+  --qs-accent: #75b8ff;
   --qs-accent-ink: #12161f;
   --qs-accent-hover: #9bcaff;
-  --qs-tint: rgba(117, 184, 255, 0.15);
+  --qs-tint: rgba(117, 184, 255, 0.16);
   --qs-tint-ink: #a6d0ff;
-  --qs-glass: rgba(20, 26, 36, 0.78);
-  --qs-glass-border: rgba(255, 255, 255, 0.13);
+  --qs-glass: rgba(20, 26, 36, 0.8);
+  --qs-glass-border: rgba(255, 255, 255, 0.14);
   --qs-live: #4ade80;
   --qs-warn: #fbbf24;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28), 0 12px 32px rgba(0, 0, 0, 0.24);
@@ -107,7 +113,7 @@
   color: #1d2735;
 }
 
-[data-theme='dark'] .stage {
+:global([data-theme='dark']) .stage {
   background: #111824;
   color: #e6edf6;
 }
@@ -141,7 +147,7 @@
   color: #1c2838;
 }
 
-[data-theme='dark'] .cover {
+:global([data-theme='dark']) .cover {
   background-color: rgba(17, 24, 36, 0.94);
   background-image:
     linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
@@ -487,14 +493,14 @@
   font-weight: 600;
 }
 
-[data-theme='dark'] .statusWarn {
+:global([data-theme='dark']) .statusWarn {
   background: rgba(251, 191, 36, 0.12);
   color: #fcd34d;
 }
 
 .metrics {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: 0.78fr 0.88fr 0.88fr 0.98fr 1.38fr;
   padding: 12px 18px;
   margin: 0;
   gap: 0;
@@ -503,7 +509,7 @@
 }
 
 .metrics div {
-  padding: 2px 12px;
+  padding: 2px 10px;
   min-width: 0;
 }
 
@@ -523,7 +529,7 @@
 
 .metrics dd {
   font-family: var(--ifm-font-family-monospace);
-  font-size: 0.96rem;
+  font-size: 0.9rem;
   font-weight: 600;
   margin: 3px 0 0;
   font-variant-numeric: tabular-nums;
@@ -690,7 +696,7 @@
   color: var(--qs-accent-ink);
 }
 
-[data-theme='dark'] .skillBtn[aria-pressed='true'] .padKeycap {
+:global([data-theme='dark']) .skillBtn[aria-pressed='true'] .padKeycap {
   background: rgba(18, 22, 31, 0.16);
 }
 

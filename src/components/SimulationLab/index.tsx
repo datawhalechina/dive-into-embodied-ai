@@ -37,7 +37,7 @@ export default function SimulationLab() {
   const pointers = useRef(new Map<number, string>());
   const pushStep = useRef(0);
   const [pressed, setPressed] = useState<string[]>([]);
-  const [arenaFocused, setArenaFocused] = useState(false);
+  const [keyboardFocused, setKeyboardFocused] = useState(false);
   const ready = sim.status === 'ready';
   const paused = sim.snapshot?.paused ?? false;
   const manual = mode === 'manual';
@@ -82,7 +82,7 @@ export default function SimulationLab() {
   useEffect(() => { stopInput(); }, [modelId, mode, paused, sim.suspended, ready, stopInput]);
   useEffect(() => {
     if (ready && manual) arena.current?.focus({preventScroll: true});
-    else setArenaFocused(false);
+    else if (!ready) setKeyboardFocused(false);
   }, [ready, manual, modelId]);
   useEffect(() => { commandRef.current(pressed); }, [speed]);
   useEffect(() => { if (ready) { sim.send({type: 'rate', value: rate}); sim.scene.current?.setFollow(follow); } }, [ready, rate, follow]);
@@ -119,10 +119,40 @@ export default function SimulationLab() {
       {icon}<kbd aria-hidden="true">{key}</kbd>
     </button>
   );
+  const handleWorkspaceKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    const tag = (event.target as HTMLElement)?.tagName;
+    if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+    if (event.code === 'Space' && !event.repeat && ready && tag !== 'BUTTON' && tag !== 'A') {
+      event.preventDefault(); togglePause(); return;
+    }
+    if (event.code === 'KeyR' && !event.repeat && ready) { event.preventDefault(); reset(); return; }
+    if (event.code === 'KeyP' && !event.repeat && ready && !paused && policy) { event.preventDefault(); applyPush(); return; }
+    if (!manual || !ready || paused || !keyMap[event.code]) return;
+    event.preventDefault();
+    if (!event.repeat) { keys.current.add(event.code); syncInput(); }
+  };
+  const handleWorkspaceKeyUp = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (keyMap[event.code] && keys.current.has(event.code)) {
+      event.preventDefault(); keys.current.delete(event.code); syncInput();
+    }
+  };
   return (
     <main className={styles.lab}>
       <header className={styles.heading}><div><p className={styles.eyebrow}>MUJOCO LAB</p><h1>{text.title}</h1><p>{text.subtitle}</p></div><span className={styles.localBadge}>{text.browser}</span></header>
-      <div ref={workspace} className={styles.workspace}>
+      <div
+        ref={workspace}
+        className={styles.workspace}
+        onFocus={() => setKeyboardFocused(true)}
+        onBlur={event => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+            setKeyboardFocused(false);
+            stopInput();
+          }
+        }}
+        onKeyDown={handleWorkspaceKeyDown}
+        onKeyUp={handleWorkspaceKeyUp}
+      >
         <aside className={styles.library} aria-label={text.library}>
           <div className={styles.sectionTitle}><h2>{text.library}</h2><span>{catalog.length}</span></div>
           <div className={styles.modelList}>
@@ -144,18 +174,7 @@ export default function SimulationLab() {
           </div>
           <div ref={sim.surface} className={styles.stage}>
             <div ref={arena} className={styles.arena} tabIndex={ready && manual ? 0 : -1} role="group" aria-label={text.keyboardArea} aria-describedby="simulation-controls-help"
-              onFocus={() => setArenaFocused(true)}
-              onBlur={() => { setArenaFocused(false); stopInput(); }}
-              onPointerDown={() => { if (ready && manual) arena.current?.focus({preventScroll: true}); }}
-              onKeyDown={event => {
-                if (event.altKey || event.ctrlKey || event.metaKey || event.target !== event.currentTarget) return;
-                if (event.code === 'Space' && !event.repeat && ready) { event.preventDefault(); togglePause(); return; }
-                if (event.code === 'KeyR' && !event.repeat && ready) { event.preventDefault(); reset(); return; }
-                if (event.code === 'KeyP' && !event.repeat && ready && !paused && policy) { event.preventDefault(); applyPush(); return; }
-                if (!manual || !ready || paused || !keyMap[event.code]) return;
-                event.preventDefault(); if (!event.repeat) { keys.current.add(event.code); syncInput(); }
-              }}
-              onKeyUp={event => { if (keyMap[event.code]) { event.preventDefault(); keys.current.delete(event.code); syncInput(); } }}>
+              onPointerDown={() => { if (ready && manual) arena.current?.focus({preventScroll: true}); }}>
               <div ref={sim.host} className={styles.canvas} />
             </div>
             {ready && <>
@@ -167,9 +186,9 @@ export default function SimulationLab() {
                   else workspace.current?.requestFullscreen?.().then(() => arena.current?.focus({preventScroll: true})).catch(() => {});
                 }} aria-label={text.fullscreen} title={text.fullscreen}><Maximize2 size={18} /></button>
               </div>
-              <p className={styles.stageHint} data-focused={manual && arenaFocused ? 'true' : undefined}>
+              <p className={styles.stageHint} data-focused={manual && keyboardFocused ? 'true' : undefined}>
                 {manual && <span className={styles.hintDot} aria-hidden="true" />}
-                <span>{manual ? (arenaFocused ? text.keyboardReadyHint : text.focusHint) : text.cameraHint}</span>
+                <span>{manual ? (keyboardFocused ? text.keyboardReadyHint : text.focusHint) : text.cameraHint}</span>
               </p>
             </>}
             {sim.status !== 'ready' && <div className={styles.cover} role="status">

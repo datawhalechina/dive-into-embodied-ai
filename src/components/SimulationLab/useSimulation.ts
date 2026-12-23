@@ -45,7 +45,7 @@ export function useSimulation(id: string, distance: number, mode: Mode, dark: bo
       if (disposed || failed || !host.current) return;
       localScene = createScene(host.current, distance, canvasLabel, () => fail('WebGL context lost.'));
       localScene.setDark(latest.current.dark); scene.current = localScene;
-      localWorker = new Worker(`${assetBase}worker.mjs`, {type: 'module'});
+      localWorker = new Worker(`${assetBase}worker.mjs?v=quaddle-skills-3`, {type: 'module'});
       worker.current = localWorker;
       localWorker.onerror = event => fail(event.message);
       localWorker.onmessage = ({data}) => {

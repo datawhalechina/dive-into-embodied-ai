@@ -32,7 +32,7 @@ function tuneInteractiveSkills(library) {
   const skills = {...library.skills};
   for (const token of INTERACTIVE_GAITS) {
     if (skills[token]?.ramp_seconds) {
-      skills[token] = {...skills[token], ramp_seconds: Math.min(skills[token].ramp_seconds, .25)};
+      skills[token] = {...skills[token], ramp_seconds: Math.min(skills[token].ramp_seconds, .05)};
     }
   }
   return {...library, skills};

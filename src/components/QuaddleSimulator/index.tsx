@@ -179,7 +179,7 @@ export default function QuaddleSimulator({defaultTab = 'pad'}: QuaddleSimulatorP
       localScene = createScene(host.current, () => fail(msgRef.current.webglLost), msgRef.current.canvasLabel);
       localScene.setDark(darkRef.current);
       scene.current = localScene;
-      localWorker = new Worker(`${assetBase}worker.mjs`, {type: 'module'});
+      localWorker = new Worker(`${assetBase}worker.mjs?v=quaddle-skills-3`, {type: 'module'});
       worker.current = localWorker;
       localWorker.onerror = event => fail(event.message || msgRef.current.workerError);
       localWorker.onmessage = ({data}) => {
