@@ -1,7 +1,10 @@
 import React, {useCallback, useEffect, useId, useMemo, useRef, useState} from 'react';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import {useColorMode} from '@docusaurus/theme-common';
-import {Play, Pause, Square, RotateCcw, Compass, Gamepad2, CircleDot, Repeat, Trash2} from 'lucide-react';
+import {
+  Play, Pause, Square, RotateCcw, RotateCw, Compass, Gamepad2, CircleDot, Repeat, Trash2,
+  Crosshair, Keyboard, Loader2, ArrowUp, ArrowDown, ArrowUpLeft, ArrowUpRight, ArrowDownLeft, ArrowDownRight,
+} from 'lucide-react';
 import {
   EYE_COLORS,
   EYE_COLOR_HEX,
@@ -28,6 +31,18 @@ const PAD_8DIR = [
   'kvtL', 'kup', 'kvtR',
   'kbkL', 'kbkF', 'kbkR',
 ];
+
+const PAD_META: Record<string, {icon: React.ReactNode; keycap?: string; isCenter?: boolean}> = {
+  kwkL: {icon: <ArrowUpLeft size={15} aria-hidden="true" />},
+  kwkF: {icon: <ArrowUp size={15} aria-hidden="true" />, keycap: 'W'},
+  kwkR: {icon: <ArrowUpRight size={15} aria-hidden="true" />},
+  kvtL: {icon: <RotateCcw size={14} aria-hidden="true" />, keycap: 'A'},
+  kup: {icon: <Square size={12} aria-hidden="true" />, isCenter: true},
+  kvtR: {icon: <RotateCw size={14} aria-hidden="true" />, keycap: 'D'},
+  kbkL: {icon: <ArrowDownLeft size={15} aria-hidden="true" />},
+  kbkF: {icon: <ArrowDown size={15} aria-hidden="true" />, keycap: 'S'},
+  kbkR: {icon: <ArrowDownRight size={15} aria-hidden="true" />},
+};
 
 const CORE_POSTURES = ['kup', 'khi', 'krest', 'kpd', 'calib', 'krc'];
 
@@ -424,19 +439,22 @@ export default function QuaddleSimulator({defaultTab = 'pad'}: QuaddleSimulatorP
     return state?.mode === 'walk' ? m.statusWalking : m.statusStanding;
   }, [ready, suspended, supineBlocked, state?.paused, state?.skill, state?.mode, m]);
 
-  const renderSkillButton = (token: string) => {
+  const renderSkillButton = (token: string, variant: 'default' | 'pad' = 'default') => {
     const label = m.skills[token] ?? token;
     const supported = !ready || availableSkills.has(token);
     const active = ready && state?.skill === token && !state?.paused;
+    const padMeta = variant === 'pad' ? PAD_META[token] : undefined;
     return (
       <button
         key={token}
         type="button"
-        className={styles.skillBtn}
+        className={`${styles.skillBtn} ${variant === 'pad' ? styles.padSkillBtn : ''} ${padMeta?.isCenter ? styles.padCenterBtn : ''}`}
         disabled={!ready || !supported}
         aria-pressed={active}
         onClick={() => sendSkill(token)}
       >
+        {padMeta?.keycap && <kbd className={styles.padKeycap} aria-hidden="true">{padMeta.keycap}</kbd>}
+        {padMeta?.icon && <span className={styles.padIcon}>{padMeta.icon}</span>}
         <span className={styles.skillLabel}>{label}</span>
         <span className={styles.skillToken}>{token}</span>
       </button>
@@ -467,11 +485,19 @@ export default function QuaddleSimulator({defaultTab = 'pad'}: QuaddleSimulatorP
       onKeyUp={handleKeyUp}
     >
       <header className={styles.header}>
-        <div>
+        <div className={styles.headerText}>
           <span className={styles.eyebrow}>{m.eyebrow}</span>
           <strong>{m.heading}</strong>
         </div>
-        <span className={styles.badge}>{m.badge}</span>
+        <div className={styles.headerRight}>
+          {gamepadName && (
+            <span className={`${styles.badge} ${styles.badgeConnected}`}>
+              <Gamepad2 size={13} aria-hidden="true" />
+              {gamepadModel}
+            </span>
+          )}
+          <span className={styles.badge}>{m.badge}</span>
+        </div>
       </header>
 
       <div className={styles.stage}>
@@ -479,16 +505,14 @@ export default function QuaddleSimulator({defaultTab = 'pad'}: QuaddleSimulatorP
         {ready && (
           <>
             <div className={styles.stagePills}>
-              <span className={styles.stagePill}>{activeToken}</span>
-              <span className={styles.stagePill}>
-                {(state?.gyroEnabled ?? true) ? m.gyroOn : m.gyroOff}
+              <span className={styles.stagePill} role="status">
+                <span
+                  className={styles.liveDot}
+                  data-state={supineBlocked ? 'warn' : state?.paused || suspended ? 'paused' : 'live'}
+                  aria-hidden="true"
+                />
+                <span>{statusText}</span>
               </span>
-              {gamepadName && (
-                <span className={styles.stagePill}>
-                  <Gamepad2 size={12} style={{verticalAlign: '-2px', marginRight: 4}} aria-hidden="true" />
-                  {gamepadModel}
-                </span>
-              )}
               {macroRecording && (
                 <span className={`${styles.stagePill} ${styles.stagePillRec}`}>
                   REC {macroSteps.length}/48
@@ -502,15 +526,41 @@ export default function QuaddleSimulator({defaultTab = 'pad'}: QuaddleSimulatorP
               talking={talking}
               activeToken={state?.skill ?? (state?.mode === 'walk' ? 'kwkF' : 'kup')}
             />
-            <div className={styles.hint}>{focused ? m.stageHintFocused : m.stageHint}</div>
+            <div className={styles.hint} data-focused={focused || undefined}>
+              <span className={styles.hintDot} aria-hidden="true" />
+              <span>{focused ? m.stageHintFocused : m.stageHint}</span>
+            </div>
+            <div className={styles.stageTools}>
+              <button
+                type="button"
+                className={styles.stageToolBtn}
+                onClick={() => scene.current?.resetView()}
+                aria-label={m.resetViewBtn}
+                title={m.resetViewBtn}
+              >
+                <Crosshair size={16} aria-hidden="true" />
+              </button>
+            </div>
           </>
         )}
         {status !== 'ready' && (
-          <div className={styles.cover}>
+          <div className={styles.cover} role="status">
+            <div className={styles.coverMark} aria-hidden="true">
+              {status === 'loading' ? (
+                <Loader2 size={28} className={styles.spinner} />
+              ) : (
+                <svg viewBox="0 0 80 38" className={styles.coverEyes}>
+                  <rect x={2} y={2} width={76} height={34} rx={9} fill="#111824" stroke="rgba(117,184,255,0.45)" strokeWidth={1.6} />
+                  <rect x={18} y={10} width={14} height={18} rx={5.5} fill="#5aa9ff" />
+                  <rect x={48} y={10} width={14} height={18} rx={5.5} fill="#5aa9ff" />
+                </svg>
+              )}
+            </div>
             <strong>{status === 'loading' ? m.loadingTitle : status === 'error' ? m.errorTitle : m.idleTitle}</strong>
             <p>{status === 'error' ? error : m.idleDesc}</p>
             {status !== 'loading' && (
-              <button type="button" onClick={() => setAttempt(value => value + 1)}>
+              <button type="button" className={styles.coverCta} onClick={() => setAttempt(value => value + 1)}>
+                <Play size={16} aria-hidden="true" />
                 {status === 'error' ? m.reloadBtn : m.loadBtn}
               </button>
             )}
@@ -519,59 +569,59 @@ export default function QuaddleSimulator({defaultTab = 'pad'}: QuaddleSimulatorP
         )}
       </div>
 
-      <div className={styles.controls} role="group" aria-label={m.controlsGroup}>
+      <div className={styles.transportBar}>
+        <div className={styles.controls} role="group" aria-label={m.controlsGroup}>
+          <button
+            type="button"
+            disabled={!ready}
+            aria-pressed={ready && !state?.skill && state?.mode === 'walk' && !state?.paused}
+            onClick={() => {
+              stopMacroPlayback();
+              worker.current?.postMessage({type: 'mode', mode: 'walk'});
+            }}
+          >
+            <Play size={15} aria-hidden="true" />
+            {m.walkBtn}
+          </button>
+          <button
+            type="button"
+            disabled={!ready}
+            aria-pressed={ready && ((!state?.skill && state?.mode === 'stand') || state?.skill === 'kup') && !state?.paused}
+            onClick={() => {
+              stopMacroPlayback();
+              worker.current?.postMessage({type: 'mode', mode: 'stand'});
+              setPose([0, 0]);
+            }}
+          >
+            <Square size={14} aria-hidden="true" />
+            {m.standBtn}
+          </button>
+          <button
+            type="button"
+            disabled={!ready}
+            aria-pressed={!!state?.paused}
+            onClick={() => worker.current?.postMessage({type: 'pause', value: !state?.paused})}
+          >
+            <Pause size={15} aria-hidden="true" />
+            {state?.paused ? m.resumeBtn : m.pauseBtn}
+          </button>
+          <button
+            type="button"
+            disabled={!ready}
+            onClick={() => {
+              stopMacroPlayback();
+              worker.current?.postMessage({type: 'reset'});
+              scene.current?.resetView();
+              setPose([0, 0]);
+            }}
+          >
+            <RotateCcw size={15} aria-hidden="true" />
+            {m.resetBtn}
+          </button>
+        </div>
         <button
           type="button"
-          disabled={!ready}
-          aria-pressed={ready && !state?.skill && state?.mode === 'walk' && !state?.paused}
-          onClick={() => {
-            stopMacroPlayback();
-            worker.current?.postMessage({type: 'mode', mode: 'walk'});
-          }}
-        >
-          <Play size={15} aria-hidden="true" />
-          {m.walkBtn}
-        </button>
-        <button
-          type="button"
-          disabled={!ready}
-          aria-pressed={ready && ((!state?.skill && state?.mode === 'stand') || state?.skill === 'kup') && !state?.paused}
-          onClick={() => {
-            stopMacroPlayback();
-            worker.current?.postMessage({type: 'mode', mode: 'stand'});
-            setPose([0, 0]);
-          }}
-        >
-          <Square size={15} aria-hidden="true" />
-          {m.standBtn}
-        </button>
-        <button
-          type="button"
-          disabled={!ready}
-          aria-pressed={!!state?.paused}
-          onClick={() => worker.current?.postMessage({type: 'pause', value: !state?.paused})}
-        >
-          <Pause size={15} aria-hidden="true" />
-          {state?.paused ? m.resumeBtn : m.pauseBtn}
-        </button>
-        <button
-          type="button"
-          disabled={!ready}
-          onClick={() => {
-            stopMacroPlayback();
-            worker.current?.postMessage({type: 'reset'});
-            scene.current?.resetView();
-            setPose([0, 0]);
-          }}
-        >
-          <RotateCcw size={15} aria-hidden="true" />
-          {m.resetBtn}
-        </button>
-        <button type="button" disabled={!ready} onClick={() => scene.current?.resetView()}>
-          {m.resetViewBtn}
-        </button>
-        <button
-          type="button"
+          className={styles.gyroToggle}
           disabled={!ready}
           aria-pressed={ready && (state?.gyroEnabled ?? true)}
           onClick={() => toggleGyro()}
@@ -581,26 +631,28 @@ export default function QuaddleSimulator({defaultTab = 'pad'}: QuaddleSimulatorP
         </button>
       </div>
 
-      <p className={`${styles.status} ${supineBlocked ? styles.statusWarn : ''}`} role="status">
-        {statusText}
-      </p>
+      {supineBlocked && (
+        <p className={`${styles.status} ${styles.statusWarn}`} role="alert">
+          {statusText}
+        </p>
+      )}
 
       <dl className={styles.metrics}>
         <div>
           <dt>{m.metricTime}</dt>
-          <dd>{(state?.time ?? 0).toFixed(1)} s</dd>
+          <dd>{(state?.time ?? 0).toFixed(1)} <small>s</small></dd>
         </div>
         <div>
           <dt>{m.metricSkill}</dt>
-          <dd>{state?.skill ?? (state?.mode ?? 'stand')}</dd>
+          <dd>{activeToken}</dd>
         </div>
         <div>
           <dt>{m.metricDistance}</dt>
-          <dd>{(-(state?.position[1] ?? 0)).toFixed(2)} m</dd>
+          <dd>{(-(state?.position[1] ?? 0)).toFixed(2)} <small>m</small></dd>
         </div>
         <div>
           <dt>{m.metricSpeed}</dt>
-          <dd>{(state?.speed ?? 0).toFixed(3)} m/s</dd>
+          <dd>{(state?.speed ?? 0).toFixed(3)} <small>m/s</small></dd>
         </div>
         <div>
           <dt>{m.metricAttitude}</dt>
@@ -634,19 +686,19 @@ export default function QuaddleSimulator({defaultTab = 'pad'}: QuaddleSimulatorP
         <div className={styles.tabPanel} role="tabpanel">
           {tab === 'pad' && (
             <div className={styles.padLayout}>
-              <div>
+              <div className={styles.padCard}>
                 <h4 className={styles.groupTitle}>{m.pad8Title}</h4>
                 <div className={styles.padGrid}>
-                  {PAD_8DIR.map(renderSkillButton)}
+                  {PAD_8DIR.map(tok => renderSkillButton(tok, 'pad'))}
                 </div>
               </div>
-              <div>
+              <div className={styles.padCard}>
                 <h4 className={styles.groupTitle}>{m.posturesTitle}</h4>
                 <div className={styles.postureGrid}>
-                  {CORE_POSTURES.map(renderSkillButton)}
+                  {CORE_POSTURES.map(tok => renderSkillButton(tok))}
                 </div>
               </div>
-              <div className={styles.poseWrap}>
+              <div className={`${styles.padCard} ${styles.poseWrap}`}>
                 <h4 className={styles.groupTitle}>{m.bodyPoseTitle}</h4>
                 <div
                   className={styles.posePad}
@@ -665,17 +717,19 @@ export default function QuaddleSimulator({defaultTab = 'pad'}: QuaddleSimulatorP
                   onPointerUp={() => { draggingPose.current = false; }}
                   onPointerCancel={() => { draggingPose.current = false; }}
                 >
+                  <span className={styles.poseRing} aria-hidden="true" />
                   <span
                     className={styles.poseDot}
                     style={{left: `${(pose[0] + 1) * 50}%`, top: `${(1 - pose[1]) * 50}%`}}
                   />
                 </div>
-                <span className={styles.poseHint}>
-                  {m.bodyPoseHint} ({pose[0].toFixed(2)}, {pose[1].toFixed(2)})
+                <span className={styles.poseCoords}>
+                  X {pose[0].toFixed(2)} · Y {pose[1].toFixed(2)}
                 </span>
+                <span className={styles.poseHint}>{m.bodyPoseHint}</span>
                 <button
                   type="button"
-                  className={styles.actionBtn}
+                  className={`${styles.actionBtn} ${styles.centerBtn}`}
                   disabled={!ready}
                   onClick={() => {
                     setPose([0, 0]);
@@ -693,13 +747,13 @@ export default function QuaddleSimulator({defaultTab = 'pad'}: QuaddleSimulatorP
               <div className={styles.sectionBlock}>
                 <h4 className={styles.groupTitle}>{m.phase1CombosTitle}</h4>
                 <div className={styles.skillGrid}>
-                  {PHASE1_COMBOS.map(renderSkillButton)}
+                  {PHASE1_COMBOS.map(tok => renderSkillButton(tok))}
                 </div>
               </div>
               <div className={styles.sectionBlock}>
                 <h4 className={styles.groupTitle}>{m.phase2GaitsTitle}</h4>
                 <div className={styles.skillGrid}>
-                  {PHASE2_GAITS.map(renderSkillButton)}
+                  {PHASE2_GAITS.map(tok => renderSkillButton(tok))}
                 </div>
               </div>
             </>
@@ -711,7 +765,7 @@ export default function QuaddleSimulator({defaultTab = 'pad'}: QuaddleSimulatorP
                 <h4 className={styles.groupTitle}>{m.stuntsTitle}</h4>
                 <p className={styles.noteBox}>{m.stuntsNote}</p>
                 <div className={styles.skillGrid}>
-                  {STUNTS.map(renderSkillButton)}
+                  {STUNTS.map(tok => renderSkillButton(tok))}
                 </div>
               </div>
               <div className={styles.sectionBlock}>
@@ -854,8 +908,13 @@ export default function QuaddleSimulator({defaultTab = 'pad'}: QuaddleSimulatorP
         </div>
       </div>
 
-      <p className={styles.keyboardNote}>{m.keyboardHint}</p>
-      <p className={styles.caption}>{m.caption}</p>
+      <footer className={styles.footer}>
+        <p className={styles.keyboardNote}>
+          <Keyboard size={14} className={styles.keyboardIcon} aria-hidden="true" />
+          <span>{m.keyboardHint}</span>
+        </p>
+        <p className={styles.caption}>{m.caption}</p>
+      </footer>
     </section>
   );
 }

@@ -1,7 +1,7 @@
 import React, {useCallback, useEffect, useRef, useState} from 'react';
 import Link from '@docusaurus/Link';
 import {useColorMode} from '@docusaurus/theme-common';
-import {ArrowUp, ArrowDown, ArrowLeft, ArrowRight, Play, Pause, RotateCcw, Crosshair, Gamepad2, Clapperboard, Box, Maximize2, Square, Wind} from 'lucide-react';
+import {ArrowUp, ArrowDown, ArrowLeft, ArrowRight, Play, Pause, RotateCcw, Crosshair, Gamepad2, Clapperboard, Box, Maximize2, Square, Wind, Loader2} from 'lucide-react';
 import catalog from '@site/simulation/models.json';
 import {useSimulation, type Mode, type Joint} from './useSimulation';
 import {messages} from './messages';
@@ -167,10 +167,13 @@ export default function SimulationLab() {
                   else workspace.current?.requestFullscreen?.().then(() => arena.current?.focus({preventScroll: true})).catch(() => {});
                 }} aria-label={text.fullscreen} title={text.fullscreen}><Maximize2 size={18} /></button>
               </div>
-              <p className={styles.stageHint}>{manual ? (arenaFocused ? text.keyboardReadyHint : text.focusHint) : text.cameraHint}</p>
+              <p className={styles.stageHint} data-focused={manual && arenaFocused ? 'true' : undefined}>
+                {manual && <span className={styles.hintDot} aria-hidden="true" />}
+                <span>{manual ? (arenaFocused ? text.keyboardReadyHint : text.focusHint) : text.cameraHint}</span>
+              </p>
             </>}
             {sim.status !== 'ready' && <div className={styles.cover} role="status">
-              <Box size={42} strokeWidth={1.3} aria-hidden="true" />
+              {sim.status === 'loading' ? <Loader2 size={38} strokeWidth={1.6} className={styles.spinner} aria-hidden="true" /> : <Box size={42} strokeWidth={1.3} aria-hidden="true" />}
               <h2>{sim.status === 'loading' ? text.loading : sim.status === 'error' ? text.error : text.welcome}</h2>
               <p>{sim.status === 'error' ? text.errorHint : description}</p>
               {sim.status !== 'loading' && <button type="button" className={styles.primary} onClick={sim.start}><Play size={17} aria-hidden="true" />{sim.status === 'error' ? text.retry : text.load}</button>}
