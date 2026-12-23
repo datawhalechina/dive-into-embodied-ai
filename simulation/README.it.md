@@ -14,7 +14,9 @@ La pagina `/simulation` condivide un catalogo tra cinese, inglese e italiano. **
 | Unitree H1-2 (12-DoF) | Politica LSTM umanoide full-size da `unitree_rl_gym`, inferenza a 50 Hz | Avanti, indietro, rotazione, traslazione e spinte |
 | Pupper v3 | Checkpoint PPO a 8 milioni di passi, inferenza 50 Hz | Avanti, indietro, rotazione, traslazione e spinte |
 | MicroDuck | Politica PPO bipede 14-DoF + modello motore XL330 BAM M6, inferenza a 50 Hz | Avanti, indietro, rotazione, traslazione e spinte |
-| Petoi Quaddle | Libreria parametrica verificata (`skills_phase2.json`), senza pesi addestrati | Avanti, indietro, rotazione sul posto, curve, passo laterale, in piedi |
+| Petoi Quaddle | Libreria parametrica verificata da 46 abilità (`skills_phase2.json`) + OLED simulato, senza pesi addestrati | Tutte le 46 posture/andature/acrobazie, 8 direzioni, passo laterale, recupero |
+
+Tutti e 7 i robot condividono quattro scenari selezionabili dalla barra superiore: **Arena libera**, **Gara porte** (5 porte cronometrate con grado S/A/B e record locali), **Slalom fisico** (coni con collisioni reali MuJoCo e chicane) e **Gradini e gemme** (gradini fisici scalati sul robot e raccolta cristalli). Gli ostacoli aggiungono solo geometrie statiche in `<worldbody>` senza nuovi gradi di libertà, lasciando invariate le osservazioni ONNX.
 
 Go2 usa 47 osservazioni nell'ordine FL / FR / RL / RR: velocità angolare locale, gravità proiettata, comandi, fase, stato articolare e azione precedente. La normalizzazione è nel grafo ONNX. Le azioni diventano posizioni obiettivo e coppie PD, associate agli attuatori per nome. Stop invia velocità zero; pausa congela la fisica.
 

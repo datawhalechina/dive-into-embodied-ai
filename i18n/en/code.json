@@ -1170,7 +1170,7 @@
     "message": "Quadruped · velocity tracking"
   },
   "simulation.quaddleBrief": {
-    "message": "Four servos · 10-way gait skills"
+    "message": "Four servos · 46 skills + OLED"
   },
   "simulation.libraryNote": {
     "message": "Switch between control and showcase in the same scene."
@@ -1299,7 +1299,7 @@
     "message": "WASD / arrow keys move, Q / E strafe. When the scene is focused, Space pauses, R resets, and P applies a push."
   },
   "simulation.quaddleKeys": {
-    "message": "WASD / arrow keys to walk and turn, Q / E to strafe—instant response, release to stand. When focused, Space pauses and R resets."
+    "message": "WASD / arrows move immediately, Q / E strafe; H wave, X rest, G recover, O gyro, Space pause, R reset. Try all 46 skills below."
   },
   "simulation.speed": {
     "message": "Target forward speed"
@@ -1326,13 +1326,82 @@
     "message": "Uses the repository’s Go2 PPO weights. Simplified visuals retain the original collision model; actual speed may differ from the command."
   },
   "simulation.quaddleInfo": {
-    "message": "Four servos drive passive linkages using the verified gait skill library (forward, reverse, in-place spin, and strafe) with immediate key response; releasing returns smoothly to a standing support pose while physics keeps running."
+    "message": "Four servos drive passive linkages with all 46 verified Petoi controller skills and simulated OLED expressions—supporting instant directional walking, stunts, and stair climbing; releasing returns smoothly to a standing pose while physics keeps running."
   },
   "simulation.tutorial": {
     "message": "Related tutorial"
   },
   "simulation.physicsNote": {
     "message": "Live physics, not video playback. Hidden scenes suspend automatically; free control requires fresh input on return. Simulation time may run slower on less powerful devices."
+  },
+  "simulation.arenaLabel": {
+    "message": "Challenge arena"
+  },
+  "simulation.arenaOpen": {
+    "message": "Open Arena"
+  },
+  "simulation.arenaCheckpoints": {
+    "message": "Ring Sprint"
+  },
+  "simulation.arenaSlalom": {
+    "message": "Slalom Run"
+  },
+  "simulation.arenaTerrain": {
+    "message": "Stair Hunt"
+  },
+  "simulation.arenaOpenDesc": {
+    "message": "Flat infinite test floor for free locomotion, steering, and push testing."
+  },
+  "simulation.arenaCheckpointsDesc": {
+    "message": "Pass through 5 glowing checkpoint gates in order—follow the floor chevron and race for an S rank."
+  },
+  "simulation.arenaSlalomDesc": {
+    "message": "Weave around real MuJoCo collision pylons and through the chicane to the finish gate."
+  },
+  "simulation.arenaTerrainDesc": {
+    "message": "Climb robot-scaled physical steps and side pads to collect all 5 energy crystals."
+  },
+  "simulation.challengeScore": {
+    "message": "Score"
+  },
+  "simulation.challengeBest": {
+    "message": "Best"
+  },
+  "simulation.challengeClear": {
+    "message": "Course Clear!"
+  },
+  "simulation.challengeNewBest": {
+    "message": "New Best"
+  },
+  "simulation.challengeRank": {
+    "message": "Rank"
+  },
+  "simulation.challengeReplay": {
+    "message": "Play Again"
+  },
+  "simulation.challengePar": {
+    "message": "S-Rank Par"
+  },
+  "simulation.quaddleDeckTitle": {
+    "message": "Petoi 46-Skill Deck & OLED Eyes"
+  },
+  "simulation.quaddleDeckHint": {
+    "message": "Click any skill to run and hold it; press any direction key or Center (kup) to return seamlessly to steering or standing."
+  },
+  "simulation.quaddleTabPostures": {
+    "message": "Postures & Recovery (6)"
+  },
+  "simulation.quaddleTabCombos": {
+    "message": "Directions & Combos (16)"
+  },
+  "simulation.quaddleTabExtended": {
+    "message": "Extended Gaits (17)"
+  },
+  "simulation.quaddleTabStunts": {
+    "message": "Stunts & OLED (6)"
+  },
+  "simulation.quaddleDirectionsGroup": {
+    "message": "8-Direction Walk & In-Place Spin"
   },
   "simulation.manualOnly": {
     "message": "Manual joints"

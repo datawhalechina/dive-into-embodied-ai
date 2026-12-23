@@ -1,13 +1,41 @@
-import React, {useCallback, useEffect, useRef, useState} from 'react';
+import React, {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import Link from '@docusaurus/Link';
 import {useColorMode} from '@docusaurus/theme-common';
-import {ArrowUp, ArrowDown, ArrowLeft, ArrowRight, Play, Pause, RotateCcw, Crosshair, Gamepad2, Clapperboard, Box, Maximize2, Square, Wind, Loader2} from 'lucide-react';
+import {
+  ArrowUp, ArrowDown, ArrowLeft, ArrowRight, Play, Pause, RotateCcw, Crosshair,
+  Gamepad2, Clapperboard, Box, Maximize2, Square, Wind, Loader2,
+  Flag, Mountain, Trophy, Sparkles, Compass, Zap,
+} from 'lucide-react';
 import catalog from '@site/simulation/models.json';
+import {buildArena, type ArenaId} from '@site/simulation/runtime/arenas.mjs';
+import type {EyeColorToken, EyeMoodToken} from '../../../codes/practices/quadruped/quaddle-mujoco/web/gamepad.mjs';
+import OledEyes from '../QuaddleSimulator/OledEyes';
+import QuaddleSkillDeck from './QuaddleSkillDeck';
 import {useSimulation, type Mode, type Joint} from './useSimulation';
 import {messages} from './messages';
 import styles from './styles.module.css';
 
-const keyMap: Record<string, string> = {KeyW: 'forward', ArrowUp: 'forward', KeyS: 'back', ArrowDown: 'back', KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right', KeyQ: 'strafeLeft', KeyE: 'strafeRight'};
+const keyMap: Record<string, string> = {
+  KeyW: 'forward', ArrowUp: 'forward',
+  KeyS: 'back', ArrowDown: 'back',
+  KeyA: 'left', ArrowLeft: 'left',
+  KeyD: 'right', ArrowRight: 'right',
+  KeyQ: 'strafeLeft', KeyE: 'strafeRight',
+};
+
+const BEST_STORAGE_KEY = 'simulation-lab-best-v1';
+
+function readBestTimes(): Record<string, number> {
+  if (typeof window === 'undefined') return {};
+  try {
+    const raw = window.localStorage.getItem(BEST_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
 
 function JointControl({joint, label, value, disabled, onChange}: {joint: Joint; label: string; value: number; disabled: boolean; onChange: (value: number) => void}) {
   const editing = useRef(false);
@@ -26,23 +54,51 @@ export default function SimulationLab() {
   const [modelId, setModelId] = useState(catalog[0].id);
   const model = catalog.find(item => item.id === modelId)!;
   const [mode, setMode] = useState<Mode>('manual');
+  const [arena, setArena] = useState<ArenaId>('open');
   const [speed, setSpeed] = useState(.6);
   const [rate, setRate] = useState(1);
   const [follow, setFollow] = useState(true);
   const {colorMode} = useColorMode();
-  const sim = useSimulation(model.id, model.cameraDistance, mode, colorMode === 'dark', text.canvas);
-  const arena = useRef<HTMLDivElement>(null);
+  const sim = useSimulation(model.id, arena, model.cameraDistance, mode, colorMode === 'dark', text.canvas);
+  const arenaRef = useRef<HTMLDivElement>(null);
   const workspace = useRef<HTMLDivElement>(null);
   const keys = useRef(new Set<string>());
   const pointers = useRef(new Map<number, string>());
   const pushStep = useRef(0);
   const [pressed, setPressed] = useState<string[]>([]);
   const [keyboardFocused, setKeyboardFocused] = useState(false);
+
+  // Quaddle OLED eyes state
+  const [eyeColor, setEyeColor] = useState<EyeColorToken>('vcb');
+  const [eyeMood, setEyeMood] = useState<EyeMoodToken>('ves');
+  const [listening, setListening] = useState(false);
+  const [talking, setTalking] = useState(false);
+
+  // Gamified arena state
+  const arenaSpec = useMemo(() => buildArena(model.id, arena), [model.id, arena]);
+  const [completedIds, setCompletedIds] = useState<string[]>([]);
+  const [score, setScore] = useState(0);
+  const [runStart, setRunStart] = useState<number | null>(null);
+  const [finishTime, setFinishTime] = useState<number | null>(null);
+  const [newRecord, setNewRecord] = useState(false);
+  const [captureFlash, setCaptureFlash] = useState<{text: string; seq: number} | null>(null);
+  const [bestTimes, setBestTimes] = useState<Record<string, number>>({});
+  const completedRef = useRef<string[]>([]);
+  const runStartRef = useRef<number | null>(null);
+  const finishedRef = useRef(false);
+  const flashSeq = useRef(0);
+  const flashTimer = useRef<number | null>(null);
+
+  useEffect(() => { setBestTimes(readBestTimes()); }, []);
+
   const ready = sim.status === 'ready';
   const paused = sim.snapshot?.paused ?? false;
   const manual = mode === 'manual';
   const duck = model.kind === 'manual';
   const policy = model.kind === 'policy';
+  const isQuaddle = model.id === 'quaddle';
+  const availableSkills = useMemo(() => new Set(sim.skills), [sim.skills]);
+
   const modelText: Record<string, {brief: string; about: string; demo: string; demoInfo: string}> = {
     go2: {brief: text.go2Brief, about: text.go2Info, demo: text.walkPolicy, demoInfo: text.policyInfo},
     g1: {brief: text.g1Brief, about: text.g1Info, demo: text.g1Policy, demoInfo: text.g1PolicyInfo},
@@ -54,8 +110,102 @@ export default function SimulationLab() {
   };
   const infoFor = (item: (typeof catalog)[number]) => modelText[item.id] ?? modelText[item.adapter];
   const description = manual ? (duck ? text.duckDescription : text.manualDescription) : text.showcaseDescription;
-  const commandRef = useRef((active: string[]) => {});
-  commandRef.current = active => {
+
+  const arenaOptions: {id: ArenaId; label: string; desc: string; icon: React.ReactNode}[] = [
+    {id: 'open', label: text.arenaOpen, desc: text.arenaOpenDesc, icon: <Compass size={14} aria-hidden="true" />},
+    {id: 'checkpoints', label: text.arenaCheckpoints, desc: text.arenaCheckpointsDesc, icon: <Flag size={14} aria-hidden="true" />},
+    {id: 'slalom', label: text.arenaSlalom, desc: text.arenaSlalomDesc, icon: <Zap size={14} aria-hidden="true" />},
+    {id: 'terrain', label: text.arenaTerrain, desc: text.arenaTerrainDesc, icon: <Mountain size={14} aria-hidden="true" />},
+  ];
+  const currentArena = arenaOptions.find(opt => opt.id === arena) ?? arenaOptions[0];
+
+  const resetChallenge = useCallback(() => {
+    completedRef.current = [];
+    runStartRef.current = null;
+    finishedRef.current = false;
+    setCompletedIds([]);
+    setScore(0);
+    setRunStart(null);
+    setFinishTime(null);
+    setNewRecord(false);
+    setCaptureFlash(null);
+    if (flashTimer.current !== null) { window.clearTimeout(flashTimer.current); flashTimer.current = null; }
+    const nextActive = arenaSpec.ordered ? arenaSpec.targets[0]?.id ?? null : null;
+    sim.scene.current?.setArena(arena === 'open' ? null : arenaSpec, [], nextActive);
+  }, [arena, arenaSpec, sim.scene]);
+
+  useEffect(() => {
+    resetChallenge();
+  }, [ready, arenaSpec, resetChallenge]);
+
+  useEffect(() => () => {
+    if (flashTimer.current !== null) window.clearTimeout(flashTimer.current);
+  }, []);
+
+  // Evaluate live challenge checkpoints / crystal pickups
+  useEffect(() => {
+    if (!ready || arena === 'open' || paused || !sim.snapshot || finishedRef.current) return;
+    const snap = sim.snapshot;
+    if (snap.time === 0) return;
+
+    // Start stopwatch on first user command, active skill, showcase run, or post-settle motion
+    if (runStartRef.current === null && (pressed.length > 0 || !manual || (snap.skill && snap.skill !== 'kup') || (snap.time > 0.6 && snap.speed > 0.045))) {
+      runStartRef.current = snap.time;
+      setRunStart(snap.time);
+    }
+
+    const done = completedRef.current;
+    const candidates = arenaSpec.ordered
+      ? (arenaSpec.targets[done.length] ? [arenaSpec.targets[done.length]] : [])
+      : arenaSpec.targets.filter(t => !done.includes(t.id));
+
+    const px = snap.position[0];
+    const py = snap.position[1];
+    let gained = 0;
+    const newlyDone: string[] = [];
+    for (const target of candidates) {
+      if (Math.hypot(px - target.pos[0], py - target.pos[1]) <= target.radius) {
+        newlyDone.push(target.id);
+        gained += target.points;
+      }
+    }
+    if (!newlyDone.length) return;
+
+    const nextDone = [...done, ...newlyDone];
+    completedRef.current = nextDone;
+    setCompletedIds(nextDone);
+    const nextActive = arenaSpec.ordered ? arenaSpec.targets[nextDone.length]?.id ?? null : null;
+    sim.scene.current?.updateArenaProgress(nextDone, nextActive);
+
+    const isFinished = nextDone.length >= arenaSpec.targets.length;
+    if (isFinished) {
+      finishedRef.current = true;
+      const elapsed = Math.max(0.1, Number((snap.time - (runStartRef.current ?? 0)).toFixed(1)));
+      const speedBonus = Math.max(0, Math.round((arenaSpec.parSec * 1.5 - elapsed) * 15));
+      gained += speedBonus;
+      setFinishTime(elapsed);
+      const recordKey = `${model.id}:${arena}`;
+      setBestTimes(prev => {
+        const prevBest = prev[recordKey];
+        if (!prevBest || elapsed < prevBest) {
+          setNewRecord(true);
+          const updated = {...prev, [recordKey]: elapsed};
+          try { window.localStorage.setItem(BEST_STORAGE_KEY, JSON.stringify(updated)); } catch {}
+          return updated;
+        }
+        return prev;
+      });
+    }
+
+    setScore(prev => prev + gained);
+    flashSeq.current += 1;
+    setCaptureFlash({text: `+${gained}`, seq: flashSeq.current});
+    if (flashTimer.current !== null) window.clearTimeout(flashTimer.current);
+    flashTimer.current = window.setTimeout(() => setCaptureFlash(null), 1100);
+  }, [ready, arena, paused, sim.snapshot, arenaSpec, pressed.length, manual, model.id, sim.scene]);
+
+  const commandRef = useRef((active: string[], clearSkill = false) => {});
+  commandRef.current = (active, clearSkill = false) => {
     const has = (key: string) => active.includes(key) ? 1 : 0;
     const x = policy
       ? (has('forward') - has('back')) * Math.min(speed, has('back') ? .5 : 1)
@@ -64,35 +214,37 @@ export default function SimulationLab() {
       ? (has('strafeLeft') - has('strafeRight')) * Math.min(speed, .5)
       : has('strafeLeft') - has('strafeRight');
     const z = (has('left') - has('right')) * .7;
-    sim.send({type: 'command', value: [x, y, z]});
+    sim.send({type: 'command', value: [x, y, z], clearSkill});
   };
-  const syncInput = useCallback(() => {
+  const syncInput = useCallback((clearSkill = false) => {
     const active = [...new Set([...keys.current].map(code => keyMap[code]).filter(Boolean).concat([...pointers.current.values()]))];
-    setPressed(active); commandRef.current(active);
+    setPressed(active); commandRef.current(active, clearSkill);
   }, []);
-  const stopInput = useCallback(() => {
-    keys.current.clear(); pointers.current.clear(); setPressed([]); commandRef.current([]);
+  const stopInput = useCallback((clearSkill = false) => {
+    keys.current.clear(); pointers.current.clear(); setPressed([]); commandRef.current([], clearSkill);
   }, []);
   useEffect(() => {
     const hidden = () => { if (document.hidden) stopInput(); };
-    window.addEventListener('blur', stopInput);
+    const onBlur = () => stopInput();
+    window.addEventListener('blur', onBlur);
     document.addEventListener('visibilitychange', hidden);
-    return () => { window.removeEventListener('blur', stopInput); document.removeEventListener('visibilitychange', hidden); };
+    return () => { window.removeEventListener('blur', onBlur); document.removeEventListener('visibilitychange', hidden); };
   }, [stopInput]);
-  useEffect(() => { stopInput(); }, [modelId, mode, paused, sim.suspended, ready, stopInput]);
+  useEffect(() => { stopInput(true); }, [modelId, arena, mode, paused, sim.suspended, ready, stopInput]);
   useEffect(() => {
-    if (ready && manual) arena.current?.focus({preventScroll: true});
+    if (ready && manual) arenaRef.current?.focus({preventScroll: true});
     else if (!ready) setKeyboardFocused(false);
-  }, [ready, manual, modelId]);
+  }, [ready, manual, modelId, arena]);
   useEffect(() => { commandRef.current(pressed); }, [speed]);
   useEffect(() => { if (ready) { sim.send({type: 'rate', value: rate}); sim.scene.current?.setFollow(follow); } }, [ready, rate, follow]);
 
-  const chooseMode = (value: Mode) => { if (duck && value === 'showcase') return; stopInput(); setMode(value); };
+  const chooseMode = (value: Mode) => { if (duck && value === 'showcase') return; stopInput(true); setMode(value); };
   const reset = () => {
-    stopInput();
+    stopInput(true);
     sim.send({type: 'reset'});
     sim.scene.current?.resetView();
-    if (ready && manual) arena.current?.focus({preventScroll: true});
+    resetChallenge();
+    if (ready && manual) arenaRef.current?.focus({preventScroll: true});
   };
   const togglePause = () => { stopInput(); sim.send({type: 'pause', value: !paused}); };
   const applyPush = () => {
@@ -102,23 +254,38 @@ export default function SimulationLab() {
     const mag = model.pushSpeed ?? .5;
     sim.send({type: 'push', value: [dir[0] * mag, dir[1] * mag]});
   };
+  const sendQuaddleSkill = useCallback((token: string, bodyPose: [number, number] = [0, 0]) => {
+    if (!ready || paused || !isQuaddle) return;
+    if (!manual) setMode('manual');
+    keys.current.clear();
+    pointers.current.clear();
+    setPressed([]);
+    sim.send({type: 'skill', token, bodyPose});
+  }, [ready, paused, isQuaddle, manual, sim]);
+
+  const toggleQuaddleGyro = useCallback(() => {
+    if (!ready || !isQuaddle) return;
+    sim.send({type: 'gyro', value: !(sim.snapshot?.gyroEnabled ?? true)});
+  }, [ready, isQuaddle, sim]);
+
   const pointerButton = (direction: string, label: string, icon: React.ReactNode, key: string) => (
     <button type="button" className={styles.direction} aria-label={label} title={label} aria-pressed={pressed.includes(direction)} disabled={!ready || paused || !manual}
       onMouseDown={event => event.preventDefault()}
       onPointerDown={event => {
         if (event.button !== 0) return;
         event.preventDefault(); event.currentTarget.setPointerCapture(event.pointerId);
-        pointers.current.set(event.pointerId, direction); syncInput();
+        pointers.current.set(event.pointerId, direction); syncInput(true);
       }}
-      onPointerUp={event => { pointers.current.delete(event.pointerId); syncInput(); }}
-      onPointerCancel={event => { pointers.current.delete(event.pointerId); syncInput(); }}
-      onLostPointerCapture={event => { pointers.current.delete(event.pointerId); syncInput(); }}
-      onKeyDown={event => { if ([' ', 'Enter'].includes(event.key)) { event.preventDefault(); pointers.current.set(-1, direction); syncInput(); } }}
-      onKeyUp={event => { if ([' ', 'Enter'].includes(event.key)) { event.preventDefault(); pointers.current.delete(-1); syncInput(); } }}
-      onBlur={stopInput}>
+      onPointerUp={event => { pointers.current.delete(event.pointerId); syncInput(true); }}
+      onPointerCancel={event => { pointers.current.delete(event.pointerId); syncInput(true); }}
+      onLostPointerCapture={event => { pointers.current.delete(event.pointerId); syncInput(true); }}
+      onKeyDown={event => { if ([' ', 'Enter'].includes(event.key)) { event.preventDefault(); pointers.current.set(-1, direction); syncInput(true); } }}
+      onKeyUp={event => { if ([' ', 'Enter'].includes(event.key)) { event.preventDefault(); pointers.current.delete(-1); syncInput(true); } }}
+      onBlur={() => stopInput()}>
       {icon}<kbd aria-hidden="true">{key}</kbd>
     </button>
   );
+
   const handleWorkspaceKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     const tag = (event.target as HTMLElement)?.tagName;
@@ -128,15 +295,27 @@ export default function SimulationLab() {
     }
     if (event.code === 'KeyR' && !event.repeat && ready) { event.preventDefault(); reset(); return; }
     if (event.code === 'KeyP' && !event.repeat && ready && !paused && policy) { event.preventDefault(); applyPush(); return; }
+    if (isQuaddle && !event.repeat && ready && !paused && manual) {
+      if (event.code === 'KeyH') { event.preventDefault(); sendQuaddleSkill('khi'); return; }
+      if (event.code === 'KeyX') { event.preventDefault(); sendQuaddleSkill('krest'); return; }
+      if (event.code === 'KeyG') { event.preventDefault(); sendQuaddleSkill('krc'); return; }
+      if (event.code === 'KeyO') { event.preventDefault(); toggleQuaddleGyro(); return; }
+    }
     if (!manual || !ready || paused || !keyMap[event.code]) return;
     event.preventDefault();
-    if (!event.repeat) { keys.current.add(event.code); syncInput(); }
+    if (!event.repeat) { keys.current.add(event.code); syncInput(true); }
   };
   const handleWorkspaceKeyUp = (event: React.KeyboardEvent<HTMLDivElement>) => {
     if (keyMap[event.code] && keys.current.has(event.code)) {
-      event.preventDefault(); keys.current.delete(event.code); syncInput();
+      event.preventDefault(); keys.current.delete(event.code); syncInput(true);
     }
   };
+
+  const elapsedChallenge = finishTime ?? (runStart !== null && sim.snapshot ? Math.max(0, sim.snapshot.time - runStart) : 0);
+  const recordKey = `${model.id}:${arena}`;
+  const bestTime = bestTimes[recordKey];
+  const rank = finishTime === null ? null : finishTime <= arenaSpec.parSec ? 'S' : finishTime <= arenaSpec.parSec * 1.45 ? 'A' : 'B';
+
   return (
     <main className={styles.lab}>
       <header className={styles.heading}><div><p className={styles.eyebrow}>MUJOCO LAB</p><h1>{text.title}</h1><p>{text.subtitle}</p></div><span className={styles.localBadge}>{text.browser}</span></header>
@@ -156,7 +335,7 @@ export default function SimulationLab() {
         <aside className={styles.library} aria-label={text.library}>
           <div className={styles.sectionTitle}><h2>{text.library}</h2><span>{catalog.length}</span></div>
           <div className={styles.modelList}>
-            {catalog.map(item => <button key={item.id} type="button" className={styles.model} aria-pressed={modelId === item.id} onClick={() => { stopInput(); setModelId(item.id); setSpeed(item.demoCommand[0] || .4); if (item.kind === 'manual') setMode('manual'); }}>
+            {catalog.map(item => <button key={item.id} type="button" className={styles.model} aria-pressed={modelId === item.id} onClick={() => { stopInput(true); setModelId(item.id); setSpeed(item.demoCommand[0] || .4); if (item.kind === 'manual') setMode('manual'); }}>
               <span className={styles.modelGlyph}><Box size={25} aria-hidden="true" /></span>
               <strong>{item.name}</strong><span>{item.kind === 'policy' ? text.trained : item.kind === 'manual' ? text.manualOnly : text.controller}</span>
               <small>{infoFor(item).brief}</small>
@@ -167,25 +346,94 @@ export default function SimulationLab() {
         <section className={styles.experiment} aria-label={model.name}>
           <div className={styles.topbar}>
             <div className={styles.modeSwitch} role="group" aria-label={text.mode}>
-              <button type="button" aria-pressed={manual} onClick={() => chooseMode('manual')}><Gamepad2 size={17} aria-hidden="true" />{text.manual}</button>
-              <button type="button" aria-pressed={!manual} disabled={duck} title={duck ? text.duckNoPolicy : undefined} onClick={() => chooseMode('showcase')}><Clapperboard size={17} aria-hidden="true" />{text.showcase}</button>
+              <button type="button" aria-pressed={manual} onClick={() => chooseMode('manual')}><Gamepad2 size={16} aria-hidden="true" />{text.manual}</button>
+              <button type="button" aria-pressed={!manual} disabled={duck} title={duck ? text.duckNoPolicy : undefined} onClick={() => chooseMode('showcase')}><Clapperboard size={16} aria-hidden="true" />{text.showcase}</button>
             </div>
-            <span className={styles.modelName}>{model.name}</span>
+            <div className={styles.arenaSwitch} role="group" aria-label={text.arenaLabel}>
+              {arenaOptions.map(opt => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  aria-pressed={arena === opt.id}
+                  title={opt.desc}
+                  onClick={() => { stopInput(true); setArena(opt.id); }}
+                >
+                  {opt.icon}
+                  <span>{opt.label}</span>
+                </button>
+              ))}
+            </div>
           </div>
           <div ref={sim.surface} className={styles.stage}>
-            <div ref={arena} className={styles.arena} tabIndex={ready && manual ? 0 : -1} role="group" aria-label={text.keyboardArea} aria-describedby="simulation-controls-help"
-              onPointerDown={() => { if (ready && manual) arena.current?.focus({preventScroll: true}); }}>
+            <div ref={arenaRef} className={styles.arena} tabIndex={ready && manual ? 0 : -1} role="group" aria-label={text.keyboardArea} aria-describedby="simulation-controls-help"
+              onPointerDown={() => { if (ready && manual) arenaRef.current?.focus({preventScroll: true}); }}>
               <div ref={sim.host} className={styles.canvas} />
             </div>
             {ready && <>
               <div className={styles.stageStatus}><span className={styles.liveDot} data-paused={paused || sim.suspended} />{sim.suspended ? text.suspended : paused ? text.paused : manual ? text.manual : text.showcase}</div>
+              {arena !== 'open' && (
+                <div className={styles.gameHud} role="status" aria-live="polite">
+                  <span className={styles.gameStat}>
+                    <Flag size={13} aria-hidden="true" />
+                    <strong>{completedIds.length}/{arenaSpec.targets.length}</strong>
+                  </span>
+                  <span className={styles.gameSep} aria-hidden="true" />
+                  <span className={styles.gameStat}>
+                    <strong>{elapsedChallenge.toFixed(1)}s</strong>
+                  </span>
+                  <span className={styles.gameSep} aria-hidden="true" />
+                  <span className={styles.gameStat}>
+                    <Sparkles size={13} aria-hidden="true" />
+                    <strong>{score}</strong>
+                  </span>
+                  {bestTime !== undefined && (
+                    <>
+                      <span className={styles.gameSep} aria-hidden="true" />
+                      <span className={styles.gameBest}>{text.challengeBest} {bestTime.toFixed(1)}s</span>
+                    </>
+                  )}
+                </div>
+              )}
+              {captureFlash && (
+                <div key={captureFlash.seq} className={styles.scorePop} aria-hidden="true">{captureFlash.text}</div>
+              )}
+              {finishTime !== null && arena !== 'open' && (
+                <div className={styles.victoryCard} role="status">
+                  <div className={styles.victoryHead}>
+                    <Trophy size={18} aria-hidden="true" />
+                    <strong>{text.challengeClear}</strong>
+                    {rank && <span className={styles.rankBadge} data-rank={rank}>{text.challengeRank} {rank}</span>}
+                    {newRecord && <span className={styles.recordBadge}>{text.challengeNewBest}</span>}
+                  </div>
+                  <div className={styles.victoryMeta}>
+                    <span>{finishTime.toFixed(1)} s</span>
+                    <span>·</span>
+                    <span>{text.challengeScore} {score}</span>
+                  </div>
+                  <button type="button" className={styles.victoryBtn} onClick={reset}>
+                    <RotateCcw size={14} aria-hidden="true" />
+                    {text.challengeReplay}
+                  </button>
+                </div>
+              )}
               <div className={styles.viewTools}>
                 <button type="button" onClick={() => sim.scene.current?.resetView()} aria-label={text.resetCamera} title={text.resetCamera}><Crosshair size={18} /></button>
                 <button type="button" onClick={() => {
                   if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
-                  else workspace.current?.requestFullscreen?.().then(() => arena.current?.focus({preventScroll: true})).catch(() => {});
+                  else workspace.current?.requestFullscreen?.().then(() => arenaRef.current?.focus({preventScroll: true})).catch(() => {});
                 }} aria-label={text.fullscreen} title={text.fullscreen}><Maximize2 size={18} /></button>
               </div>
+              {isQuaddle && (
+                <div className={styles.quaddleOledWrap}>
+                  <OledEyes
+                    colorToken={eyeColor}
+                    moodToken={eyeMood}
+                    listening={listening}
+                    talking={talking}
+                    activeToken={sim.snapshot?.skill ?? 'kup'}
+                  />
+                </div>
+              )}
               <p className={styles.stageHint} data-focused={manual && keyboardFocused ? 'true' : undefined}>
                 {manual && <span className={styles.hintDot} aria-hidden="true" />}
                 <span>{manual ? (keyboardFocused ? text.keyboardReadyHint : text.focusHint) : text.cameraHint}</span>
@@ -213,6 +461,35 @@ export default function SimulationLab() {
             <div><dt>{text.velocity}</dt><dd>{(sim.snapshot?.speed ?? 0).toFixed(2)} <small>m/s</small></dd></div>
             <div><dt>{text.position}</dt><dd>{(sim.snapshot?.position[0] ?? 0).toFixed(2)}, {(sim.snapshot?.position[1] ?? 0).toFixed(2)} <small>m</small></dd></div>
           </dl>
+          {isQuaddle && (
+            <QuaddleSkillDeck
+              ready={ready}
+              disabled={paused || !manual}
+              activeSkill={sim.snapshot?.skill ?? null}
+              availableSkills={availableSkills}
+              gyroEnabled={sim.snapshot?.gyroEnabled ?? true}
+              supineBlocked={sim.snapshot?.recoveryStatus === 'unreachable_supine'}
+              eyeColor={eyeColor}
+              eyeMood={eyeMood}
+              listening={listening}
+              talking={talking}
+              onSkill={sendQuaddleSkill}
+              onToggleGyro={toggleQuaddleGyro}
+              onEyeColor={setEyeColor}
+              onEyeMood={setEyeMood}
+              onToggleListening={() => setListening(v => !v)}
+              onToggleTalking={() => setTalking(v => !v)}
+              labels={{
+                deckTitle: text.quaddleDeckTitle,
+                deckHint: text.quaddleDeckHint,
+                tabPostures: text.quaddleTabPostures,
+                tabCombos: text.quaddleTabCombos,
+                tabExtended: text.quaddleTabExtended,
+                tabStunts: text.quaddleTabStunts,
+                directionsGroup: text.quaddleDirectionsGroup,
+              }}
+            />
+          )}
         </section>
         <aside className={styles.panel} aria-label={text.controls}>
           <h2>{manual ? text.manual : text.showcase}</h2>
@@ -221,7 +498,7 @@ export default function SimulationLab() {
             <div className={styles.pad} role="group" aria-label={text.directionPad}>
               <span />{pointerButton('forward', duck ? text.headUp : text.forward, <ArrowUp size={20} />, 'W')}<span />
               {pointerButton('left', duck ? text.headLeft : text.left, <ArrowLeft size={20} />, 'A')}
-              <button type="button" className={styles.stop} disabled={!ready || paused} onMouseDown={event => event.preventDefault()} onClick={stopInput} aria-label={text.stop} title={text.stop}><Square size={14} /></button>
+              <button type="button" className={styles.stop} disabled={!ready || paused} onMouseDown={event => event.preventDefault()} onClick={() => stopInput(true)} aria-label={text.stop} title={text.stop}><Square size={14} /></button>
               {pointerButton('right', duck ? text.headRight : text.right, <ArrowRight size={20} />, 'D')}
               <span />{pointerButton('back', duck ? text.headDown : text.back, <ArrowDown size={20} />, 'S')}<span />
             </div>
@@ -233,6 +510,22 @@ export default function SimulationLab() {
             <p className={styles.small}>{duck ? text.duckKeys : policy ? text.keys : text.quaddleKeys}</p>
             {policy && <label className={styles.speedLabel}>{text.speed}<output>{speed.toFixed(1)} m/s</output><input type="range" min={model.speedRange?.[0] ?? .2} max={model.speedRange?.[1] ?? 1} step=".1" value={speed} onChange={event => setSpeed(Number(event.target.value))} /></label>}
           </> : <div className={styles.showcaseInfo}><Play size={22} aria-hidden="true" /><strong>{infoFor(model).demo}</strong><p>{infoFor(model).demoInfo}</p></div>}
+          {arena !== 'open' && (
+            <div className={styles.missionCard}>
+              <div className={styles.missionHead}>
+                {currentArena.icon}
+                <strong>{currentArena.label}</strong>
+                <span>{text.challengePar} ≤{arenaSpec.parSec}s</span>
+              </div>
+              <p>{currentArena.desc}</p>
+              {ready && (
+                <div className={styles.missionFoot}>
+                  <span>{completedIds.length}/{arenaSpec.targets.length} · {text.challengeScore} {score}</span>
+                  <button type="button" onClick={reset}>{text.challengeReplay}</button>
+                </div>
+              )}
+            </div>
+          )}
           {duck && <>
             <p className={styles.manualNotice}>{text.duckNoPolicy}</p>
             <label className={styles.follow}><input type="checkbox" disabled={!ready} checked={sim.snapshot?.supported ?? true} onChange={event => { stopInput(); sim.send({type: 'support', value: event.target.checked}); }} />{text.support}</label>

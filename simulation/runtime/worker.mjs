@@ -5,12 +5,16 @@ import {createG1} from './g1.mjs';
 import {createPupper} from './pupper.mjs';
 import {createMicroDuck} from './microduck.mjs';
 import {extractGeometry} from './geometry.mjs';
+import {injectArenaXml} from './arenas.mjs';
 
 let sim, model, data, mj, controller, session, body, entry;
 let mode = 'showcase', paused = false, visible = true, rate = 1, previous = 0, debt = 0;
 let command = [0, 0, 0];
+let latchedSkill = null, latchedPose = [0, 0];
 const pending = [];
 let started = false;
+const textDecoder = new TextDecoder();
+const textEncoder = new TextEncoder();
 const INTERACTIVE_QUADDLE_GAITS = new Set(['kwkF', 'kbkF', 'kwkL', 'kwkR', 'kbkL', 'kbkR', 'kvtL', 'kvtR', 'ksideL', 'ksideR']);
 function tuneQuaddleSkills(library) {
   if (!library?.skills) return library;
@@ -46,33 +50,57 @@ function sendState() {
   const positions = data.geom_xpos.slice(), rotations = data.geom_xmat.slice();
   postMessage({type: 'state', time: data.time, mode, paused, position, positions, rotations,
     speed: Math.hypot(data.qvel[0], data.qvel[1]), upright: data.xmat[body * 9 + 8], command,
+    skill: sim?.skill ?? null,
+    gyroEnabled: sim ? sim.gyroEnabled : undefined,
+    recoveryStatus: sim ? sim.recoveryStatus : undefined,
     jointTargets: controller?.targets ? Array.from(controller.targets) : undefined, supported: controller?.supported,
   }, [position.buffer, positions.buffer, rotations.buffer]);
 }
 function applyCommand() {
   const desired = mode === 'showcase' ? entry.demoCommand : command;
-  if (controller) controller.setCommand(desired);
-  else sim.setSkill(quaddleSkillForCommand(desired));
+  if (controller) {
+    controller.setCommand(desired);
+  } else if (mode === 'manual' && latchedSkill && desired.every(v => Math.abs(v) <= 1e-3)) {
+    sim.setSkill(latchedSkill, latchedPose);
+  } else {
+    latchedSkill = null;
+    sim.setSkill(quaddleSkillForCommand(desired));
+  }
 }
 function reset() {
   if (controller) controller.reset(); else sim.reset();
   command = [0, 0, 0];
+  latchedSkill = null;
+  latchedPose = [0, 0];
   debt = 0;
   applyCommand();
 }
 function processMessages() {
   for (const message of pending.splice(0)) {
     if (message.type === 'mode' && ['manual', 'showcase'].includes(message.value) && !(entry.kind === 'manual' && message.value === 'showcase')) {
-      mode = message.value; command = [0, 0, 0]; applyCommand();
+      mode = message.value; command = [0, 0, 0]; latchedSkill = null; applyCommand();
     }
     if (message.type === 'command' && mode === 'manual' && Array.isArray(message.value) && message.value.length === 3 && message.value.every(Number.isFinite)) {
-      command = message.value; applyCommand();
+      command = message.value;
+      if (message.clearSkill || command.some(v => Math.abs(v) > 1e-3)) latchedSkill = null;
+      applyCommand();
+    }
+    if (message.type === 'skill' && sim && mode === 'manual' && typeof message.token === 'string') {
+      const bodyPose = Array.isArray(message.bodyPose) && message.bodyPose.length === 2 && message.bodyPose.every(Number.isFinite)
+        ? message.bodyPose : [0, 0];
+      command = [0, 0, 0];
+      latchedSkill = message.token === 'kup' ? null : message.token;
+      latchedPose = bodyPose;
+      sim.setSkill(message.token, bodyPose);
+    }
+    if (message.type === 'gyro' && sim) {
+      sim.setGyro(!!message.value);
     }
     if (message.type === 'pause') {
-      paused = !!message.value; command = [0, 0, 0]; applyCommand();
+      paused = !!message.value; command = [0, 0, 0]; latchedSkill = null; applyCommand();
     }
     if (message.type === 'visibility') {
-      visible = !!message.value; command = [0, 0, 0]; applyCommand();
+      visible = !!message.value; command = [0, 0, 0]; latchedSkill = null; applyCommand();
     }
     if (message.type === 'reset') reset();
     if (message.type === 'push' && !paused && Array.isArray(message.value) && message.value.length === 2 && message.value.every(Number.isFinite)) {
@@ -110,22 +138,28 @@ async function initialize(message) {
   const catalog = await get('models.json', true);
   entry = catalog.find(item => item.id === message.id);
   if (!entry) throw new Error('Unknown model');
+  const arenaId = typeof message.arena === 'string' ? message.arena : 'open';
   mode = message.mode === 'manual' || entry.kind === 'manual' ? 'manual' : 'showcase';
   mj = await loadMujoco();
   let geometry;
+  const applyArenaToFiles = files => files.map(([name, bytes]) => {
+    if (name !== 'scene.xml' || arenaId === 'open') return [name, bytes];
+    const xml = injectArenaXml(textDecoder.decode(bytes), entry.id, arenaId);
+    return [name, textEncoder.encode(xml)];
+  });
   if (entry.adapter === 'quaddle') {
     const [manifest, config, skillLibrary] = await Promise.all([
       get('../quaddle/manifest.json', true),
       get('../quaddle/gait.json', true),
       get('../quaddle/skills_phase2.json', true),
     ]);
-    const files = await Promise.all(manifest.files.map(async name => [name, await get(`../quaddle/${name}`)]));
+    const files = applyArenaToFiles(await Promise.all(manifest.files.map(async name => [name, await get(`../quaddle/${name}`)])));
     sim = createSimulation(mj, files, {...config}, tuneQuaddleSkills(skillLibrary));
-    ({model, data, geometry} = sim);
-    geometry = geometry.map(item => ({...item, type: 7}));
+    ({model, data} = sim);
+    geometry = extractGeometry(model, true);
   } else if (['go2', 'g1', 'pupper', 'microduck'].includes(entry.adapter)) {
     const manifest = entry.adapter === 'go2' ? {files: ['scene.xml']} : await get(`${entry.id}/manifest.json`, true);
-    const files = await Promise.all(manifest.files.map(async name => [name, await get(`${entry.id}/${name}`)]));
+    const files = applyArenaToFiles(await Promise.all(manifest.files.map(async name => [name, await get(`${entry.id}/${name}`)])));
     const vfs = new mj.MjVFS();
     try {
       for (const [name, bytes] of files) vfs.addBuffer(name, bytes);
@@ -176,7 +210,7 @@ async function initialize(message) {
   body = mj.mj_name2id(model, 1, entry.body);
   if (body < 0) throw new Error('Missing tracking body');
   reset();
-  postMessage({type: 'ready', geometry, joints: controller?.joints});
+  postMessage({type: 'ready', geometry, joints: controller?.joints, skills: sim?.availableSkills ?? []});
   previous = performance.now();
   tick();
 }

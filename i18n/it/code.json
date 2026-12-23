@@ -1215,7 +1215,7 @@
     "message": "Quadrupede · controllo velocità"
   },
   "simulation.quaddleBrief": {
-    "message": "Quattro servi · andature a 10 direzioni"
+    "message": "Quattro servi · 46 abilità + OLED"
   },
   "simulation.libraryNote": {
     "message": "Passa dal controllo alla dimostrazione nella stessa scena."
@@ -1344,7 +1344,7 @@
     "message": "WASD / frecce per muovere, Q / E per traslare. Con la scena attiva, Spazio mette in pausa, R ripristina e P applica una spinta."
   },
   "simulation.quaddleKeys": {
-    "message": "WASD / frecce per camminare e ruotare, Q / E per traslare con risposta immediata; rilascia per tornare in piedi. Con la scena attiva, Spazio mette in pausa e R ripristina."
+    "message": "WASD / frecce subito attivi, Q / E laterale; H saluta, X riposo, G recupero, O giroscopio, Spazio pausa, R ripristina. Tutte le 46 abilità in basso."
   },
   "simulation.speed": {
     "message": "Velocità di avanzamento"
@@ -1371,13 +1371,82 @@
     "message": "Usa i pesi PPO Go2 del repository. La grafica semplificata conserva le collisioni originali; la velocità può differire dal comando."
   },
   "simulation.quaddleInfo": {
-    "message": "Quattro servi azionano leveraggi passivi con la libreria di andature verificata (avanti, indietro, rotazione sul posto e passo laterale) a risposta immediata; rilasciando i tasti torna in piedi mentre la fisica continua."
+    "message": "Quattro servi azionano leveraggi passivi con tutte le 46 abilità verificate del controller Petoi e occhi OLED simulati, con camminata immediata, acrobazie e gradini; rilasciando i tasti torna in piedi mentre la fisica continua."
   },
   "simulation.tutorial": {
     "message": "Tutorial correlato"
   },
   "simulation.physicsNote": {
     "message": "Fisica in tempo reale. Le scene non visibili vengono sospese; al ritorno premi nuovamente i comandi. Sui dispositivi meno potenti il tempo simulato può scorrere più lentamente."
+  },
+  "simulation.arenaLabel": {
+    "message": "Scenario sfida"
+  },
+  "simulation.arenaOpen": {
+    "message": "Arena libera"
+  },
+  "simulation.arenaCheckpoints": {
+    "message": "Gara porte"
+  },
+  "simulation.arenaSlalom": {
+    "message": "Slalom fisico"
+  },
+  "simulation.arenaTerrain": {
+    "message": "Gradini e gemme"
+  },
+  "simulation.arenaOpenDesc": {
+    "message": "Superficie piana infinita per testare andature, sterzata e spinte."
+  },
+  "simulation.arenaCheckpointsDesc": {
+    "message": "Attraversa in ordine 5 porte luminose seguendo la freccia a terra per ottenere il grado S."
+  },
+  "simulation.arenaSlalomDesc": {
+    "message": "Evita i coni fisici MuJoCo e supera la chicane fino al traguardo."
+  },
+  "simulation.arenaTerrainDesc": {
+    "message": "Sali i gradini fisici scalati sul robot e raccogli tutti e 5 i cristalli."
+  },
+  "simulation.challengeScore": {
+    "message": "Punteggio"
+  },
+  "simulation.challengeBest": {
+    "message": "Record"
+  },
+  "simulation.challengeClear": {
+    "message": "Sfida completata!"
+  },
+  "simulation.challengeNewBest": {
+    "message": "Nuovo record"
+  },
+  "simulation.challengeRank": {
+    "message": "Grado"
+  },
+  "simulation.challengeReplay": {
+    "message": "Rigioca"
+  },
+  "simulation.challengePar": {
+    "message": "Target S"
+  },
+  "simulation.quaddleDeckTitle": {
+    "message": "Pannello Petoi 46 abilità e occhi OLED"
+  },
+  "simulation.quaddleDeckHint": {
+    "message": "Clicca un’abilità per avviarla e mantenerla attiva; premi un tasto direzionale o Centra (kup) per tornare subito alla guida."
+  },
+  "simulation.quaddleTabPostures": {
+    "message": "Posture e recupero (6)"
+  },
+  "simulation.quaddleTabCombos": {
+    "message": "Direzioni e combo (16)"
+  },
+  "simulation.quaddleTabExtended": {
+    "message": "Andature estese (17)"
+  },
+  "simulation.quaddleTabStunts": {
+    "message": "Acrobazie e OLED (6)"
+  },
+  "simulation.quaddleDirectionsGroup": {
+    "message": "Camminata 8 direzioni e rotazione"
   },
   "simulation.manualOnly": {
     "message": "Controllo articolazioni"

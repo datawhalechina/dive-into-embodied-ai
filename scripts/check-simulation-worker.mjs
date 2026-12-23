@@ -63,9 +63,13 @@ if (!isMainThread) {
         assert(pushed.upright > .5, `${id}: must remain valid after push`);
       }
       if (id === 'quaddle') {
+        assert.equal(ready.skills.length, 46, 'quaddle worker must expose all 46 Phase-1+2 skills');
         send({type: 'pause', value: false});
-        send({type: 'command', value: [0, 0, 0]});
-        const settled = await wait(m => m.type === 'state' && m.time > .3);
+        send({type: 'skill', token: 'khi'});
+        const waving = await wait(m => m.type === 'state' && m.skill === 'khi' && m.time > .15);
+        assert(waving.upright > .85, 'quaddle khi skill must stay valid');
+        send({type: 'command', value: [0, 0, 0], clearSkill: true});
+        const settled = await wait(m => m.type === 'state' && m.skill === 'kup' && m.time > waving.time + .3);
         const startY = settled.position[1];
         const tFwd = settled.time;
         send({type: 'command', value: [1, 0, 0]});
@@ -78,7 +82,7 @@ if (!isMainThread) {
         const rev = await wait(m => m.type === 'state' && m.time >= tRev + 1.2);
         assert(rev.position[1] - revY > .03, `quaddle must reverse within 1.2s (got ${((rev.position[1] - revY) * 100).toFixed(2)} cm)`);
         assert(rev.upright > .9, 'quaddle must stay upright while reversing');
-        send({type: 'command', value: [0, 0, 0]});
+        send({type: 'command', value: [0, 0, 0], clearSkill: true});
       }
       send({type: 'visibility', value: false});
       send({type: 'pause', value: false});
@@ -88,6 +92,34 @@ if (!isMainThread) {
       send({type: 'visibility', value: true});
       await wait(m => m.type === 'state' && m.time > hidden.time);
       console.log(`${id}: worker load, modes, pause/reset, visibility and input clearing passed.`);
+    } finally { await worker.terminate(); }
+  }
+
+  // Verify gamified physical obstacle arenas load and step cleanly inside the real Worker
+  for (const [id, arena] of [['go2', 'slalom'], ['quaddle', 'terrain']]) {
+    const worker = new Worker(new URL(import.meta.url));
+    const wait = predicate => new Promise((resolve, reject) => {
+      const timer = setTimeout(() => done(new Error(`${id}/${arena}: worker timed out`)), 45000);
+      function done(error, value) {
+        clearTimeout(timer); worker.off('message', message); worker.off('error', failed);
+        if (error) reject(error); else resolve(value);
+      }
+      const failed = error => done(error);
+      const message = value => {
+        if (value.type === 'error') done(new Error(value.detail));
+        else if (predicate(value)) done(null, value);
+      };
+      worker.on('message', message); worker.on('error', failed);
+    });
+    try {
+      await wait(m => m.type === 'boot');
+      const loaded = wait(m => m.type === 'ready');
+      worker.postMessage({type: 'init', id, mode: 'manual', arena});
+      const ready = await loaded;
+      assert(ready.geometry.length > 20, `${id}/${arena}: arena obstacle geometry must be included`);
+      const stepped = await wait(m => m.type === 'state' && m.time > .15);
+      assert(stepped.upright > .85, `${id}/${arena}: robot must remain upright in challenge arena`);
+      console.log(`${id}/${arena}: challenge arena load and stepping passed.`);
     } finally { await worker.terminate(); }
   }
 }

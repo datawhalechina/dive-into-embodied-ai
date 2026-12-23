@@ -14,7 +14,9 @@ The `/simulation` route shares one catalog across Chinese, English, and Italian.
 | Unitree H1-2 (12-DoF) | `unitree_rl_gym` full-size humanoid LSTM ONNX weights, 50 Hz inference | Forward, reverse, turning, strafing, push recovery |
 | Pupper v3 | Project 8M-step PPO checkpoint, 50 Hz inference | Forward, reverse, turning, strafing, push recovery |
 | MicroDuck | 14-DoF PPO walking ONNX + XL330 BAM M6 motor model, 50 Hz inference | Forward, reverse, turning, strafing, push recovery |
-| Petoi Quaddle | Verified parametric gait skill library (`skills_phase2.json`), no trained weights | Forward, reverse, in-place turning, arc turns, strafing, stand |
+| Petoi Quaddle | Verified 46-skill parametric library (`skills_phase2.json`) + simulated OLED, no trained weights | All 46 postures/gaits/stunts, 8-way walk, strafe, recovery |
+
+All 7 robots share four selectable arenas in the top bar: **Open Arena**, **Ring Sprint** (5-gate time attack with S/A/B rank and local best times), **Slalom Run** (real MuJoCo physical collision pylons and finish chicane), and **Stair Hunt** (robot-scaled physical 3-tier steps and energy crystal pickups). Arena obstacles inject static `<worldbody>` geoms only, adding zero DOFs so ONNX policy observation dimensions remain unchanged.
 
 Go2 uses 47 observations in training order FL / FR / RL / RR: body angular velocity, projected gravity, commands, gait phase, joint state, and previous actions. Normalization is embedded in ONNX. Actions become joint targets and PD torques, mapped by joint name to actuator order. Stop sends zero velocity; pause freezes physics.
 

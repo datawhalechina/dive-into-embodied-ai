@@ -1,10 +1,11 @@
 import {useEffect, useRef, useState} from 'react';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import type {createScene, Snapshot} from './scene';
+import type {ArenaId} from '@site/simulation/runtime/arenas.mjs';
 
 export type Mode = 'manual' | 'showcase';
 export type Joint = {name: string; min: number; max: number};
-export function useSimulation(id: string, distance: number, mode: Mode, dark: boolean, canvasLabel: string) {
+export function useSimulation(id: string, arena: ArenaId, distance: number, mode: Mode, dark: boolean, canvasLabel: string) {
   const assetBase = useBaseUrl('/simulation-assets/');
   const host = useRef<HTMLDivElement>(null);
   const surface = useRef<HTMLDivElement>(null);
@@ -17,6 +18,7 @@ export function useSimulation(id: string, distance: number, mode: Mode, dark: bo
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
   const [suspended, setSuspended] = useState(false);
   const [joints, setJoints] = useState<Joint[]>([]);
+  const [skills, setSkills] = useState<string[]>([]);
   const send = (message: object) => worker.current?.postMessage(message);
 
   useEffect(() => {
@@ -24,7 +26,7 @@ export function useSimulation(id: string, distance: number, mode: Mode, dark: bo
     let disposed = false, failed = false, localWorker: Worker | null = null;
     let localScene: ReturnType<typeof createScene> | null = null;
     let inView = true, lastUi = 0;
-    setStatus('loading'); setSnapshot(null); setError(''); setJoints([]);
+    setStatus('loading'); setSnapshot(null); setError(''); setJoints([]); setSkills([]);
     const fail = (detail: string) => {
       if (disposed || failed) return;
       failed = true;
@@ -45,7 +47,7 @@ export function useSimulation(id: string, distance: number, mode: Mode, dark: bo
       if (disposed || failed || !host.current) return;
       localScene = createScene(host.current, distance, canvasLabel, () => fail('WebGL context lost.'));
       localScene.setDark(latest.current.dark); scene.current = localScene;
-      localWorker = new Worker(`${assetBase}worker.mjs?v=quaddle-skills-3`, {type: 'module'});
+      localWorker = new Worker(`${assetBase}worker.mjs?v=quaddle-arena-4`, {type: 'module'});
       worker.current = localWorker;
       localWorker.onerror = event => fail(event.message);
       localWorker.onmessage = ({data}) => {
@@ -53,7 +55,7 @@ export function useSimulation(id: string, distance: number, mode: Mode, dark: bo
         try {
           if (data.type === 'error') { clearTimeout(timeout); fail(data.detail); }
           if (data.type === 'ready') {
-            clearTimeout(timeout); localScene!.load(data.geometry); setJoints(data.joints ?? []); setStatus('ready');
+            clearTimeout(timeout); localScene!.load(data.geometry); setJoints(data.joints ?? []); setSkills(data.skills ?? []); setStatus('ready');
             localWorker!.postMessage({type: 'mode', value: latest.current.mode}); visibility();
           }
           if (data.type === 'state') {
@@ -62,15 +64,15 @@ export function useSimulation(id: string, distance: number, mode: Mode, dark: bo
           }
         } catch (reason) { fail(String(reason)); }
       };
-      localWorker.postMessage({type: 'init', id, mode: latest.current.mode}); visibility();
+      localWorker.postMessage({type: 'init', id, arena, mode: latest.current.mode}); visibility();
     }).catch(reason => fail(String(reason)));
     return () => {
       disposed = true; clearTimeout(timeout); observer.disconnect();
       document.removeEventListener('visibilitychange', visibility);
       localWorker?.terminate(); localScene?.dispose(); worker.current = null; scene.current = null;
     };
-  }, [attempt, id, distance, assetBase, canvasLabel]);
+  }, [attempt, id, arena, distance, assetBase, canvasLabel]);
   useEffect(() => { send({type: 'mode', value: mode}); }, [mode]);
   useEffect(() => { scene.current?.setDark(dark); }, [dark]);
-  return {host, surface, scene, status, error, snapshot, suspended, joints, send, start: () => setAttempt(value => value + 1)};
+  return {host, surface, scene, status, error, snapshot, suspended, joints, skills, send, start: () => setAttempt(value => value + 1)};
 }
