@@ -32,7 +32,7 @@ import QuaddleSimulator from '@site/src/components/QuaddleSimulator';
 | --- | --- | --- | --- |
 | 手柄语义层 | `gamepad_mapper.py` | `web/gamepad.mjs` | Q34B/Q37/BM769 按键映射、8 向/4 向滞回（0.50/0.30）、组合优先、`LT` 屏控抑制踏阶、48 步宏、`Copy`、断连发 `kup` |
 | 参数化底层控制器 | `controller_skills.py` + `reference/skills_phase2.json` | `web/skills.mjs` + `skills_phase2.json` | 100 Hz 关节位置控制，支持 `posture`、`body_pose`、`keyframe`、`gait` 与闭环 `recovery`，含跨技能中立过渡与斜率限幅 |
-| 残差 PPO 增强（CLI） | `command_rl_env.py`（52 维）与 `stairs_rl_env.py`（44 维） | 网页默认使用参数库，不打包大权重 | 在 `[-0.12, +0.12] rad` 范围内学习状态反馈残差，提升多指令切换稳健性与 4 mm × 3 级上台阶通过率 |
+| 残差 PPO 增强 | `command_rl_env.py`（52 维）与 `stairs_rl_env.py`（44 维） | `web/command_ppo.onnx`（94 KB，`/simulation` 默认 100 Hz 开启） | 在 `[-0.12, +0.12] rad` 范围内学习状态反馈残差，提升多指令切换稳健性与 4 mm × 3 级上台阶通过率 |
 
 **训练/部署严格对齐**：Python 推理端在 `_compute_base_u()` 推进相位前查询残差策略，并直接使用 `mj_objectVelocity(..., flg_local=1)` 获取机身局部角速度，验证单步与长序列 `max|Δqpos| = 0.00e+00`。
 

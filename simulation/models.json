@@ -146,16 +146,24 @@
   {
     "id": "quaddle",
     "name": "Petoi Quaddle",
-    "kind": "controller",
+    "kind": "hybrid",
     "adapter": "quaddle",
     "source": "codes/practices/quadruped/quaddle-mujoco",
+    "policy": "web/pmtg_ppo.onnx",
+    "config": "web/pmtg_ppo_config.json",
     "body": "body",
     "cameraDistance": 0.4,
     "demoCommand": [
-      1,
+      0.13,
       0,
       0
     ],
+    "observationSize": 36,
+    "speedRange": [
+      0.06,
+      0.18
+    ],
+    "pushSpeed": 0.18,
     "tutorial": "/docs/practices/quadruped/quaddle-mujoco"
   }
 ]

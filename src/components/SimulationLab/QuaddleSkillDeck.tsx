@@ -1,11 +1,15 @@
 import React, {useCallback, useRef, useState} from 'react';
-import {Compass, Sparkles, Square} from 'lucide-react';
+import {Compass, Cpu, Play, Sparkles, Square} from 'lucide-react';
 import {
   EYE_COLORS,
   EYE_COLOR_HEX,
   type EyeColorToken,
   type EyeMoodToken,
 } from '../../../codes/practices/quadruped/quaddle-mujoco/web/gamepad.mjs';
+import {
+  QUADDLE_COMBOS,
+  type QuaddleComboId,
+} from '../../../codes/practices/quadruped/quaddle-mujoco/web/combos.mjs';
 import {quaddleMessages} from '../QuaddleSimulator/messages';
 import styles from './styles.module.css';
 
@@ -22,19 +26,32 @@ const PHASE2_GAITS = [
 ];
 const STUNTS = ['khds', 'kqBiped', 'kjumpSlide', 'kbf', 'kff', 'kflipRoll'];
 
+const RL_TOKENS = new Set([
+  'kup', 'kwkF', 'kbkF', 'kwkL', 'kwkR', 'kbkL', 'kbkR', 'kvtL', 'kvtR',
+  'kcrF', 'kcrL', 'kcrR', 'ktrF', 'ktrL', 'ktrR', 'ksideL', 'ksideR',
+]);
+
 export interface QuaddleSkillDeckProps {
   ready: boolean;
   disabled: boolean;
   activeSkill: string | null;
   availableSkills: Set<string>;
   gyroEnabled: boolean;
+  residualAvailable: boolean;
+  residualEnabled: boolean;
+  residualActive: boolean;
+  activeCombo: string | null;
+  comboStep: number;
+  comboTotal: number;
   supineBlocked: boolean;
   eyeColor: EyeColorToken;
   eyeMood: EyeMoodToken;
   listening: boolean;
   talking: boolean;
   onSkill: (token: string, bodyPose?: [number, number]) => void;
+  onCombo: (comboId: QuaddleComboId) => void;
   onToggleGyro: () => void;
+  onToggleResidual: () => void;
   onEyeColor: (tok: EyeColorToken) => void;
   onEyeMood: (tok: EyeMoodToken) => void;
   onToggleListening: () => void;
@@ -47,6 +64,12 @@ export interface QuaddleSkillDeckProps {
     tabExtended: string;
     tabStunts: string;
     directionsGroup: string;
+    residualOn: string;
+    residualOff: string;
+    residualLive: string;
+    comboBarLabel: string;
+    comboNames: Record<QuaddleComboId, string>;
+    comboHints: Record<QuaddleComboId, string>;
   };
 }
 
@@ -56,13 +79,21 @@ export default function QuaddleSkillDeck({
   activeSkill,
   availableSkills,
   gyroEnabled,
+  residualAvailable,
+  residualEnabled,
+  residualActive,
+  activeCombo,
+  comboStep,
+  comboTotal,
   supineBlocked,
   eyeColor,
   eyeMood,
   listening,
   talking,
   onSkill,
+  onCombo,
   onToggleGyro,
+  onToggleResidual,
   onEyeColor,
   onEyeMood,
   onToggleListening,
@@ -87,6 +118,7 @@ export default function QuaddleSkillDeck({
     const label = qm.skills[token] ?? token;
     const supported = !ready || availableSkills.size === 0 || availableSkills.has(token);
     const active = ready && activeSkill === token;
+    const rlAssisted = residualAvailable && residualEnabled && RL_TOKENS.has(token);
     return (
       <button
         key={token}
@@ -94,13 +126,17 @@ export default function QuaddleSkillDeck({
         className={styles.qSkillBtn}
         disabled={disabled || !ready || !supported}
         aria-pressed={active}
+        data-rl={rlAssisted ? 'true' : undefined}
         onClick={() => {
           if (token !== 'body_pose') setPose([0, 0]);
           onSkill(token);
         }}
       >
         <span>{label}</span>
-        <code>{token}</code>
+        <code>
+          {token}
+          {rlAssisted && <i className={styles.qRlMark} aria-hidden="true">PPO</i>}
+        </code>
       </button>
     );
   };
@@ -123,8 +159,26 @@ export default function QuaddleSkillDeck({
               {qm.skills[activeSkill] ?? activeSkill} ({activeSkill})
             </span>
           )}
+          {ready && residualAvailable && residualActive && (
+            <span className={styles.qPpoLiveTag}>
+              <span className={styles.qPpoDot} aria-hidden="true" />
+              {labels.residualLive}
+            </span>
+          )}
         </div>
         <div className={styles.qDeckActions}>
+          {residualAvailable && (
+            <button
+              type="button"
+              className={styles.qMiniBtn}
+              disabled={!ready}
+              aria-pressed={ready && residualEnabled}
+              onClick={onToggleResidual}
+            >
+              <Cpu size={14} aria-hidden="true" />
+              {residualEnabled ? labels.residualOn : labels.residualOff}
+            </button>
+          )}
           <button
             type="button"
             className={styles.qMiniBtn}
@@ -147,6 +201,36 @@ export default function QuaddleSkillDeck({
             <Square size={12} aria-hidden="true" />
             {qm.centerBtn}
           </button>
+        </div>
+      </div>
+
+      <div className={styles.qComboBar} role="group" aria-label={labels.comboBarLabel}>
+        <span className={styles.qComboBarTitle}>{labels.comboBarLabel}</span>
+        <div className={styles.qComboList}>
+          {QUADDLE_COMBOS.map(combo => {
+            const isRunning = ready && activeCombo === combo.id;
+            return (
+              <button
+                key={combo.id}
+                type="button"
+                className={styles.qComboBtn}
+                disabled={disabled || !ready}
+                aria-pressed={isRunning}
+                title={labels.comboHints[combo.id]}
+                onClick={() => {
+                  setPose([0, 0]);
+                  if (isRunning) onSkill('kup');
+                  else onCombo(combo.id);
+                }}
+              >
+                <Play size={12} aria-hidden="true" />
+                <span>{labels.comboNames[combo.id]}</span>
+                {isRunning && comboTotal > 0 && (
+                  <em className={styles.qComboStep}>{comboStep}/{comboTotal}</em>
+                )}
+              </button>
+            );
+          })}
         </div>
       </div>
 

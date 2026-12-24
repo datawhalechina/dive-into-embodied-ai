@@ -1163,6 +1163,9 @@
   "simulation.trained": {
     "message": "Trained · PPO"
   },
+  "simulation.hybrid": {
+    "message": "Residual PPO · 46 Skills"
+  },
   "simulation.controller": {
     "message": "Rule-based gait"
   },
@@ -1170,7 +1173,7 @@
     "message": "Quadruped · velocity tracking"
   },
   "simulation.quaddleBrief": {
-    "message": "Four servos · 46 skills + OLED"
+    "message": "Four servos · Continuous PPO + 46 skills"
   },
   "simulation.libraryNote": {
     "message": "Switch between control and showcase in the same scene."
@@ -1296,25 +1299,37 @@
     "message": "Strafe"
   },
   "simulation.keys": {
-    "message": "WASD / arrow keys move, Q / E strafe. When the scene is focused, Space pauses, R resets, and P applies a push."
+    "message": "WASD / arrow keys move, Q / E strafe, 1 / 2 / 3 switch Slow / Standard / Fast. When focused, Space pauses, R resets, and P applies a push."
   },
   "simulation.quaddleKeys": {
-    "message": "WASD / arrows move immediately, Q / E strafe; H wave, X rest, G recover, O gyro, Space pause, R reset. Try all 46 skills below."
+    "message": "WASD / arrows steer smoothly with zero switching pauses, Q / E strafe, 1 / 2 / 3 Slow/Standard/Fast; H wave, X rest, G recover, V toggle PPO, P push, Space pause, R reset."
   },
   "simulation.speed": {
     "message": "Target forward speed"
+  },
+  "simulation.gearLabel": {
+    "message": "Speed gear"
+  },
+  "simulation.gearSlow": {
+    "message": "Slow"
+  },
+  "simulation.gearStandard": {
+    "message": "Standard"
+  },
+  "simulation.gearFast": {
+    "message": "Fast"
   },
   "simulation.walkPolicy": {
     "message": "Go2 · flat-ground walking"
   },
   "simulation.gaitDemo": {
-    "message": "Quaddle · periodic gait skills"
+    "message": "Quaddle · Continuous PMTG-PPO Combo"
   },
   "simulation.policyInfo": {
     "message": "Live PPO inference with a 0.6 m/s forward target. Switch to free control to steer."
   },
   "simulation.gaitInfo": {
-    "message": "Runs the verified periodic gait skill controller as a reference without neural policy weights."
+    "message": "Runs the 3.5M-step 36D continuous-velocity PMTG-PPO policy (50 Hz, ±0.24 rad closed-loop feedback), smoothly chaining fast glides, S-curves, spins, reversing, waving, and dance. Toggle PPO below to compare live."
   },
   "simulation.follow": {
     "message": "Follow robot"
@@ -1326,7 +1341,7 @@
     "message": "Uses the repository’s Go2 PPO weights. Simplified visuals retain the original collision model; actual speed may differ from the command."
   },
   "simulation.quaddleInfo": {
-    "message": "Four servos drive passive linkages with all 46 verified Petoi controller skills and simulated OLED expressions—supporting instant directional walking, stunts, and stair climbing; releasing returns smoothly to a standing pose while physics keeps running."
+    "message": "Four servos drive passive linkages with a 3.5M-step 36D continuous-velocity PMTG-PPO policy for free control (50 Hz ONNX, Slow/Standard/Fast gears, zero switching freezes), plus all 46 verified Petoi skills, 52D residual PPO, and simulated OLED eyes."
   },
   "simulation.tutorial": {
     "message": "Related tutorial"
@@ -1383,10 +1398,10 @@
     "message": "S-Rank Par"
   },
   "simulation.quaddleDeckTitle": {
-    "message": "Petoi 46-Skill Deck & OLED Eyes"
+    "message": "Continuous PPO & 46-Skill Deck"
   },
   "simulation.quaddleDeckHint": {
-    "message": "Click any skill to run and hold it; press any direction key or Center (kup) to return seamlessly to steering or standing."
+    "message": "Keyboard steering runs the 36D continuous-velocity PMTG-PPO policy (press 1/2/3 for Slow/Standard/Fast with zero switching stops); click any skill or combo below to seamlessly trigger all 46 Petoi behaviors."
   },
   "simulation.quaddleTabPostures": {
     "message": "Postures & Recovery (6)"
@@ -1402,6 +1417,42 @@
   },
   "simulation.quaddleDirectionsGroup": {
     "message": "8-Direction Walk & In-Place Spin"
+  },
+  "simulation.quaddleResidualOn": {
+    "message": "PPO Feedback On"
+  },
+  "simulation.quaddleResidualOff": {
+    "message": "PPO Feedback Off"
+  },
+  "simulation.quaddleResidualLive": {
+    "message": "PPO Live"
+  },
+  "simulation.quaddleComboBarLabel": {
+    "message": "Trained Combos"
+  },
+  "simulation.quaddleComboShowcase": {
+    "message": "PPO Showcase"
+  },
+  "simulation.quaddleComboSwitch": {
+    "message": "PPO Switch Bench"
+  },
+  "simulation.quaddleComboCarousel": {
+    "message": "PPO Gait Carousel"
+  },
+  "simulation.quaddleComboStunt": {
+    "message": "Stunt & Recovery"
+  },
+  "simulation.quaddleComboShowcaseHint": {
+    "message": "Walk → Spin L → Trot → Wave Hi → Strafe R → Back → Dance → Stand"
+  },
+  "simulation.quaddleComboSwitchHint": {
+    "message": "Training benchmark schedule: Walk → Spin L → Reverse → Spin R → Stand"
+  },
+  "simulation.quaddleComboCarouselHint": {
+    "message": "Training benchmark schedule: Low Crawl → Diagonal Trot → Strafe L → Strafe R → Stand"
+  },
+  "simulation.quaddleComboStuntHint": {
+    "message": "Wave Hi → Handstand → Biped → Dance → Rest → Closed-Loop Recovery"
   },
   "simulation.manualOnly": {
     "message": "Manual joints"

@@ -9,6 +9,7 @@ import {
 import catalog from '@site/simulation/models.json';
 import {buildArena, type ArenaId} from '@site/simulation/runtime/arenas.mjs';
 import type {EyeColorToken, EyeMoodToken} from '../../../codes/practices/quadruped/quaddle-mujoco/web/gamepad.mjs';
+import type {QuaddleComboId} from '../../../codes/practices/quadruped/quaddle-mujoco/web/combos.mjs';
 import OledEyes from '../QuaddleSimulator/OledEyes';
 import QuaddleSkillDeck from './QuaddleSkillDeck';
 import {useSimulation, type Mode, type Joint} from './useSimulation';
@@ -95,8 +96,39 @@ export default function SimulationLab() {
   const paused = sim.snapshot?.paused ?? false;
   const manual = mode === 'manual';
   const duck = model.kind === 'manual';
-  const policy = model.kind === 'policy';
+  const speedBounds: [number, number] | null = 'speedRange' in model && Array.isArray(model.speedRange)
+    ? [model.speedRange[0], model.speedRange[1]]
+    : null;
+  const hasSpeedSlider = speedBounds !== null;
+  const canPush = 'pushSpeed' in model && typeof model.pushSpeed === 'number';
   const isQuaddle = model.id === 'quaddle';
+  const speedGears = useMemo(() => {
+    if (!speedBounds) return [];
+    const [lo, hi] = speedBounds;
+    const round = (v: number) => Number(v.toFixed(hi <= 0.4 ? 2 : 1));
+    if (isQuaddle) {
+      return [
+        {id: 'slow', label: text.gearSlow, value: 0.07},
+        {id: 'standard', label: text.gearStandard, value: 0.13},
+        {id: 'fast', label: text.gearFast, value: 0.18},
+      ];
+    }
+    return [
+      {id: 'slow', label: text.gearSlow, value: round(lo + (hi - lo) * 0.25)},
+      {id: 'standard', label: text.gearStandard, value: round(lo + (hi - lo) * 0.62)},
+      {id: 'fast', label: text.gearFast, value: round(hi)},
+    ];
+  }, [speedBounds, isQuaddle, text.gearSlow, text.gearStandard, text.gearFast]);
+  const activeGearId = useMemo(() => {
+    if (!speedGears.length) return null;
+    let best = speedGears[0];
+    let bestDiff = Math.abs(speed - best.value);
+    for (const g of speedGears) {
+      const d = Math.abs(speed - g.value);
+      if (d < bestDiff) { best = g; bestDiff = d; }
+    }
+    return best.id;
+  }, [speed, speedGears]);
   const availableSkills = useMemo(() => new Set(sim.skills), [sim.skills]);
 
   const modelText: Record<string, {brief: string; about: string; demo: string; demoInfo: string}> = {
@@ -207,13 +239,24 @@ export default function SimulationLab() {
   const commandRef = useRef((active: string[], clearSkill = false) => {});
   commandRef.current = (active, clearSkill = false) => {
     const has = (key: string) => active.includes(key) ? 1 : 0;
-    const x = policy
-      ? (has('forward') - has('back')) * Math.min(speed, has('back') ? .5 : 1)
-      : has('forward') - has('back');
-    const y = policy
-      ? (has('strafeLeft') - has('strafeRight')) * Math.min(speed, .5)
-      : has('strafeLeft') - has('strafeRight');
-    const z = (has('left') - has('right')) * .7;
+    const f = has('forward') - has('back');
+    const s = has('strafeLeft') - has('strafeRight');
+    const t = has('left') - has('right');
+    if (isQuaddle) {
+      const gearRatio = speedBounds ? Math.max(0.6, Math.min(1.25, speed / 0.13)) : 1;
+      const x = f > 0 ? speed : f < 0 ? -Math.min(speed * 0.9, 0.14) : 0;
+      const y = s * Math.min(0.052, 0.045 * gearRatio);
+      const z = t * (f !== 0 ? Math.min(0.85, 0.65 * gearRatio) : Math.min(1.28, 1.12 * gearRatio));
+      sim.send({type: 'command', value: [x, y, z], clearSkill});
+      return;
+    }
+    const x = hasSpeedSlider
+      ? f * Math.min(speed, f < 0 ? .5 : 1)
+      : f;
+    const y = hasSpeedSlider
+      ? s * Math.min(speed, .5)
+      : s;
+    const z = t * .7;
     sim.send({type: 'command', value: [x, y, z], clearSkill});
   };
   const syncInput = useCallback((clearSkill = false) => {
@@ -248,10 +291,10 @@ export default function SimulationLab() {
   };
   const togglePause = () => { stopInput(); sim.send({type: 'pause', value: !paused}); };
   const applyPush = () => {
-    if (!ready || paused || !policy) return;
+    if (!ready || paused || !canPush) return;
     const dirs: [number, number][] = [[0, 1], [0, -1], [1, 0], [-1, 0]];
     const dir = dirs[pushStep.current++ % dirs.length];
-    const mag = model.pushSpeed ?? .5;
+    const mag = ('pushSpeed' in model && typeof model.pushSpeed === 'number') ? model.pushSpeed : .5;
     sim.send({type: 'push', value: [dir[0] * mag, dir[1] * mag]});
   };
   const sendQuaddleSkill = useCallback((token: string, bodyPose: [number, number] = [0, 0]) => {
@@ -263,9 +306,23 @@ export default function SimulationLab() {
     sim.send({type: 'skill', token, bodyPose});
   }, [ready, paused, isQuaddle, manual, sim]);
 
+  const sendQuaddleCombo = useCallback((comboId: QuaddleComboId) => {
+    if (!ready || paused || !isQuaddle) return;
+    if (!manual) setMode('manual');
+    keys.current.clear();
+    pointers.current.clear();
+    setPressed([]);
+    sim.send({type: 'combo', id: comboId});
+  }, [ready, paused, isQuaddle, manual, sim]);
+
   const toggleQuaddleGyro = useCallback(() => {
     if (!ready || !isQuaddle) return;
     sim.send({type: 'gyro', value: !(sim.snapshot?.gyroEnabled ?? true)});
+  }, [ready, isQuaddle, sim]);
+
+  const toggleQuaddleResidual = useCallback(() => {
+    if (!ready || !isQuaddle) return;
+    sim.send({type: 'residual', value: !(sim.snapshot?.residualEnabled ?? true)});
   }, [ready, isQuaddle, sim]);
 
   const pointerButton = (direction: string, label: string, icon: React.ReactNode, key: string) => (
@@ -294,7 +351,13 @@ export default function SimulationLab() {
       event.preventDefault(); togglePause(); return;
     }
     if (event.code === 'KeyR' && !event.repeat && ready) { event.preventDefault(); reset(); return; }
-    if (event.code === 'KeyP' && !event.repeat && ready && !paused && policy) { event.preventDefault(); applyPush(); return; }
+    if (event.code === 'KeyP' && !event.repeat && ready && !paused && canPush) { event.preventDefault(); applyPush(); return; }
+    if (hasSpeedSlider && !event.repeat && ready && manual) {
+      if (event.code === 'Digit1' && speedGears[0]) { event.preventDefault(); setSpeed(speedGears[0].value); return; }
+      if (event.code === 'Digit2' && speedGears[1]) { event.preventDefault(); setSpeed(speedGears[1].value); return; }
+      if (event.code === 'Digit3' && speedGears[2]) { event.preventDefault(); setSpeed(speedGears[2].value); return; }
+    }
+    if (isQuaddle && !event.repeat && ready && event.code === 'KeyV') { event.preventDefault(); toggleQuaddleResidual(); return; }
     if (isQuaddle && !event.repeat && ready && !paused && manual) {
       if (event.code === 'KeyH') { event.preventDefault(); sendQuaddleSkill('khi'); return; }
       if (event.code === 'KeyX') { event.preventDefault(); sendQuaddleSkill('krest'); return; }
@@ -337,7 +400,7 @@ export default function SimulationLab() {
           <div className={styles.modelList}>
             {catalog.map(item => <button key={item.id} type="button" className={styles.model} aria-pressed={modelId === item.id} onClick={() => { stopInput(true); setModelId(item.id); setSpeed(item.demoCommand[0] || .4); if (item.kind === 'manual') setMode('manual'); }}>
               <span className={styles.modelGlyph}><Box size={25} aria-hidden="true" /></span>
-              <strong>{item.name}</strong><span>{item.kind === 'policy' ? text.trained : item.kind === 'manual' ? text.manualOnly : text.controller}</span>
+              <strong>{item.name}</strong><span>{item.kind === 'policy' ? text.trained : item.kind === 'hybrid' ? text.hybrid : item.kind === 'manual' ? text.manualOnly : text.controller}</span>
               <small>{infoFor(item).brief}</small>
             </button>)}
           </div>
@@ -452,9 +515,9 @@ export default function SimulationLab() {
             <div>
               <button type="button" disabled={!ready} onClick={togglePause}>{paused ? <Play size={16} /> : <Pause size={16} />}{paused ? text.resume : text.pause}</button>
               <button type="button" disabled={!ready} onClick={reset}><RotateCcw size={16} />{text.reset}</button>
-              {policy && <button type="button" disabled={!ready || paused} onClick={applyPush} title={text.pushTitle}><Wind size={16} />{text.push}</button>}
+              {canPush && <button type="button" disabled={!ready || paused} onClick={applyPush} title={text.pushTitle}><Wind size={16} />{text.push}</button>}
             </div>
-            <label>{text.rate}<select disabled={!ready} value={rate} onChange={event => setRate(Number(event.target.value))}><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1">1×</option></select></label>
+            <label>{text.rate}<select disabled={!ready} value={rate} onChange={event => setRate(Number(event.target.value))}><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
           </div>
           <dl className={styles.telemetry} aria-label={text.telemetry}>
             <div><dt>{text.time}</dt><dd>{(sim.snapshot?.time ?? 0).toFixed(1)} <small>s</small></dd></div>
@@ -468,13 +531,21 @@ export default function SimulationLab() {
               activeSkill={sim.snapshot?.skill ?? null}
               availableSkills={availableSkills}
               gyroEnabled={sim.snapshot?.gyroEnabled ?? true}
+              residualAvailable={sim.snapshot?.residualAvailable ?? true}
+              residualEnabled={sim.snapshot?.residualEnabled ?? true}
+              residualActive={sim.snapshot?.residualActive ?? false}
+              activeCombo={sim.snapshot?.activeCombo ?? null}
+              comboStep={sim.snapshot?.comboStep ?? 0}
+              comboTotal={sim.snapshot?.comboTotal ?? 0}
               supineBlocked={sim.snapshot?.recoveryStatus === 'unreachable_supine'}
               eyeColor={eyeColor}
               eyeMood={eyeMood}
               listening={listening}
               talking={talking}
               onSkill={sendQuaddleSkill}
+              onCombo={sendQuaddleCombo}
               onToggleGyro={toggleQuaddleGyro}
+              onToggleResidual={toggleQuaddleResidual}
               onEyeColor={setEyeColor}
               onEyeMood={setEyeMood}
               onToggleListening={() => setListening(v => !v)}
@@ -487,6 +558,22 @@ export default function SimulationLab() {
                 tabExtended: text.quaddleTabExtended,
                 tabStunts: text.quaddleTabStunts,
                 directionsGroup: text.quaddleDirectionsGroup,
+                residualOn: text.quaddleResidualOn,
+                residualOff: text.quaddleResidualOff,
+                residualLive: text.quaddleResidualLive,
+                comboBarLabel: text.quaddleComboBarLabel,
+                comboNames: {
+                  ppo_showcase: text.quaddleComboShowcase,
+                  ppo_switch: text.quaddleComboSwitch,
+                  ppo_carousel: text.quaddleComboCarousel,
+                  stunt_routine: text.quaddleComboStunt,
+                },
+                comboHints: {
+                  ppo_showcase: text.quaddleComboShowcaseHint,
+                  ppo_switch: text.quaddleComboSwitchHint,
+                  ppo_carousel: text.quaddleComboCarouselHint,
+                  stunt_routine: text.quaddleComboStuntHint,
+                },
               }}
             />
           )}
@@ -507,8 +594,38 @@ export default function SimulationLab() {
               <span>{duck ? text.headRoll : text.strafe}</span>
               {pointerButton('strafeRight', duck ? text.rollRight : text.strafeRight, <ArrowRight size={18} />, 'E')}
             </div>
-            <p className={styles.small}>{duck ? text.duckKeys : policy ? text.keys : text.quaddleKeys}</p>
-            {policy && <label className={styles.speedLabel}>{text.speed}<output>{speed.toFixed(1)} m/s</output><input type="range" min={model.speedRange?.[0] ?? .2} max={model.speedRange?.[1] ?? 1} step=".1" value={speed} onChange={event => setSpeed(Number(event.target.value))} /></label>}
+            <p className={styles.small}>{duck ? text.duckKeys : isQuaddle ? text.quaddleKeys : text.keys}</p>
+            {hasSpeedSlider && speedBounds && (
+              <div className={styles.speedBlock}>
+                <div className={styles.gearRow} role="group" aria-label={text.gearLabel}>
+                  {speedGears.map((gear, idx) => (
+                    <button
+                      key={gear.id}
+                      type="button"
+                      className={styles.gearBtn}
+                      aria-pressed={activeGearId === gear.id}
+                      onMouseDown={event => event.preventDefault()}
+                      onClick={() => setSpeed(gear.value)}
+                    >
+                      <span>{gear.label}</span>
+                      <kbd aria-hidden="true">{idx + 1}</kbd>
+                    </button>
+                  ))}
+                </div>
+                <label className={styles.speedLabel}>
+                  {text.speed}
+                  <output>{speed.toFixed(speedBounds[1] <= 0.4 ? 2 : 1)} m/s</output>
+                  <input
+                    type="range"
+                    min={speedBounds[0]}
+                    max={speedBounds[1]}
+                    step={speedBounds[1] <= 0.4 ? '.01' : '.1'}
+                    value={speed}
+                    onChange={event => setSpeed(Number(event.target.value))}
+                  />
+                </label>
+              </div>
+            )}
           </> : <div className={styles.showcaseInfo}><Play size={22} aria-hidden="true" /><strong>{infoFor(model).demo}</strong><p>{infoFor(model).demoInfo}</p></div>}
           {arena !== 'open' && (
             <div className={styles.missionCard}>

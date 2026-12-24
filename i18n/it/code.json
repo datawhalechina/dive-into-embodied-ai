@@ -1208,6 +1208,9 @@
   "simulation.trained": {
     "message": "Addestrato · PPO"
   },
+  "simulation.hybrid": {
+    "message": "PPO residuo · 46 abilità"
+  },
   "simulation.controller": {
     "message": "Andatura programmata"
   },
@@ -1215,7 +1218,7 @@
     "message": "Quadrupede · controllo velocità"
   },
   "simulation.quaddleBrief": {
-    "message": "Quattro servi · 46 abilità + OLED"
+    "message": "Quattro servi · PPO continuo + 46 abilità"
   },
   "simulation.libraryNote": {
     "message": "Passa dal controllo alla dimostrazione nella stessa scena."
@@ -1341,25 +1344,37 @@
     "message": "Spostamento laterale"
   },
   "simulation.keys": {
-    "message": "WASD / frecce per muovere, Q / E per traslare. Con la scena attiva, Spazio mette in pausa, R ripristina e P applica una spinta."
+    "message": "WASD / frecce per muovere, Q / E laterale, 1 / 2 / 3 per Lento / Standard / Veloce. Con la scena attiva, Spazio pausa, R ripristina, P spinta."
   },
   "simulation.quaddleKeys": {
-    "message": "WASD / frecce subito attivi, Q / E laterale; H saluta, X riposo, G recupero, O giroscopio, Spazio pausa, R ripristina. Tutte le 46 abilità in basso."
+    "message": "WASD / frecce con sterzata continua senza pause, Q / E laterale, 1 / 2 / 3 Lento/Standard/Veloce; H saluta, X riposo, G recupero, V PPO, P spinta, Spazio pausa, R ripristina."
   },
   "simulation.speed": {
     "message": "Velocità di avanzamento"
+  },
+  "simulation.gearLabel": {
+    "message": "Livello velocità"
+  },
+  "simulation.gearSlow": {
+    "message": "Lento"
+  },
+  "simulation.gearStandard": {
+    "message": "Standard"
+  },
+  "simulation.gearFast": {
+    "message": "Veloce"
   },
   "simulation.walkPolicy": {
     "message": "Go2 · camminata su terreno piano"
   },
   "simulation.gaitDemo": {
-    "message": "Quaddle · libreria di andature periodiche"
+    "message": "Quaddle · Combo continuo PMTG-PPO"
   },
   "simulation.policyInfo": {
     "message": "Inferenza PPO in tempo reale con obiettivo di 0,6 m/s. Passa al controllo libero per guidarlo."
   },
   "simulation.gaitInfo": {
-    "message": "Esegue il controllore verificato di andature periodiche come riferimento senza pesi neurali."
+    "message": "Esegue la politica PMTG-PPO continua 36D da 3,5M passi (50 Hz, ±0,24 rad), concatenando scivolamento veloce, curve a S, rotazioni, retromarcia, saluto e danza. Disattiva PPO in basso per il confronto."
   },
   "simulation.follow": {
     "message": "Segui il robot"
@@ -1371,7 +1386,7 @@
     "message": "Usa i pesi PPO Go2 del repository. La grafica semplificata conserva le collisioni originali; la velocità può differire dal comando."
   },
   "simulation.quaddleInfo": {
-    "message": "Quattro servi azionano leveraggi passivi con tutte le 46 abilità verificate del controller Petoi e occhi OLED simulati, con camminata immediata, acrobazie e gradini; rilasciando i tasti torna in piedi mentre la fisica continua."
+    "message": "Quattro servi azionano leveraggi passivi con politica PMTG-PPO continua 36D da 3,5M passi per la guida libera (ONNX 50 Hz, 3 velocità Lento/Standard/Veloce, nessuna pausa), più tutte le 46 abilità verificate Petoi, PPO residuo 52D e occhi OLED."
   },
   "simulation.tutorial": {
     "message": "Tutorial correlato"
@@ -1428,10 +1443,10 @@
     "message": "Target S"
   },
   "simulation.quaddleDeckTitle": {
-    "message": "Pannello Petoi 46 abilità e occhi OLED"
+    "message": "PPO continuo e pannello 46 abilità"
   },
   "simulation.quaddleDeckHint": {
-    "message": "Clicca un’abilità per avviarla e mantenerla attiva; premi un tasto direzionale o Centra (kup) per tornare subito alla guida."
+    "message": "La guida da tastiera usa la politica PMTG-PPO continua 36D (premi 1/2/3 per Lento/Standard/Veloce senza pause); clicca un’abilità o combo in basso per attivare tutte le 46 azioni Petoi."
   },
   "simulation.quaddleTabPostures": {
     "message": "Posture e recupero (6)"
@@ -1447,6 +1462,42 @@
   },
   "simulation.quaddleDirectionsGroup": {
     "message": "Camminata 8 direzioni e rotazione"
+  },
+  "simulation.quaddleResidualOn": {
+    "message": "PPO attivo"
+  },
+  "simulation.quaddleResidualOff": {
+    "message": "PPO spento"
+  },
+  "simulation.quaddleResidualLive": {
+    "message": "PPO attivo"
+  },
+  "simulation.quaddleComboBarLabel": {
+    "message": "Combo addestrate"
+  },
+  "simulation.quaddleComboShowcase": {
+    "message": "Showroom PPO"
+  },
+  "simulation.quaddleComboSwitch": {
+    "message": "Test cambio PPO"
+  },
+  "simulation.quaddleComboCarousel": {
+    "message": "Carosello andature PPO"
+  },
+  "simulation.quaddleComboStunt": {
+    "message": "Acrobazie e recupero"
+  },
+  "simulation.quaddleComboShowcaseHint": {
+    "message": "Cammina → Ruota SX → Trotto → Saluta → Laterale DX → Indietro → Danza → In piedi"
+  },
+  "simulation.quaddleComboSwitchHint": {
+    "message": "Sequenza di benchmark: Avanti → Ruota SX → Indietro → Ruota DX → In piedi"
+  },
+  "simulation.quaddleComboCarouselHint": {
+    "message": "Sequenza di benchmark: Striscia → Trotto → Laterale SX → Laterale DX → In piedi"
+  },
+  "simulation.quaddleComboStuntHint": {
+    "message": "Saluta → Verticale → Bipede → Danza → Riposo → Recupero ad anello chiuso"
   },
   "simulation.manualOnly": {
     "message": "Controllo articolazioni"

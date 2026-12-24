@@ -1,4 +1,4 @@
-// JavaScript port of controller_skills.py (Phase 1 + Phase 2 Petoi Quaddle skills).
+// JavaScript port of controller_skills.py (Phase 1 + Phase 2 Petoi Quaddle skills + 52D Residual PPO).
 // Joint-only control: writes only the 4 driven thigh position targets (data.ctrl[0..3]),
 // clipped to [-1.2, 1.2] rad with slew-rate limits. Never writes base state or external forces.
 
@@ -6,6 +6,52 @@ const clip = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
 const wrapAngle = rad => Math.atan2(Math.sin(rad), Math.cos(rad));
 
 export const ACTUATOR_SIGNS = [1, -1, -1, 1];
+export const THIGH_JOINT_NAMES = ['left_front_thigh', 'right_front_thigh', 'right_back_thigh', 'left_back_thigh'];
+
+export const RL_LOCOMOTION_TOKENS = [
+  'kup',
+  'kwkF',
+  'kbkF',
+  'kwkL',
+  'kwkR',
+  'kbkL',
+  'kbkR',
+  'kvtL',
+  'kvtR',
+  'kcrF',
+  'kcrL',
+  'kcrR',
+  'ktrF',
+  'ktrL',
+  'ktrR',
+  'ksideL',
+  'ksideR',
+];
+
+export const DEFAULT_COMMAND_SPECS = {
+  kup: [0.000, 0.000, 0.00, 0.046],
+  calib: [0.000, 0.000, 0.00, 0.041],
+  krest: [0.000, 0.000, 0.00, 0.029],
+  kpd: [0.000, 0.000, 0.00, 0.027],
+  khi: [0.000, 0.000, 0.00, 0.041],
+  body_pose: [0.000, 0.000, 0.00, 0.041],
+  kwkF: [0.072, 0.000, 0.00, 0.046],
+  kbkF: [-0.090, 0.000, 0.00, 0.046],
+  kwkL: [0.068, 0.000, 0.28, 0.046],
+  kwkR: [0.055, 0.000, -0.30, 0.046],
+  kbkL: [-0.068, 0.000, 0.10, 0.046],
+  kbkR: [-0.072, 0.000, -0.14, 0.046],
+  kvtL: [0.000, 0.000, 1.10, 0.046],
+  kvtR: [0.000, 0.000, -1.35, 0.046],
+  kcrF: [0.070, 0.000, 0.00, 0.039],
+  kcrL: [0.046, 0.000, 0.10, 0.039],
+  kcrR: [0.058, 0.000, -0.10, 0.039],
+  ktrF: [0.090, 0.000, 0.00, 0.041],
+  ktrL: [0.060, 0.000, 0.42, 0.044],
+  ktrR: [0.085, 0.000, -0.58, 0.044],
+  ksideL: [0.000, 0.022, 0.00, 0.045],
+  ksideR: [0.000, -0.036, 0.00, 0.043],
+};
 
 export function bodyYaw(data, bodyId) {
   const r = bodyId * 9;
@@ -20,6 +66,34 @@ export function bodyPitchRoll(data, bodyId) {
   return [
     Math.asin(clip(fwdZ, -1, 1)),
     Math.asin(clip(leftZ, -1, 1)),
+  ];
+}
+
+// Exact JS equivalent of MuJoCo's mj_objectVelocity(model, data, mjOBJ_BODY, bodyId, vel6, flg_local=1).
+// Uses body inertial frame (xipos / ximat) + subtree_com + cvel to match Python bit-for-bit.
+export function bodyLocalVelocity(model, data, bodyId) {
+  const rootId = model.body_rootid[bodyId];
+  const c = bodyId * 6;
+  const wW0 = data.cvel[c], wW1 = data.cvel[c + 1], wW2 = data.cvel[c + 2];
+  const vC0 = data.cvel[c + 3], vC1 = data.cvel[c + 4], vC2 = data.cvel[c + 5];
+  const ip = bodyId * 3, sc = rootId * 3;
+  const d0 = data.xipos[ip] - data.subtree_com[sc];
+  const d1 = data.xipos[ip + 1] - data.subtree_com[sc + 1];
+  const d2 = data.xipos[ip + 2] - data.subtree_com[sc + 2];
+  const vW0 = vC0 + (wW1 * d2 - wW2 * d1);
+  const vW1 = vC1 + (wW2 * d0 - wW0 * d2);
+  const vW2 = vC2 + (wW0 * d1 - wW1 * d0);
+  const m = bodyId * 9;
+  const xim = data.ximat;
+  const wLoc0 = xim[m] * wW0 + xim[m + 3] * wW1 + xim[m + 6] * wW2;
+  const wLoc1 = xim[m + 1] * wW0 + xim[m + 4] * wW1 + xim[m + 7] * wW2;
+  const wLoc2 = xim[m + 2] * wW0 + xim[m + 5] * wW1 + xim[m + 8] * wW2;
+  const vRaw0 = xim[m] * vW0 + xim[m + 3] * vW1 + xim[m + 6] * vW2;
+  const vRaw1 = xim[m + 1] * vW0 + xim[m + 4] * vW1 + xim[m + 7] * vW2;
+  const vRaw2 = xim[m + 2] * vW0 + xim[m + 5] * vW1 + xim[m + 8] * vW2;
+  return [
+    [vRaw0, -vRaw1, vRaw2],
+    [wLoc0, wLoc1, wLoc2],
   ];
 }
 
@@ -46,7 +120,7 @@ function evalWaveform(phase, waveform, sweepFraction, harmonic, dwell) {
 }
 
 export class SkillController {
-  constructor(library, bodyId, controlHz = 100) {
+  constructor(library, bodyId, controlHz = 100, options = {}) {
     if (!library || !library.skills) throw new Error('Invalid Quaddle skill library');
     this.library = library;
     this.skills = {...library.skills};
@@ -60,11 +134,58 @@ export class SkillController {
     this.controlHz = controlHz;
     this.dt = 1 / controlHz;
     this.gyroEnabled = true;
+
+    this.qids = Array.isArray(options.qids) && options.qids.length === 4 ? options.qids.map(Number) : null;
+    this.vids = Array.isArray(options.vids) && options.vids.length === 4 ? options.vids.map(Number) : null;
+    this.residualPolicy = null;
+    this.residualScale = 0.12;
+    this.residualEnabled = true;
+    this.rlTokens = [...RL_LOCOMOTION_TOKENS];
+    this.rlTokenIndex = new Map(this.rlTokens.map((t, i) => [t, i]));
+    this.commandSpecs = {...DEFAULT_COMMAND_SPECS};
+    this._obsBuffer = new Float32Array(52);
+    if (options.residualPolicy) {
+      this.setResidualPolicy(options.residualPolicy, options.residualConfig ?? null);
+    }
+    if (options.residualEnabled !== undefined) {
+      this.residualEnabled = Boolean(options.residualEnabled);
+    }
     this.reset();
   }
 
   get supportedTokens() {
     return Object.keys(this.skills);
+  }
+
+  get hasResidualPolicy() {
+    return typeof this.residualPolicy === 'function';
+  }
+
+  get residualActive() {
+    return Boolean(this.hasResidualPolicy && this.residualEnabled && this.rlTokenIndex.has(this.token));
+  }
+
+  setResidualPolicy(policyFn, config = null) {
+    this.residualPolicy = typeof policyFn === 'function' ? policyFn : null;
+    if (config) {
+      if (Number.isFinite(Number(config.residualScale))) {
+        this.residualScale = Number(config.residualScale);
+      }
+      if (Array.isArray(config.tokens) && config.tokens.length === 17) {
+        this.rlTokens = config.tokens.map(String);
+        this.rlTokenIndex = new Map(this.rlTokens.map((t, i) => [t, i]));
+      }
+      if (config.commandSpecs && typeof config.commandSpecs === 'object') {
+        this.commandSpecs = {...DEFAULT_COMMAND_SPECS, ...config.commandSpecs};
+      }
+    }
+  }
+
+  setResidualEnabled(enabled) {
+    this.residualEnabled = Boolean(enabled);
+    if (!this.residualEnabled) {
+      this.prevResidual.fill(0);
+    }
   }
 
   reset(initialCtrl = null) {
@@ -81,6 +202,9 @@ export class SkillController {
     this.currentTarget = initialCtrl
       ? Float64Array.from(initialCtrl.slice(0, 4))
       : new Float64Array(4);
+    this.baseTarget = Float64Array.from(this.currentTarget);
+    this.prevResidual = new Float64Array(4);
+    this.inTransition = 0;
     this.activeSkillFinished = false;
     this.recoveryStatus = 'idle';
     this.recPlan = [];
@@ -89,8 +213,12 @@ export class SkillController {
 
   syncFromCtrl(ctrl, now = 0) {
     for (let i = 0; i < 4; i++) {
-      this.currentTarget[i] = clip(Number(ctrl[i] ?? 0), -1.2, 1.2);
+      const clamped = clip(Number(ctrl[i] ?? 0), -1.2, 1.2);
+      this.currentTarget[i] = clamped;
+      this.baseTarget[i] = clamped;
     }
+    this.prevResidual.fill(0);
+    this.inTransition = 0;
     this.lastTime = now;
     this.tick = Math.floor(now * this.controlHz + 1e-8);
   }
@@ -137,6 +265,57 @@ export class SkillController {
       this.stageUntil = now;
     }
     return true;
+  }
+
+  buildRlObservation(model, data) {
+    if (!this.qids || !this.vids) {
+      throw new Error('Thigh joint indices (qids/vids) are required for 52D RL observation');
+    }
+    const obs = this._obsBuffer;
+    obs.fill(0);
+    const r = this.bodyId * 9;
+    // [0..2]: projected gravity = rot.T @ [0, 0, -1]
+    obs[0] = -data.xmat[r + 6];
+    obs[1] = -data.xmat[r + 7];
+    obs[2] = -data.xmat[r + 8];
+    // [3..8]: local linear velocity / 0.10 and local angular velocity / 5.0
+    const [vLoc, wLoc] = bodyLocalVelocity(model, data, this.bodyId);
+    obs[3] = vLoc[0] / 0.10;
+    obs[4] = vLoc[1] / 0.10;
+    obs[5] = vLoc[2] / 0.10;
+    obs[6] = wLoc[0] / 5.0;
+    obs[7] = wLoc[1] / 5.0;
+    obs[8] = wLoc[2] / 5.0;
+    // [9..16]: driven thigh qpos and qvel / 10.0
+    for (let i = 0; i < 4; i++) {
+      obs[9 + i] = data.qpos[this.qids[i]];
+      obs[13 + i] = data.qvel[this.vids[i]] / 10.0;
+    }
+    // [17..24]: prev_residual and base_target
+    for (let i = 0; i < 4; i++) {
+      obs[17 + i] = this.prevResidual[i];
+      obs[21 + i] = this.baseTarget[i];
+    }
+    // [25..28]: phase sin/cos, is_gait, in_transition
+    const isGait = this.skills[this.token]?.kind === 'gait' ? 1.0 : 0.0;
+    obs[25] = Math.sin(this.phaseAngle);
+    obs[26] = Math.cos(this.phaseAngle);
+    obs[27] = isGait;
+    obs[28] = this.inTransition;
+    // [29..34]: 6D command kinematics + body pose
+    const spec = this.commandSpecs[this.token] ?? this.commandSpecs.kup ?? [0, 0, 0, 0.046];
+    const rx = this.token === 'body_pose' ? this.bodyPose[0] : 0.0;
+    const ry = this.token === 'body_pose' ? this.bodyPose[1] : 0.0;
+    obs[29] = spec[0] / 0.10;
+    obs[30] = spec[1] / 0.05;
+    obs[31] = spec[2] / 0.50;
+    obs[32] = (spec[3] - 0.04) / 0.02;
+    obs[33] = ry;
+    obs[34] = rx;
+    // [35..51]: 17D RL locomotion token one-hot
+    const idx = this.rlTokenIndex.get(this.token) ?? 0;
+    obs[35 + idx] = 1.0;
+    return Float32Array.from(obs);
   }
 
   _planRecovery(data) {
@@ -226,8 +405,10 @@ export class SkillController {
     const elapsed = Math.max(0, now - this.cmdStartTime);
 
     if (now < this.stageUntil) {
+      this.inTransition = 1;
       return {u: [...this.supportU], slew: 3.2};
     }
+    this.inTransition = 0;
 
     if (kind === 'posture') {
       return {
@@ -332,14 +513,18 @@ export class SkillController {
     throw new Error(`Unknown skill kind: ${kind}`);
   }
 
-  stepControl(data) {
+  stepControl(data, residualAction = null) {
     const now = Number(data.time);
     const {u, slew} = this._computeBaseU(data, now);
     const maxDelta = slew * this.dt;
     for (let i = 0; i < 4; i++) {
-      const phys = clip(ACTUATOR_SIGNS[i] * u[i], -1.2, 1.2);
-      const next = clip(this.currentTarget[i] + clip(phys - this.currentTarget[i], -maxDelta, maxDelta), -1.2, 1.2);
+      const physBase = clip(ACTUATOR_SIGNS[i] * u[i], -1.2, 1.2);
+      this.baseTarget[i] = physBase;
+      const res = residualAction ? clip(Number(residualAction[i]), -1, 1) : 0;
+      const desired = clip(physBase + this.residualScale * res, -1.2, 1.2);
+      const next = clip(this.currentTarget[i] + clip(desired - this.currentTarget[i], -maxDelta, maxDelta), -1.2, 1.2);
       this.currentTarget[i] = next;
+      this.prevResidual[i] = res;
       data.ctrl[i] = next;
     }
     this.lastTime = now;
@@ -351,7 +536,29 @@ export class SkillController {
     const tick = Math.floor(now * this.controlHz + 1e-8);
     if (tick !== this.tick) {
       this.tick = tick;
-      this.stepControl(data);
+      this.stepControl(data, null);
+    } else {
+      for (let i = 0; i < 4; i++) data.ctrl[i] = this.currentTarget[i];
+    }
+  }
+
+  async updateAsync(model, data, mj) {
+    const now = Number(data.time);
+    if (now < this.lastTime) this.reset(data.ctrl);
+    const tick = Math.floor(now * this.controlHz + 1e-8);
+    if (tick !== this.tick) {
+      this.tick = tick;
+      let res = null;
+      if (this.residualActive) {
+        mj.mj_forward(model, data);
+        const obs = this.buildRlObservation(model, data);
+        const raw = await this.residualPolicy(obs);
+        if (!raw || raw.length !== 4 || !Array.from(raw).every(Number.isFinite)) {
+          throw new Error('Residual PPO policy returned invalid action');
+        }
+        res = raw;
+      }
+      this.stepControl(data, res);
     } else {
       for (let i = 0; i < 4; i++) data.ctrl[i] = this.currentTarget[i];
     }

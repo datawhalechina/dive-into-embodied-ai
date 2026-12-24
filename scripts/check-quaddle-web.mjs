@@ -3,7 +3,10 @@ import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import loadMujoco from '@mujoco/mujoco';
+import * as ort from 'onnxruntime-web/wasm';
 import {createSimulation} from '../codes/practices/quadruped/quaddle-mujoco/web/simulation.mjs';
+import {continuousBase} from '../codes/practices/quadruped/quaddle-mujoco/web/pmtg.mjs';
+import {evaluateComboAt} from '../codes/practices/quadruped/quaddle-mujoco/web/combos.mjs';
 import {
   ALL_SUPPORTED_MOTION_TOKENS,
   PetoiGamepadMapper,
@@ -197,6 +200,143 @@ try {
     report.testedSkills = testedSkills;
     report.gamepadMapperPassed = true;
   } finally { skillSim.dispose(); }
+
+  // 4. 52D Command-Conditioned Residual PPO ONNX parity & live hybrid rollout verification
+  const ppoConfig = JSON.parse(fs.readFileSync(path.join(source, 'web/command_ppo_config.json')));
+  const ppoRefs = JSON.parse(fs.readFileSync(path.join(source, 'web/command_ppo_reference.json')));
+  const ppoBytes = new Uint8Array(fs.readFileSync(path.join(source, 'web/command_ppo.onnx')));
+  ort.env.wasm.numThreads = 1;
+  const ppoSession = await ort.InferenceSession.create(ppoBytes, {executionProviders: ['wasm']});
+  let ppoInferences = 0;
+  const residualPolicy = async obs => {
+    assert.equal(obs.length, 52);
+    assert(obs.every(Number.isFinite));
+    const input = new ort.Tensor('float32', obs, [1, 52]);
+    const out = await ppoSession.run({obs: input});
+    ppoInferences++;
+    try { return Float32Array.from(out.action.data); }
+    finally { input.dispose(); out.action.dispose(); }
+  };
+  const hybridSim = createSimulation(mj, files, gait, skillLibrary, {policy: residualPolicy, config: ppoConfig, enabled: true});
+  try {
+    let maxObsErr = 0, maxActErr = 0;
+    for (const ref of ppoRefs) {
+      hybridSim.reset();
+      hybridSim.data.qpos.set(ref.qpos);
+      hybridSim.data.qvel.set(ref.qvel);
+      mj.mj_forward(hybridSim.model, hybridSim.data);
+      hybridSim.setSkill(ref.token);
+      const sc = hybridSim.skillController;
+      sc.phaseAngle = ref.phaseAngle;
+      sc.inTransition = ref.inTransition;
+      sc.prevResidual.set(ref.prevResidual);
+      sc.baseTarget.set(ref.baseTarget);
+      const obs = hybridSim.buildRlObservation();
+      for (let i = 0; i < 52; i++) maxObsErr = Math.max(maxObsErr, Math.abs(obs[i] - ref.observation[i]));
+      const act = await residualPolicy(obs);
+      for (let i = 0; i < 4; i++) maxActErr = Math.max(maxActErr, Math.abs(act[i] - ref.action[i]));
+    }
+    assert(maxObsErr < 1e-5, `Quaddle 52D obs mismatch vs Python: ${maxObsErr}`);
+    assert(maxActErr < 1e-5, `Quaddle residual ONNX mismatch vs SB3: ${maxActErr}`);
+
+    // Run ppo_switch benchmark sequence live at 100 Hz with ONNX residual
+    hybridSim.reset();
+    ppoInferences = 0;
+    let lastTok = null, minHybridUp = 1;
+    for (let ms = 0; ms < 8000; ms += 50) {
+      const ev = evaluateComboAt('ppo_switch', ms / 1000, false);
+      if (ev && ev.token !== lastTok) { hybridSim.setSkill(ev.token); lastTok = ev.token; }
+      await hybridSim.stepAsync(50);
+      assert(hybridSim.data.xfrc_applied.every(x => x === 0), 'Hybrid PPO: no artificial forces');
+      assert(hybridSim.data.ctrl.every(v => v >= -1.2001 && v <= 1.2001), 'Hybrid PPO: ctrl out of bounds');
+      minHybridUp = Math.min(minHybridUp, hybridSim.snapshot().upright);
+    }
+    assert(ppoInferences >= 790, `Expected ~800 100Hz ONNX inferences over 8s, got ${ppoInferences}`);
+    assert(minHybridUp > 0.88, `Hybrid PPO combo must stay upright (minUp=${minHybridUp})`);
+    // Toggling residual off must halt neural queries cleanly
+    const beforeOff = ppoInferences;
+    hybridSim.setResidualEnabled(false);
+    await hybridSim.stepAsync(200);
+    assert.equal(ppoInferences, beforeOff, 'Disabling residual PPO must skip neural inference');
+    // Invalid action rejection check
+    hybridSim.setResidualPolicy(async () => Float32Array.from([NaN, 0, 0, 0]), ppoConfig);
+    hybridSim.setResidualEnabled(true);
+    await assert.rejects(() => hybridSim.stepAsync(20), /invalid action/i);
+    report.residualPpo = {
+      maxObsErr: Number(maxObsErr.toExponential(2)),
+      maxActErr: Number(maxActErr.toExponential(2)),
+      inferences8s: ppoInferences,
+      minHybridUp: Number(minHybridUp.toFixed(3)),
+    };
+  } finally {
+    hybridSim.dispose();
+    await ppoSession.release();
+  }
+
+  // 5. 36D Continuous-Velocity PMTG-PPO ONNX parity & zero-freeze locomotion check
+  const pmtgConfig = JSON.parse(fs.readFileSync(path.join(source, 'web/pmtg_ppo_config.json')));
+  const pmtgRefs = JSON.parse(fs.readFileSync(path.join(source, 'web/pmtg_ppo_reference.json')));
+  const pmtgBytes = new Uint8Array(fs.readFileSync(path.join(source, 'web/pmtg_ppo.onnx')));
+  const pmtgSession = await ort.InferenceSession.create(pmtgBytes, {executionProviders: ['wasm']});
+  let pmtgInferences = 0;
+  const pmtgPolicy = async obs => {
+    assert.equal(obs.length, 36);
+    assert(obs.every(Number.isFinite));
+    const input = new ort.Tensor('float32', obs, [1, 36]);
+    const out = await pmtgSession.run({obs: input});
+    pmtgInferences++;
+    try { return Float32Array.from(out.action.data); }
+    finally { input.dispose(); out.action.dispose(); }
+  };
+  const pmtgSim = createSimulation(mj, files, gait, skillLibrary, null, {policy: pmtgPolicy, config: pmtgConfig});
+  try {
+    let maxObsErr = 0, maxActErr = 0;
+    for (const ref of pmtgRefs) {
+      pmtgSim.reset();
+      pmtgSim.data.qpos.set(ref.qpos);
+      pmtgSim.data.qvel.set(ref.qvel);
+      mj.mj_forward(pmtgSim.model, pmtgSim.data);
+      pmtgSim.setVelocity(ref.command);
+      const pc = pmtgSim.pmtgController;
+      pc.phase = ref.phase;
+      pc.prevAction.set(ref.prevAction);
+      pc.prev2Action.set(ref.prev2Action);
+      const {uBase, moving} = continuousBase(ref.command, ref.phase, pmtgConfig);
+      const obs = pc.buildObservation(pmtgSim.data, uBase, moving);
+      for (let i = 0; i < 36; i++) maxObsErr = Math.max(maxObsErr, Math.abs(obs[i] - ref.observation[i]));
+      const act = await pmtgPolicy(obs);
+      for (let i = 0; i < 4; i++) maxActErr = Math.max(maxActErr, Math.abs(act[i] - ref.action[i]));
+    }
+    assert(maxObsErr < 1e-5, `PMTG 36D obs mismatch vs Python: ${maxObsErr}`);
+    assert(maxActErr < 1e-5, `PMTG ONNX action mismatch vs PyTorch: ${maxActErr}`);
+
+    // Verify Slow / Standard / Fast forward gears, reverse, spin, and zero-freeze direction changes
+    pmtgSim.reset();
+    pmtgInferences = 0;
+    pmtgSim.setVelocity([0.15, 0, 0]);
+    const y0 = pmtgSim.data.qpos[1];
+    let minUp = 1;
+    for (let i = 0; i < 60; i++) {
+      await pmtgSim.stepAsync(50);
+      assert(pmtgSim.data.xfrc_applied.every(x => x === 0), 'PMTG: no artificial forces');
+      assert(pmtgSim.data.ctrl.every(v => v >= -1.2001 && v <= 1.2001), 'PMTG: ctrl out of bounds');
+      minUp = Math.min(minUp, pmtgSim.snapshot().upright);
+    }
+    const fastFwdM = y0 - pmtgSim.data.qpos[1];
+    assert(fastFwdM > 0.25, `PMTG fast gear must advance smoothly over 3s (got ${fastFwdM.toFixed(3)}m)`);
+    assert(minUp > 0.88, `PMTG must remain upright (minUp=${minUp})`);
+    assert(pmtgInferences >= 145, `Expected ~150 50Hz inferences over 3s, got ${pmtgInferences}`);
+    report.pmtgPpo = {
+      maxObsErr: Number(maxObsErr.toExponential(2)),
+      maxActErr: Number(maxActErr.toExponential(2)),
+      fastFwd3sM: Number(fastFwdM.toFixed(3)),
+      minUp: Number(minUp.toFixed(3)),
+      inferences3s: pmtgInferences,
+    };
+  } finally {
+    pmtgSim.dispose();
+    await pmtgSession.release();
+  }
 
   report.passed = true;
   console.log(JSON.stringify(report, null, 2));

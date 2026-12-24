@@ -32,7 +32,7 @@ To cover 46 distinct behaviors on a four-actuator passive-linkage quadruped whil
 | --- | --- | --- | --- |
 | Gamepad semantics | `gamepad_mapper.py` | `web/gamepad.mjs` | Q34B/Q37/BM769 mapping, 8-dir/4-dir hysteresis (0.50/0.30), hold-before-stick combos, `LT` screen suppression, 48-step macro, `Copy`, disconnect `kup` |
 | Parametric skill engine | `controller_skills.py` + `reference/skills_phase2.json` | `web/skills.mjs` + `skills_phase2.json` | 100 Hz joint-only control supporting `posture`, `body_pose`, `keyframe`, `gait`, and IMU-aware `recovery`, with neutral staging and slew-rate limits |
-| Residual PPO (CLI) | `command_rl_env.py` (52D) & `stairs_rl_env.py` (44D) | Browser runs the verified parametric library by default | Learns bounded `[-0.12, +0.12] rad` state-feedback residuals for multi-command switching and 4 mm × 3 stair climbing |
+| Residual PPO | `command_rl_env.py` (52D) & `stairs_rl_env.py` (44D) | `web/command_ppo.onnx` (94 KB, active at 100 Hz in `/simulation`) | Learns bounded `[-0.12, +0.12] rad` state-feedback residuals for multi-command switching and 4 mm × 3 stair climbing |
 
 **Exact training/deployment parity**: `Phase1SkillController` queries the optional residual policy before advancing phase in `_compute_base_u()` and reads body-local angular velocity via `mj_objectVelocity(..., flg_local=1)`, verifying `max|Δqpos| = 0.00e+00` bit-for-bit parity between training and deployment.
 

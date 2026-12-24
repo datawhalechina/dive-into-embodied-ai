@@ -15,6 +15,12 @@ export type Snapshot = {
   skill?: string | null;
   gyroEnabled?: boolean;
   recoveryStatus?: string;
+  residualAvailable?: boolean;
+  residualEnabled?: boolean;
+  residualActive?: boolean;
+  activeCombo?: string | null;
+  comboStep?: number;
+  comboTotal?: number;
   jointTargets?: number[];
   supported?: boolean;
 };

@@ -1,5 +1,6 @@
 import loadMujoco from '../quaddle/mujoco.js';
 import {createSimulation} from '../quaddle/simulation.mjs';
+import {QUADDLE_COMBO_MAP, evaluateComboAt} from '../quaddle/combos.mjs';
 import {createGo2} from './go2.mjs';
 import {createG1} from './g1.mjs';
 import {createPupper} from './pupper.mjs';
@@ -7,10 +8,11 @@ import {createMicroDuck} from './microduck.mjs';
 import {extractGeometry} from './geometry.mjs';
 import {injectArenaXml} from './arenas.mjs';
 
-let sim, model, data, mj, controller, session, body, entry;
+let sim, model, data, mj, controller, session, pmtgSession, body, entry;
 let mode = 'showcase', paused = false, visible = true, rate = 1, previous = 0, debt = 0;
 let command = [0, 0, 0];
 let latchedSkill = null, latchedPose = [0, 0];
+let activeCombo = null;
 const pending = [];
 let started = false;
 const textDecoder = new TextDecoder();
@@ -26,15 +28,36 @@ function tuneQuaddleSkills(library) {
   }
   return {...library, skills};
 }
-function quaddleSkillForCommand([x, y, z]) {
-  const eps = 1e-3;
-  if (y > eps) return 'ksideL';
-  if (y < -eps) return 'ksideR';
-  if (x > eps) return z > eps ? 'kwkL' : z < -eps ? 'kwkR' : 'kwkF';
-  if (x < -eps) return z > eps ? 'kbkL' : z < -eps ? 'kbkR' : 'kbkF';
-  if (z > eps) return 'kvtL';
-  if (z < -eps) return 'kvtR';
-  return 'kup';
+function startQuaddleCombo(comboId, loopOverride = null) {
+  const spec = QUADDLE_COMBO_MAP[comboId];
+  if (!spec || !sim) return;
+  activeCombo = {
+    id: comboId,
+    startTime: data.time,
+    loop: loopOverride === null ? Boolean(spec.loop) : Boolean(loopOverride),
+    lastKey: null,
+    stepIndex: 0,
+    totalSteps: spec.steps.length,
+  };
+  syncQuaddleCombo();
+}
+function syncQuaddleCombo() {
+  if (!activeCombo || !sim) return;
+  const elapsed = Math.max(0, data.time - activeCombo.startTime);
+  const ev = evaluateComboAt(activeCombo.id, elapsed, activeCombo.loop);
+  if (!ev || ev.done) {
+    activeCombo = null;
+    sim.setVelocity([0, 0, 0]);
+    return;
+  }
+  activeCombo.stepIndex = ev.stepIndex;
+  activeCombo.totalSteps = ev.totalSteps;
+  const stepKey = `${ev.stepIndex}:${ev.cmd ? ev.cmd.join(',') : ev.token}`;
+  if (stepKey !== activeCombo.lastKey) {
+    activeCombo.lastKey = stepKey;
+    if (ev.cmd) sim.setVelocity(ev.cmd);
+    else sim.setSkill(ev.token);
+  }
 }
 const get = async (name, json = false) => {
   const response = await fetch(new URL(name, import.meta.url));
@@ -53,6 +76,12 @@ function sendState() {
     skill: sim?.skill ?? null,
     gyroEnabled: sim ? sim.gyroEnabled : undefined,
     recoveryStatus: sim ? sim.recoveryStatus : undefined,
+    residualAvailable: sim ? sim.residualAvailable : undefined,
+    residualEnabled: sim ? sim.residualEnabled : undefined,
+    residualActive: sim ? sim.residualActive : undefined,
+    activeCombo: activeCombo ? activeCombo.id : null,
+    comboStep: activeCombo ? activeCombo.stepIndex + 1 : 0,
+    comboTotal: activeCombo ? activeCombo.totalSteps : 0,
     jointTargets: controller?.targets ? Array.from(controller.targets) : undefined, supported: controller?.supported,
   }, [position.buffer, positions.buffer, rotations.buffer]);
 }
@@ -60,11 +89,17 @@ function applyCommand() {
   const desired = mode === 'showcase' ? entry.demoCommand : command;
   if (controller) {
     controller.setCommand(desired);
-  } else if (mode === 'manual' && latchedSkill && desired.every(v => Math.abs(v) <= 1e-3)) {
+  } else if (mode === 'showcase') {
+    latchedSkill = null;
+    startQuaddleCombo('ppo_showcase', true);
+  } else if (activeCombo && desired.every(v => Math.abs(v) <= 1e-3)) {
+    syncQuaddleCombo();
+  } else if (latchedSkill && desired.every(v => Math.abs(v) <= 1e-3)) {
     sim.setSkill(latchedSkill, latchedPose);
   } else {
+    activeCombo = null;
     latchedSkill = null;
-    sim.setSkill(quaddleSkillForCommand(desired));
+    sim.setVelocity(desired);
   }
 }
 function reset() {
@@ -72,35 +107,50 @@ function reset() {
   command = [0, 0, 0];
   latchedSkill = null;
   latchedPose = [0, 0];
+  activeCombo = null;
   debt = 0;
   applyCommand();
 }
 function processMessages() {
   for (const message of pending.splice(0)) {
     if (message.type === 'mode' && ['manual', 'showcase'].includes(message.value) && !(entry.kind === 'manual' && message.value === 'showcase')) {
-      mode = message.value; command = [0, 0, 0]; latchedSkill = null; applyCommand();
+      mode = message.value; command = [0, 0, 0]; latchedSkill = null; activeCombo = null; applyCommand();
     }
     if (message.type === 'command' && mode === 'manual' && Array.isArray(message.value) && message.value.length === 3 && message.value.every(Number.isFinite)) {
       command = message.value;
-      if (message.clearSkill || command.some(v => Math.abs(v) > 1e-3)) latchedSkill = null;
+      if (message.clearSkill || command.some(v => Math.abs(v) > 1e-3)) {
+        latchedSkill = null;
+        activeCombo = null;
+      }
       applyCommand();
     }
     if (message.type === 'skill' && sim && mode === 'manual' && typeof message.token === 'string') {
       const bodyPose = Array.isArray(message.bodyPose) && message.bodyPose.length === 2 && message.bodyPose.every(Number.isFinite)
         ? message.bodyPose : [0, 0];
       command = [0, 0, 0];
+      activeCombo = null;
       latchedSkill = message.token === 'kup' ? null : message.token;
       latchedPose = bodyPose;
-      sim.setSkill(message.token, bodyPose);
+      if (message.token === 'kup') sim.setVelocity([0, 0, 0]);
+      else sim.setSkill(message.token, bodyPose);
+    }
+    if (message.type === 'combo' && sim && mode === 'manual' && typeof message.id === 'string' && QUADDLE_COMBO_MAP[message.id]) {
+      command = [0, 0, 0];
+      latchedSkill = null;
+      latchedPose = [0, 0];
+      startQuaddleCombo(message.id, false);
+    }
+    if (message.type === 'residual' && sim) {
+      sim.setResidualEnabled(!!message.value);
     }
     if (message.type === 'gyro' && sim) {
       sim.setGyro(!!message.value);
     }
     if (message.type === 'pause') {
-      paused = !!message.value; command = [0, 0, 0]; latchedSkill = null; applyCommand();
+      paused = !!message.value; command = [0, 0, 0]; latchedSkill = null; if (mode === 'manual') activeCombo = null; applyCommand();
     }
     if (message.type === 'visibility') {
-      visible = !!message.value; command = [0, 0, 0]; latchedSkill = null; applyCommand();
+      visible = !!message.value; command = [0, 0, 0]; latchedSkill = null; if (mode === 'manual') activeCombo = null; applyCommand();
     }
     if (message.type === 'reset') reset();
     if (message.type === 'push' && !paused && Array.isArray(message.value) && message.value.length === 2 && message.value.every(Number.isFinite)) {
@@ -112,7 +162,7 @@ function processMessages() {
     }
     if (message.type === 'joint' && controller?.setJoint && mode === 'manual') controller.setJoint(message.index, message.value);
     if (message.type === 'support' && controller?.setSupported) controller.setSupported(!!message.value);
-    if (message.type === 'rate' && [.25, .5, 1].includes(message.value)) rate = message.value;
+    if (message.type === 'rate' && [.25, .5, 1, 1.5, 2].includes(message.value)) rate = message.value;
     if (['pause', 'visibility', 'reset', 'rate'].includes(message.type)) debt = 0;
   }
 }
@@ -121,11 +171,16 @@ async function tick() {
     processMessages();
     const now = performance.now();
     if (!paused && visible) {
-      debt = Math.min(debt + (now - previous) / 1000 * rate, .04);
+      const maxDebt = 0.04 * Math.max(1, rate);
+      debt = Math.min(debt + (now - previous) / 1000 * rate, maxDebt);
       const count = Math.floor(debt / model.opt.timestep);
       if (count) {
-        if (controller) await controller.step(count);
-        else sim.step(count);
+        if (controller) {
+          await controller.step(count);
+        } else {
+          syncQuaddleCombo();
+          await sim.stepAsync(count);
+        }
         debt -= count * model.opt.timestep;
       }
     }
@@ -148,13 +203,54 @@ async function initialize(message) {
     return [name, textEncoder.encode(xml)];
   });
   if (entry.adapter === 'quaddle') {
-    const [manifest, config, skillLibrary] = await Promise.all([
+    const [manifest, config, skillLibrary, ort, ppoConfig, ppoBytes, pmtgConfig, pmtgBytes] = await Promise.all([
       get('../quaddle/manifest.json', true),
       get('../quaddle/gait.json', true),
       get('../quaddle/skills_phase2.json', true),
+      import('./ort/ort.wasm.min.mjs'),
+      get('../quaddle/command_ppo_config.json', true),
+      get('../quaddle/command_ppo.onnx'),
+      get('../quaddle/pmtg_ppo_config.json', true),
+      get('../quaddle/pmtg_ppo.onnx'),
     ]);
+    ort.env.wasm.numThreads = 1;
+    ort.env.wasm.proxy = false;
+    ort.env.wasm.wasmPaths = new URL('./ort/', import.meta.url).href;
+    [session, pmtgSession] = await Promise.all([
+      ort.InferenceSession.create(ppoBytes, {executionProviders: ['wasm']}),
+      ort.InferenceSession.create(pmtgBytes, {executionProviders: ['wasm']}),
+    ]);
+    const residualPolicy = async obs => {
+      const tensor = new ort.Tensor('float32', obs, [1, ppoConfig.obsDim ?? 52]);
+      let output;
+      try {
+        output = await session.run({obs: tensor});
+        return Float32Array.from(output.action.data);
+      } finally {
+        tensor.dispose();
+        if (output) Object.values(output).forEach(t => t.dispose());
+      }
+    };
+    const pmtgPolicy = async obs => {
+      const tensor = new ort.Tensor('float32', obs, [1, pmtgConfig.obsDim ?? 36]);
+      let output;
+      try {
+        output = await pmtgSession.run({obs: tensor});
+        return Float32Array.from(output.action.data);
+      } finally {
+        tensor.dispose();
+        if (output) Object.values(output).forEach(t => t.dispose());
+      }
+    };
     const files = applyArenaToFiles(await Promise.all(manifest.files.map(async name => [name, await get(`../quaddle/${name}`)])));
-    sim = createSimulation(mj, files, {...config}, tuneQuaddleSkills(skillLibrary));
+    sim = createSimulation(
+      mj,
+      files,
+      {...config},
+      tuneQuaddleSkills(skillLibrary),
+      {policy: residualPolicy, config: ppoConfig, enabled: true},
+      {policy: pmtgPolicy, config: pmtgConfig},
+    );
     ({model, data} = sim);
     geometry = extractGeometry(model, true);
   } else if (['go2', 'g1', 'pupper', 'microduck'].includes(entry.adapter)) {
@@ -210,7 +306,13 @@ async function initialize(message) {
   body = mj.mj_name2id(model, 1, entry.body);
   if (body < 0) throw new Error('Missing tracking body');
   reset();
-  postMessage({type: 'ready', geometry, joints: controller?.joints, skills: sim?.availableSkills ?? []});
+  postMessage({
+    type: 'ready',
+    geometry,
+    joints: controller?.joints,
+    skills: sim?.availableSkills ?? [],
+    residualAvailable: sim ? sim.residualAvailable : false,
+  });
   previous = performance.now();
   tick();
 }

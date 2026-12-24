@@ -32,7 +32,7 @@ Per gestire 46 comportamenti distinti su un quadrupede sottoattuato con quattro 
 | --- | --- | --- | --- |
 | Semantica gamepad | `gamepad_mapper.py` | `web/gamepad.mjs` | Mappatura Q34B/Q37/BM769, isteresi 8/4 direzioni (0.50/0.30), combo con priorità al modificatore, soppressione `LT`, macro 48 passi, `Copy`, `kup` alla disconnessione |
 | Motore parametrico | `controller_skills.py` + `reference/skills_phase2.json` | `web/skills.mjs` + `skills_phase2.json` | Controllo a 100 Hz solo sui giunti (`posture`, `body_pose`, `keyframe`, `gait` e `recovery` basato su IMU) con transizioni neutre e limiti di velocità del bersaglio |
-| PPO residuo (CLI) | `command_rl_env.py` (52D) e `stairs_rl_env.py` (44D) | Nel browser gira la libreria parametrica verificata | Apprende residui entro `[-0.12, +0.12] rad` per transizioni multi-comando e salita gradini da 4 mm × 3 |
+| PPO residuo | `command_rl_env.py` (52D) e `stairs_rl_env.py` (44D) | `web/command_ppo.onnx` (94 KB, attivo a 100 Hz in `/simulation`) | Apprende residui entro `[-0.12, +0.12] rad` per transizioni multi-comando e salita gradini da 4 mm × 3 |
 
 **Parità esatta tra addestramento e inferenza**: `Phase1SkillController` interroga la politica residua prima di avanzare la fase in `_compute_base_u()` e legge la velocità angolare locale con `mj_objectVelocity(..., flg_local=1)`, raggiungendo una parità bit-a-bit `max|Δqpos| = 0.00e+00`.
 

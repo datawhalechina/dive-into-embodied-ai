@@ -12,6 +12,8 @@ module.exports = function quaddleAssets(context) {
     getPathsToWatch() {
       return [
         path.join(source, 'web/*.mjs'),
+        path.join(source, 'web/command_ppo*'),
+        path.join(source, 'web/pmtg_ppo*'),
         path.join(source, 'models/**/*'),
         path.join(source, 'gait.json'),
         path.join(source, 'reference/skills_phase2.json'),
@@ -37,7 +39,11 @@ module.exports = function quaddleAssets(context) {
       }
       copy(path.join(source, 'gait.json'), 'gait.json');
       copy(path.join(source, 'reference/skills_phase2.json'), 'skills_phase2.json');
-      for (const file of ['controller.mjs', 'skills.mjs', 'gamepad.mjs', 'simulation.mjs', 'worker.mjs']) {
+      for (const file of [
+        'controller.mjs', 'skills.mjs', 'pmtg.mjs', 'combos.mjs', 'gamepad.mjs', 'simulation.mjs', 'worker.mjs',
+        'command_ppo.onnx', 'command_ppo_config.json', 'command_ppo_provenance.json',
+        'pmtg_ppo.onnx', 'pmtg_ppo_config.json', 'pmtg_ppo_provenance.json',
+      ]) {
         copy(path.join(source, 'web', file), file);
       }
       for (const file of ['mujoco.js', 'mujoco.wasm']) copy(path.join(engine, file), file);
