@@ -27,6 +27,12 @@ function generateSimulationAssets(root) {
   for (const name of fs.readdirSync(path.join(root, 'simulation/runtime'))) {
     if (name.endsWith('.mjs')) copy(path.join(root, 'simulation/runtime', name), name);
   }
+  const backdropDir = path.join(root, 'simulation/backdrops');
+  if (fs.existsSync(backdropDir)) {
+    for (const name of fs.readdirSync(backdropDir)) {
+      if (name.endsWith('.webp')) copy(path.join(backdropDir, name), `backdrops/${name}`);
+    }
+  }
   const ort = path.join(root, 'node_modules/onnxruntime-web');
   for (const name of ['ort.wasm.min.mjs', 'ort-wasm-simd-threaded.mjs', 'ort-wasm-simd-threaded.wasm']) copy(path.join(ort, 'dist', name), `ort/${name}`);
   copy(path.join(root, 'simulation/licenses/ONNX-Runtime-LICENSE'), 'ort/LICENSE');

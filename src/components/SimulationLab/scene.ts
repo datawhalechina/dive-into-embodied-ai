@@ -1,6 +1,13 @@
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import type {ArenaSpec} from '@site/simulation/runtime/arenas.mjs';
+import {
+  BACKDROP_THEMES,
+  createFloorTexture,
+  createProceduralSkyTexture,
+  createRadialAlphaTexture,
+  type BackdropId,
+} from './backdrops';
 
 export type Geometry = {id: number; type: number; size?: Float64Array; mesh?: number; vertices?: Float32Array; faces?: Int32Array; color: Float32Array};
 export type Snapshot = {
@@ -36,20 +43,29 @@ type TargetVisual = {
   beamMat?: THREE.MeshBasicMaterial;
 };
 
-export function createScene(host: HTMLElement, distance: number, label: string, onLost: () => void) {
+export function createScene(
+  host: HTMLElement,
+  distance: number,
+  label: string,
+  onLost: () => void,
+  backdropBaseUrl = '',
+) {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const renderer = new THREE.WebGLRenderer({antialias: true});
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.06;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.domElement.setAttribute('role', 'img');
   renderer.domElement.setAttribute('aria-label', label);
   host.appendChild(renderer.domElement);
   const lost = (event: Event) => { event.preventDefault(); onLost(); };
   renderer.domElement.addEventListener('webglcontextlost', lost);
+
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(42, 1, .001, 500);
+  const camera = new THREE.PerspectiveCamera(42, 1, .001, Math.max(500, distance * 90));
   camera.up.set(0, 0, 1);
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = !reducedMotion;
@@ -57,22 +73,151 @@ export function createScene(host: HTMLElement, distance: number, label: string, 
   controls.minDistance = distance * .4;
   controls.maxDistance = distance * 4.5;
   controls.maxPolarAngle = Math.PI / 2 - .02;
-  const ambient = new THREE.HemisphereLight(0xffffff, 0x52657d, 2);
+
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  pmrem.compileEquirectangularShader();
+  const textureLoader = new THREE.TextureLoader();
+
+  const ambient = new THREE.HemisphereLight(0xffffff, 0x7b8ea3, 1.5);
   ambient.up.set(0, 0, 1);
   scene.add(ambient);
-  const sun = new THREE.DirectionalLight(0xfff5e4, 2.6);
+
+  const sun = new THREE.DirectionalLight(0xfff7ea, 2.35);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
-  Object.assign(sun.shadow.camera, {left: -distance * 3, right: distance * 3, top: distance * 3, bottom: -distance * 3, near: .001, far: distance * 14});
+  Object.assign(sun.shadow.camera, {
+    left: -distance * 3, right: distance * 3,
+    top: distance * 3, bottom: -distance * 3,
+    near: .001, far: distance * 16,
+  });
   sun.shadow.bias = -.0001;
   sun.shadow.normalBias = distance * .002;
   scene.add(sun, sun.target);
-  const floorMaterial = new THREE.MeshStandardMaterial({roughness: 1});
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(2000, 2000), floorMaterial);
-  floor.position.z = -.0002; floor.receiveShadow = true; scene.add(floor);
-  const tile = distance <= 0.8 ? distance / 5 : distance / 2;
-  const grid = new THREE.GridHelper(tile * 160, 160, '#788ca2', '#a8b6c7');
-  grid.rotation.x = Math.PI / 2; grid.position.z = .0001; scene.add(grid);
+  let sunDirVec = new THREE.Vector3(1.1, -0.9, 2.6);
+
+  // 360-degree panoramic sky dome aligned to Z-up (+Z zenith, horizon cleanly at z = 0)
+  const skyRadius = Math.max(60, distance * 36);
+  const skyGeo = new THREE.SphereGeometry(skyRadius, 64, 32);
+  const skyMat = new THREE.MeshBasicMaterial({
+    side: THREE.BackSide,
+    depthWrite: false,
+    fog: false,
+    toneMapped: false,
+  });
+  const skyDome = new THREE.Mesh(skyGeo, skyMat);
+  skyDome.rotation.x = Math.PI / 2;
+  skyDome.renderOrder = -2;
+  scene.add(skyDome);
+
+  // Textured circular ground plane with smooth radial horizon fade into the panoramic backdrop
+  const floorRadius = Math.max(4.5, distance * 12);
+  const tileWorldSize = distance <= 0.8 ? distance * 0.55 : distance * 1.1;
+  const floorRepeats = (floorRadius * 2) / tileWorldSize;
+  const radialAlpha = createRadialAlphaTexture();
+  const floorMat = new THREE.MeshStandardMaterial({
+    roughness: 0.72,
+    metalness: 0.06,
+    alphaMap: radialAlpha,
+    transparent: true,
+    depthWrite: true,
+  });
+  const floorGeo = new THREE.CircleGeometry(floorRadius, 72);
+  const floor = new THREE.Mesh(floorGeo, floorMat);
+  floor.position.z = -.0002;
+  floor.receiveShadow = true;
+  floor.renderOrder = -1;
+  scene.add(floor);
+
+  // Backdrop asset caches (instant switching after first load)
+  const floorTexCache = new Map<BackdropId, THREE.CanvasTexture>();
+  const fallbackSkyCache = new Map<BackdropId, THREE.CanvasTexture>();
+  const loadedSkyCache = new Map<BackdropId, {tex: THREE.Texture; envRT: THREE.WebGLRenderTarget}>();
+  const pendingLoads = new Set<BackdropId>();
+  let currentBackdrop: BackdropId = 'studio-lab';
+  let activeFloorTex: THREE.CanvasTexture | null = null;
+  let disposed = false;
+
+  const maxAniso = renderer.capabilities.getMaxAnisotropy();
+  const getFloorTex = (id: BackdropId) => {
+    let tex = floorTexCache.get(id);
+    if (!tex) {
+      tex = createFloorTexture(BACKDROP_THEMES[id], maxAniso);
+      tex.repeat.set(floorRepeats, floorRepeats);
+      floorTexCache.set(id, tex);
+    }
+    return tex;
+  };
+  const getFallbackSky = (id: BackdropId) => {
+    let tex = fallbackSkyCache.get(id);
+    if (!tex) {
+      tex = createProceduralSkyTexture(BACKDROP_THEMES[id]);
+      fallbackSkyCache.set(id, tex);
+    }
+    return tex;
+  };
+
+  function applyEnvironment(tex: THREE.Texture, envRT: THREE.WebGLRenderTarget | null, id: BackdropId) {
+    if (disposed || currentBackdrop !== id) return;
+    const theme = BACKDROP_THEMES[id];
+    skyMat.map = tex;
+    skyMat.needsUpdate = true;
+    if (envRT) {
+      scene.environment = envRT.texture;
+      scene.environmentRotation.set(Math.PI / 2, 0, 0);
+      scene.environmentIntensity = theme.envIntensity;
+    }
+  }
+
+  function setBackdrop(id: BackdropId) {
+    currentBackdrop = id;
+    const theme = BACKDROP_THEMES[id];
+    renderer.setClearColor(theme.skyHorizon);
+    renderer.toneMappingExposure = theme.exposure;
+
+    ambient.color.setHex(theme.hemiSky);
+    ambient.groundColor.setHex(theme.hemiGround);
+    ambient.intensity = theme.hemiIntensity;
+    sun.color.setHex(theme.sunColor);
+    sun.intensity = theme.sunIntensity;
+    sunDirVec.set(theme.sunDir[0], theme.sunDir[1], theme.sunDir[2]);
+
+    const fTex = getFloorTex(id);
+    activeFloorTex = fTex;
+    fTex.offset.set(body.x / tileWorldSize, body.y / tileWorldSize);
+    floorMat.map = fTex;
+    floorMat.roughness = theme.roughness;
+    floorMat.metalness = theme.metalness;
+    floorMat.needsUpdate = true;
+
+    const cached = loadedSkyCache.get(id);
+    if (cached) {
+      applyEnvironment(cached.tex, cached.envRT, id);
+      return;
+    }
+
+    // Immediate procedural sky so there is zero gray flash while WebP streams in
+    applyEnvironment(getFallbackSky(id), null, id);
+
+    if (!backdropBaseUrl || pendingLoads.has(id)) return;
+    pendingLoads.add(id);
+    textureLoader.load(
+      `${backdropBaseUrl}${theme.file}`,
+      tex => {
+        pendingLoads.delete(id);
+        if (disposed) { tex.dispose(); return; }
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.mapping = THREE.EquirectangularReflectionMapping;
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.minFilter = THREE.LinearMipmapLinearFilter;
+        tex.magFilter = THREE.LinearFilter;
+        const envRT = pmrem.fromEquirectangular(tex);
+        loadedSkyCache.set(id, {tex, envRT});
+        applyEnvironment(tex, envRT, id);
+      },
+      undefined,
+      () => { pendingLoads.delete(id); },
+    );
+  }
 
   // Gamified arena visual props (glowing gates, rotating crystals, directional guide chevron)
   const arenaGroup = new THREE.Group();
@@ -173,6 +318,7 @@ export function createScene(host: HTMLElement, distance: number, label: string, 
       const ringMat = new THREE.MeshBasicMaterial({color: '#0a84ff', side: THREE.DoubleSide, transparent: true, opacity: 0.65});
       const ring = new THREE.Mesh(ringGeo, ringMat);
       ring.position.z = 0.002;
+      ring.renderOrder = 1;
       group.add(ring);
       arenaGeos.push(ringGeo);
       arenaMats.push(ringMat);
@@ -180,7 +326,7 @@ export function createScene(host: HTMLElement, distance: number, label: string, 
       if (target.kind === 'crystal') {
         const size = Math.max(0.022, target.radius * 0.34);
         const coreGeo = new THREE.OctahedronGeometry(size, 0);
-        const coreMat = new THREE.MeshStandardMaterial({color: '#f59e0b', emissive: '#d97706', emissiveIntensity: 0.55, roughness: 0.25, metalness: 0.35});
+        const coreMat = new THREE.MeshStandardMaterial({color: '#f59e0b', emissive: '#d97706', emissiveIntensity: 0.55, roughness: 0.2, metalness: 0.45});
         const coreMesh = new THREE.Mesh(coreGeo, coreMat);
         coreMesh.position.z = size * 1.9;
         group.add(coreMesh);
@@ -191,7 +337,7 @@ export function createScene(host: HTMLElement, distance: number, label: string, 
         const archR = target.radius * 0.85;
         const tube = Math.max(0.007, target.radius * 0.08);
         const coreGeo = new THREE.TorusGeometry(archR, tube, 12, 32, Math.PI);
-        const coreMat = new THREE.MeshStandardMaterial({color: '#0a84ff', emissive: '#0a84ff', emissiveIntensity: 0.5, roughness: 0.3, metalness: 0.2, transparent: true, opacity: 0.9});
+        const coreMat = new THREE.MeshStandardMaterial({color: '#0a84ff', emissive: '#0a84ff', emissiveIntensity: 0.5, roughness: 0.25, metalness: 0.3, transparent: true, opacity: 0.9});
         const coreMesh = new THREE.Mesh(coreGeo, coreMat);
         coreMesh.rotation.x = Math.PI / 2;
         if (spec.modelId !== 'quaddle') coreMesh.rotation.y = Math.PI / 2;
@@ -203,6 +349,7 @@ export function createScene(host: HTMLElement, distance: number, label: string, 
         const beamMat = new THREE.MeshBasicMaterial({color: '#0a84ff', transparent: true, opacity: 0.12, side: THREE.DoubleSide, depthWrite: false});
         const beam = new THREE.Mesh(beamGeo, beamMat);
         beam.position.z = beamH / 2;
+        beam.renderOrder = 2;
         group.add(beam);
 
         arenaGeos.push(coreGeo, beamGeo);
@@ -227,19 +374,16 @@ export function createScene(host: HTMLElement, distance: number, label: string, 
   let first = true, active = true, follow = true, frame = 0;
   const rotation = new THREE.Matrix4();
   function resetView() {
-    controls.target.copy(body);
-    camera.position.copy(body).add(new THREE.Vector3(distance * .85, -distance, distance * .6));
+    controls.target.copy(body).add(new THREE.Vector3(0, 0, distance * .06));
+    camera.position.copy(body).add(new THREE.Vector3(distance * .88, -distance * 1.02, distance * .38));
     controls.update();
   }
   function setDark(dark: boolean) {
-    const color = dark ? '#1b2433' : '#edf2f7';
-    renderer.setClearColor(color);
-    scene.fog = new THREE.Fog(color, distance * 8, distance * 35);
-    floorMaterial.color.set(dark ? '#293548' : '#e4ebf3');
-    (grid.material as THREE.LineBasicMaterial).opacity = dark ? .26 : .46;
-    (grid.material as THREE.LineBasicMaterial).transparent = true;
+    setBackdrop(dark ? 'night-observatory' : 'studio-lab');
   }
-  resetView(); setDark(false);
+  resetView();
+  setBackdrop('studio-lab');
+
   const resize = new ResizeObserver(() => {
     const {clientWidth: width, clientHeight: height} = host;
     if (!width || !height) return;
@@ -255,7 +399,7 @@ export function createScene(host: HTMLElement, distance: number, label: string, 
         if (tv.kind === 'crystal' && tv.group.visible) {
           tv.coreMesh.rotation.z = t * 2.2;
           tv.coreMesh.rotation.x = Math.sin(t * 2.5) * 0.25;
-          tv.coreMesh.position.z = Math.max(0.025, tv.pos.z * 0 + distance * 0.14) + Math.sin(t * 3.2) * (distance * 0.025);
+          tv.coreMesh.position.z = Math.max(0.025, distance * 0.14) + Math.sin(t * 3.2) * (distance * 0.025);
         } else if (tv.id === activeId && !completedSet.has(tv.id)) {
           const pulse = 1 + Math.sin(t * 4.5) * 0.045;
           tv.coreMesh.scale.setScalar(pulse);
@@ -265,7 +409,6 @@ export function createScene(host: HTMLElement, distance: number, label: string, 
       }
     }
     if (activeTargetPos && guideArrow.visible) {
-      // For unordered crystal arenas, point to the closest remaining crystal
       if (activeId === null) {
         let best = activeTargetPos;
         let bestD = Infinity;
@@ -291,11 +434,12 @@ export function createScene(host: HTMLElement, distance: number, label: string, 
       }
     }
     controls.update();
+    skyDome.position.set(camera.position.x, camera.position.y, 0);
     renderer.render(scene, camera);
   }
   render();
   return {
-    resetView, setDark, setArena, updateArenaProgress,
+    resetView, setDark, setBackdrop, setArena, updateArenaProgress,
     setFollow(value: boolean) { follow = value; if (value) resetView(); },
     setVisible(value: boolean) { active = value; },
     load(items: Geometry[]) {
@@ -312,7 +456,7 @@ export function createScene(host: HTMLElement, distance: number, label: string, 
         else if (item.type === 3) geometry = new THREE.CapsuleGeometry(s[0], s[1] * 2, 6, 16).rotateX(Math.PI / 2);
         else geometry = new THREE.SphereGeometry(1, 20, 12).scale(s[0], item.type === 4 ? s[1] : s[0], item.type === 4 ? s[2] : s[0]);
         const material = new THREE.MeshStandardMaterial({
-          color: new THREE.Color(item.color[0], item.color[1], item.color[2]), roughness: .6, metalness: .15,
+          color: new THREE.Color(item.color[0], item.color[1], item.color[2]), roughness: .52, metalness: .18,
           opacity: item.color[3], transparent: item.color[3] < 1,
         });
         const mesh = new THREE.Mesh(geometry, material);
@@ -325,11 +469,13 @@ export function createScene(host: HTMLElement, distance: number, label: string, 
       if (first) { body = next; resetView(); first = false; }
       else if (follow) { const delta = next.clone().sub(body); camera.position.add(delta); controls.target.add(delta); }
       body = next;
-      sun.position.copy(body).add(new THREE.Vector3(distance, -distance, distance * 3));
+      sun.position.copy(body).addScaledVector(sunDirVec, distance);
       sun.target.position.copy(body);
-      grid.position.x = Math.round(body.x / tile) * tile;
-      grid.position.y = Math.round(body.y / tile) * tile;
-      floor.position.x = body.x; floor.position.y = body.y;
+      skyDome.position.set(body.x, body.y, 0);
+      floor.position.set(body.x, body.y, -.0002);
+      if (activeFloorTex) {
+        activeFloorTex.offset.set(body.x / tileWorldSize, body.y / tileWorldSize);
+      }
       for (const [id, mesh] of meshes) {
         const r = id * 9, m = state.rotations;
         mesh.position.fromArray(state.positions, id * 3);
@@ -338,13 +484,19 @@ export function createScene(host: HTMLElement, distance: number, label: string, 
       }
     },
     dispose() {
+      disposed = true;
       cancelAnimationFrame(frame); resize.disconnect(); controls.dispose();
       renderer.domElement.removeEventListener('webglcontextlost', lost);
       clearArena();
       guideGeo.dispose(); guideMat.dispose();
       geometries.forEach(g => g.dispose()); materials.forEach(m => m.dispose());
-      floor.geometry.dispose(); floorMaterial.dispose(); grid.geometry.dispose();
-      (grid.material as THREE.Material).dispose(); sun.shadow.dispose();
+      floorGeo.dispose(); floorMat.dispose(); radialAlpha.dispose();
+      skyGeo.dispose(); skyMat.dispose();
+      floorTexCache.forEach(t => t.dispose());
+      fallbackSkyCache.forEach(t => t.dispose());
+      loadedSkyCache.forEach(({tex, envRT}) => { tex.dispose(); envRT.dispose(); });
+      pmrem.dispose();
+      sun.shadow.dispose();
       renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove();
     },
   };

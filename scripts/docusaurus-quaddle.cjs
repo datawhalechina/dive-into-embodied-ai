@@ -17,6 +17,7 @@ module.exports = function quaddleAssets(context) {
         path.join(source, 'models/**/*'),
         path.join(source, 'gait.json'),
         path.join(source, 'reference/skills_phase2.json'),
+        path.join(root, 'simulation/backdrops/*.webp'),
       ];
     },
     async loadContent() {
@@ -47,6 +48,14 @@ module.exports = function quaddleAssets(context) {
         copy(path.join(source, 'web', file), file);
       }
       for (const file of ['mujoco.js', 'mujoco.wasm']) copy(path.join(engine, file), file);
+      const backdropSrc = path.join(root, 'simulation/backdrops');
+      if (fs.existsSync(backdropSrc)) {
+        fs.mkdirSync(path.join(output, 'backdrops'), {recursive: true});
+        for (const name of ['studio-lab.webp', 'night-observatory.webp']) {
+          const from = path.join(backdropSrc, name);
+          if (fs.existsSync(from)) copy(from, `backdrops/${name}`);
+        }
+      }
       copy(path.join(source, 'original/LICENSE'), 'Petoi-LICENSE');
       for (const file of ['MuJoCo-LICENSE', 'MuJoCo-THIRD-PARTY.md']) copy(path.join(source, 'web/licenses', file), file);
       const manifest = {version, files, modelSha256: crypto.createHash('sha256').update(xml).digest('hex')};

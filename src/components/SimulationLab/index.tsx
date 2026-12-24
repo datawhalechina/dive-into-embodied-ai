@@ -5,6 +5,7 @@ import {
   ArrowUp, ArrowDown, ArrowLeft, ArrowRight, Play, Pause, RotateCcw, Crosshair,
   Gamepad2, Clapperboard, Box, Maximize2, Square, Wind, Loader2,
   Flag, Mountain, Trophy, Sparkles, Compass, Zap,
+  Building2, Trees, Sunset, MoonStar,
 } from 'lucide-react';
 import catalog from '@site/simulation/models.json';
 import {buildArena, type ArenaId} from '@site/simulation/runtime/arenas.mjs';
@@ -12,6 +13,7 @@ import type {EyeColorToken, EyeMoodToken} from '../../../codes/practices/quadrup
 import type {QuaddleComboId} from '../../../codes/practices/quadruped/quaddle-mujoco/web/combos.mjs';
 import OledEyes from '../QuaddleSimulator/OledEyes';
 import QuaddleSkillDeck from './QuaddleSkillDeck';
+import {BACKDROP_THEMES, type BackdropId} from './backdrops';
 import {useSimulation, type Mode, type Joint} from './useSimulation';
 import {messages} from './messages';
 import styles from './styles.module.css';
@@ -60,7 +62,15 @@ export default function SimulationLab() {
   const [rate, setRate] = useState(1);
   const [follow, setFollow] = useState(true);
   const {colorMode} = useColorMode();
-  const sim = useSimulation(model.id, arena, model.cameraDistance, mode, colorMode === 'dark', text.canvas);
+  const [backdrop, setBackdrop] = useState<BackdropId>(() => (colorMode === 'dark' ? 'night-observatory' : 'studio-lab'));
+  const prevColorMode = useRef(colorMode);
+  useEffect(() => {
+    if (prevColorMode.current !== colorMode) {
+      prevColorMode.current = colorMode;
+      setBackdrop(colorMode === 'dark' ? 'night-observatory' : 'studio-lab');
+    }
+  }, [colorMode]);
+  const sim = useSimulation(model.id, arena, model.cameraDistance, mode, backdrop, text.canvas);
   const arenaRef = useRef<HTMLDivElement>(null);
   const workspace = useRef<HTMLDivElement>(null);
   const keys = useRef(new Set<string>());
@@ -150,6 +160,12 @@ export default function SimulationLab() {
     {id: 'terrain', label: text.arenaTerrain, desc: text.arenaTerrainDesc, icon: <Mountain size={14} aria-hidden="true" />},
   ];
   const currentArena = arenaOptions.find(opt => opt.id === arena) ?? arenaOptions[0];
+  const backdropOptions: {id: BackdropId; label: string; icon: React.ReactNode}[] = [
+    {id: 'studio-lab', label: text.backdropStudio, icon: <Building2 size={13} aria-hidden="true" />},
+    {id: 'alpine-park', label: text.backdropAlpine, icon: <Trees size={13} aria-hidden="true" />},
+    {id: 'sunset-track', label: text.backdropSunset, icon: <Sunset size={13} aria-hidden="true" />},
+    {id: 'night-observatory', label: text.backdropNight, icon: <MoonStar size={13} aria-hidden="true" />},
+  ];
 
   const resetChallenge = useCallback(() => {
     completedRef.current = [];
@@ -503,6 +519,7 @@ export default function SimulationLab() {
               </p>
             </>}
             {sim.status !== 'ready' && <div className={styles.cover} role="status">
+              <div className={styles.coverBg} aria-hidden="true" style={{backgroundImage: `url("${sim.assetBase}backdrops/${BACKDROP_THEMES[backdrop].file}")`}} />
               {sim.status === 'loading' ? <Loader2 size={38} strokeWidth={1.6} className={styles.spinner} aria-hidden="true" /> : <Box size={42} strokeWidth={1.3} aria-hidden="true" />}
               <h2>{sim.status === 'loading' ? text.loading : sim.status === 'error' ? text.error : text.welcome}</h2>
               <p>{sim.status === 'error' ? text.errorHint : description}</p>
@@ -512,10 +529,27 @@ export default function SimulationLab() {
             </div>}
           </div>
           <div className={styles.transport}>
-            <div>
+            <div className={styles.transportActions}>
               <button type="button" disabled={!ready} onClick={togglePause}>{paused ? <Play size={16} /> : <Pause size={16} />}{paused ? text.resume : text.pause}</button>
               <button type="button" disabled={!ready} onClick={reset}><RotateCcw size={16} />{text.reset}</button>
               {canPush && <button type="button" disabled={!ready || paused} onClick={applyPush} title={text.pushTitle}><Wind size={16} />{text.push}</button>}
+            </div>
+            <div className={styles.backdropSwitch} role="group" aria-label={text.backdropLabel}>
+              {backdropOptions.map(opt => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  aria-pressed={backdrop === opt.id}
+                  onMouseDown={event => event.preventDefault()}
+                  onClick={() => {
+                    setBackdrop(opt.id);
+                    if (ready && manual) arenaRef.current?.focus({preventScroll: true});
+                  }}
+                >
+                  {opt.icon}
+                  <span>{opt.label}</span>
+                </button>
+              ))}
             </div>
             <label>{text.rate}<select disabled={!ready} value={rate} onChange={event => setRate(Number(event.target.value))}><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
           </div>

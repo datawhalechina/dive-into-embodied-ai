@@ -1,5 +1,12 @@
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {
+  BACKDROP_THEMES,
+  createFloorTexture,
+  createProceduralSkyTexture,
+  createRadialAlphaTexture,
+  type BackdropId,
+} from '../SimulationLab/backdrops';
 
 export type Geometry = {id: number; mesh: number; vertices: Float32Array; faces: Int32Array; color: Float32Array};
 export type Snapshot = {
@@ -18,18 +25,26 @@ export type Snapshot = {
   rotations: Float64Array;
 };
 
-export function createScene(host: HTMLElement, onLost: () => void, ariaLabel = 'Quaddle real-time physics simulation') {
+export function createScene(
+  host: HTMLElement,
+  onLost: () => void,
+  ariaLabel = 'Quaddle real-time physics simulation',
+  backdropBaseUrl = '',
+) {
   const renderer = new THREE.WebGLRenderer({antialias: true});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.setClearColor('#e8edf3');
   renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.06;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.domElement.setAttribute('aria-label', ariaLabel);
   renderer.domElement.setAttribute('role', 'img');
   host.appendChild(renderer.domElement);
   renderer.domElement.addEventListener('webglcontextlost', onLost);
+
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog('#e8edf3', 1.8, 8);
-  const camera = new THREE.PerspectiveCamera(42, 1, .001, 100);
+  const camera = new THREE.PerspectiveCamera(42, 1, .001, 120);
   camera.up.set(0, 0, 1);
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
@@ -37,34 +52,123 @@ export function createScene(host: HTMLElement, onLost: () => void, ariaLabel = '
   controls.minDistance = .15;
   controls.maxDistance = 1.5;
   controls.maxPolarAngle = Math.PI / 2 - .02;
-  const ambient = new THREE.AmbientLight(0xffffff, .9);
-  scene.add(ambient);
-  const key = new THREE.DirectionalLight(0xfff8ed, 2.2);
-  key.position.set(.5, -.4, 1);
-  scene.add(key);
-  const fill = new THREE.DirectionalLight(0xd6e7ff, .6);
-  fill.position.set(-.4, .5, .4);
-  scene.add(fill);
 
-  const buildTile = (a: string, b: string) => {
-    const tile = document.createElement('canvas');
-    tile.width = tile.height = 2;
-    const ctx = tile.getContext('2d')!;
-    ctx.fillStyle = a; ctx.fillRect(0, 0, 2, 2);
-    ctx.fillStyle = b; ctx.fillRect(0, 0, 1, 1); ctx.fillRect(1, 1, 1, 1);
-    const tex = new THREE.CanvasTexture(tile);
-    tex.colorSpace = THREE.SRGBColorSpace;
-    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-    tex.magFilter = THREE.NearestFilter;
-    tex.repeat.set(2500, 2500);
-    tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-    return tex;
-  };
-  const lightTexture = buildTile('#b6c4d1', '#d2dce5');
-  const darkTexture = buildTile('#1d2735', '#273446');
-  const floorMat = new THREE.MeshStandardMaterial({map: lightTexture, roughness: 1});
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), floorMat);
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  pmrem.compileEquirectangularShader();
+  const loader = new THREE.TextureLoader();
+
+  const hemi = new THREE.HemisphereLight(0xffffff, 0x7b8ea3, 1.5);
+  hemi.up.set(0, 0, 1);
+  scene.add(hemi);
+  const key = new THREE.DirectionalLight(0xfff7ea, 2.35);
+  key.castShadow = true;
+  key.shadow.mapSize.set(1024, 1024);
+  Object.assign(key.shadow.camera, {left: -0.6, right: 0.6, top: 0.6, bottom: -0.6, near: 0.01, far: 4});
+  key.shadow.bias = -0.0001;
+  key.shadow.normalBias = 0.001;
+  scene.add(key, key.target);
+
+  const skyGeo = new THREE.SphereGeometry(28, 64, 32);
+  const skyMat = new THREE.MeshBasicMaterial({side: THREE.BackSide, depthWrite: false, fog: false, toneMapped: false});
+  const skyDome = new THREE.Mesh(skyGeo, skyMat);
+  skyDome.rotation.x = Math.PI / 2;
+  skyDome.renderOrder = -2;
+  scene.add(skyDome);
+
+  const floorRadius = 5.5;
+  const tileSize = 0.22;
+  const floorRepeats = (floorRadius * 2) / tileSize;
+  const radialAlpha = createRadialAlphaTexture();
+  const floorMat = new THREE.MeshStandardMaterial({
+    roughness: 0.72,
+    metalness: 0.06,
+    alphaMap: radialAlpha,
+    transparent: true,
+    depthWrite: true,
+  });
+  const floorGeo = new THREE.CircleGeometry(floorRadius, 72);
+  const floor = new THREE.Mesh(floorGeo, floorMat);
+  floor.position.z = -0.0001;
+  floor.receiveShadow = true;
+  floor.renderOrder = -1;
   scene.add(floor);
+
+  const maxAniso = renderer.capabilities.getMaxAnisotropy();
+  const floorTexCache = new Map<BackdropId, THREE.CanvasTexture>();
+  const fallbackCache = new Map<BackdropId, THREE.CanvasTexture>();
+  const skyCache = new Map<BackdropId, {tex: THREE.Texture; envRT: THREE.WebGLRenderTarget}>();
+  const loading = new Set<BackdropId>();
+  let currentId: BackdropId = 'studio-lab';
+  let activeFloorTex: THREE.CanvasTexture | null = null;
+  let disposed = false;
+
+  const applyTheme = (id: BackdropId) => {
+    currentId = id;
+    const theme = BACKDROP_THEMES[id];
+    renderer.setClearColor(theme.skyHorizon);
+    renderer.toneMappingExposure = theme.exposure;
+    hemi.color.setHex(theme.hemiSky);
+    hemi.groundColor.setHex(theme.hemiGround);
+    hemi.intensity = theme.hemiIntensity;
+    key.color.setHex(theme.sunColor);
+    key.intensity = theme.sunIntensity;
+
+    let fTex = floorTexCache.get(id);
+    if (!fTex) {
+      fTex = createFloorTexture(theme, maxAniso);
+      fTex.repeat.set(floorRepeats, floorRepeats);
+      floorTexCache.set(id, fTex);
+    }
+    activeFloorTex = fTex;
+    fTex.offset.set(body.x / tileSize, body.y / tileSize);
+    floorMat.map = fTex;
+    floorMat.roughness = theme.roughness;
+    floorMat.metalness = theme.metalness;
+    floorMat.needsUpdate = true;
+
+    const cached = skyCache.get(id);
+    if (cached) {
+      skyMat.map = cached.tex;
+      skyMat.needsUpdate = true;
+      scene.environment = cached.envRT.texture;
+      scene.environmentRotation.set(Math.PI / 2, 0, 0);
+      scene.environmentIntensity = theme.envIntensity;
+      return;
+    }
+
+    let fb = fallbackCache.get(id);
+    if (!fb) {
+      fb = createProceduralSkyTexture(theme);
+      fallbackCache.set(id, fb);
+    }
+    skyMat.map = fb;
+    skyMat.needsUpdate = true;
+
+    if (!backdropBaseUrl || loading.has(id)) return;
+    loading.add(id);
+    loader.load(
+      `${backdropBaseUrl}${theme.file}`,
+      tex => {
+        loading.delete(id);
+        if (disposed) { tex.dispose(); return; }
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.mapping = THREE.EquirectangularReflectionMapping;
+        tex.wrapS = THREE.RepeatWrapping;
+        const envRT = pmrem.fromEquirectangular(tex);
+        skyCache.set(id, {tex, envRT});
+        if (currentId === id) {
+          skyMat.map = tex;
+          skyMat.needsUpdate = true;
+          scene.environment = envRT.texture;
+          scene.environmentRotation.set(Math.PI / 2, 0, 0);
+          scene.environmentIntensity = theme.envIntensity;
+        }
+      },
+      undefined,
+      () => { loading.delete(id); },
+    );
+  };
+
   const robot = new Map<number, THREE.Mesh>();
   const geometries = new Map<number, THREE.BufferGeometry>();
   const materials: THREE.Material[] = [];
@@ -72,11 +176,13 @@ export function createScene(host: HTMLElement, onLost: () => void, ariaLabel = '
   let active = true, frame = 0;
   const rotation = new THREE.Matrix4();
   function resetView() {
-    controls.target.copy(body);
-    camera.position.copy(body).add(new THREE.Vector3(.25, -.28, .20));
+    controls.target.copy(body).add(new THREE.Vector3(0, 0, .02));
+    camera.position.copy(body).add(new THREE.Vector3(.27, -.30, .14));
     controls.update();
   }
   resetView();
+  applyTheme('studio-lab');
+
   const resize = new ResizeObserver(() => {
     const width = host.clientWidth, height = host.clientHeight;
     if (!width || !height) return;
@@ -87,20 +193,17 @@ export function createScene(host: HTMLElement, onLost: () => void, ariaLabel = '
   resize.observe(host);
   function render() {
     frame = requestAnimationFrame(render);
-    if (active && !document.hidden) { controls.update(); renderer.render(scene, camera); }
+    if (active && !document.hidden) {
+      controls.update();
+      skyDome.position.set(camera.position.x, camera.position.y, 0);
+      renderer.render(scene, camera);
+    }
   }
   render();
   return {
     resetView,
     setVisible(value: boolean) { active = value; },
-    setDark(dark: boolean) {
-      const bg = dark ? '#111824' : '#e8edf3';
-      renderer.setClearColor(bg);
-      scene.fog = new THREE.Fog(bg, 1.8, 8);
-      floorMat.map = dark ? darkTexture : lightTexture;
-      floorMat.needsUpdate = true;
-      ambient.intensity = dark ? 1.05 : 0.9;
-    },
+    setDark(dark: boolean) { applyTheme(dark ? 'night-observatory' : 'studio-lab'); },
     load(meshes: Geometry[]) {
       for (const item of meshes) {
         let geo = geometries.get(item.mesh);
@@ -111,9 +214,15 @@ export function createScene(host: HTMLElement, onLost: () => void, ariaLabel = '
           geo.computeVertexNormals();
           geometries.set(item.mesh, geo);
         }
-        const material = new THREE.MeshStandardMaterial({color: new THREE.Color(item.color[0], item.color[1], item.color[2]), roughness: .65, metalness: .12});
+        const material = new THREE.MeshStandardMaterial({
+          color: new THREE.Color(item.color[0], item.color[1], item.color[2]),
+          roughness: .52,
+          metalness: .18,
+        });
         materials.push(material);
         const mesh = new THREE.Mesh(geo, material);
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
         scene.add(mesh);
         robot.set(item.id, mesh);
       }
@@ -124,9 +233,11 @@ export function createScene(host: HTMLElement, onLost: () => void, ariaLabel = '
       camera.position.add(delta);
       controls.target.add(delta);
       body = next;
-      // Recenter by a whole 8 cm tile pair. This preserves checker phase while
-      // retaining visible ground however far the robot travels.
-      floor.position.set(Math.round(body.x / .08) * .08, Math.round(body.y / .08) * .08, -.0001);
+      key.position.copy(body).add(new THREE.Vector3(.55, -.45, 1.1));
+      key.target.position.copy(body);
+      skyDome.position.set(body.x, body.y, 0);
+      floor.position.set(body.x, body.y, -.0001);
+      if (activeFloorTex) activeFloorTex.offset.set(body.x / tileSize, body.y / tileSize);
       for (const [id, mesh] of robot) {
         const p = id * 3, r = id * 9, m = state.rotations;
         mesh.position.fromArray(state.positions, p);
@@ -135,12 +246,18 @@ export function createScene(host: HTMLElement, onLost: () => void, ariaLabel = '
       }
     },
     dispose() {
+      disposed = true;
       cancelAnimationFrame(frame);
       resize.disconnect(); controls.dispose();
       renderer.domElement.removeEventListener('webglcontextlost', onLost);
       for (const geo of geometries.values()) geo.dispose();
       for (const material of materials) material.dispose();
-      floor.geometry.dispose(); floorMat.dispose(); lightTexture.dispose(); darkTexture.dispose();
+      floorGeo.dispose(); floorMat.dispose(); radialAlpha.dispose();
+      skyGeo.dispose(); skyMat.dispose();
+      floorTexCache.forEach(t => t.dispose());
+      fallbackCache.forEach(t => t.dispose());
+      skyCache.forEach(({tex, envRT}) => { tex.dispose(); envRT.dispose(); });
+      pmrem.dispose(); key.shadow.dispose();
       renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove();
     },
   };

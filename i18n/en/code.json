@@ -1364,6 +1364,21 @@
   "simulation.arenaTerrain": {
     "message": "Stair Hunt"
   },
+  "simulation.backdropLabel": {
+    "message": "Scene backdrop"
+  },
+  "simulation.backdropStudio": {
+    "message": "Studio"
+  },
+  "simulation.backdropAlpine": {
+    "message": "Alpine"
+  },
+  "simulation.backdropSunset": {
+    "message": "Sunset"
+  },
+  "simulation.backdropNight": {
+    "message": "Night"
+  },
   "simulation.arenaOpenDesc": {
     "message": "Flat infinite test floor for free locomotion, steering, and push testing."
   },

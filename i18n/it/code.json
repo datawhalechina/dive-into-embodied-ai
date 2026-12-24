@@ -1409,6 +1409,21 @@
   "simulation.arenaTerrain": {
     "message": "Gradini e gemme"
   },
+  "simulation.backdropLabel": {
+    "message": "Sfondo scena"
+  },
+  "simulation.backdropStudio": {
+    "message": "Laboratorio"
+  },
+  "simulation.backdropAlpine": {
+    "message": "Alpi"
+  },
+  "simulation.backdropSunset": {
+    "message": "Tramonto"
+  },
+  "simulation.backdropNight": {
+    "message": "Notte"
+  },
   "simulation.arenaOpenDesc": {
     "message": "Superficie piana infinita per testare andature, sterzata e spinte."
   },

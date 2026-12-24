@@ -176,7 +176,7 @@ export default function QuaddleSimulator({defaultTab = 'pad'}: QuaddleSimulatorP
     document.addEventListener('visibilitychange', visibility);
     import('./scene').then(({createScene}) => {
       if (disposed || !host.current) return;
-      localScene = createScene(host.current, () => fail(msgRef.current.webglLost), msgRef.current.canvasLabel);
+      localScene = createScene(host.current, () => fail(msgRef.current.webglLost), msgRef.current.canvasLabel, `${assetBase}backdrops/`);
       localScene.setDark(darkRef.current);
       scene.current = localScene;
       localWorker = new Worker(`${assetBase}worker.mjs?v=quaddle-skills-3`, {type: 'module'});
