@@ -80,7 +80,7 @@ def _actuator_id(model: mujoco.MjModel, actuator_name: str) -> int:
 
 
 def read_hfe_reflected_inertia(model: mujoco.MjModel, data: mujoco.MjData) -> float:
-    """任务 B：从 MuJoCo 的稠密质量矩阵里读取 HFE 反射惯量。"""
+    """任务 B：从 MuJoCo 的稠密质量矩阵里读取 HFE 总有效惯量。"""
 
     mujoco.mj_forward(model, data)
     _, hfe_dof_id = _joint_qpos_qvel_ids(model, CONFIG.joint_name)
