@@ -1469,6 +1469,99 @@
   "simulation.quaddleComboStuntHint": {
     "message": "Wave Hi → Handstand → Biped → Dance → Rest → Closed-Loop Recovery"
   },
+  "simulation.hangarOpen": {
+    "message": "Hangar"
+  },
+  "simulation.hangarTitle": {
+    "message": "Robot Hangar"
+  },
+  "simulation.hangarSubtitle": {
+    "message": "Pick a robot to deploy — from a 15 cm tabletop trickster to a 1.8 m full-size humanoid."
+  },
+  "simulation.hangarAll": {
+    "message": "All"
+  },
+  "simulation.hangarQuadruped": {
+    "message": "Quadrupeds"
+  },
+  "simulation.hangarBiped": {
+    "message": "Humanoids & Bipeds"
+  },
+  "simulation.hangarDeploy": {
+    "message": "Deploy & Play"
+  },
+  "simulation.hangarActive": {
+    "message": "Currently Deployed"
+  },
+  "simulation.statSpeed": {
+    "message": "Speed"
+  },
+  "simulation.statScale": {
+    "message": "Scale"
+  },
+  "simulation.statAgility": {
+    "message": "Agility / Skills"
+  },
+  "simulation.catQuadrupedShort": {
+    "message": "Quadruped"
+  },
+  "simulation.catBipedShort": {
+    "message": "Biped / Humanoid"
+  },
+  "simulation.cameraChase": {
+    "message": "Chase Cam"
+  },
+  "simulation.cameraOrbit": {
+    "message": "Free Orbit"
+  },
+  "simulation.cameraToggleTitle": {
+    "message": "Switch between third-person Chase Cam and Free Orbit (shortcut C)"
+  },
+  "simulation.soundOn": {
+    "message": "Sound effects on"
+  },
+  "simulation.soundOff": {
+    "message": "Sound effects muted"
+  },
+  "simulation.labDrawerOpen": {
+    "message": "Lab"
+  },
+  "simulation.labDrawerTitle": {
+    "message": "Lab Inspector"
+  },
+  "simulation.labDrawerClose": {
+    "message": "Close Lab Inspector"
+  },
+  "simulation.labTabSkills": {
+    "message": "46 Skills"
+  },
+  "simulation.labTabTuning": {
+    "message": "Controls & Tuning"
+  },
+  "simulation.labTabInfo": {
+    "message": "Telemetry & Specs"
+  },
+  "simulation.quickWave": {
+    "message": "Wave"
+  },
+  "simulation.quickRest": {
+    "message": "Rest"
+  },
+  "simulation.quickRecover": {
+    "message": "Recover"
+  },
+  "simulation.quickDance": {
+    "message": "Dance"
+  },
+  "simulation.quickAllSkills": {
+    "message": "46 Skills"
+  },
+  "simulation.oledMoodHint": {
+    "message": "Click to cycle OLED mood"
+  },
+  "simulation.rosterToggle": {
+    "message": "Toggle robot dock"
+  },
   "simulation.manualOnly": {
     "message": "Manual joints"
   },

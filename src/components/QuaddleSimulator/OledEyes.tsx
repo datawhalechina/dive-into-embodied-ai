@@ -8,9 +8,10 @@ interface OledEyesProps {
   listening: boolean;
   talking: boolean;
   activeToken: string;
+  compact?: boolean;
 }
 
-export default function OledEyes({colorToken, moodToken, listening, talking, activeToken}: OledEyesProps) {
+export default function OledEyes({colorToken, moodToken, listening, talking, activeToken, compact = false}: OledEyesProps) {
   const color = EYE_COLOR_HEX[colorToken] ?? '#3b82f6';
   const renderEye = (cx: number, isLeft: boolean) => {
     if (moodToken === 'veH') {
@@ -66,10 +67,12 @@ export default function OledEyes({colorToken, moodToken, listening, talking, act
           </g>
         )}
       </svg>
-      <div className={styles.oledMeta}>
-        <span>{activeToken}</span>
-        <span>{colorToken} · {moodToken}</span>
-      </div>
+      {!compact && (
+        <div className={styles.oledMeta}>
+          <span>{activeToken}</span>
+          <span>{colorToken} · {moodToken}</span>
+        </div>
+      )}
     </div>
   );
 }

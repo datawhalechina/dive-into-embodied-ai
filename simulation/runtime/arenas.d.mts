@@ -27,6 +27,19 @@ export interface ArenaSpec {
   targets: ArenaTarget[];
 }
 
+export interface ArenaProfile {
+  fwd: [number, number];
+  left: [number, number];
+  unit: number;
+  radius: number;
+  propH: number;
+  stepH: number;
+  stepD: number;
+  stepW: number;
+  parSec: Record<string, number>;
+}
+
 export const ARENA_IDS: ArenaId[];
+export function arenaProfile(modelId: string): ArenaProfile;
 export function buildArena(modelId: string, arenaId?: ArenaId): ArenaSpec;
 export function injectArenaXml(xml: string, modelId: string, arenaId?: ArenaId): string;

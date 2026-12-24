@@ -1514,6 +1514,99 @@
   "simulation.quaddleComboStuntHint": {
     "message": "Saluta → Verticale → Bipede → Danza → Riposo → Recupero ad anello chiuso"
   },
+  "simulation.hangarOpen": {
+    "message": "Hangar"
+  },
+  "simulation.hangarTitle": {
+    "message": "Hangar robot"
+  },
+  "simulation.hangarSubtitle": {
+    "message": "Scegli un robot da schierare: dal quadrupede tascabile da 15 cm all'umanoide da 1,8 m."
+  },
+  "simulation.hangarAll": {
+    "message": "Tutti"
+  },
+  "simulation.hangarQuadruped": {
+    "message": "Quadrupedi"
+  },
+  "simulation.hangarBiped": {
+    "message": "Umanoidi e bipedi"
+  },
+  "simulation.hangarDeploy": {
+    "message": "Schiera e gioca"
+  },
+  "simulation.hangarActive": {
+    "message": "In campo"
+  },
+  "simulation.statSpeed": {
+    "message": "Velocità"
+  },
+  "simulation.statScale": {
+    "message": "Taglia"
+  },
+  "simulation.statAgility": {
+    "message": "Agilità / Abilità"
+  },
+  "simulation.catQuadrupedShort": {
+    "message": "Quadrupede"
+  },
+  "simulation.catBipedShort": {
+    "message": "Bipede / Umanoide"
+  },
+  "simulation.cameraChase": {
+    "message": "Camera inseguimento"
+  },
+  "simulation.cameraOrbit": {
+    "message": "Orbita libera"
+  },
+  "simulation.cameraToggleTitle": {
+    "message": "Alterna camera inseguimento e orbita libera (tasto C)"
+  },
+  "simulation.soundOn": {
+    "message": "Effetti sonori attivi"
+  },
+  "simulation.soundOff": {
+    "message": "Effetti sonori disattivati"
+  },
+  "simulation.labDrawerOpen": {
+    "message": "Laboratorio"
+  },
+  "simulation.labDrawerTitle": {
+    "message": "Pannello laboratorio"
+  },
+  "simulation.labDrawerClose": {
+    "message": "Chiudi pannello laboratorio"
+  },
+  "simulation.labTabSkills": {
+    "message": "46 abilità"
+  },
+  "simulation.labTabTuning": {
+    "message": "Comandi e parametri"
+  },
+  "simulation.labTabInfo": {
+    "message": "Telemetria e scheda"
+  },
+  "simulation.quickWave": {
+    "message": "Saluta"
+  },
+  "simulation.quickRest": {
+    "message": "Riposo"
+  },
+  "simulation.quickRecover": {
+    "message": "Recupera"
+  },
+  "simulation.quickDance": {
+    "message": "Danza"
+  },
+  "simulation.quickAllSkills": {
+    "message": "46 abilità"
+  },
+  "simulation.oledMoodHint": {
+    "message": "Clicca per cambiare espressione OLED"
+  },
+  "simulation.rosterToggle": {
+    "message": "Mostra barra robot"
+  },
   "simulation.manualOnly": {
     "message": "Controllo articolazioni"
   },

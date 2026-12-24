@@ -3,17 +3,21 @@ import Link from '@docusaurus/Link';
 import {useColorMode} from '@docusaurus/theme-common';
 import {
   ArrowUp, ArrowDown, ArrowLeft, ArrowRight, Play, Pause, RotateCcw, Crosshair,
-  Gamepad2, Clapperboard, Box, Maximize2, Square, Wind, Loader2,
+  Gamepad2, Clapperboard, Maximize2, Square, Wind, Loader2,
   Flag, Mountain, Trophy, Sparkles, Compass, Zap,
   Building2, Trees, Sunset, MoonStar,
+  LayoutGrid, SlidersHorizontal, X, Volume2, VolumeX, Video, Orbit, Hand, Moon, RefreshCw,
 } from 'lucide-react';
 import catalog from '@site/simulation/models.json';
-import {buildArena, type ArenaId} from '@site/simulation/runtime/arenas.mjs';
+import {arenaProfile, buildArena, type ArenaId} from '@site/simulation/runtime/arenas.mjs';
 import type {EyeColorToken, EyeMoodToken} from '../../../codes/practices/quadruped/quaddle-mujoco/web/gamepad.mjs';
 import type {QuaddleComboId} from '../../../codes/practices/quadruped/quaddle-mujoco/web/combos.mjs';
 import OledEyes from '../QuaddleSimulator/OledEyes';
 import QuaddleSkillDeck from './QuaddleSkillDeck';
 import {BACKDROP_THEMES, type BackdropId} from './backdrops';
+import {ROBOT_META, type RobotCategory} from './robotMeta';
+import type {CameraMode} from './scene';
+import {playCourseClear, playGateChime, playPushWhoosh, playUiTick} from './sfx';
 import {useSimulation, type Mode, type Joint} from './useSimulation';
 import {messages} from './messages';
 import styles from './styles.module.css';
@@ -26,7 +30,11 @@ const keyMap: Record<string, string> = {
   KeyQ: 'strafeLeft', KeyE: 'strafeRight',
 };
 
+const MOOD_CYCLE: EyeMoodToken[] = ['ves', 'veH', 'veP', 'veS'];
 const BEST_STORAGE_KEY = 'simulation-lab-best-v1';
+
+type LabTab = 'skills' | 'tuning' | 'info';
+type HangarFilter = 'all' | RobotCategory;
 
 function readBestTimes(): Record<string, number> {
   if (typeof window === 'undefined') return {};
@@ -44,33 +52,78 @@ function JointControl({joint, label, value, disabled, onChange}: {joint: Joint; 
   const editing = useRef(false);
   const [degrees, setDegrees] = useState(value * 180 / Math.PI);
   useEffect(() => { if (!editing.current) setDegrees(value * 180 / Math.PI); }, [value]);
-  return <label className={styles.jointControl}><span>{label}</span><output>{degrees.toFixed(0)}°</output>
-    <input type="range" min={joint.min * 180 / Math.PI} max={joint.max * 180 / Math.PI} step="1" value={degrees} disabled={disabled}
-      onPointerDown={() => { editing.current = true; }} onPointerUp={() => { editing.current = false; }} onPointerCancel={() => { editing.current = false; }}
-      onKeyDown={() => { editing.current = true; }} onKeyUp={() => { editing.current = false; }} onBlur={() => { editing.current = false; }}
-      onChange={event => { const next = Number(event.target.value); setDegrees(next); onChange(next * Math.PI / 180); }} />
-  </label>;
+  return (
+    <label className={styles.jointControl}>
+      <span>{label}</span>
+      <output>{degrees.toFixed(0)}°</output>
+      <input
+        type="range"
+        min={joint.min * 180 / Math.PI}
+        max={joint.max * 180 / Math.PI}
+        step="1"
+        value={degrees}
+        disabled={disabled}
+        onPointerDown={() => { editing.current = true; }}
+        onPointerUp={() => { editing.current = false; }}
+        onPointerCancel={() => { editing.current = false; }}
+        onKeyDown={() => { editing.current = true; }}
+        onKeyUp={() => { editing.current = false; }}
+        onBlur={() => { editing.current = false; }}
+        onChange={event => {
+          const next = Number(event.target.value);
+          setDegrees(next);
+          onChange(next * Math.PI / 180);
+        }}
+      />
+    </label>
+  );
 }
 
 export default function SimulationLab() {
   const text = messages();
-  const [modelId, setModelId] = useState(catalog[0].id);
+  const [modelId, setModelId] = useState(() => catalog.find(item => item.id === 'quaddle')?.id ?? catalog[0].id);
   const model = catalog.find(item => item.id === modelId)!;
+  const meta = ROBOT_META[model.id] ?? ROBOT_META.go2;
+
   const [mode, setMode] = useState<Mode>('manual');
   const [arena, setArena] = useState<ArenaId>('open');
-  const [speed, setSpeed] = useState(.6);
+  const [speed, setSpeed] = useState(model.demoCommand[0] || .6);
   const [rate, setRate] = useState(1);
   const [follow, setFollow] = useState(true);
+  const [cameraMode, setCameraMode] = useState<CameraMode>('chase');
+  const [soundEnabled, setSoundEnabled] = useState(true);
+
+  const [hangarOpen, setHangarOpen] = useState(false);
+  const [hangarFilter, setHangarFilter] = useState<HangarFilter>('all');
+  const [labOpen, setLabOpen] = useState(false);
+  const [labTab, setLabTab] = useState<LabTab>('skills');
+
   const {colorMode} = useColorMode();
-  const [backdrop, setBackdrop] = useState<BackdropId>(() => (colorMode === 'dark' ? 'night-observatory' : 'studio-lab'));
+  const [backdrop, setBackdrop] = useState<BackdropId>(() => (colorMode === 'dark' ? 'night-observatory' : 'alpine-park'));
   const prevColorMode = useRef(colorMode);
   useEffect(() => {
     if (prevColorMode.current !== colorMode) {
       prevColorMode.current = colorMode;
-      setBackdrop(colorMode === 'dark' ? 'night-observatory' : 'studio-lab');
+      setBackdrop(colorMode === 'dark' ? 'night-observatory' : 'alpine-park');
     }
   }, [colorMode]);
-  const sim = useSimulation(model.id, arena, model.cameraDistance, mode, backdrop, text.canvas);
+
+  const initialHeading = useMemo(() => {
+    const fwd = arenaProfile(model.id).fwd;
+    return Math.atan2(fwd[1], fwd[0]);
+  }, [model.id]);
+
+  const sim = useSimulation(
+    model.id,
+    arena,
+    model.cameraDistance,
+    initialHeading,
+    mode,
+    backdrop,
+    cameraMode,
+    text.canvas,
+  );
+
   const arenaRef = useRef<HTMLDivElement>(null);
   const workspace = useRef<HTMLDivElement>(null);
   const keys = useRef(new Set<string>());
@@ -112,6 +165,7 @@ export default function SimulationLab() {
   const hasSpeedSlider = speedBounds !== null;
   const canPush = 'pushSpeed' in model && typeof model.pushSpeed === 'number';
   const isQuaddle = model.id === 'quaddle';
+
   const speedGears = useMemo(() => {
     if (!speedBounds) return [];
     const [lo, hi] = speedBounds;
@@ -129,6 +183,7 @@ export default function SimulationLab() {
       {id: 'fast', label: text.gearFast, value: round(hi)},
     ];
   }, [speedBounds, isQuaddle, text.gearSlow, text.gearStandard, text.gearFast]);
+
   const activeGearId = useMemo(() => {
     if (!speedGears.length) return null;
     let best = speedGears[0];
@@ -139,6 +194,7 @@ export default function SimulationLab() {
     }
     return best.id;
   }, [speed, speedGears]);
+
   const availableSkills = useMemo(() => new Set(sim.skills), [sim.skills]);
 
   const modelText: Record<string, {brief: string; about: string; demo: string; demoInfo: string}> = {
@@ -160,10 +216,11 @@ export default function SimulationLab() {
     {id: 'terrain', label: text.arenaTerrain, desc: text.arenaTerrainDesc, icon: <Mountain size={14} aria-hidden="true" />},
   ];
   const currentArena = arenaOptions.find(opt => opt.id === arena) ?? arenaOptions[0];
+
   const backdropOptions: {id: BackdropId; label: string; icon: React.ReactNode}[] = [
-    {id: 'studio-lab', label: text.backdropStudio, icon: <Building2 size={13} aria-hidden="true" />},
     {id: 'alpine-park', label: text.backdropAlpine, icon: <Trees size={13} aria-hidden="true" />},
     {id: 'sunset-track', label: text.backdropSunset, icon: <Sunset size={13} aria-hidden="true" />},
+    {id: 'studio-lab', label: text.backdropStudio, icon: <Building2 size={13} aria-hidden="true" />},
     {id: 'night-observatory', label: text.backdropNight, icon: <MoonStar size={13} aria-hidden="true" />},
   ];
 
@@ -196,7 +253,6 @@ export default function SimulationLab() {
     const snap = sim.snapshot;
     if (snap.time === 0) return;
 
-    // Start stopwatch on first user command, active skill, showcase run, or post-settle motion
     if (runStartRef.current === null && (pressed.length > 0 || !manual || (snap.skill && snap.skill !== 'kup') || (snap.time > 0.6 && snap.speed > 0.045))) {
       runStartRef.current = snap.time;
       setRunStart(snap.time);
@@ -232,6 +288,7 @@ export default function SimulationLab() {
       const speedBonus = Math.max(0, Math.round((arenaSpec.parSec * 1.5 - elapsed) * 15));
       gained += speedBonus;
       setFinishTime(elapsed);
+      playCourseClear(soundEnabled);
       const recordKey = `${model.id}:${arena}`;
       setBestTimes(prev => {
         const prevBest = prev[recordKey];
@@ -243,6 +300,8 @@ export default function SimulationLab() {
         }
         return prev;
       });
+    } else {
+      playGateChime(soundEnabled, nextDone.length - 1);
     }
 
     setScore(prev => prev + gained);
@@ -250,7 +309,7 @@ export default function SimulationLab() {
     setCaptureFlash({text: `+${gained}`, seq: flashSeq.current});
     if (flashTimer.current !== null) window.clearTimeout(flashTimer.current);
     flashTimer.current = window.setTimeout(() => setCaptureFlash(null), 1100);
-  }, [ready, arena, paused, sim.snapshot, arenaSpec, pressed.length, manual, model.id, sim.scene]);
+  }, [ready, arena, paused, sim.snapshot, arenaSpec, pressed.length, manual, model.id, sim.scene, soundEnabled]);
 
   const commandRef = useRef((active: string[], clearSkill = false) => {});
   commandRef.current = (active, clearSkill = false) => {
@@ -282,6 +341,7 @@ export default function SimulationLab() {
   const stopInput = useCallback((clearSkill = false) => {
     keys.current.clear(); pointers.current.clear(); setPressed([]); commandRef.current([], clearSkill);
   }, []);
+
   useEffect(() => {
     const hidden = () => { if (document.hidden) stopInput(); };
     const onBlur = () => stopInput();
@@ -291,28 +351,63 @@ export default function SimulationLab() {
   }, [stopInput]);
   useEffect(() => { stopInput(true); }, [modelId, arena, mode, paused, sim.suspended, ready, stopInput]);
   useEffect(() => {
-    if (ready && manual) arenaRef.current?.focus({preventScroll: true});
+    if (ready && manual && !hangarOpen) arenaRef.current?.focus({preventScroll: true});
     else if (!ready) setKeyboardFocused(false);
-  }, [ready, manual, modelId, arena]);
+  }, [ready, manual, modelId, arena, hangarOpen]);
   useEffect(() => { commandRef.current(pressed); }, [speed]);
   useEffect(() => { if (ready) { sim.send({type: 'rate', value: rate}); sim.scene.current?.setFollow(follow); } }, [ready, rate, follow]);
 
-  const chooseMode = (value: Mode) => { if (duck && value === 'showcase') return; stopInput(true); setMode(value); };
+  const selectRobot = useCallback((nextId: string, autoLaunch = false) => {
+    const target = catalog.find(item => item.id === nextId);
+    if (!target) return;
+    stopInput(true);
+    setModelId(target.id);
+    setSpeed(target.demoCommand[0] || .4);
+    if (target.kind === 'manual') setMode('manual');
+    if (target.id !== 'quaddle' && labTab === 'skills') setLabTab('tuning');
+    playUiTick(soundEnabled, 600);
+    if (autoLaunch && sim.status === 'idle') {
+      sim.start();
+    }
+  }, [stopInput, labTab, soundEnabled, sim]);
+
+  const chooseMode = (value: Mode) => {
+    if (duck && value === 'showcase') return;
+    stopInput(true);
+    setMode(value);
+    playUiTick(soundEnabled, 660);
+  };
+
   const reset = () => {
     stopInput(true);
     sim.send({type: 'reset'});
     sim.scene.current?.resetView();
     resetChallenge();
+    playUiTick(soundEnabled, 520);
     if (ready && manual) arenaRef.current?.focus({preventScroll: true});
   };
-  const togglePause = () => { stopInput(); sim.send({type: 'pause', value: !paused}); };
+
+  const togglePause = () => {
+    stopInput();
+    sim.send({type: 'pause', value: !paused});
+    playUiTick(soundEnabled, paused ? 680 : 460);
+  };
+
   const applyPush = () => {
     if (!ready || paused || !canPush) return;
     const dirs: [number, number][] = [[0, 1], [0, -1], [1, 0], [-1, 0]];
     const dir = dirs[pushStep.current++ % dirs.length];
     const mag = ('pushSpeed' in model && typeof model.pushSpeed === 'number') ? model.pushSpeed : .5;
     sim.send({type: 'push', value: [dir[0] * mag, dir[1] * mag]});
+    sim.scene.current?.triggerShake(0.28);
+    playPushWhoosh(soundEnabled);
   };
+
+  const toggleCameraMode = useCallback(() => {
+    setCameraMode(prev => (prev === 'chase' ? 'orbit' : 'chase'));
+    playUiTick(soundEnabled, 740);
+  }, [soundEnabled]);
+
   const sendQuaddleSkill = useCallback((token: string, bodyPose: [number, number] = [0, 0]) => {
     if (!ready || paused || !isQuaddle) return;
     if (!manual) setMode('manual');
@@ -320,7 +415,8 @@ export default function SimulationLab() {
     pointers.current.clear();
     setPressed([]);
     sim.send({type: 'skill', token, bodyPose});
-  }, [ready, paused, isQuaddle, manual, sim]);
+    playUiTick(soundEnabled, 760);
+  }, [ready, paused, isQuaddle, manual, sim, soundEnabled]);
 
   const sendQuaddleCombo = useCallback((comboId: QuaddleComboId) => {
     if (!ready || paused || !isQuaddle) return;
@@ -329,7 +425,8 @@ export default function SimulationLab() {
     pointers.current.clear();
     setPressed([]);
     sim.send({type: 'combo', id: comboId});
-  }, [ready, paused, isQuaddle, manual, sim]);
+    playUiTick(soundEnabled, 780);
+  }, [ready, paused, isQuaddle, manual, sim, soundEnabled]);
 
   const toggleQuaddleGyro = useCallback(() => {
     if (!ready || !isQuaddle) return;
@@ -341,25 +438,47 @@ export default function SimulationLab() {
     sim.send({type: 'residual', value: !(sim.snapshot?.residualEnabled ?? true)});
   }, [ready, isQuaddle, sim]);
 
-  const pointerButton = (direction: string, label: string, icon: React.ReactNode, key: string) => (
-    <button type="button" className={styles.direction} aria-label={label} title={label} aria-pressed={pressed.includes(direction)} disabled={!ready || paused || !manual}
+  const cycleOledMood = useCallback(() => {
+    setEyeMood(prev => {
+      const idx = MOOD_CYCLE.indexOf(prev);
+      return MOOD_CYCLE[(idx + 1) % MOOD_CYCLE.length];
+    });
+    playUiTick(soundEnabled, 880);
+  }, [soundEnabled]);
+
+  const pointerButton = (direction: string, label: string, icon: React.ReactNode, key: string, compact = false) => (
+    <button
+      type="button"
+      className={compact ? styles.hudKey : styles.direction}
+      aria-label={label}
+      title={label}
+      aria-pressed={pressed.includes(direction)}
+      disabled={!ready || paused || !manual}
       onMouseDown={event => event.preventDefault()}
       onPointerDown={event => {
         if (event.button !== 0) return;
-        event.preventDefault(); event.currentTarget.setPointerCapture(event.pointerId);
-        pointers.current.set(event.pointerId, direction); syncInput(true);
+        event.preventDefault();
+        event.currentTarget.setPointerCapture(event.pointerId);
+        pointers.current.set(event.pointerId, direction);
+        syncInput(true);
       }}
       onPointerUp={event => { pointers.current.delete(event.pointerId); syncInput(true); }}
       onPointerCancel={event => { pointers.current.delete(event.pointerId); syncInput(true); }}
       onLostPointerCapture={event => { pointers.current.delete(event.pointerId); syncInput(true); }}
       onKeyDown={event => { if ([' ', 'Enter'].includes(event.key)) { event.preventDefault(); pointers.current.set(-1, direction); syncInput(true); } }}
       onKeyUp={event => { if ([' ', 'Enter'].includes(event.key)) { event.preventDefault(); pointers.current.delete(-1); syncInput(true); } }}
-      onBlur={() => stopInput()}>
-      {icon}<kbd aria-hidden="true">{key}</kbd>
+      onBlur={() => stopInput()}
+    >
+      {compact ? <kbd>{key}</kbd> : <>{icon}<kbd aria-hidden="true">{key}</kbd></>}
     </button>
   );
 
   const handleWorkspaceKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.code === 'Escape') {
+      if (hangarOpen) { event.preventDefault(); setHangarOpen(false); return; }
+      if (labOpen) { event.preventDefault(); setLabOpen(false); return; }
+    }
+    if (hangarOpen) return;
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     const tag = (event.target as HTMLElement)?.tagName;
     if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
@@ -368,10 +487,11 @@ export default function SimulationLab() {
     }
     if (event.code === 'KeyR' && !event.repeat && ready) { event.preventDefault(); reset(); return; }
     if (event.code === 'KeyP' && !event.repeat && ready && !paused && canPush) { event.preventDefault(); applyPush(); return; }
+    if (event.code === 'KeyC' && !event.repeat && ready) { event.preventDefault(); toggleCameraMode(); return; }
     if (hasSpeedSlider && !event.repeat && ready && manual) {
-      if (event.code === 'Digit1' && speedGears[0]) { event.preventDefault(); setSpeed(speedGears[0].value); return; }
-      if (event.code === 'Digit2' && speedGears[1]) { event.preventDefault(); setSpeed(speedGears[1].value); return; }
-      if (event.code === 'Digit3' && speedGears[2]) { event.preventDefault(); setSpeed(speedGears[2].value); return; }
+      if (event.code === 'Digit1' && speedGears[0]) { event.preventDefault(); setSpeed(speedGears[0].value); playUiTick(soundEnabled, 540); return; }
+      if (event.code === 'Digit2' && speedGears[1]) { event.preventDefault(); setSpeed(speedGears[1].value); playUiTick(soundEnabled, 660); return; }
+      if (event.code === 'Digit3' && speedGears[2]) { event.preventDefault(); setSpeed(speedGears[2].value); playUiTick(soundEnabled, 780); return; }
     }
     if (isQuaddle && !event.repeat && ready && event.code === 'KeyV') { event.preventDefault(); toggleQuaddleResidual(); return; }
     if (isQuaddle && !event.repeat && ready && !paused && manual) {
@@ -384,6 +504,7 @@ export default function SimulationLab() {
     event.preventDefault();
     if (!event.repeat) { keys.current.add(event.code); syncInput(true); }
   };
+
   const handleWorkspaceKeyUp = (event: React.KeyboardEvent<HTMLDivElement>) => {
     if (keyMap[event.code] && keys.current.has(event.code)) {
       event.preventDefault(); keys.current.delete(event.code); syncInput(true);
@@ -394,13 +515,29 @@ export default function SimulationLab() {
   const recordKey = `${model.id}:${arena}`;
   const bestTime = bestTimes[recordKey];
   const rank = finishTime === null ? null : finishTime <= arenaSpec.parSec ? 'S' : finishTime <= arenaSpec.parSec * 1.45 ? 'A' : 'B';
+  const liveSpeed = sim.snapshot?.speed ?? 0;
+  const maxRefSpeed = speedBounds ? speedBounds[1] : 1;
+  const speedPercent = Math.min(100, Math.round((liveSpeed / Math.max(0.05, maxRefSpeed)) * 100));
+
+  const filteredRoster = useMemo(() => {
+    if (hangarFilter === 'all') return catalog;
+    return catalog.filter(item => (ROBOT_META[item.id]?.category ?? 'quadruped') === hangarFilter);
+  }, [hangarFilter]);
+
+  const openLabDrawer = (preferredTab?: LabTab) => {
+    if (preferredTab) setLabTab(preferredTab);
+    else if (isQuaddle) setLabTab('skills');
+    else setLabTab('tuning');
+    setLabOpen(true);
+  };
 
   return (
     <main className={styles.lab}>
-      <header className={styles.heading}><div><p className={styles.eyebrow}>MUJOCO LAB</p><h1>{text.title}</h1><p>{text.subtitle}</p></div><span className={styles.localBadge}>{text.browser}</span></header>
+      <h1 className={styles.srOnly}>{text.title}</h1>
+
       <div
         ref={workspace}
-        className={styles.workspace}
+        className={styles.gameShell}
         onFocus={() => setKeyboardFocused(true)}
         onBlur={event => {
           if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
@@ -411,285 +548,866 @@ export default function SimulationLab() {
         onKeyDown={handleWorkspaceKeyDown}
         onKeyUp={handleWorkspaceKeyUp}
       >
-        <aside className={styles.library} aria-label={text.library}>
-          <div className={styles.sectionTitle}><h2>{text.library}</h2><span>{catalog.length}</span></div>
-          <div className={styles.modelList}>
-            {catalog.map(item => <button key={item.id} type="button" className={styles.model} aria-pressed={modelId === item.id} onClick={() => { stopInput(true); setModelId(item.id); setSpeed(item.demoCommand[0] || .4); if (item.kind === 'manual') setMode('manual'); }}>
-              <span className={styles.modelGlyph}><Box size={25} aria-hidden="true" /></span>
-              <strong>{item.name}</strong><span>{item.kind === 'policy' ? text.trained : item.kind === 'hybrid' ? text.hybrid : item.kind === 'manual' ? text.manualOnly : text.controller}</span>
-              <small>{infoFor(item).brief}</small>
-            </button>)}
-          </div>
-          <p className={styles.libraryNote}>{text.libraryNote}</p>
-        </aside>
-        <section className={styles.experiment} aria-label={model.name}>
-          <div className={styles.topbar}>
-            <div className={styles.modeSwitch} role="group" aria-label={text.mode}>
-              <button type="button" aria-pressed={manual} onClick={() => chooseMode('manual')}><Gamepad2 size={16} aria-hidden="true" />{text.manual}</button>
-              <button type="button" aria-pressed={!manual} disabled={duck} title={duck ? text.duckNoPolicy : undefined} onClick={() => chooseMode('showcase')}><Clapperboard size={16} aria-hidden="true" />{text.showcase}</button>
-            </div>
-            <div className={styles.arenaSwitch} role="group" aria-label={text.arenaLabel}>
-              {arenaOptions.map(opt => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  aria-pressed={arena === opt.id}
-                  title={opt.desc}
-                  onClick={() => { stopInput(true); setArena(opt.id); }}
-                >
-                  {opt.icon}
-                  <span>{opt.label}</span>
-                </button>
-              ))}
-            </div>
-          </div>
+        <section className={styles.stageFrame} aria-label={model.name}>
           <div ref={sim.surface} className={styles.stage}>
-            <div ref={arenaRef} className={styles.arena} tabIndex={ready && manual ? 0 : -1} role="group" aria-label={text.keyboardArea} aria-describedby="simulation-controls-help"
-              onPointerDown={() => { if (ready && manual) arenaRef.current?.focus({preventScroll: true}); }}>
+            <div
+              ref={arenaRef}
+              className={styles.arena}
+              tabIndex={ready && manual ? 0 : -1}
+              role="group"
+              aria-label={text.keyboardArea}
+              aria-describedby="simulation-controls-help"
+              onPointerDown={() => { if (ready && manual) arenaRef.current?.focus({preventScroll: true}); }}
+            >
               <div ref={sim.host} className={styles.canvas} />
             </div>
-            {ready && <>
-              <div className={styles.stageStatus}><span className={styles.liveDot} data-paused={paused || sim.suspended} />{sim.suspended ? text.suspended : paused ? text.paused : manual ? text.manual : text.showcase}</div>
-              {arena !== 'open' && (
-                <div className={styles.gameHud} role="status" aria-live="polite">
-                  <span className={styles.gameStat}>
-                    <Flag size={13} aria-hidden="true" />
-                    <strong>{completedIds.length}/{arenaSpec.targets.length}</strong>
-                  </span>
-                  <span className={styles.gameSep} aria-hidden="true" />
-                  <span className={styles.gameStat}>
-                    <strong>{elapsedChallenge.toFixed(1)}s</strong>
-                  </span>
-                  <span className={styles.gameSep} aria-hidden="true" />
-                  <span className={styles.gameStat}>
-                    <Sparkles size={13} aria-hidden="true" />
-                    <strong>{score}</strong>
-                  </span>
-                  {bestTime !== undefined && (
-                    <>
-                      <span className={styles.gameSep} aria-hidden="true" />
-                      <span className={styles.gameBest}>{text.challengeBest} {bestTime.toFixed(1)}s</span>
-                    </>
-                  )}
-                </div>
-              )}
-              {captureFlash && (
-                <div key={captureFlash.seq} className={styles.scorePop} aria-hidden="true">{captureFlash.text}</div>
-              )}
-              {finishTime !== null && arena !== 'open' && (
-                <div className={styles.victoryCard} role="status">
-                  <div className={styles.victoryHead}>
-                    <Trophy size={18} aria-hidden="true" />
-                    <strong>{text.challengeClear}</strong>
-                    {rank && <span className={styles.rankBadge} data-rank={rank}>{text.challengeRank} {rank}</span>}
-                    {newRecord && <span className={styles.recordBadge}>{text.challengeNewBest}</span>}
-                  </div>
-                  <div className={styles.victoryMeta}>
-                    <span>{finishTime.toFixed(1)} s</span>
-                    <span>·</span>
-                    <span>{text.challengeScore} {score}</span>
-                  </div>
-                  <button type="button" className={styles.victoryBtn} onClick={reset}>
-                    <RotateCcw size={14} aria-hidden="true" />
-                    {text.challengeReplay}
+
+            {/* TOP FLOATING GAME HUD */}
+            <div className={styles.hudTopBar}>
+              <div className={styles.hudTopLeft}>
+                <div className={styles.hudPillGroup} role="group" aria-label={text.mode}>
+                  <button
+                    type="button"
+                    aria-pressed={manual}
+                    onMouseDown={e => e.preventDefault()}
+                    onClick={() => chooseMode('manual')}
+                  >
+                    <Gamepad2 size={14} aria-hidden="true" />
+                    <span>{text.manual}</span>
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={!manual}
+                    disabled={duck}
+                    title={duck ? text.duckNoPolicy : undefined}
+                    onMouseDown={e => e.preventDefault()}
+                    onClick={() => chooseMode('showcase')}
+                  >
+                    <Clapperboard size={14} aria-hidden="true" />
+                    <span>{text.showcase}</span>
                   </button>
                 </div>
-              )}
-              <div className={styles.viewTools}>
-                <button type="button" onClick={() => sim.scene.current?.resetView()} aria-label={text.resetCamera} title={text.resetCamera}><Crosshair size={18} /></button>
-                <button type="button" onClick={() => {
-                  if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
-                  else workspace.current?.requestFullscreen?.().then(() => arenaRef.current?.focus({preventScroll: true})).catch(() => {});
-                }} aria-label={text.fullscreen} title={text.fullscreen}><Maximize2 size={18} /></button>
-              </div>
-              {isQuaddle && (
-                <div className={styles.quaddleOledWrap}>
-                  <OledEyes
-                    colorToken={eyeColor}
-                    moodToken={eyeMood}
-                    listening={listening}
-                    talking={talking}
-                    activeToken={sim.snapshot?.skill ?? 'kup'}
-                  />
-                </div>
-              )}
-              <p className={styles.stageHint} data-focused={manual && keyboardFocused ? 'true' : undefined}>
-                {manual && <span className={styles.hintDot} aria-hidden="true" />}
-                <span>{manual ? (keyboardFocused ? text.keyboardReadyHint : text.focusHint) : text.cameraHint}</span>
-              </p>
-            </>}
-            {sim.status !== 'ready' && <div className={styles.cover} role="status">
-              <div className={styles.coverBg} aria-hidden="true" style={{backgroundImage: `url("${sim.assetBase}backdrops/${BACKDROP_THEMES[backdrop].file}")`}} />
-              {sim.status === 'loading' ? <Loader2 size={38} strokeWidth={1.6} className={styles.spinner} aria-hidden="true" /> : <Box size={42} strokeWidth={1.3} aria-hidden="true" />}
-              <h2>{sim.status === 'loading' ? text.loading : sim.status === 'error' ? text.error : text.welcome}</h2>
-              <p>{sim.status === 'error' ? text.errorHint : description}</p>
-              {sim.status !== 'loading' && <button type="button" className={styles.primary} onClick={sim.start}><Play size={17} aria-hidden="true" />{sim.status === 'error' ? text.retry : text.load}</button>}
-              <small>{text.download}</small>
-              {sim.status === 'error' && <details><summary>{text.errorDetails}</summary><pre>{sim.error}</pre></details>}
-            </div>}
-          </div>
-          <div className={styles.transport}>
-            <div className={styles.transportActions}>
-              <button type="button" disabled={!ready} onClick={togglePause}>{paused ? <Play size={16} /> : <Pause size={16} />}{paused ? text.resume : text.pause}</button>
-              <button type="button" disabled={!ready} onClick={reset}><RotateCcw size={16} />{text.reset}</button>
-              {canPush && <button type="button" disabled={!ready || paused} onClick={applyPush} title={text.pushTitle}><Wind size={16} />{text.push}</button>}
-            </div>
-            <div className={styles.backdropSwitch} role="group" aria-label={text.backdropLabel}>
-              {backdropOptions.map(opt => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  aria-pressed={backdrop === opt.id}
-                  onMouseDown={event => event.preventDefault()}
-                  onClick={() => {
-                    setBackdrop(opt.id);
-                    if (ready && manual) arenaRef.current?.focus({preventScroll: true});
-                  }}
-                >
-                  {opt.icon}
-                  <span>{opt.label}</span>
-                </button>
-              ))}
-            </div>
-            <label>{text.rate}<select disabled={!ready} value={rate} onChange={event => setRate(Number(event.target.value))}><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
-          </div>
-          <dl className={styles.telemetry} aria-label={text.telemetry}>
-            <div><dt>{text.time}</dt><dd>{(sim.snapshot?.time ?? 0).toFixed(1)} <small>s</small></dd></div>
-            <div><dt>{text.velocity}</dt><dd>{(sim.snapshot?.speed ?? 0).toFixed(2)} <small>m/s</small></dd></div>
-            <div><dt>{text.position}</dt><dd>{(sim.snapshot?.position[0] ?? 0).toFixed(2)}, {(sim.snapshot?.position[1] ?? 0).toFixed(2)} <small>m</small></dd></div>
-          </dl>
-          {isQuaddle && (
-            <QuaddleSkillDeck
-              ready={ready}
-              disabled={paused || !manual}
-              activeSkill={sim.snapshot?.skill ?? null}
-              availableSkills={availableSkills}
-              gyroEnabled={sim.snapshot?.gyroEnabled ?? true}
-              residualAvailable={sim.snapshot?.residualAvailable ?? true}
-              residualEnabled={sim.snapshot?.residualEnabled ?? true}
-              residualActive={sim.snapshot?.residualActive ?? false}
-              activeCombo={sim.snapshot?.activeCombo ?? null}
-              comboStep={sim.snapshot?.comboStep ?? 0}
-              comboTotal={sim.snapshot?.comboTotal ?? 0}
-              supineBlocked={sim.snapshot?.recoveryStatus === 'unreachable_supine'}
-              eyeColor={eyeColor}
-              eyeMood={eyeMood}
-              listening={listening}
-              talking={talking}
-              onSkill={sendQuaddleSkill}
-              onCombo={sendQuaddleCombo}
-              onToggleGyro={toggleQuaddleGyro}
-              onToggleResidual={toggleQuaddleResidual}
-              onEyeColor={setEyeColor}
-              onEyeMood={setEyeMood}
-              onToggleListening={() => setListening(v => !v)}
-              onToggleTalking={() => setTalking(v => !v)}
-              labels={{
-                deckTitle: text.quaddleDeckTitle,
-                deckHint: text.quaddleDeckHint,
-                tabPostures: text.quaddleTabPostures,
-                tabCombos: text.quaddleTabCombos,
-                tabExtended: text.quaddleTabExtended,
-                tabStunts: text.quaddleTabStunts,
-                directionsGroup: text.quaddleDirectionsGroup,
-                residualOn: text.quaddleResidualOn,
-                residualOff: text.quaddleResidualOff,
-                residualLive: text.quaddleResidualLive,
-                comboBarLabel: text.quaddleComboBarLabel,
-                comboNames: {
-                  ppo_showcase: text.quaddleComboShowcase,
-                  ppo_switch: text.quaddleComboSwitch,
-                  ppo_carousel: text.quaddleComboCarousel,
-                  stunt_routine: text.quaddleComboStunt,
-                },
-                comboHints: {
-                  ppo_showcase: text.quaddleComboShowcaseHint,
-                  ppo_switch: text.quaddleComboSwitchHint,
-                  ppo_carousel: text.quaddleComboCarouselHint,
-                  stunt_routine: text.quaddleComboStuntHint,
-                },
-              }}
-            />
-          )}
-        </section>
-        <aside className={styles.panel} aria-label={text.controls}>
-          <h2>{manual ? text.manual : text.showcase}</h2>
-          <p id="simulation-controls-help">{description}</p>
-          {manual ? <>
-            <div className={styles.pad} role="group" aria-label={text.directionPad}>
-              <span />{pointerButton('forward', duck ? text.headUp : text.forward, <ArrowUp size={20} />, 'W')}<span />
-              {pointerButton('left', duck ? text.headLeft : text.left, <ArrowLeft size={20} />, 'A')}
-              <button type="button" className={styles.stop} disabled={!ready || paused} onMouseDown={event => event.preventDefault()} onClick={() => stopInput(true)} aria-label={text.stop} title={text.stop}><Square size={14} /></button>
-              {pointerButton('right', duck ? text.headRight : text.right, <ArrowRight size={20} />, 'D')}
-              <span />{pointerButton('back', duck ? text.headDown : text.back, <ArrowDown size={20} />, 'S')}<span />
-            </div>
-            <div className={styles.strafe}>
-              {pointerButton('strafeLeft', duck ? text.rollLeft : text.strafeLeft, <ArrowLeft size={18} />, 'Q')}
-              <span>{duck ? text.headRoll : text.strafe}</span>
-              {pointerButton('strafeRight', duck ? text.rollRight : text.strafeRight, <ArrowRight size={18} />, 'E')}
-            </div>
-            <p className={styles.small}>{duck ? text.duckKeys : isQuaddle ? text.quaddleKeys : text.keys}</p>
-            {hasSpeedSlider && speedBounds && (
-              <div className={styles.speedBlock}>
-                <div className={styles.gearRow} role="group" aria-label={text.gearLabel}>
-                  {speedGears.map((gear, idx) => (
+
+                <div className={styles.hudPillGroup} role="group" aria-label={text.arenaLabel}>
+                  {arenaOptions.map(opt => (
                     <button
-                      key={gear.id}
+                      key={opt.id}
                       type="button"
-                      className={styles.gearBtn}
-                      aria-pressed={activeGearId === gear.id}
-                      onMouseDown={event => event.preventDefault()}
-                      onClick={() => setSpeed(gear.value)}
+                      aria-pressed={arena === opt.id}
+                      title={opt.desc}
+                      onMouseDown={e => e.preventDefault()}
+                      onClick={() => {
+                        stopInput(true);
+                        setArena(opt.id);
+                        playUiTick(soundEnabled, 680);
+                      }}
                     >
-                      <span>{gear.label}</span>
-                      <kbd aria-hidden="true">{idx + 1}</kbd>
+                      {opt.icon}
+                      <span>{opt.label}</span>
                     </button>
                   ))}
                 </div>
-                <label className={styles.speedLabel}>
-                  {text.speed}
-                  <output>{speed.toFixed(speedBounds[1] <= 0.4 ? 2 : 1)} m/s</output>
-                  <input
-                    type="range"
-                    min={speedBounds[0]}
-                    max={speedBounds[1]}
-                    step={speedBounds[1] <= 0.4 ? '.01' : '.1'}
-                    value={speed}
-                    onChange={event => setSpeed(Number(event.target.value))}
-                  />
-                </label>
+              </div>
+
+              <div className={styles.hudTopRight}>
+                <div className={styles.hudPillGroup} role="group" aria-label={text.backdropLabel}>
+                  {backdropOptions.map(opt => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      aria-pressed={backdrop === opt.id}
+                      title={opt.label}
+                      onMouseDown={e => e.preventDefault()}
+                      onClick={() => {
+                        setBackdrop(opt.id);
+                        playUiTick(soundEnabled, 700);
+                        if (ready && manual) arenaRef.current?.focus({preventScroll: true});
+                      }}
+                    >
+                      {opt.icon}
+                      <span className={styles.backdropText}>{opt.label}</span>
+                    </button>
+                  ))}
+                </div>
+
+                <div className={styles.hudIconRow}>
+                  {ready && (
+                    <>
+                      <button
+                        type="button"
+                        className={styles.hudChipBtn}
+                        aria-pressed={cameraMode === 'chase'}
+                        title={text.cameraToggleTitle}
+                        onMouseDown={e => e.preventDefault()}
+                        onClick={toggleCameraMode}
+                      >
+                        {cameraMode === 'chase' ? <Video size={14} aria-hidden="true" /> : <Orbit size={14} aria-hidden="true" />}
+                        <span className={styles.camLabel}>{cameraMode === 'chase' ? text.cameraChase : text.cameraOrbit}</span>
+                      </button>
+                      <button
+                        type="button"
+                        className={styles.hudIconBtn}
+                        aria-label={soundEnabled ? text.soundOn : text.soundOff}
+                        title={soundEnabled ? text.soundOn : text.soundOff}
+                        aria-pressed={soundEnabled}
+                        onMouseDown={e => e.preventDefault()}
+                        onClick={() => setSoundEnabled(v => !v)}
+                      >
+                        {soundEnabled ? <Volume2 size={15} /> : <VolumeX size={15} />}
+                      </button>
+                      <button
+                        type="button"
+                        className={styles.hudIconBtn}
+                        onMouseDown={e => e.preventDefault()}
+                        onClick={() => sim.scene.current?.resetView()}
+                        aria-label={text.resetCamera}
+                        title={text.resetCamera}
+                      >
+                        <Crosshair size={15} />
+                      </button>
+                      <button
+                        type="button"
+                        className={styles.hudIconBtn}
+                        onMouseDown={e => e.preventDefault()}
+                        onClick={() => {
+                          if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
+                          else workspace.current?.requestFullscreen?.().then(() => arenaRef.current?.focus({preventScroll: true})).catch(() => {});
+                        }}
+                        aria-label={text.fullscreen}
+                        title={text.fullscreen}
+                      >
+                        <Maximize2 size={15} />
+                      </button>
+                    </>
+                  )}
+                  <button
+                    type="button"
+                    className={styles.hudLabBtn}
+                    aria-pressed={labOpen}
+                    onMouseDown={e => e.preventDefault()}
+                    onClick={() => (labOpen ? setLabOpen(false) : openLabDrawer())}
+                  >
+                    <SlidersHorizontal size={14} aria-hidden="true" />
+                    <span>{text.labDrawerOpen}</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* CHALLENGE TELEMETRY & VICTORY CARD */}
+            {ready && arena !== 'open' && (
+              <div className={styles.gameHud} role="status" aria-live="polite">
+                <span className={styles.gameStat}>
+                  <Flag size={13} aria-hidden="true" />
+                  <strong>{completedIds.length}/{arenaSpec.targets.length}</strong>
+                </span>
+                <span className={styles.gameSep} aria-hidden="true" />
+                <span className={styles.gameStat}>
+                  <strong>{elapsedChallenge.toFixed(1)}s</strong>
+                </span>
+                <span className={styles.gameSep} aria-hidden="true" />
+                <span className={styles.gameStat}>
+                  <Sparkles size={13} aria-hidden="true" />
+                  <strong>{score}</strong>
+                </span>
+                {bestTime !== undefined && (
+                  <>
+                    <span className={styles.gameSep} aria-hidden="true" />
+                    <span className={styles.gameBest}>{text.challengeBest} {bestTime.toFixed(1)}s</span>
+                  </>
+                )}
               </div>
             )}
-          </> : <div className={styles.showcaseInfo}><Play size={22} aria-hidden="true" /><strong>{infoFor(model).demo}</strong><p>{infoFor(model).demoInfo}</p></div>}
-          {arena !== 'open' && (
-            <div className={styles.missionCard}>
-              <div className={styles.missionHead}>
-                {currentArena.icon}
-                <strong>{currentArena.label}</strong>
-                <span>{text.challengePar} ≤{arenaSpec.parSec}s</span>
-              </div>
-              <p>{currentArena.desc}</p>
-              {ready && (
-                <div className={styles.missionFoot}>
-                  <span>{completedIds.length}/{arenaSpec.targets.length} · {text.challengeScore} {score}</span>
-                  <button type="button" onClick={reset}>{text.challengeReplay}</button>
+
+            {captureFlash && (
+              <div key={captureFlash.seq} className={styles.scorePop} aria-hidden="true">{captureFlash.text}</div>
+            )}
+
+            {ready && finishTime !== null && arena !== 'open' && (
+              <div className={styles.victoryCard} role="status">
+                <div className={styles.victoryHead}>
+                  <Trophy size={18} aria-hidden="true" />
+                  <strong>{text.challengeClear}</strong>
+                  {rank && <span className={styles.rankBadge} data-rank={rank}>{text.challengeRank} {rank}</span>}
+                  {newRecord && <span className={styles.recordBadge}>{text.challengeNewBest}</span>}
                 </div>
-              )}
+                <div className={styles.victoryMeta}>
+                  <span>{finishTime.toFixed(1)} s</span>
+                  <span>·</span>
+                  <span>{text.challengeScore} {score}</span>
+                </div>
+                <button type="button" className={styles.victoryBtn} onClick={reset}>
+                  <RotateCcw size={14} aria-hidden="true" />
+                  {text.challengeReplay}
+                </button>
+              </div>
+            )}
+
+            {/* BOTTOM FLOATING GAME HUD (only when simulation is live) */}
+            {ready && (
+              <div className={styles.hudBottomBar}>
+                {/* Bottom-Left: Live Speedometer + Speed Gears + Interactive Mini WASD */}
+                <div className={styles.hudBottomLeft}>
+                  {manual && (
+                    <div className={styles.hudKeyPad} role="group" aria-label={text.directionPad}>
+                      <div className={styles.hudKeyRow}>
+                        {pointerButton('strafeLeft', duck ? text.rollLeft : text.strafeLeft, <ArrowLeft size={13} />, 'Q', true)}
+                        {pointerButton('forward', duck ? text.headUp : text.forward, <ArrowUp size={13} />, 'W', true)}
+                        {pointerButton('strafeRight', duck ? text.rollRight : text.strafeRight, <ArrowRight size={13} />, 'E', true)}
+                      </div>
+                      <div className={styles.hudKeyRow}>
+                        {pointerButton('left', duck ? text.headLeft : text.left, <ArrowLeft size={13} />, 'A', true)}
+                        {pointerButton('back', duck ? text.headDown : text.back, <ArrowDown size={13} />, 'S', true)}
+                        {pointerButton('right', duck ? text.headRight : text.right, <ArrowRight size={13} />, 'D', true)}
+                      </div>
+                    </div>
+                  )}
+
+                  <div className={styles.speedHud}>
+                    <div className={styles.speedHudHead}>
+                      <span className={styles.liveDot} data-paused={paused || sim.suspended} />
+                      <strong className={styles.speedValue}>{liveSpeed.toFixed(2)}</strong>
+                      <span className={styles.speedUnit}>m/s</span>
+                    </div>
+                    <div className={styles.speedTrack} aria-hidden="true">
+                      <span className={styles.speedFill} style={{width: `${speedPercent}%`}} />
+                    </div>
+                    {hasSpeedSlider && speedGears.length > 0 && manual && (
+                      <div className={styles.hudGearRow} role="group" aria-label={text.gearLabel}>
+                        {speedGears.map((gear, idx) => (
+                          <button
+                            key={gear.id}
+                            type="button"
+                            className={styles.hudGearBtn}
+                            aria-pressed={activeGearId === gear.id}
+                            onMouseDown={e => e.preventDefault()}
+                            onClick={() => {
+                              setSpeed(gear.value);
+                              playUiTick(soundEnabled, 540 + idx * 120);
+                            }}
+                          >
+                            <kbd>{idx + 1}</kbd>
+                            <span>{gear.label}</span>
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {/* Bottom-Center: Game Action Hotbar */}
+                <div className={styles.hudHotbar} role="toolbar" aria-label={text.controls}>
+                  <button
+                    type="button"
+                    className={styles.hotBtn}
+                    onMouseDown={e => e.preventDefault()}
+                    onClick={togglePause}
+                    title={paused ? text.resume : text.pause}
+                  >
+                    {paused ? <Play size={14} /> : <Pause size={14} />}
+                    <span>{paused ? text.resume : text.pause}</span>
+                  </button>
+                  <button
+                    type="button"
+                    className={styles.hotBtn}
+                    onMouseDown={e => e.preventDefault()}
+                    onClick={reset}
+                    title={`${text.reset} (R)`}
+                  >
+                    <RotateCcw size={14} />
+                    <span>{text.reset}</span>
+                    <kbd>R</kbd>
+                  </button>
+                  {canPush && (
+                    <button
+                      type="button"
+                      className={styles.hotBtn}
+                      disabled={paused}
+                      onMouseDown={e => e.preventDefault()}
+                      onClick={applyPush}
+                      title={text.pushTitle}
+                    >
+                      <Wind size={14} />
+                      <span>{text.push}</span>
+                      <kbd>P</kbd>
+                    </button>
+                  )}
+
+                  {isQuaddle && manual && (
+                    <>
+                      <span className={styles.hotSep} aria-hidden="true" />
+                      <button
+                        type="button"
+                        className={styles.hotBtn}
+                        disabled={paused}
+                        aria-pressed={sim.snapshot?.skill === 'khi'}
+                        onMouseDown={e => e.preventDefault()}
+                        onClick={() => sendQuaddleSkill('khi')}
+                      >
+                        <Hand size={14} />
+                        <span>{text.quickWave}</span>
+                        <kbd>H</kbd>
+                      </button>
+                      <button
+                        type="button"
+                        className={styles.hotBtn}
+                        disabled={paused}
+                        aria-pressed={sim.snapshot?.skill === 'krest'}
+                        onMouseDown={e => e.preventDefault()}
+                        onClick={() => sendQuaddleSkill('krest')}
+                      >
+                        <Moon size={14} />
+                        <span>{text.quickRest}</span>
+                        <kbd>X</kbd>
+                      </button>
+                      <button
+                        type="button"
+                        className={styles.hotBtn}
+                        disabled={paused}
+                        aria-pressed={sim.snapshot?.skill === 'krc'}
+                        onMouseDown={e => e.preventDefault()}
+                        onClick={() => sendQuaddleSkill('krc')}
+                      >
+                        <RefreshCw size={14} />
+                        <span>{text.quickRecover}</span>
+                        <kbd>G</kbd>
+                      </button>
+                      <button
+                        type="button"
+                        className={`${styles.hotBtn} ${styles.hotBtnAccent}`}
+                        onMouseDown={e => e.preventDefault()}
+                        onClick={() => openLabDrawer('skills')}
+                      >
+                        <Sparkles size={14} />
+                        <span>{text.quickAllSkills}</span>
+                      </button>
+                    </>
+                  )}
+                </div>
+
+                {/* Bottom-Right: Quaddle Interactive OLED Eyes + Contextual Focus Hint */}
+                <div className={styles.hudBottomRight}>
+                  {manual && !keyboardFocused && (
+                    <span className={styles.focusPill}>{text.focusHint}</span>
+                  )}
+                  {(paused || sim.suspended) && (
+                    <span className={styles.statusWarnPill}>
+                      {sim.suspended ? text.suspended : text.paused}
+                    </span>
+                  )}
+                  {isQuaddle && (
+                    <button
+                      type="button"
+                      className={styles.oledBtn}
+                      title={text.oledMoodHint}
+                      aria-label={text.oledMoodHint}
+                      onMouseDown={e => e.preventDefault()}
+                      onClick={cycleOledMood}
+                    >
+                      <OledEyes
+                        colorToken={eyeColor}
+                        moodToken={eyeMood}
+                        listening={listening}
+                        talking={talking}
+                        activeToken={sim.snapshot?.skill ?? 'kup'}
+                        compact
+                      />
+                    </button>
+                  )}
+                </div>
+              </div>
+            )}
+
+            {/* OPENING GAME TITLE COVER / LOADING / ERROR OVERLAY */}
+            {sim.status !== 'ready' && (
+              <div className={styles.cover} role="status">
+                <div
+                  className={styles.coverBg}
+                  aria-hidden="true"
+                  style={{backgroundImage: `url("${sim.assetBase}backdrops/${BACKDROP_THEMES[backdrop].file}")`}}
+                />
+                <div className={styles.coverCard}>
+                  <div className={styles.coverPortraitWrap}>
+                    <img
+                      src={`${sim.assetBase}thumbnails/${model.id}.webp`}
+                      alt={model.name}
+                      className={styles.coverPortrait}
+                    />
+                    <span className={styles.coverHeightBadge}>{meta.height}</span>
+                  </div>
+                  <div className={styles.coverContent}>
+                    <div className={styles.coverMetaRow}>
+                      <span className={styles.coverCategory}>
+                        {meta.category === 'quadruped' ? text.catQuadrupedShort : text.catBipedShort}
+                      </span>
+                      <span className={styles.coverSpec}>{meta.specBadge}</span>
+                    </div>
+                    <h2>
+                      {sim.status === 'loading'
+                        ? text.loading
+                        : sim.status === 'error'
+                          ? text.error
+                          : model.name}
+                    </h2>
+                    <p>{sim.status === 'error' ? text.errorHint : infoFor(model).brief}</p>
+                    <p className={styles.coverDesc}>
+                      {sim.status === 'error' ? '' : description}
+                    </p>
+                    <div className={styles.coverActions}>
+                      {sim.status === 'loading' ? (
+                        <span className={styles.loadingPill}>
+                          <Loader2 size={17} className={styles.spinner} aria-hidden="true" />
+                          <span>{text.loading}</span>
+                        </span>
+                      ) : (
+                        <button
+                          type="button"
+                          className={styles.primary}
+                          onClick={() => {
+                            playUiTick(soundEnabled, 720);
+                            sim.start();
+                          }}
+                        >
+                          <Play size={17} aria-hidden="true" />
+                          <span>{sim.status === 'error' ? text.retry : text.load}</span>
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        className={styles.secondaryCoverBtn}
+                        onClick={() => setHangarOpen(true)}
+                      >
+                        <LayoutGrid size={15} aria-hidden="true" />
+                        <span>{text.hangarOpen} ({catalog.length})</span>
+                      </button>
+                    </div>
+                    <small>{text.download}</small>
+                    {sim.status === 'error' && (
+                      <details>
+                        <summary>{text.errorDetails}</summary>
+                        <pre>{sim.error}</pre>
+                      </details>
+                    )}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* COLLAPSIBLE LAB INSPECTOR DRAWER */}
+            {labOpen && (
+              <div className={styles.drawerBackdrop} onClick={() => setLabOpen(false)}>
+                <aside
+                  className={styles.labDrawer}
+                  aria-label={text.labDrawerTitle}
+                  onClick={e => e.stopPropagation()}
+                >
+                  <div className={styles.drawerHead}>
+                    <div>
+                      <strong>{text.labDrawerTitle}</strong>
+                      <small>{model.name} · {meta.height} · {meta.specBadge}</small>
+                    </div>
+                    <button
+                      type="button"
+                      className={styles.drawerClose}
+                      onClick={() => setLabOpen(false)}
+                      aria-label={text.labDrawerClose}
+                    >
+                      <X size={16} />
+                    </button>
+                  </div>
+
+                  <div className={styles.drawerTabs} role="tablist">
+                    {isQuaddle && (
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected={labTab === 'skills'}
+                        onClick={() => setLabTab('skills')}
+                      >
+                        {text.labTabSkills}
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={labTab === 'tuning'}
+                      onClick={() => setLabTab('tuning')}
+                    >
+                      {text.labTabTuning}
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={labTab === 'info'}
+                      onClick={() => setLabTab('info')}
+                    >
+                      {text.labTabInfo}
+                    </button>
+                  </div>
+
+                  <div className={styles.drawerBody}>
+                    {labTab === 'skills' && isQuaddle && (
+                      <QuaddleSkillDeck
+                        ready={ready}
+                        disabled={paused || !manual}
+                        activeSkill={sim.snapshot?.skill ?? null}
+                        availableSkills={availableSkills}
+                        gyroEnabled={sim.snapshot?.gyroEnabled ?? true}
+                        residualAvailable={sim.snapshot?.residualAvailable ?? true}
+                        residualEnabled={sim.snapshot?.residualEnabled ?? true}
+                        residualActive={sim.snapshot?.residualActive ?? false}
+                        activeCombo={sim.snapshot?.activeCombo ?? null}
+                        comboStep={sim.snapshot?.comboStep ?? 0}
+                        comboTotal={sim.snapshot?.comboTotal ?? 0}
+                        supineBlocked={sim.snapshot?.recoveryStatus === 'unreachable_supine'}
+                        eyeColor={eyeColor}
+                        eyeMood={eyeMood}
+                        listening={listening}
+                        talking={talking}
+                        onSkill={sendQuaddleSkill}
+                        onCombo={sendQuaddleCombo}
+                        onToggleGyro={toggleQuaddleGyro}
+                        onToggleResidual={toggleQuaddleResidual}
+                        onEyeColor={setEyeColor}
+                        onEyeMood={setEyeMood}
+                        onToggleListening={() => setListening(v => !v)}
+                        onToggleTalking={() => setTalking(v => !v)}
+                        labels={{
+                          deckTitle: text.quaddleDeckTitle,
+                          deckHint: text.quaddleDeckHint,
+                          tabPostures: text.quaddleTabPostures,
+                          tabCombos: text.quaddleTabCombos,
+                          tabExtended: text.quaddleTabExtended,
+                          tabStunts: text.quaddleTabStunts,
+                          directionsGroup: text.quaddleDirectionsGroup,
+                          residualOn: text.quaddleResidualOn,
+                          residualOff: text.quaddleResidualOff,
+                          residualLive: text.quaddleResidualLive,
+                          comboBarLabel: text.quaddleComboBarLabel,
+                          comboNames: {
+                            ppo_showcase: text.quaddleComboShowcase,
+                            ppo_switch: text.quaddleComboSwitch,
+                            ppo_carousel: text.quaddleComboCarousel,
+                            stunt_routine: text.quaddleComboStunt,
+                          },
+                          comboHints: {
+                            ppo_showcase: text.quaddleComboShowcaseHint,
+                            ppo_switch: text.quaddleComboSwitchHint,
+                            ppo_carousel: text.quaddleComboCarouselHint,
+                            stunt_routine: text.quaddleComboStuntHint,
+                          },
+                        }}
+                      />
+                    )}
+
+                    {labTab === 'tuning' && (
+                      <div className={styles.drawerStack}>
+                        {manual ? (
+                          <>
+                            <div className={styles.pad} role="group" aria-label={text.directionPad}>
+                              <span />{pointerButton('forward', duck ? text.headUp : text.forward, <ArrowUp size={18} />, 'W')}<span />
+                              {pointerButton('left', duck ? text.headLeft : text.left, <ArrowLeft size={18} />, 'A')}
+                              <button
+                                type="button"
+                                className={styles.stop}
+                                disabled={!ready || paused}
+                                onMouseDown={event => event.preventDefault()}
+                                onClick={() => stopInput(true)}
+                                aria-label={text.stop}
+                                title={text.stop}
+                              >
+                                <Square size={14} />
+                              </button>
+                              {pointerButton('right', duck ? text.headRight : text.right, <ArrowRight size={18} />, 'D')}
+                              <span />{pointerButton('back', duck ? text.headDown : text.back, <ArrowDown size={18} />, 'S')}<span />
+                            </div>
+                            <div className={styles.strafe}>
+                              {pointerButton('strafeLeft', duck ? text.rollLeft : text.strafeLeft, <ArrowLeft size={16} />, 'Q')}
+                              <span>{duck ? text.headRoll : text.strafe}</span>
+                              {pointerButton('strafeRight', duck ? text.rollRight : text.strafeRight, <ArrowRight size={16} />, 'E')}
+                            </div>
+                          </>
+                        ) : (
+                          <div className={styles.showcaseInfo}>
+                            <Play size={20} aria-hidden="true" />
+                            <strong>{infoFor(model).demo}</strong>
+                            <p>{infoFor(model).demoInfo}</p>
+                          </div>
+                        )}
+
+                        {hasSpeedSlider && speedBounds && manual && (
+                          <div className={styles.speedBlock}>
+                            <div className={styles.gearRow} role="group" aria-label={text.gearLabel}>
+                              {speedGears.map((gear, idx) => (
+                                <button
+                                  key={gear.id}
+                                  type="button"
+                                  className={styles.gearBtn}
+                                  aria-pressed={activeGearId === gear.id}
+                                  onMouseDown={event => event.preventDefault()}
+                                  onClick={() => setSpeed(gear.value)}
+                                >
+                                  <span>{gear.label}</span>
+                                  <kbd aria-hidden="true">{idx + 1}</kbd>
+                                </button>
+                              ))}
+                            </div>
+                            <label className={styles.speedLabel}>
+                              {text.speed}
+                              <output>{speed.toFixed(speedBounds[1] <= 0.4 ? 2 : 1)} m/s</output>
+                              <input
+                                type="range"
+                                min={speedBounds[0]}
+                                max={speedBounds[1]}
+                                step={speedBounds[1] <= 0.4 ? '.01' : '.1'}
+                                value={speed}
+                                onChange={event => setSpeed(Number(event.target.value))}
+                              />
+                            </label>
+                          </div>
+                        )}
+
+                        <div className={styles.drawerFieldRow}>
+                          <label className={styles.rateLabel}>
+                            <span>{text.rate}</span>
+                            <select
+                              disabled={!ready}
+                              value={rate}
+                              onChange={event => setRate(Number(event.target.value))}
+                            >
+                              <option value=".25">0.25×</option>
+                              <option value=".5">0.5×</option>
+                              <option value="1">1×</option>
+                              <option value="1.5">1.5×</option>
+                              <option value="2">2×</option>
+                            </select>
+                          </label>
+                          <label className={styles.follow}>
+                            <input type="checkbox" checked={follow} onChange={event => setFollow(event.target.checked)} />
+                            <span>{text.follow}</span>
+                          </label>
+                        </div>
+
+                        {arena !== 'open' && (
+                          <div className={styles.missionCard}>
+                            <div className={styles.missionHead}>
+                              {currentArena.icon}
+                              <strong>{currentArena.label}</strong>
+                              <span>{text.challengePar} ≤{arenaSpec.parSec}s</span>
+                            </div>
+                            <p>{currentArena.desc}</p>
+                            {ready && (
+                              <div className={styles.missionFoot}>
+                                <span>{completedIds.length}/{arenaSpec.targets.length} · {text.challengeScore} {score}</span>
+                                <button type="button" onClick={reset}>{text.challengeReplay}</button>
+                              </div>
+                            )}
+                          </div>
+                        )}
+
+                        {duck && (
+                          <>
+                            <p className={styles.manualNotice}>{text.duckNoPolicy}</p>
+                            <label className={styles.follow}>
+                              <input
+                                type="checkbox"
+                                disabled={!ready}
+                                checked={sim.snapshot?.supported ?? true}
+                                onChange={event => { stopInput(); sim.send({type: 'support', value: event.target.checked}); }}
+                              />
+                              <span>{text.support}</span>
+                            </label>
+                            <details className={styles.jointPanel}>
+                              <summary>{text.jointControls} · 14</summary>
+                              {sim.joints.map((joint, index) => (
+                                <JointControl
+                                  key={joint.name}
+                                  joint={joint}
+                                  label={text.jointNames[joint.name] ?? joint.name}
+                                  value={sim.snapshot?.jointTargets?.[index] ?? 0}
+                                  disabled={!ready || paused}
+                                  onChange={value => sim.send({type: 'joint', index, value})}
+                                />
+                              ))}
+                              {!ready && <p>{text.load}</p>}
+                            </details>
+                          </>
+                        )}
+
+                        <p id="simulation-controls-help" className={styles.drawerKeysHint}>
+                          {duck ? text.duckKeys : isQuaddle ? text.quaddleKeys : text.keys}
+                        </p>
+                      </div>
+                    )}
+
+                    {labTab === 'info' && (
+                      <div className={styles.drawerStack}>
+                        <dl className={styles.telemetry} aria-label={text.telemetry}>
+                          <div>
+                            <dt>{text.time}</dt>
+                            <dd>{(sim.snapshot?.time ?? 0).toFixed(1)} <small>s</small></dd>
+                          </div>
+                          <div>
+                            <dt>{text.velocity}</dt>
+                            <dd>{liveSpeed.toFixed(2)} <small>m/s</small></dd>
+                          </div>
+                          <div>
+                            <dt>{text.position}</dt>
+                            <dd>{(sim.snapshot?.position[0] ?? 0).toFixed(2)}, {(sim.snapshot?.position[1] ?? 0).toFixed(2)} <small>m</small></dd>
+                          </div>
+                        </dl>
+
+                        <div className={styles.modelInfo}>
+                          <h3>{text.about}</h3>
+                          <p>{infoFor(model).about}</p>
+                          <Link to={model.tutorial} className={styles.tutorialLink}>
+                            {text.tutorial} →
+                          </Link>
+                        </div>
+
+                        <p className={styles.drawerKeysHint}>{text.physicsNote}</p>
+                      </div>
+                    )}
+                  </div>
+                </aside>
+              </div>
+            )}
+          </div>
+
+          {/* BOTTOM VISUAL 7-ROBOT CHARACTER ROSTER DOCK */}
+          <nav className={styles.rosterDock} aria-label={text.library}>
+            <button
+              type="button"
+              className={styles.hangarTrigger}
+              onClick={() => { setHangarOpen(true); playUiTick(soundEnabled, 640); }}
+            >
+              <LayoutGrid size={18} aria-hidden="true" />
+              <strong>{text.hangarOpen}</strong>
+              <span>{catalog.length}</span>
+            </button>
+            <div className={styles.rosterStrip}>
+              {catalog.map(item => {
+                const rm = ROBOT_META[item.id] ?? ROBOT_META.go2;
+                const active = modelId === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className={styles.rosterCard}
+                    aria-pressed={active}
+                    onClick={() => selectRobot(item.id, false)}
+                  >
+                    <div className={styles.rosterThumbWrap}>
+                      <img
+                        src={`${sim.assetBase}thumbnails/${item.id}.webp`}
+                        alt={item.name}
+                        loading="lazy"
+                        className={styles.rosterThumb}
+                      />
+                      <span className={styles.rosterHeight}>{rm.height}</span>
+                    </div>
+                    <div className={styles.rosterText}>
+                      <strong>{item.name}</strong>
+                      <small>{rm.specBadge}</small>
+                    </div>
+                  </button>
+                );
+              })}
             </div>
-          )}
-          {duck && <>
-            <p className={styles.manualNotice}>{text.duckNoPolicy}</p>
-            <label className={styles.follow}><input type="checkbox" disabled={!ready} checked={sim.snapshot?.supported ?? true} onChange={event => { stopInput(); sim.send({type: 'support', value: event.target.checked}); }} />{text.support}</label>
-            <details className={styles.jointPanel}><summary>{text.jointControls} · 14</summary>
-              {sim.joints.map((joint, index) => <JointControl key={joint.name} joint={joint} label={text.jointNames[joint.name] ?? joint.name} value={sim.snapshot?.jointTargets?.[index] ?? 0} disabled={!ready || paused}
-                onChange={value => sim.send({type: 'joint', index, value})} />)}
-              {!ready && <p>{text.load}</p>}
-            </details>
-          </>}
-          <label className={styles.follow}><input type="checkbox" checked={follow} onChange={event => setFollow(event.target.checked)} />{text.follow}</label>
-          <div className={styles.modelInfo}><h3>{text.about}</h3><p>{infoFor(model).about}</p><Link to={model.tutorial}>{text.tutorial} →</Link></div>
-        </aside>
+          </nav>
+        </section>
+
+        {/* FULL ROBOT HANGAR / GARAGE SHOWCASE MODAL */}
+        {hangarOpen && (
+          <div className={styles.hangarBackdrop} role="dialog" aria-modal="true" aria-label={text.hangarTitle} onClick={() => setHangarOpen(false)}>
+            <div className={styles.hangarModal} onClick={e => e.stopPropagation()}>
+              <div className={styles.hangarHead}>
+                <div>
+                  <h2>{text.hangarTitle}</h2>
+                  <p>{text.hangarSubtitle}</p>
+                </div>
+                <div className={styles.hangarHeadRight}>
+                  <div className={styles.hangarFilterRow} role="group" aria-label={text.library}>
+                    <button type="button" aria-pressed={hangarFilter === 'all'} onClick={() => setHangarFilter('all')}>
+                      {text.hangarAll} ({catalog.length})
+                    </button>
+                    <button type="button" aria-pressed={hangarFilter === 'quadruped'} onClick={() => setHangarFilter('quadruped')}>
+                      {text.hangarQuadruped} ({catalog.filter(i => ROBOT_META[i.id]?.category === 'quadruped').length})
+                    </button>
+                    <button type="button" aria-pressed={hangarFilter === 'biped'} onClick={() => setHangarFilter('biped')}>
+                      {text.hangarBiped} ({catalog.filter(i => ROBOT_META[i.id]?.category === 'biped').length})
+                    </button>
+                  </div>
+                  <button type="button" className={styles.drawerClose} onClick={() => setHangarOpen(false)} aria-label={text.labDrawerClose}>
+                    <X size={18} />
+                  </button>
+                </div>
+              </div>
+
+              <div className={styles.hangarGrid}>
+                {filteredRoster.map(item => {
+                  const rm = ROBOT_META[item.id] ?? ROBOT_META.go2;
+                  const active = modelId === item.id;
+                  return (
+                    <article key={item.id} className={styles.hangarCard} data-active={active ? 'true' : undefined}>
+                      <div className={styles.hangarImgWrap}>
+                        <img
+                          src={`${sim.assetBase}thumbnails/${item.id}.webp`}
+                          alt={item.name}
+                          className={styles.hangarImg}
+                        />
+                        <span className={styles.hangarCatPill}>
+                          {rm.category === 'quadruped' ? text.catQuadrupedShort : text.catBipedShort}
+                        </span>
+                        <span className={styles.hangarHeightPill}>{rm.height}</span>
+                      </div>
+                      <div className={styles.hangarBody}>
+                        <div className={styles.hangarTitleRow}>
+                          <h3>{item.name}</h3>
+                          <span>{rm.specBadge}</span>
+                        </div>
+                        <p>{infoFor(item).brief}</p>
+                        <div className={styles.statList}>
+                          <div className={styles.statRow}>
+                            <span>{text.statSpeed}</span>
+                            <div className={styles.statBar}><i style={{width: `${rm.stats.speed}%`}} /></div>
+                          </div>
+                          <div className={styles.statRow}>
+                            <span>{text.statScale}</span>
+                            <div className={styles.statBar}><i style={{width: `${rm.stats.scale}%`}} /></div>
+                          </div>
+                          <div className={styles.statRow}>
+                            <span>{text.statAgility}</span>
+                            <div className={styles.statBar}><i style={{width: `${rm.stats.agility}%`}} /></div>
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          className={active ? styles.hangarDeployActive : styles.hangarDeployBtn}
+                          onClick={() => {
+                            selectRobot(item.id, true);
+                            setHangarOpen(false);
+                          }}
+                        >
+                          <Play size={14} aria-hidden="true" />
+                          <span>{active && ready ? text.hangarActive : text.hangarDeploy}</span>
+                        </button>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        )}
       </div>
+
+      {/* Keep sr-only fallback description when drawer is closed so aria-describedby resolves */}
+      {!labOpen && (
+        <p id="simulation-controls-help" className={styles.srOnly}>
+          {duck ? text.duckKeys : isQuaddle ? text.quaddleKeys : text.keys}
+        </p>
+      )}
       <p className={styles.footnote}>{text.physicsNote}</p>
     </main>
   );

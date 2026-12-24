@@ -33,6 +33,12 @@ function generateSimulationAssets(root) {
       if (name.endsWith('.webp')) copy(path.join(backdropDir, name), `backdrops/${name}`);
     }
   }
+  const thumbnailDir = path.join(root, 'simulation/thumbnails');
+  if (fs.existsSync(thumbnailDir)) {
+    for (const name of fs.readdirSync(thumbnailDir)) {
+      if (name.endsWith('.webp')) copy(path.join(thumbnailDir, name), `thumbnails/${name}`);
+    }
+  }
   const ort = path.join(root, 'node_modules/onnxruntime-web');
   for (const name of ['ort.wasm.min.mjs', 'ort-wasm-simd-threaded.mjs', 'ort-wasm-simd-threaded.wasm']) copy(path.join(ort, 'dist', name), `ort/${name}`);
   copy(path.join(root, 'simulation/licenses/ONNX-Runtime-LICENSE'), 'ort/LICENSE');

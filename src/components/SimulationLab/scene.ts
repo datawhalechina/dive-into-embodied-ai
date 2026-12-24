@@ -9,6 +9,8 @@ import {
   type BackdropId,
 } from './backdrops';
 
+export type CameraMode = 'chase' | 'orbit';
+
 export type Geometry = {id: number; type: number; size?: Float64Array; mesh?: number; vertices?: Float32Array; faces?: Int32Array; color: Float32Array};
 export type Snapshot = {
   time: number;
@@ -17,6 +19,7 @@ export type Snapshot = {
   position: Float64Array;
   positions: Float64Array;
   rotations: Float64Array;
+  heading?: number;
   speed: number;
   upright: number;
   skill?: string | null;
@@ -43,12 +46,29 @@ type TargetVisual = {
   beamMat?: THREE.MeshBasicMaterial;
 };
 
+type BurstEffect = {
+  mesh: THREE.InstancedMesh;
+  mat: THREE.MeshBasicMaterial;
+  vels: THREE.Vector3[];
+  origin: THREE.Vector3;
+  age: number;
+  duration: number;
+};
+
+function wrapAngle(a: number): number {
+  let x = a;
+  while (x > Math.PI) x -= Math.PI * 2;
+  while (x < -Math.PI) x += Math.PI * 2;
+  return x;
+}
+
 export function createScene(
   host: HTMLElement,
   distance: number,
   label: string,
   onLost: () => void,
   backdropBaseUrl = '',
+  initialHeading = 0,
 ) {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const renderer = new THREE.WebGLRenderer({antialias: true});
@@ -65,14 +85,21 @@ export function createScene(
   renderer.domElement.addEventListener('webglcontextlost', lost);
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(42, 1, .001, Math.max(500, distance * 90));
+  // Wider 46-deg FOV places the horizon in the upper third so scenic backdrops shine
+  const camera = new THREE.PerspectiveCamera(46, 1, .001, Math.max(500, distance * 90));
   camera.up.set(0, 0, 1);
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = !reducedMotion;
+  controls.dampingFactor = 0.08;
   controls.enablePan = false;
-  controls.minDistance = distance * .4;
+  controls.minDistance = distance * .42;
   controls.maxDistance = distance * 4.5;
-  controls.maxPolarAngle = Math.PI / 2 - .02;
+  controls.maxPolarAngle = Math.PI / 2 - .015;
+
+  let userDragging = false;
+  let lastDragEnd = -10;
+  controls.addEventListener('start', () => { userDragging = true; });
+  controls.addEventListener('end', () => { userDragging = false; lastDragEnd = performance.now() / 1000; });
 
   const pmrem = new THREE.PMREMGenerator(renderer);
   pmrem.compileEquirectangularShader();
@@ -93,7 +120,7 @@ export function createScene(
   sun.shadow.bias = -.0001;
   sun.shadow.normalBias = distance * .002;
   scene.add(sun, sun.target);
-  let sunDirVec = new THREE.Vector3(1.1, -0.9, 2.6);
+  const sunDirVec = new THREE.Vector3(1.1, -0.9, 2.6);
 
   // 360-degree panoramic sky dome aligned to Z-up (+Z zenith, horizon cleanly at z = 0)
   const skyRadius = Math.max(60, distance * 36);
@@ -128,12 +155,94 @@ export function createScene(
   floor.renderOrder = -1;
   scene.add(floor);
 
+  // Decorative Launch Pad & Perimeter Landmarks for Open Playground (purely visual, zero MuJoCo collision)
+  const playgroundGroup = new THREE.Group();
+  const pgGeos: THREE.BufferGeometry[] = [];
+  const pgMats: THREE.Material[] = [];
+  const accentMaterials: THREE.MeshBasicMaterial[] = [];
+
+  const padRadius = Math.max(0.14, distance * 0.42);
+  const padOuterGeo = new THREE.RingGeometry(padRadius * 0.88, padRadius, 48);
+  const padOuterMat = new THREE.MeshBasicMaterial({color: '#2563eb', transparent: true, opacity: 0.46, side: THREE.DoubleSide, depthWrite: false});
+  const padOuter = new THREE.Mesh(padOuterGeo, padOuterMat);
+  padOuter.position.z = 0.0014;
+  padOuter.renderOrder = 1;
+  playgroundGroup.add(padOuter);
+  pgGeos.push(padOuterGeo); pgMats.push(padOuterMat); accentMaterials.push(padOuterMat);
+
+  const padInnerGeo = new THREE.RingGeometry(padRadius * 0.52, padRadius * 0.56, 36);
+  const padInnerMat = new THREE.MeshBasicMaterial({color: '#2563eb', transparent: true, opacity: 0.24, side: THREE.DoubleSide, depthWrite: false});
+  const padInner = new THREE.Mesh(padInnerGeo, padInnerMat);
+  padInner.position.z = 0.0012;
+  padInner.renderOrder = 1;
+  playgroundGroup.add(padInner);
+  pgGeos.push(padInnerGeo); pgMats.push(padInnerMat); accentMaterials.push(padInnerMat);
+
+  // Forward runway chevrons showing the robot's launch heading
+  const chevShape = new THREE.Shape();
+  const cs = Math.max(0.03, distance * 0.11);
+  chevShape.moveTo(cs * 0.6, 0);
+  chevShape.lineTo(-cs * 0.4, cs * 0.72);
+  chevShape.lineTo(-cs * 0.65, cs * 0.48);
+  chevShape.lineTo(cs * 0.08, 0);
+  chevShape.lineTo(-cs * 0.65, -cs * 0.48);
+  chevShape.lineTo(-cs * 0.4, -cs * 0.72);
+  chevShape.closePath();
+  const chevGeo = new THREE.ShapeGeometry(chevShape);
+  pgGeos.push(chevGeo);
+  const chevMeshes: THREE.Mesh[] = [];
+  for (let i = 0; i < 3; i++) {
+    const chevMat = new THREE.MeshBasicMaterial({color: '#2563eb', transparent: true, opacity: 0.42 - i * 0.09, side: THREE.DoubleSide, depthWrite: false});
+    const chev = new THREE.Mesh(chevGeo, chevMat);
+    const dist = padRadius + distance * (0.28 + i * 0.34);
+    chev.position.set(Math.cos(initialHeading) * dist, Math.sin(initialHeading) * dist, 0.0015);
+    chev.rotation.z = initialHeading;
+    chev.renderOrder = 1;
+    playgroundGroup.add(chev);
+    pgMats.push(chevMat);
+    accentMaterials.push(chevMat);
+    chevMeshes.push(chev);
+  }
+
+  // Subtle perimeter distance ring + sleek beacon posts for speed parallax & scale
+  const arenaRingR = Math.max(1.2, distance * 3.1);
+  const arenaRingGeo = new THREE.RingGeometry(arenaRingR - Math.max(0.008, distance * 0.018), arenaRingR, 72);
+  const arenaRingMat = new THREE.MeshBasicMaterial({color: '#2563eb', transparent: true, opacity: 0.18, side: THREE.DoubleSide, depthWrite: false});
+  const arenaRing = new THREE.Mesh(arenaRingGeo, arenaRingMat);
+  arenaRing.position.z = 0.001;
+  arenaRing.renderOrder = 1;
+  playgroundGroup.add(arenaRing);
+  pgGeos.push(arenaRingGeo); pgMats.push(arenaRingMat); accentMaterials.push(arenaRingMat);
+
+  const beaconH = Math.max(0.06, distance * 0.24);
+  const beaconR = Math.max(0.008, distance * 0.022);
+  const beaconGeo = new THREE.CylinderGeometry(beaconR * 0.75, beaconR, beaconH, 12);
+  beaconGeo.rotateX(Math.PI / 2);
+  const beaconMat = new THREE.MeshStandardMaterial({color: '#64748b', roughness: 0.4, metalness: 0.45});
+  const beaconTipGeo = new THREE.SphereGeometry(beaconR * 1.15, 12, 8);
+  const beaconTipMat = new THREE.MeshBasicMaterial({color: '#2563eb'});
+  pgGeos.push(beaconGeo, beaconTipGeo);
+  pgMats.push(beaconMat, beaconTipMat);
+  accentMaterials.push(beaconTipMat);
+  for (let i = 0; i < 8; i++) {
+    const a = initialHeading + (i * Math.PI) / 4;
+    const bx = Math.cos(a) * arenaRingR;
+    const by = Math.sin(a) * arenaRingR;
+    const post = new THREE.Mesh(beaconGeo, beaconMat);
+    post.position.set(bx, by, beaconH / 2);
+    post.castShadow = true;
+    const tip = new THREE.Mesh(beaconTipGeo, beaconTipMat);
+    tip.position.set(bx, by, beaconH + beaconR * 0.6);
+    playgroundGroup.add(post, tip);
+  }
+  scene.add(playgroundGroup);
+
   // Backdrop asset caches (instant switching after first load)
   const floorTexCache = new Map<BackdropId, THREE.CanvasTexture>();
   const fallbackSkyCache = new Map<BackdropId, THREE.CanvasTexture>();
   const loadedSkyCache = new Map<BackdropId, {tex: THREE.Texture; envRT: THREE.WebGLRenderTarget}>();
   const pendingLoads = new Set<BackdropId>();
-  let currentBackdrop: BackdropId = 'studio-lab';
+  let currentBackdrop: BackdropId = 'alpine-park';
   let activeFloorTex: THREE.CanvasTexture | null = null;
   let disposed = false;
 
@@ -180,6 +289,8 @@ export function createScene(
     sun.color.setHex(theme.sunColor);
     sun.intensity = theme.sunIntensity;
     sunDirVec.set(theme.sunDir[0], theme.sunDir[1], theme.sunDir[2]);
+
+    for (const mat of accentMaterials) mat.color.set(theme.gridAccent);
 
     const fTex = getFloorTex(id);
     activeFloorTex = fTex;
@@ -229,6 +340,25 @@ export function createScene(
   let activeId: string | null = null;
   let activeTargetPos: THREE.Vector3 | null = null;
 
+  // Lightweight particle burst system for checkpoint / crystal captures
+  const burstGeo = new THREE.OctahedronGeometry(Math.max(0.008, distance * 0.028), 0);
+  const bursts: BurstEffect[] = [];
+  const dummy = new THREE.Object3D();
+  function spawnBurst(origin: THREE.Vector3, hex = '#10b981') {
+    if (reducedMotion) return;
+    const count = 16;
+    const mat = new THREE.MeshBasicMaterial({color: hex, transparent: true, opacity: 0.95});
+    const mesh = new THREE.InstancedMesh(burstGeo, mat, count);
+    const vels: THREE.Vector3[] = [];
+    for (let i = 0; i < count; i++) {
+      const a = (i / count) * Math.PI * 2 + Math.random() * 0.35;
+      const spd = distance * (0.45 + Math.random() * 0.75);
+      vels.push(new THREE.Vector3(Math.cos(a) * spd, Math.sin(a) * spd, distance * (0.4 + Math.random() * 0.65)));
+    }
+    scene.add(mesh);
+    bursts.push({mesh, mat, vels, origin: origin.clone(), age: 0, duration: 0.7});
+  }
+
   const arrowLen = Math.max(0.035, distance * 0.14);
   const guideGeo = new THREE.ConeGeometry(arrowLen * 0.48, arrowLen, 3);
   guideGeo.rotateZ(-Math.PI / 2); // point along +X by default
@@ -248,11 +378,17 @@ export function createScene(
     guideArrow.visible = false;
   }
 
-  function applyTargetStates() {
+  function applyTargetStates(prevCompleted?: Set<string>) {
     activeTargetPos = null;
     let nearestDist = Infinity;
     for (const tv of targetVisuals) {
       const done = completedSet.has(tv.id);
+      if (done && prevCompleted && !prevCompleted.has(tv.id)) {
+        spawnBurst(
+          new THREE.Vector3(tv.pos.x, tv.pos.y, tv.pos.z + distance * 0.14),
+          tv.kind === 'finish' || tv.kind === 'crystal' ? '#f59e0b' : '#10b981',
+        );
+      }
       const isActive = !done && (activeId === tv.id || activeId === null);
       if (tv.kind === 'crystal') {
         tv.group.visible = !done;
@@ -309,6 +445,7 @@ export function createScene(
     clearArena();
     completedSet = new Set(completedIds);
     activeId = nextActiveId;
+    playgroundGroup.visible = !spec || !spec.targets.length;
     if (!spec || !spec.targets.length) return;
     for (const target of spec.targets) {
       const group = new THREE.Group();
@@ -362,9 +499,10 @@ export function createScene(
   }
 
   function updateArenaProgress(completedIds: string[], nextActiveId: string | null) {
+    const prev = completedSet;
     completedSet = new Set(completedIds);
     activeId = nextActiveId;
-    applyTargetStates();
+    applyTargetStates(prev);
   }
 
   const meshes = new Map<number, THREE.Mesh>();
@@ -372,19 +510,61 @@ export function createScene(
   const materials = new Set<THREE.Material>();
   let body = new THREE.Vector3(0, 0, distance * .15);
   const camFocus = body.clone();
+  let robotHeading = initialHeading;
+  let camYaw = initialHeading;
+  let cameraMode: CameraMode = 'chase';
+  let shakeTime = 0;
   let first = true, active = true, follow = true, frame = 0, lastFrameT = performance.now() / 1000;
   const rotation = new THREE.Matrix4();
+  const zAxis = new THREE.Vector3(0, 0, 1);
+
   function resetView() {
     camFocus.copy(body);
-    controls.target.copy(camFocus).add(new THREE.Vector3(0, 0, distance * .06));
-    camera.position.copy(camFocus).add(new THREE.Vector3(distance * .88, -distance * 1.02, distance * .38));
+    camYaw = robotHeading;
+    lastDragEnd = -10;
+    if (cameraMode === 'chase') {
+      // Heroic third-person chase camera behind robot looking slightly forward into the horizon
+      const cos = Math.cos(camYaw);
+      const sin = Math.sin(camYaw);
+      controls.target.set(
+        camFocus.x + cos * distance * 0.36,
+        camFocus.y + sin * distance * 0.36,
+        camFocus.z + distance * 0.09,
+      );
+      camera.position.set(
+        camFocus.x - cos * distance * 1.32,
+        camFocus.y - sin * distance * 1.32,
+        camFocus.z + distance * 0.28,
+      );
+    } else {
+      // Heroic 3/4 front-right showcase orbit angle with panoramic horizon visible
+      const frontAngle = camYaw + 0.62;
+      const cos = Math.cos(frontAngle);
+      const sin = Math.sin(frontAngle);
+      controls.target.set(camFocus.x, camFocus.y, camFocus.z + distance * 0.08);
+      camera.position.set(
+        camFocus.x + cos * distance * 1.28,
+        camFocus.y + sin * distance * 1.28,
+        camFocus.z + distance * 0.28,
+      );
+    }
     controls.update();
   }
+
+  function setCameraMode(next: CameraMode) {
+    cameraMode = next;
+    resetView();
+  }
+
+  function triggerShake(duration = 0.28) {
+    if (!reducedMotion) shakeTime = Math.max(shakeTime, duration);
+  }
+
   function setDark(dark: boolean) {
-    setBackdrop(dark ? 'night-observatory' : 'studio-lab');
+    setBackdrop(dark ? 'night-observatory' : 'alpine-park');
   }
   resetView();
-  setBackdrop('studio-lab');
+  setBackdrop('alpine-park');
 
   const resize = new ResizeObserver(() => {
     const {clientWidth: width, clientHeight: height} = host;
@@ -392,23 +572,52 @@ export function createScene(
     renderer.setSize(width, height, false); camera.aspect = width / height; camera.updateProjectionMatrix();
   });
   resize.observe(host);
+
+  const tmpOffset = new THREE.Vector3();
+  const tmpTargetOffset = new THREE.Vector3();
+  const shakeVec = new THREE.Vector3();
+
   function render() {
     frame = requestAnimationFrame(render);
     const t = performance.now() / 1000;
     const dt = Math.min(0.05, Math.max(0.001, t - lastFrameT));
     lastFrameT = t;
     if (!active || document.hidden) return;
-    // Gimbal-stabilized follow camera: smooth horizontal tracking + heavily damped Z so footsteps never shake the horizon
+
+    // Gimbal-stabilized follow camera: smooth horizontal tracking + heavily damped Z
     if (follow && !first) {
       const aXY = 1 - Math.exp(-(reducedMotion ? 10.0 : 7.5) * dt);
-      const aZ = 1 - Math.exp(-1.4 * dt);
+      const aZ = 1 - Math.exp(-1.5 * dt);
       const dx = (body.x - camFocus.x) * aXY;
       const dy = (body.y - camFocus.y) * aXY;
       const dz = (body.z - camFocus.z) * aZ;
       camFocus.x += dx; camFocus.y += dy; camFocus.z += dz;
       camera.position.x += dx; camera.position.y += dy; camera.position.z += dz;
       controls.target.x += dx; controls.target.y += dy; controls.target.z += dz;
+
+      // In Chase mode, gently orbit behind the robot's heading when user isn't manually inspecting
+      if (cameraMode === 'chase' && !userDragging && (t - lastDragEnd) > 2.2) {
+        const yawDiff = wrapAngle(robotHeading - camYaw);
+        if (Math.abs(yawDiff) > 0.0005) {
+          const stepYaw = yawDiff * (1 - Math.exp(-(reducedMotion ? 6.0 : 3.4) * dt));
+          camYaw = wrapAngle(camYaw + stepYaw);
+          tmpOffset.copy(camera.position).sub(camFocus).applyAxisAngle(zAxis, stepYaw);
+          tmpTargetOffset.copy(controls.target).sub(camFocus).applyAxisAngle(zAxis, stepYaw);
+          camera.position.copy(camFocus).add(tmpOffset);
+          controls.target.copy(camFocus).add(tmpTargetOffset);
+        }
+      }
     }
+
+    // Subtle animated chevrons on launch pad
+    if (!reducedMotion && playgroundGroup.visible) {
+      for (let i = 0; i < chevMeshes.length; i++) {
+        const m = chevMeshes[i].material as THREE.MeshBasicMaterial;
+        const wave = 0.5 + 0.5 * Math.sin(t * 3.4 - i * 0.9);
+        m.opacity = 0.16 + wave * 0.34;
+      }
+    }
+
     if (!reducedMotion && targetVisuals.length) {
       for (const tv of targetVisuals) {
         if (tv.kind === 'crystal' && tv.group.visible) {
@@ -423,6 +632,37 @@ export function createScene(
         }
       }
     }
+
+    // Update checkpoint particle bursts
+    for (let i = bursts.length - 1; i >= 0; i--) {
+      const b = bursts[i];
+      b.age += dt;
+      const p = b.age / b.duration;
+      if (p >= 1) {
+        scene.remove(b.mesh);
+        b.mesh.dispose();
+        b.mat.dispose();
+        bursts.splice(i, 1);
+        continue;
+      }
+      const ease = 1 - (1 - p) * (1 - p);
+      const scale = Math.max(0.01, 1 - p);
+      b.mat.opacity = 0.95 * (1 - p);
+      for (let k = 0; k < b.vels.length; k++) {
+        const v = b.vels[k];
+        dummy.position.set(
+          b.origin.x + v.x * ease * 0.65,
+          b.origin.y + v.y * ease * 0.65,
+          Math.max(0.01, b.origin.z + v.z * ease * 0.65 - 0.5 * distance * 1.2 * p * p),
+        );
+        dummy.rotation.set(p * 6 + k, p * 4, k);
+        dummy.scale.setScalar(scale);
+        dummy.updateMatrix();
+        b.mesh.setMatrixAt(k, dummy.matrix);
+      }
+      b.mesh.instanceMatrix.needsUpdate = true;
+    }
+
     if (activeTargetPos && guideArrow.visible) {
       if (activeId === null) {
         let best = activeTargetPos;
@@ -448,13 +688,27 @@ export function createScene(
         guideArrow.rotation.set(0, 0, ang);
       }
     }
+
     controls.update();
+
+    // Transient impulse camera shake (applied only during render, restored immediately)
+    let shook = false;
+    if (shakeTime > 0) {
+      shakeTime = Math.max(0, shakeTime - dt);
+      const amp = distance * 0.022 * (shakeTime / 0.28);
+      shakeVec.set((Math.random() - 0.5) * amp, (Math.random() - 0.5) * amp, (Math.random() - 0.5) * amp * 0.6);
+      camera.position.add(shakeVec);
+      shook = true;
+    }
+
     skyDome.position.set(camera.position.x, camera.position.y, 0);
     renderer.render(scene, camera);
+
+    if (shook) camera.position.sub(shakeVec);
   }
   render();
   return {
-    resetView, setDark, setBackdrop, setArena, updateArenaProgress,
+    resetView, setDark, setBackdrop, setArena, updateArenaProgress, setCameraMode, triggerShake,
     setFollow(value: boolean) { follow = value; if (value) resetView(); },
     setVisible(value: boolean) { active = value; },
     load(items: Geometry[]) {
@@ -481,9 +735,18 @@ export function createScene(
     },
     update(state: Snapshot) {
       const next = new THREE.Vector3().fromArray(state.position);
-      if (first) { body.copy(next); resetView(); first = false; }
-      else if (follow && next.distanceToSquared(body) > (distance * 1.5) ** 2) {
-        body.copy(next); resetView();
+      if (typeof state.heading === 'number' && Number.isFinite(state.heading)) {
+        robotHeading = state.heading;
+      }
+      if (first) {
+        body.copy(next);
+        camYaw = robotHeading;
+        resetView();
+        first = false;
+      } else if (follow && next.distanceToSquared(body) > (distance * 1.5) ** 2) {
+        body.copy(next);
+        camYaw = robotHeading;
+        resetView();
       } else {
         body.copy(next);
       }
@@ -506,6 +769,11 @@ export function createScene(
       cancelAnimationFrame(frame); resize.disconnect(); controls.dispose();
       renderer.domElement.removeEventListener('webglcontextlost', lost);
       clearArena();
+      for (const b of bursts) { scene.remove(b.mesh); b.mesh.dispose(); b.mat.dispose(); }
+      bursts.length = 0;
+      burstGeo.dispose();
+      for (const g of pgGeos) g.dispose();
+      for (const m of pgMats) m.dispose();
       guideGeo.dispose(); guideMat.dispose();
       geometries.forEach(g => g.dispose()); materials.forEach(m => m.dispose());
       floorGeo.dispose(); floorMat.dispose(); radialAlpha.dispose();

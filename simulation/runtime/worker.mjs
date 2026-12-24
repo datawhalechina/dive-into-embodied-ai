@@ -6,7 +6,7 @@ import {createG1} from './g1.mjs';
 import {createPupper} from './pupper.mjs';
 import {createMicroDuck} from './microduck.mjs';
 import {extractGeometry} from './geometry.mjs';
-import {injectArenaXml} from './arenas.mjs';
+import {arenaProfile, injectArenaXml} from './arenas.mjs';
 
 let sim, model, data, mj, controller, session, pmtgSession, body, entry;
 let mode = 'showcase', paused = false, visible = true, rate = 1, previous = 0, debt = 0;
@@ -71,8 +71,13 @@ function fail(error) {
 function sendState() {
   const position = data.xpos.slice(body * 3, body * 3 + 3);
   const positions = data.geom_xpos.slice(), rotations = data.geom_xmat.slice();
-  postMessage({type: 'state', time: data.time, mode, paused, position, positions, rotations,
-    speed: Math.hypot(data.qvel[0], data.qvel[1]), upright: data.xmat[body * 9 + 8], command,
+  const r = body * 9;
+  const fwd = arenaProfile(entry.id).fwd;
+  const fx = data.xmat[r] * fwd[0] + data.xmat[r + 1] * fwd[1];
+  const fy = data.xmat[r + 3] * fwd[0] + data.xmat[r + 4] * fwd[1];
+  const heading = Math.atan2(fy, fx);
+  postMessage({type: 'state', time: data.time, mode, paused, position, positions, rotations, heading,
+    speed: Math.hypot(data.qvel[0], data.qvel[1]), upright: data.xmat[r + 8], command,
     skill: sim?.skill ?? null,
     gyroEnabled: sim ? sim.gyroEnabled : undefined,
     recoveryStatus: sim ? sim.recoveryStatus : undefined,
