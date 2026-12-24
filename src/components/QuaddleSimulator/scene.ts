@@ -173,11 +173,13 @@ export function createScene(
   const geometries = new Map<number, THREE.BufferGeometry>();
   const materials: THREE.Material[] = [];
   let body = new THREE.Vector3(0, 0, .05);
-  let active = true, frame = 0;
+  const camFocus = body.clone();
+  let first = true, active = true, frame = 0, lastFrameT = performance.now() / 1000;
   const rotation = new THREE.Matrix4();
   function resetView() {
-    controls.target.copy(body).add(new THREE.Vector3(0, 0, .02));
-    camera.position.copy(body).add(new THREE.Vector3(.27, -.30, .14));
+    camFocus.copy(body);
+    controls.target.copy(camFocus).add(new THREE.Vector3(0, 0, .02));
+    camera.position.copy(camFocus).add(new THREE.Vector3(.27, -.30, .14));
     controls.update();
   }
   resetView();
@@ -193,7 +195,20 @@ export function createScene(
   resize.observe(host);
   function render() {
     frame = requestAnimationFrame(render);
+    const t = performance.now() / 1000;
+    const dt = Math.min(0.05, Math.max(0.001, t - lastFrameT));
+    lastFrameT = t;
     if (active && !document.hidden) {
+      if (!first) {
+        const aXY = 1 - Math.exp(-7.5 * dt);
+        const aZ = 1 - Math.exp(-1.4 * dt);
+        const dx = (body.x - camFocus.x) * aXY;
+        const dy = (body.y - camFocus.y) * aXY;
+        const dz = (body.z - camFocus.z) * aZ;
+        camFocus.x += dx; camFocus.y += dy; camFocus.z += dz;
+        camera.position.x += dx; camera.position.y += dy; camera.position.z += dz;
+        controls.target.x += dx; controls.target.y += dy; controls.target.z += dz;
+      }
       controls.update();
       skyDome.position.set(camera.position.x, camera.position.y, 0);
       renderer.render(scene, camera);
@@ -229,10 +244,11 @@ export function createScene(
     },
     update(state: Snapshot) {
       const next = new THREE.Vector3(...Array.from(state.position) as [number, number, number]);
-      const delta = next.clone().sub(body);
-      camera.position.add(delta);
-      controls.target.add(delta);
-      body = next;
+      if (first || next.distanceToSquared(body) > 0.36) {
+        body.copy(next); resetView(); first = false;
+      } else {
+        body.copy(next);
+      }
       key.position.copy(body).add(new THREE.Vector3(.55, -.45, 1.1));
       key.target.position.copy(body);
       skyDome.position.set(body.x, body.y, 0);

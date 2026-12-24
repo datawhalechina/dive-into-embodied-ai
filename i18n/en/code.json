@@ -1329,7 +1329,7 @@
     "message": "Live PPO inference with a 0.6 m/s forward target. Switch to free control to steer."
   },
   "simulation.gaitInfo": {
-    "message": "Runs the 3.5M-step 36D continuous-velocity PMTG-PPO policy (50 Hz, ±0.24 rad closed-loop feedback), smoothly chaining fast glides, S-curves, spins, reversing, waving, and dance. Toggle PPO below to compare live."
+    "message": "Runs the 4M-step 36D 4-beat continuous-velocity PMTG-PPO policy (50 Hz, ±0.24 rad closed-loop attitude smoothing), smoothly chaining steady walking, S-curves, spins, reversing, waving, and dance. Toggle PPO below to compare live."
   },
   "simulation.follow": {
     "message": "Follow robot"
@@ -1341,7 +1341,7 @@
     "message": "Uses the repository’s Go2 PPO weights. Simplified visuals retain the original collision model; actual speed may differ from the command."
   },
   "simulation.quaddleInfo": {
-    "message": "Four servos drive passive linkages with a 3.5M-step 36D continuous-velocity PMTG-PPO policy for free control (50 Hz ONNX, Slow/Standard/Fast gears, zero switching freezes), plus all 46 verified Petoi skills, 52D residual PPO, and simulated OLED eyes."
+    "message": "Four servos drive passive linkages with a 4M-step 36D 4-beat continuous-velocity PMTG-PPO policy for free control (50 Hz ONNX, Slow/Standard/Fast gears, low-roll chassis stabilization, zero switching freezes), plus all 46 verified Petoi skills, 52D residual PPO, and simulated OLED eyes."
   },
   "simulation.tutorial": {
     "message": "Related tutorial"

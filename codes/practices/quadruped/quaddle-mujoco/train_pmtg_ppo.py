@@ -44,9 +44,9 @@ SUPPORT_U = np.array([0.2, 0.2, -0.4, -0.4], dtype=np.float64)
 CONTROL_HZ = 50
 FRAME_SKIP = 20          # 20 x 1ms = 20ms (50 Hz)
 STEP_DT = 0.02
-RESIDUAL_SCALE = 0.24    # ±0.24 rad (±14 deg): 2x old residual for silky smoothing while preserving spin/turn polarity
-EMA_ALPHA = 0.62         # smooth low-pass filter (~20ms responsiveness, zero jitter)
-MAX_SLEW_RAD_S = 9.0     # keeps physical thigh speed strictly <= 10 rad/s
+RESIDUAL_SCALE = 0.24    # ±0.24 rad (±14 deg): closed-loop attitude leveling & velocity tracking
+EMA_ALPHA = 0.68         # responsive low-pass filter preserving 4-beat walk cadence without chatter
+MAX_SLEW_RAD_S = 8.4     # keeps physical thigh speed strictly <= 10 rad/s across all gears & turns
 OBS_DIM = 36
 ACT_DIM = 4
 
@@ -58,20 +58,31 @@ BODY_CORNERS = np.array([
     for sx in (-1.0, 1.0) for sy in (-1.0, 1.0) for sz in (-1.0, 1.0)
 ], dtype=np.float64)
 
-# Load verified smooth primitives from skills_phase2.json once
+# Load verified primitives + ultra-smooth 4-beat lateral-sequence dog walk forward base
 _RAW_SKILLS = json.loads(SKILLS_PATH.read_text())['skills']
-PRIM_NAMES = ('kslide', 'kbkF', 'kvtL', 'kvtR', 'ksideL', 'ksideR')
+PRIM_NAMES = ('dogWalk', 'kbkF', 'kvtL', 'kvtR', 'ksideL', 'ksideR')
 PRIMS: Dict[str, Dict[str, object]] = {
-    k: {
-        'amp': np.array(_RAW_SKILLS[k]['amplitude_rad'], dtype=np.float64),
-        'bias': np.array(_RAW_SKILLS[k]['bias_rad'], dtype=np.float64),
-        'phase': np.array(_RAW_SKILLS[k]['phase_rad'], dtype=np.float64),
-        'freq': float(_RAW_SKILLS[k]['frequency_hz']),
-        'waveform': str(_RAW_SKILLS[k].get('waveform', 'cosine_duty')),
-        'duty': float(np.clip(_RAW_SKILLS[k].get('sweep_fraction', 0.5), 0.15, 0.85)),
-        'harmonic': float(_RAW_SKILLS[k].get('harmonic', 0.0)),
-    }
-    for k in PRIM_NAMES
+    'dogWalk': {
+        'amp': np.array([0.475, 0.435, 0.435, 0.475], dtype=np.float64),
+        'bias': np.array([0.08, 0.12, -0.42, -0.38], dtype=np.float64),
+        'phase': np.array([0.0, math.pi, 1.5 * math.pi, 0.5 * math.pi], dtype=np.float64),
+        'freq': 3.30,
+        'waveform': 'cosine_duty',
+        'duty': 0.47,
+        'harmonic': 0.0,
+    },
+    **{
+        k: {
+            'amp': np.array(_RAW_SKILLS[k]['amplitude_rad'], dtype=np.float64),
+            'bias': np.array(_RAW_SKILLS[k]['bias_rad'], dtype=np.float64),
+            'phase': np.array(_RAW_SKILLS[k]['phase_rad'], dtype=np.float64),
+            'freq': float(_RAW_SKILLS[k]['frequency_hz']),
+            'waveform': str(_RAW_SKILLS[k].get('waveform', 'cosine_duty')),
+            'duty': float(np.clip(_RAW_SKILLS[k].get('sweep_fraction', 0.5), 0.15, 0.85)),
+            'harmonic': float(_RAW_SKILLS[k].get('harmonic', 0.0)),
+        }
+        for k in ('kbkF', 'kvtL', 'kvtR', 'ksideL', 'ksideR')
+    },
 }
 
 
@@ -94,19 +105,19 @@ def eval_prim_batch(phi: np.ndarray, name: str, amp_mod: np.ndarray | None = Non
 
 
 def continuous_base_batch(cmd: np.ndarray, phi: np.ndarray) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Zero-freeze continuous base generator: cmd (N, 3) [vx, vy, wz], phi (N,) -> (u_base, freq, moving)."""
+    """Zero-freeze continuous base generator using a smooth 4-beat dog walk forward base."""
     vx = cmd[:, 0]
     vy = cmd[:, 1]
     wz = cmd[:, 2]
 
-    wf = np.clip(vx / 0.115, 0.0, 1.0)
-    wb = np.clip(-vx / 0.105, 0.0, 1.0)
+    wf = np.where(vx > 0.008, np.clip((np.maximum(0.0, vx) / 0.13) ** 0.45, 0.0, 1.0), 0.0)
+    wb = np.where(vx < -0.008, np.clip((np.maximum(0.0, -vx) / 0.105) ** 0.55, 0.0, 1.0), 0.0)
     wsl = np.clip(vy / 0.045, 0.0, 1.0)
     wsr = np.clip(-vy / 0.045, 0.0, 1.0)
 
-    # Pure spin weight fades down smoothly when translating (translation uses differential amplitude steering!)
+    # Smoothly blend in-place spin with arcing differential steering
     trans_w = np.clip(wf + wb + wsl + wsr, 0.0, 1.0)
-    spin_gate = 1.0 - 0.65 * trans_w
+    spin_gate = 1.0 - 0.50 * trans_w
     wl = np.clip(wz / 1.15, 0.0, 1.0) * spin_gate
     wr = np.clip(-wz / 1.15, 0.0, 1.0) * spin_gate
 
@@ -120,25 +131,26 @@ def continuous_base_batch(cmd: np.ndarray, phi: np.ndarray) -> Tuple[np.ndarray,
     wsr *= scale
     w0 = np.maximum(0.0, 1.0 - (wf + wb + wl + wr + wsl + wsr))
 
-    # Differential left/right amplitude modulation for smooth arcing turns while moving forward/backward
+    # Differential left/right amplitude modulation + gentle Fast-gear stride boost
     steer = np.clip(wz / 0.85, -1.0, 1.0)
-    fwd_amp_mod = 1.0 - 0.45 * steer[:, None] * ACTUATOR_SIGNS[None, :]
-    rev_amp_mod = 1.0 + 0.45 * steer[:, None] * ACTUATOR_SIGNS[None, :]
+    fast_boost = 1.0 + 0.06 * np.clip((np.maximum(0.0, vx) - 0.125) / 0.055, 0.0, 1.0)
+    fwd_amp_mod = fast_boost[:, None] * (1.0 - 0.32 * steer[:, None] * ACTUATOR_SIGNS[None, :])
+    rev_amp_mod = 1.0 + 0.35 * steer[:, None] * ACTUATOR_SIGNS[None, :]
 
     u = (
         w0[:, None] * SUPPORT_U[None, :]
-        + wf[:, None] * eval_prim_batch(phi, 'kslide', fwd_amp_mod)
+        + wf[:, None] * eval_prim_batch(phi, 'dogWalk', fwd_amp_mod)
         + wb[:, None] * eval_prim_batch(phi, 'kbkF', rev_amp_mod)
         + wl[:, None] * eval_prim_batch(phi, 'kvtL')
         + wr[:, None] * eval_prim_batch(phi, 'kvtR')
         + wsl[:, None] * eval_prim_batch(phi, 'ksideL')
         + wsr[:, None] * eval_prim_batch(phi, 'ksideR')
     )
-    # Smooth cadence boost when commanding high-speed gear (> 0.12 m/s)
-    speed_boost = 1.0 + 0.25 * np.clip((np.abs(vx) - 0.115) / 0.065, 0.0, 1.0)
-    freq = speed_boost * (
-        w0 * 2.23
-        + wf * PRIMS['kslide']['freq']
+    # Speed-proportional cadence (2.67 Hz Slow -> 3.19 Hz Standard -> 3.42 Hz Fast, zero slew clipping)
+    fwd_freq = 2.05 + 1.10 * np.clip(np.maximum(0.0, vx) / 0.125, 0.0, 1.25)
+    freq = (
+        w0 * 2.50
+        + wf * fwd_freq
         + wb * PRIMS['kbkF']['freq']
         + wl * PRIMS['kvtL']['freq']
         + wr * PRIMS['kvtR']['freq']
@@ -528,23 +540,35 @@ class VecQuaddlePmtgEnv:
         r_ortho = p_track * (
             np.where(~has_vx, 1.2 * np.exp(-((v_fwd_step / 0.035) ** 2)), 0.0)
             + np.where(~has_vy, 1.4 * np.exp(-((v_lat_step / 0.025) ** 2)), 0.0)
-            + np.where(~has_wz, 2.0 * np.exp(-((wz_step / 0.14) ** 2)), 0.0)
-        )
+            + np.where(~has_wz, 2.8 * np.exp(-((wz_step / 0.065) ** 2)), 0.0)
+        ) - np.where(~has_wz, 1.8 * (wz_step ** 2), 0.0)
         dv_fwd = v_loc[:, 1] - self.prev_v_loc[:, 1]
         dv_lat = v_loc[:, 0] - self.prev_v_loc[:, 0]
-        r_glide = p_track * 1.8 * np.exp(-((dv_fwd / 0.045) ** 2 + (dv_lat / 0.035) ** 2))
-        r_flat = p_track * 1.3 * np.exp(-((pitch / 0.11) ** 2 + (roll / 0.11) ** 2 + (v_loc[:, 2] / 0.060) ** 2 + ((z_height - 0.046) / 0.011) ** 2))
+        w_loc = qvel[:, 3:6]
+        r_glide = p_track * 2.2 * np.exp(-((dv_fwd / 0.032) ** 2 + (dv_lat / 0.025) ** 2))
+        # Multi-scale non-saturating chassis flatness + angular-rate damping (fixes old vanishing gradient!)
+        r_flat_wide = np.exp(-((pitch / 0.16) ** 2 + (roll / 0.24) ** 2 + (v_loc[:, 2] / 0.065) ** 2))
+        r_flat_tight = np.exp(-((pitch / 0.065) ** 2 + (roll / 0.095) ** 2 + (v_loc[:, 2] / 0.030) ** 2 + ((z_height - 0.046) / 0.008) ** 2))
+        r_ang_calm = np.exp(-((w_loc[:, 0] / 0.90) ** 2 + (w_loc[:, 1] / 1.15) ** 2))
+        r_flat = p_track * (1.8 * r_flat_wide + 2.2 * r_flat_tight + 2.0 * r_ang_calm)
+        r_stability = (
+            -3.0 * (pitch ** 2)
+            - 3.2 * (roll ** 2)
+            - 0.30 * (w_loc[:, 0] ** 2 + w_loc[:, 1] ** 2)
+            - 6.0 * (v_loc[:, 2] ** 2)
+            - 180.0 * ((z_height - 0.046) ** 2)
+        )
 
         r_primary = 6.5 * p_track
         r_stand_reg = np.where(~moving, -0.50 * np.mean(act ** 2, axis=1), 0.0)
-        r_smooth = -0.06 * np.mean((act - self.prev_action) ** 2, axis=1) - 0.035 * np.mean((act - 2.0 * self.prev_action + self.prev2_action) ** 2, axis=1)
+        r_smooth = -0.08 * np.mean((act - self.prev_action) ** 2, axis=1) - 0.045 * np.mean((act - 2.0 * self.prev_action + self.prev2_action) ** 2, axis=1)
         r_reg = -0.015 * np.mean(act ** 2, axis=1) - 0.04 * mean_tau_sq - 3.5 * wheel_pen
         r_speed = -2.4 * np.maximum(0.0, max_dq - 8.4) ** 2 - np.where(max_dq > 9.6, 4.0, 0.0)
         r_alive = 0.40 * upright
 
         fallen = (~finite_ok) | body_hit | (upright < 0.74) | (z_height < 0.024)
         rewards = STEP_DT * (
-            r_primary + r_prog + r_ortho + r_glide + r_flat + r_stand_reg + r_smooth + r_reg + r_speed + r_alive
+            r_primary + r_prog + r_ortho + r_glide + r_flat + r_stability + r_stand_reg + r_smooth + r_reg + r_speed + r_alive
         ) - np.where(fallen, 5.0, 0.0)
 
         self.states[:] = next_states
@@ -625,7 +649,7 @@ def evaluate_policy(
             phase = np.zeros(1)
 
             n_steps = int(round(dur / STEP_DT))
-            v_fwds, v_lats, wzs, speeds, zs = [], [], [], [], []
+            v_fwds, v_lats, wzs, speeds, zs, pitches, rolls, wys = [], [], [], [], [], [], [], []
             max_dq, max_tau, min_up, body_hits = 0.0, 0.0, 1.0, 0
             act_mags = []
             prev_xy = data.qpos[:2].copy()
@@ -686,6 +710,9 @@ def evaluate_policy(
                     wzs.append(wz)
                     speeds.append(math.hypot(float(data.qvel[0]), float(data.qvel[1])))
                     zs.append(float(data.qpos[2]))
+                    pitches.append(math.degrees(math.asin(max(-1.0, min(1.0, float(-R[2, 1]))))))
+                    rolls.append(math.degrees(math.asin(max(-1.0, min(1.0, float(R[2, 0]))))))
+                    wys.append(math.degrees(float(data.qvel[4])))
                 prev_xy = data.qpos[:2].copy()
                 prev_yaw = yaw
                 prev2_a[:] = prev_a
@@ -698,6 +725,9 @@ def evaluate_policy(
                 'wz': round(float(np.mean(wzs)), 3),
                 'spd_std': round(float(np.std(speeds)), 4),
                 'z_bounce_mm': round((max(zs) - min(zs)) * 1000.0, 1),
+                'pitch_pp_deg': round(max(pitches) - min(pitches), 1),
+                'roll_pp_deg': round(max(rolls) - min(rolls), 1),
+                'wy_rms_deg_s': round(float(np.sqrt(np.mean(np.square(wys)))), 1),
                 'min_up': round(min_up, 4),
                 'max_dq': round(max_dq, 2),
                 'max_tau': round(max_tau, 4),
@@ -733,7 +763,7 @@ def main() -> None:
     print('=== Base Continuous PMTG (a=0) Eval ===', flush=True)
     for k, v in base_eval.items():
         print(f'  {k:10s}: ok={int(v["phys_ok"])} vf={v["v_fwd"]:+.3f} vl={v["v_lat"]:+.3f} wz={v["wz"]:+.2f} '
-              f'spdStd={v["spd_std"]:.3f} zBnc={v["z_bounce_mm"]:4.1f}mm up={v["min_up"]:.3f} dq={v["max_dq"]:4.1f} bh={v["body_hits"]}', flush=True)
+              f'spdStd={v["spd_std"]:.3f} zBnc={v["z_bounce_mm"]:4.1f}mm pitchPP={v["pitch_pp_deg"]:4.1f} rollPP={v["roll_pp_deg"]:4.1f} wy={v["wy_rms_deg_s"]:4.0f} up={v["min_up"]:.3f} dq={v["max_dq"]:4.1f} bh={v["body_hits"]}', flush=True)
 
     env = VecQuaddlePmtgEnv(n_envs=args.envs, n_threads=args.threads, seed=args.seed)
     obs_rms = RunningMeanStd(OBS_DIM)
@@ -920,6 +950,7 @@ def main() -> None:
                 f'  {k:10s}: ok={int(p["phys_ok"])} vf={b["v_fwd"]:+.3f}->{p["v_fwd"]:+.3f} '
                 f'vl={b["v_lat"]:+.3f}->{p["v_lat"]:+.3f} wz={b["wz"]:+.2f}->{p["wz"]:+.2f} '
                 f'spdStd={b["spd_std"]:.3f}->{p["spd_std"]:.3f} zBnc={b["z_bounce_mm"]:4.1f}->{p["z_bounce_mm"]:4.1f}mm '
+                f'rollPP={b["roll_pp_deg"]:4.1f}->{p["roll_pp_deg"]:4.1f} wy={b["wy_rms_deg_s"]:3.0f}->{p["wy_rms_deg_s"]:3.0f} '
                 f'|a|={p["mean_act"]:.2f} dq={p["max_dq"]:4.1f} bh={p["body_hits"]}',
                 flush=True,
             )

@@ -20,7 +20,7 @@ import torch
 
 ROOT = Path(__file__).resolve().parents[1]
 LAB = ROOT / 'codes/practices/quadruped/quaddle-mujoco'
-POLICY_DIR = LAB / 'outputs/pmtg_ppo_v3'
+POLICY_DIR = LAB / 'outputs/pmtg_ppo_v5'
 CHECKPOINT = POLICY_DIR / 'policy.pt'
 OBS_STATS = POLICY_DIR / 'obs_stats.npz'
 METADATA = POLICY_DIR / 'metadata.json'
@@ -213,8 +213,9 @@ def main() -> None:
         'mujoco': mujoco.__version__,
         'note': (
             'Deterministic clipped 36D PMTG continuous-velocity PPO actor (256x256 ELU) '
-            'with baked observation normalizer. Trained for 3.5M steps at 50 Hz with ±0.24 rad '
-            'closed-loop feedback on top of a zero-freeze continuous trajectory generator.'
+            'with baked observation normalizer. Trained for 4.0M steps at 50 Hz with ±0.24 rad '
+            'closed-loop feedback on top of a smooth 4-beat lateral-sequence dog-walk trajectory '
+            'generator with multi-scale chassis flatness and angular-rate damping rewards.'
         ),
     }
     if EVAL_CMP.exists():

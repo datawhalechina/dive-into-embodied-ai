@@ -14,7 +14,7 @@ La pagina `/simulation` condivide un catalogo tra cinese, inglese e italiano. **
 | Unitree H1-2 (12-DoF) | Politica LSTM umanoide full-size da `unitree_rl_gym`, inferenza a 50 Hz | Avanti, indietro, rotazione, traslazione e spinte |
 | Pupper v3 | Checkpoint PPO a 8 milioni di passi, inferenza 50 Hz | Avanti, indietro, rotazione, traslazione e spinte |
 | MicroDuck | Politica PPO bipede 14-DoF + modello motore XL330 BAM M6, inferenza a 50 Hz | Avanti, indietro, rotazione, traslazione e spinte |
-| Petoi Quaddle | PMTG-PPO continuo 36D (3,5M passi, 50 Hz) + PPO residuo 52D + 46 abilità + OLED | 3 velocità Lento/Standard/Veloce senza pause, 4 combo, 46 posture/acrobazie, spinte |
+| Petoi Quaddle | PMTG-PPO continuo 36D a 4 tempi (4M passi, 50 Hz) + PPO residuo 52D + 46 abilità + OLED | 3 velocità Lento/Standard/Veloce a basso rollio, 4 combo, 46 posture/acrobazie, spinte |
 
 Tutti e 7 i robot condividono quattro scenari selezionabili dalla barra superiore: **Arena libera**, **Gara porte** (5 porte cronometrate con grado S/A/B e record locali), **Slalom fisico** (coni con collisioni reali MuJoCo e chicane) e **Gradini e gemme** (gradini fisici scalati sul robot e raccolta cristalli), insieme a quattro sfondi panoramici WebP a 360° selezionabili dal vivo (**Laboratorio**, **Alpi**, **Tramonto**, **Notte**) con riflessi PMREM, illuminazione coordinata e pavimentazione sfumata verso l'orizzonte. Gli ostacoli aggiungono solo geometrie statiche in `<worldbody>` senza nuovi gradi di libertà, lasciando invariate le osservazioni ONNX.
 
@@ -32,7 +32,7 @@ La cartella `web/` del progetto contiene ONNX, configurazione, campioni nativi e
 
 MicroDuck usa le mesh originali di `scene_walk.xml` con una politica PPO di camminata a 61 osservazioni (`web/policy.onnx`, normalizzazione integrata, errore `< 1e-6` rispetto a PyTorch). L'adattatore browser riproduce il **modello motore DC XL330 BAM M6** (tensione, forza controelettromotrice e limite di corrente) e il **ritardo comandi di 4 passi (20 ms)** (passo fisico 5 ms, controllo a 50 Hz), supportando camminata, retromarcia, passo laterale, rotazione sul posto, arresto pulito e recupero da spinte. Licenza del codice e avviso sulle mesh originali accompagnano le risorse.
 
-Petoi Quaddle in `/simulation` esegue una politica **PMTG-PPO continua 36D ONNX** (`web/pmtg_ppo.onnx`, 3,5M passi, 50 Hz, retroazione `±0,24 rad` su generatore continuo senza pause, esportata da `scripts/export-quaddle-pmtg-web.py`) con tre livelli Lento/Standard/Veloce, affiancata a tutte le 46 abilità verificate Petoi, al PPO residuo 52D (`web/command_ppo.onnx`), occhi OLED, spinte e attivazione PPO in tempo reale (`V`).
+Petoi Quaddle in `/simulation` esegue una politica **PMTG-PPO continua 36D a 4 tempi ONNX** (`web/pmtg_ppo.onnx`, 4M passi, 50 Hz, stabilizzazione `±0,24 rad` su generatore di camminata quadrupede a 4 tempi senza pause, esportata da `scripts/export-quaddle-pmtg-web.py`) con tre livelli Lento/Standard/Veloce, affiancata a tutte le 46 abilità verificate Petoi, al PPO residuo 52D (`web/command_ppo.onnx`), occhi OLED, spinte e attivazione PPO in tempo reale (`V`).
 
 ## Aggiungere modelli addestrati
 

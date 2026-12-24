@@ -35,14 +35,15 @@ export function continuousBase(cmd, phi, config) {
   const signs = config.actuatorSigns;
   const support = config.supportU;
   const prims = config.primitives;
+  const fwdPrim = prims.dogWalk ?? prims.kslide;
 
-  let wf = clip(vx / 0.115, 0, 1);
-  let wb = clip(-vx / 0.105, 0, 1);
+  let wf = vx > 0.008 ? clip(Math.pow(Math.max(0, vx) / 0.13, 0.45), 0, 1) : 0;
+  let wb = vx < -0.008 ? clip(Math.pow(Math.max(0, -vx) / 0.105, 0.55), 0, 1) : 0;
   let wsl = clip(vy / 0.045, 0, 1);
   let wsr = clip(-vy / 0.045, 0, 1);
 
   const transW = clip(wf + wb + wsl + wsr, 0, 1);
-  const spinGate = 1 - 0.65 * transW;
+  const spinGate = 1 - 0.50 * transW;
   let wl = clip(wz / 1.15, 0, 1) * spinGate;
   let wr = clip(-wz / 1.15, 0, 1) * spinGate;
 
@@ -54,10 +55,11 @@ export function continuousBase(cmd, phi, config) {
   const w0 = Math.max(0, 1 - (wf + wb + wl + wr + wsl + wsr));
 
   const steer = clip(wz / 0.85, -1, 1);
-  const fwdAmpMod = [0, 1, 2, 3].map(i => 1 - 0.45 * steer * signs[i]);
-  const revAmpMod = [0, 1, 2, 3].map(i => 1 + 0.45 * steer * signs[i]);
+  const fastBoost = 1 + 0.06 * clip((Math.max(0, vx) - 0.125) / 0.055, 0, 1);
+  const fwdAmpMod = [0, 1, 2, 3].map(i => fastBoost * (1 - 0.32 * steer * signs[i]));
+  const revAmpMod = [0, 1, 2, 3].map(i => 1 + 0.35 * steer * signs[i]);
 
-  const uSlide = wf > 0 ? evalPrimitive(phi, prims.kslide, fwdAmpMod) : null;
+  const uFwd = wf > 0 ? evalPrimitive(phi, fwdPrim, fwdAmpMod) : null;
   const uBack = wb > 0 ? evalPrimitive(phi, prims.kbkF, revAmpMod) : null;
   const uSpinL = wl > 0 ? evalPrimitive(phi, prims.kvtL) : null;
   const uSpinR = wr > 0 ? evalPrimitive(phi, prims.kvtR) : null;
@@ -67,17 +69,17 @@ export function continuousBase(cmd, phi, config) {
   const uBase = new Float64Array(4);
   for (let i = 0; i < 4; i++) {
     uBase[i] = w0 * support[i]
-      + (uSlide ? wf * uSlide[i] : 0)
+      + (uFwd ? wf * uFwd[i] : 0)
       + (uBack ? wb * uBack[i] : 0)
       + (uSpinL ? wl * uSpinL[i] : 0)
       + (uSpinR ? wr * uSpinR[i] : 0)
       + (uSideL ? wsl * uSideL[i] : 0)
       + (uSideR ? wsr * uSideR[i] : 0);
   }
-  const speedBoost = 1 + 0.25 * clip((Math.abs(vx) - 0.115) / 0.065, 0, 1);
-  const freq = speedBoost * (
-    w0 * 2.23
-    + wf * prims.kslide.freq
+  const fwdFreq = 2.05 + 1.10 * clip(Math.max(0, vx) / 0.125, 0, 1.25);
+  const freq = (
+    w0 * 2.50
+    + wf * fwdFreq
     + wb * prims.kbkF.freq
     + wl * prims.kvtL.freq
     + wr * prims.kvtR.freq

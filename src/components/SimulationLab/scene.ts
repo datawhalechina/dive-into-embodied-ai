@@ -371,11 +371,13 @@ export function createScene(
   const geometries = new Set<THREE.BufferGeometry>();
   const materials = new Set<THREE.Material>();
   let body = new THREE.Vector3(0, 0, distance * .15);
-  let first = true, active = true, follow = true, frame = 0;
+  const camFocus = body.clone();
+  let first = true, active = true, follow = true, frame = 0, lastFrameT = performance.now() / 1000;
   const rotation = new THREE.Matrix4();
   function resetView() {
-    controls.target.copy(body).add(new THREE.Vector3(0, 0, distance * .06));
-    camera.position.copy(body).add(new THREE.Vector3(distance * .88, -distance * 1.02, distance * .38));
+    camFocus.copy(body);
+    controls.target.copy(camFocus).add(new THREE.Vector3(0, 0, distance * .06));
+    camera.position.copy(camFocus).add(new THREE.Vector3(distance * .88, -distance * 1.02, distance * .38));
     controls.update();
   }
   function setDark(dark: boolean) {
@@ -392,8 +394,21 @@ export function createScene(
   resize.observe(host);
   function render() {
     frame = requestAnimationFrame(render);
-    if (!active || document.hidden) return;
     const t = performance.now() / 1000;
+    const dt = Math.min(0.05, Math.max(0.001, t - lastFrameT));
+    lastFrameT = t;
+    if (!active || document.hidden) return;
+    // Gimbal-stabilized follow camera: smooth horizontal tracking + heavily damped Z so footsteps never shake the horizon
+    if (follow && !first) {
+      const aXY = 1 - Math.exp(-(reducedMotion ? 10.0 : 7.5) * dt);
+      const aZ = 1 - Math.exp(-1.4 * dt);
+      const dx = (body.x - camFocus.x) * aXY;
+      const dy = (body.y - camFocus.y) * aXY;
+      const dz = (body.z - camFocus.z) * aZ;
+      camFocus.x += dx; camFocus.y += dy; camFocus.z += dz;
+      camera.position.x += dx; camera.position.y += dy; camera.position.z += dz;
+      controls.target.x += dx; controls.target.y += dy; controls.target.z += dz;
+    }
     if (!reducedMotion && targetVisuals.length) {
       for (const tv of targetVisuals) {
         if (tv.kind === 'crystal' && tv.group.visible) {
@@ -466,9 +481,12 @@ export function createScene(
     },
     update(state: Snapshot) {
       const next = new THREE.Vector3().fromArray(state.position);
-      if (first) { body = next; resetView(); first = false; }
-      else if (follow) { const delta = next.clone().sub(body); camera.position.add(delta); controls.target.add(delta); }
-      body = next;
+      if (first) { body.copy(next); resetView(); first = false; }
+      else if (follow && next.distanceToSquared(body) > (distance * 1.5) ** 2) {
+        body.copy(next); resetView();
+      } else {
+        body.copy(next);
+      }
       sun.position.copy(body).addScaledVector(sunDirVec, distance);
       sun.target.position.copy(body);
       skyDome.position.set(body.x, body.y, 0);

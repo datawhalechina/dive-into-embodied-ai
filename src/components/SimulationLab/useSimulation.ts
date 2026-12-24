@@ -48,7 +48,7 @@ export function useSimulation(id: string, arena: ArenaId, distance: number, mode
       if (disposed || failed || !host.current) return;
       localScene = createScene(host.current, distance, canvasLabel, () => fail('WebGL context lost.'), `${assetBase}backdrops/`);
       localScene.setBackdrop(latest.current.backdrop); scene.current = localScene;
-      localWorker = new Worker(`${assetBase}worker.mjs?v=quaddle-pmtg-6`, {type: 'module'});
+      localWorker = new Worker(`${assetBase}worker.mjs?v=quaddle-pmtg-7`, {type: 'module'});
       worker.current = localWorker;
       localWorker.onerror = event => fail(event.message);
       localWorker.onmessage = ({data}) => {

@@ -14,7 +14,7 @@
 | Unitree H1-2 (12-DoF) | `unitree_rl_gym` 全尺寸人形 LSTM ONNX 权重，50 Hz 推理 | 前进、后退、转向、横移、外力推撞 |
 | Pupper v3 | 项目 800 万步 PPO checkpoint，50 Hz 推理 | 前进、后退、转向、横移、外力推撞 |
 | MicroDuck 小黄鸭 | 14-DoF PPO 行走 ONNX + XL330 BAM M6 电机模型，50 Hz 推理 | 前进、后退、转向、横移、外力推撞 |
-| Petoi Quaddle | 36 维连续速度 PMTG-PPO（350 万步，50 Hz）+ 52 维残差 PPO + 46 项技能库 + OLED | 慢速/标准/快速三档零停顿转向、4 组动作组合、46 项姿态/特技、外力推撞 |
+| Petoi Quaddle | 36 维四拍连续速度 PMTG-PPO（400 万步，50 Hz）+ 52 维残差 PPO + 46 项技能库 + OLED | 慢速/标准/快速三档零停顿转向、低晃动平稳步态、4 组动作组合、46 项姿态/特技、外力推撞 |
 
 所有 7 款机器人均支持顶栏切换 4 种场景：**自由空地**、**竞速闯关**（5 道检查门计时与 S/A/B 评级）、**物理绕桩**（真实 MuJoCo 碰撞桩桶与窄门通道）与**台阶寻宝**（按机器人体型缩放的物理三级台阶与能量晶体收集），并可在工具栏实时切换 4 套 360° 全景 WebP 环境背景（**实验室**、**山野**、**日落**、**星空**）及对应的 PMREM 实时环境反射、光照与渐隐质感地面。场景障碍物仅注入静态 `<worldbody>` 几何，不增加自由度，不影响 ONNX 策略观测维度。
 
@@ -38,7 +38,7 @@ codes/practices/quadruped/cs123/.venv/bin/python scripts/export-pupper-web.py
 
 MicroDuck 使用 `scene_walk.xml` 原始网格与项目内训练并导出的 61 维观测 PPO 行走策略（`web/policy.onnx`，归一化已烘焙进计算图，与 PyTorch 误差 `< 1e-6`）。浏览器适配器复现训练时的 **XL330 BAM M6 直流电机电压/反电动势/电流限幅模型** 与 **4 步（20 ms）指令延迟**（5 ms 物理步长、50 Hz 策略控制），支持前进、后退、横移、原地转向、松键稳停与外力推撞恢复。原项目代码许可证和网格授权说明随资源保留。
 
-Petoi Quaddle 在 `/simulation` 自由操纵与组合展示中默认运行由 `scripts/export-quaddle-pmtg-web.py` 导出的 **36 维连续速度 PMTG-PPO ONNX**（`web/pmtg_ppo.onnx`，350 万步训练，50 Hz 推理，`±0.24 rad` 闭环反馈 + 零切技停顿连续轨迹生成器，支持慢速 / 标准 / 快速三档速度控制）；同时保留 46 项 Petoi 离散技能、52 维命令条件残差 PPO（`web/command_ppo.onnx`）、仿真 OLED 表情、外力推撞测试及实时 PPO 开关对照（快捷键 `V`）。
+Petoi Quaddle 在 `/simulation` 自由操纵与组合展示中默认运行由 `scripts/export-quaddle-pmtg-web.py` 导出的 **36 维四拍连续速度 PMTG-PPO ONNX**（`web/pmtg_ppo.onnx`，400 万步训练，50 Hz 推理，`±0.24 rad` 闭环平稳反馈 + 四拍交替狗步态连续轨迹生成器，支持慢速 / 标准 / 快速三档速度控制）；同时保留 46 项 Petoi 离散技能、52 维命令条件残差 PPO（`web/command_ppo.onnx`）、仿真 OLED 表情、外力推撞测试及实时 PPO 开关对照（快捷键 `V`）。
 
 ## 添加训练好的模型
 

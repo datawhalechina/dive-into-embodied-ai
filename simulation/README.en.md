@@ -14,7 +14,7 @@ The `/simulation` route shares one catalog across Chinese, English, and Italian.
 | Unitree H1-2 (12-DoF) | `unitree_rl_gym` full-size humanoid LSTM ONNX weights, 50 Hz inference | Forward, reverse, turning, strafing, push recovery |
 | Pupper v3 | Project 8M-step PPO checkpoint, 50 Hz inference | Forward, reverse, turning, strafing, push recovery |
 | MicroDuck | 14-DoF PPO walking ONNX + XL330 BAM M6 motor model, 50 Hz inference | Forward, reverse, turning, strafing, push recovery |
-| Petoi Quaddle | 36D continuous-velocity PMTG-PPO (3.5M steps, 50 Hz) + 52D Residual PPO + 46-skill library + OLED | Slow/Standard/Fast gears, zero-pause steering, 4 combos, 46 postures/stunts, push recovery |
+| Petoi Quaddle | 36D 4-beat continuous-velocity PMTG-PPO (4M steps, 50 Hz) + 52D Residual PPO + 46-skill library + OLED | Slow/Standard/Fast gears, low-roll smooth walk, zero-pause steering, 4 combos, 46 postures/stunts, push recovery |
 
 All 7 robots share four selectable arenas in the top bar: **Open Arena**, **Ring Sprint** (5-gate time attack with S/A/B rank and local best times), **Slalom Run** (real MuJoCo physical collision pylons and finish chicane), and **Stair Hunt** (robot-scaled physical 3-tier steps and energy crystal pickups), plus four live-switchable 360° WebP panoramic backdrops (**Studio**, **Alpine**, **Sunset**, **Night**) with PMREM environment reflections, matched lighting, and a radial-fade textured ground plane. Arena obstacles inject static `<worldbody>` geoms only, adding zero DOFs so ONNX policy observation dimensions remain unchanged.
 
@@ -32,7 +32,7 @@ The practice project's `web/` folder contains ONNX, configuration, native refere
 
 MicroDuck uses original `scene_walk.xml` meshes with a trained 61-D observation PPO walking policy (`web/policy.onnx`, normalizer baked in, `< 1e-6` parity vs PyTorch). The browser adapter reproduces the training **XL330 BAM M6 voltage/back-EMF/current-limited DC motor law** and **4-step (20 ms) command lag** (5 ms physics step, 50 Hz control), supporting walking, reversing, strafing, turning in place, clean zero-command stopping, and push recovery. Upstream code license and mesh license notice ship with the assets.
 
-Petoi Quaddle in `/simulation` runs a **36-D continuous-velocity PMTG-PPO ONNX** policy (`web/pmtg_ppo.onnx`, 3.5M steps, 50 Hz, `±0.24 rad` closed-loop feedback over a zero-pause continuous trajectory generator, exported by `scripts/export-quaddle-pmtg-web.py`) for smooth Slow/Standard/Fast free driving, alongside all 46 verified Petoi skills, the 52-D command residual PPO (`web/command_ppo.onnx`), simulated OLED eyes, push testing, and live PPO toggling (`V`).
+Petoi Quaddle in `/simulation` runs a **36-D 4-beat continuous-velocity PMTG-PPO ONNX** policy (`web/pmtg_ppo.onnx`, 4M steps, 50 Hz, `±0.24 rad` closed-loop attitude smoothing over a zero-pause 4-beat lateral-sequence dog-walk generator, exported by `scripts/export-quaddle-pmtg-web.py`) for smooth Slow/Standard/Fast free driving, alongside all 46 verified Petoi skills, the 52-D command residual PPO (`web/command_ppo.onnx`), simulated OLED eyes, push testing, and live PPO toggling (`V`).
 
 ## Adding trained models
 

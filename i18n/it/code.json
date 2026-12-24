@@ -1374,7 +1374,7 @@
     "message": "Inferenza PPO in tempo reale con obiettivo di 0,6 m/s. Passa al controllo libero per guidarlo."
   },
   "simulation.gaitInfo": {
-    "message": "Esegue la politica PMTG-PPO continua 36D da 3,5M passi (50 Hz, ±0,24 rad), concatenando scivolamento veloce, curve a S, rotazioni, retromarcia, saluto e danza. Disattiva PPO in basso per il confronto."
+    "message": "Esegue la politica PMTG-PPO continua 36D a 4 tempi da 4M passi (50 Hz, ±0,24 rad di stabilizzazione dell'assetto), concatenando camminata fluida, curve a S, rotazioni, retromarcia, saluto e danza. Disattiva PPO in basso per il confronto."
   },
   "simulation.follow": {
     "message": "Segui il robot"
@@ -1386,7 +1386,7 @@
     "message": "Usa i pesi PPO Go2 del repository. La grafica semplificata conserva le collisioni originali; la velocità può differire dal comando."
   },
   "simulation.quaddleInfo": {
-    "message": "Quattro servi azionano leveraggi passivi con politica PMTG-PPO continua 36D da 3,5M passi per la guida libera (ONNX 50 Hz, 3 velocità Lento/Standard/Veloce, nessuna pausa), più tutte le 46 abilità verificate Petoi, PPO residuo 52D e occhi OLED."
+    "message": "Quattro servi azionano leveraggi passivi con politica PMTG-PPO continua 36D a 4 tempi da 4M passi per la guida libera (ONNX 50 Hz, 3 velocità Lento/Standard/Veloce, stabilizzazione a basso rollio), più tutte le 46 abilità verificate Petoi, PPO residuo 52D e occhi OLED."
   },
   "simulation.tutorial": {
     "message": "Tutorial correlato"
