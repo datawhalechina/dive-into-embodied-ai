@@ -143,6 +143,19 @@ for (const docPath of listDocs(path.join(rootDir, 'docs/practices/quadruped/cs12
   assertDisplayedSidebar(docPath, 'practicesCs123CourseSidebar');
 }
 
+const familyDir = 'practices/quadruped/petoi-at-family';
+const familyRefs = collectSidebarRefs(sidebars.practicesPetoiFamilySidebar);
+assert.deepEqual(familyRefs, [
+  '/docs/practices/quadruped/placeholder',
+  familyDir + '/index',
+  familyDir + '/scout',
+]);
+for (const docPath of listDocs(path.join(rootDir, 'docs', familyDir))) {
+  assertDisplayedSidebar(docPath, 'practicesPetoiFamilySidebar');
+}
+const quadrupedRefs = collectSidebarRefs(sidebars.practicesQuadrupedSidebar);
+assert.ok(quadrupedRefs.includes('/docs/practices/quadruped/petoi-at-family'));
+
 const quaddleRefs = collectSidebarRefs(sidebars.practicesQuaddleCourseSidebar);
 assert.ok(
   quaddleRefs.includes('practices/quadruped/quaddle-mujoco/index'),

@@ -1805,6 +1805,9 @@
   "hub.quaddle": {
     "message": "Petoi Quaddle da zero a uno: controllo, VLA e Harness"
   },
+  "hub.petoiFamilyDescription": {
+    "message": "Segui Xiaopai dalla cucina alla camera e scopri la mappatura, la rilocalizzazione dopo uno spostamento e il piano di prova su Scout."
+  },
   "hub.quaddleDescription": {
     "message": "Corso completo in 12 capitoli: modellazione a catena chiusa, 46 abilità, PPO residuo, SmolVLA con 10GB, Harness e ponte OpenCat."
   },
