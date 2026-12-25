@@ -273,6 +273,15 @@
   "sidebar.practicesQuaddleCourseSidebar.category.模块 5 · Sim2Real 与真机预备": {
     "message": "Module 5 · Sim2Real & Hardware Prep"
   },
+  "sidebar.practicesQuaddleCourseSidebar.category.petoi ai family": {
+    "message": "petoi ai family"
+  },
+  "sidebar.practicesQuaddleCourseSidebar.doc.家庭空间仿真实践": {
+    "message": "Home simulation lab"
+  },
+  "sidebar.practicesQuaddleCourseSidebar.doc.Scout 真机验证计划": {
+    "message": "Scout hardware test plan"
+  },
   "sidebar.practicesQuaddleCourseSidebar.category.附录 · 研发复盘与边界": {
     "message": "Appendix · Lab Notes & Limits"
   },

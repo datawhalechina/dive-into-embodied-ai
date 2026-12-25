@@ -346,6 +346,15 @@ const sidebars: SidebarsConfig = {
         },
         {
           type: 'category',
+          label: 'petoi ai family',
+          collapsed: false,
+          items: [
+            { type: 'doc', id: 'practices/quadruped/quaddle-mujoco/petoi-ai-family', label: '家庭空间仿真实践' },
+            { type: 'doc', id: 'practices/quadruped/quaddle-mujoco/petoi-ai-family-real', label: 'Scout 真机验证计划' },
+          ],
+        },
+        {
+          type: 'category',
           label: '附录 · 研发复盘与边界',
           collapsed: true,
           items: [

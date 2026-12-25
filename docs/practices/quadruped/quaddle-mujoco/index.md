@@ -13,6 +13,8 @@ import QuaddleSimulator from '@site/src/components/QuaddleSimulator';
 
 本课程给出一条可复现、诚实标注物理与算法边界的端到端工程路线。全课以同一份未修改的 MuJoCo 闭链模型（`codes/practices/quadruped/quaddle-mujoco/models/scene.xml`）和同一套底层技能契约为底座，你可以先在浏览器里直接试玩，再按自己的硬件条件选择对应学习路线。
 
+**petoi ai family** · [家庭空间仿真实践](/docs/practices/quadruped/quaddle-mujoco/petoi-ai-family) · [Scout 真机验证计划](/docs/practices/quadruped/quaddle-mujoco/petoi-ai-family-real)
+
 ## 30 秒在线体验：浏览器实时 MuJoCo 仿真 \{#live-demo}
 
 <QuaddleSimulator />
