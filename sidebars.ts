@@ -277,6 +277,7 @@ const sidebars: SidebarsConfig = {
     { type: 'doc', id: 'practices/quadruped/placeholder', label: '四足系列总览' },
     { type: 'link', label: '从零到一搭建四足机器人', href: '/docs/practices/quadruped/cs123/intro' },
     { type: 'link', label: 'Petoi Quaddle 从零到一（控制 · VLA · Harness）', href: '/docs/practices/quadruped/quaddle-mujoco' },
+    { type: 'link', label: 'petoi at family', href: '/docs/practices/quadruped/petoi-at-family' },
     { type: 'link', label: 'Unitree Go2 运控（MJX / Sim2Sim）', href: '/docs/practices/amd/unitree-rl-mjx' },
     {
       type: 'category',
@@ -285,6 +286,19 @@ const sidebars: SidebarsConfig = {
       items: [
         'practices/quadruped/sim2sim/placeholder',
         'practices/quadruped/sim2real-guide/placeholder',
+      ],
+    },
+  ],
+
+  practicesPetoiFamilySidebar: [
+    { type: 'link', label: '← 四足系列', href: '/docs/practices/quadruped/placeholder' },
+    {
+      type: 'category',
+      label: 'petoi at family',
+      collapsible: false,
+      items: [
+        { type: 'doc', id: 'practices/quadruped/petoi-at-family/index', label: '家庭空间仿真实践' },
+        { type: 'doc', id: 'practices/quadruped/petoi-at-family/scout', label: 'Scout 真机验证计划' },
       ],
     },
   ],
@@ -342,15 +356,6 @@ const sidebars: SidebarsConfig = {
           items: [
             { type: 'doc', id: 'practices/quadruped/quaddle-mujoco/sim2real-opencat', label: '11. OpenCat 协议与串口桥接' },
             { type: 'doc', id: 'practices/quadruped/quaddle-mujoco/sim2real-acceptance', label: '12. 系统辨识、定位与分级验收' },
-          ],
-        },
-        {
-          type: 'category',
-          label: 'petoi ai family',
-          collapsed: false,
-          items: [
-            { type: 'doc', id: 'practices/quadruped/quaddle-mujoco/petoi-ai-family', label: '家庭空间仿真实践' },
-            { type: 'doc', id: 'practices/quadruped/quaddle-mujoco/petoi-ai-family-real', label: 'Scout 真机验证计划' },
           ],
         },
         {

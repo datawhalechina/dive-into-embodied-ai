@@ -1760,6 +1760,9 @@
   "hub.quaddle": {
     "message": "Petoi Quaddle From Zero to One: Control, VLA & Harness"
   },
+  "hub.petoiFamilyDescription": {
+    "message": "Follow Xiaopai from kitchen to bedroom to explore mapping, visual recovery after pickup and the Scout hardware test plan."
+  },
   "hub.quaddleDescription": {
     "message": "12-chapter full-stack course: closed-chain modeling, 46 skills, residual PPO, 10GB SmolVLA, Embodied Harness, and OpenCat bridge."
   },

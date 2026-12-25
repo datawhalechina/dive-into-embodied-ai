@@ -13,7 +13,7 @@ How far can you take a desktop quadruped with only **four active servos**? Built
 
 Every chapter runs on the same unmodified MuJoCo closed-loop model (`codes/practices/quadruped/quaddle-mujoco/models/scene.xml`) and shares one clean skill contract. Try the live browser simulator first, then pick the learning track that matches your hardware.
 
-**petoi ai family** · [Home simulation lab](./petoi-ai-family.md) · [Scout hardware test plan](./petoi-ai-family-real.md)
+**petoi at family** · [Home simulation lab](/docs/practices/quadruped/petoi-at-family) · [Scout hardware test plan](/docs/practices/quadruped/petoi-at-family/scout)
 
 ## 30-Second Live Browser Demo: Real-Time MuJoCo WASM \{#live-demo}
 

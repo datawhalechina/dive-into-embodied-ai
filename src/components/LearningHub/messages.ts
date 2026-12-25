@@ -35,6 +35,7 @@ export function hubText() {
     cs123: translate({id: "hub.cs123", message: "从零到一搭建四足机器人"}),
     cs123Description: translate({id: "hub.cs123Description", message: "8 章主线：执行器、运动学、步态、策略训练与感知。"}),
     quaddle: translate({id: "hub.quaddle", message: "Petoi Quaddle 从零到一：控制 · VLA · Harness"}),
+    petoiFamilyDescription: translate({id: "hub.petoiFamilyDescription", message: "跟着小派从厨房走到卧室，学习自主建图、被抱走后的视觉重定位和 Scout 真机验证。"}),
     quaddleDescription: translate({id: "hub.quaddleDescription", message: "12 章全栈系列：闭链建模、46 项技能、残差 PPO、10GB 显存 SmolVLA、具身 Harness 与 OpenCat 桥接。"}),
     microduck: translate({id: "hub.microduck", message: "MicroDuck：教小黄鸭学会一个动作"}),
     microduckDescription: translate({id: "hub.microduckDescription", message: "从奖励设计互动实验，到 MuJoCo Warp 并行 PPO。"}),

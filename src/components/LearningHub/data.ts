@@ -20,6 +20,7 @@ export function practiceGroups(): PracticeGroup[] {
       courses: [
         {title: t.cs123, to: '/docs/practices/quadruped/cs123/intro', description: t.cs123Description, tags: 'MuJoCo · PD · PPO', meta: t.metaIntroCpu, tone: 'free'},
         {title: t.quaddle, to: '/docs/practices/quadruped/quaddle-mujoco', description: t.quaddleDescription, tags: 'MuJoCo · PPO · SmolVLA · Harness', meta: t.metaIntroCpu, tone: 'free'},
+        {title: 'petoi at family', to: '/docs/practices/quadruped/petoi-at-family', description: t.petoiFamilyDescription, tags: 'MuJoCo · VPR · PnP', meta: t.metaGuide, tone: 'free'},
         {title: t.go2Mjx, to: '/docs/practices/amd/unitree-rl-mjx', description: t.go2MjxDescription, tags: 'MJX · JAX · Sim2Sim', meta: t.metaGpuRocm, tone: 'gpu'},
         {title: t.sim2sim, to: '/docs/practices/quadruped/sim2sim/placeholder', description: t.sim2simDescription, meta: t.metaGuide, tone: 'free'},
         {title: t.sim2real, to: '/docs/practices/quadruped/sim2real-guide/placeholder', description: t.sim2realDescription, meta: t.metaRealGuide, tone: 'real'},

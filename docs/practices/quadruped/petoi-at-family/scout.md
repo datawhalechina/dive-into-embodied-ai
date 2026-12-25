@@ -1,17 +1,17 @@
 ---
-title: "petoi ai family · Scout 真机验证计划"
-sidebar_position: 15
-displayed_sidebar: practicesQuaddleCourseSidebar
+title: "petoi at family · Scout 真机验证计划"
+sidebar_position: 2
+displayed_sidebar: practicesPetoiFamilySidebar
 description: "真机第一步是在有人看护时走到一扇门前并停稳。以下是早期开发版 Scout 的验证计划，尚无真机成绩。"
 ---
 
-# petoi ai family · Scout 真机验证计划
+# petoi at family · Scout 真机验证计划
 
 真机第一步是在有人看护时走到一扇门前并停稳。以下是早期开发版 Scout 的验证计划，尚无真机成绩。
 
 ## 先核对手上的 Scout \{#hardware}
 
-![仿真样机的相机、云台与机身 IMU 布置设想](./figs/petoi-ai-family/hardware.webp)
+![仿真样机的相机、云台与机身 IMU 布置设想](./figs/hardware.webp)
 
 图示为改装设想。先记录板卡版本、供电、接口、头部行程和原有测距功能。逐项验证能读到什么原始数据，再决定采购清单。
 
@@ -32,4 +32,4 @@ description: "真机第一步是在有人看护时走到一扇门前并停稳。
 
 仿真把定位服务放在同一台电脑的独立进程，通过本机回环通信。真机计划先用家庭局域网主机保存地图、检索候选并求解位姿。机器人端负责采样、步态、近障停步和结果时效检查。家庭图像默认留在本地，远程云服务后续再评估。
 
-**练习。** 让定位服务延迟返回搬运前的高置信度结果。预期机器人保持停步，丢弃旧任务的结果，待新扫描验证通过后再规划。若无人回应，应记录超时。对照[仿真中的恢复流程](./petoi-ai-family.md#recovery)检查差异。
+**练习。** 让定位服务延迟返回搬运前的高置信度结果。预期机器人保持停步，丢弃旧任务的结果，待新扫描验证通过后再规划。若无人回应，应记录超时。对照[仿真中的恢复流程](./index.md#recovery)检查差异。

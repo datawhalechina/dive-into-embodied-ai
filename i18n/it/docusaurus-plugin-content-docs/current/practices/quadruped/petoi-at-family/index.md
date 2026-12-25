@@ -1,15 +1,19 @@
 ---
-title: "petoi ai family · Simulazione domestica"
-sidebar_position: 14
-displayed_sidebar: practicesQuaddleCourseSidebar
+title: "petoi at family · Simulazione domestica"
+sidebar_position: 1
+displayed_sidebar: practicesPetoiFamilySidebar
 description: "Xiaopai parte dalla cucina per ricordare alla nonna di bere. Saprà trovare la camera se qualcuno lo sposta in soggiorno?"
 ---
 
-# petoi ai family · Simulazione domestica
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# petoi at family · Simulazione domestica
 
 Xiaopai parte dalla cucina per ricordare alla nonna di bere. Saprà trovare la camera se qualcuno lo sposta in soggiorno?
 
-<video controls playsInline preload="metadata" src={require('@site/docs/practices/quadruped/quaddle-mujoco/figs/petoi-ai-family/petoi-at-family.mp4').default} poster={require('@site/docs/practices/quadruped/quaddle-mujoco/figs/petoi-ai-family/poster.webp').default} style={{width: '100%'}} />
+<video controls playsInline preload="metadata" src={useBaseUrl('/videos/petoi-at-family.mp4')} poster={require('@site/docs/practices/quadruped/petoi-at-family/figs/poster.webp').default} style={{width: '100%'}} />
+
+<a className="button button--primary button--sm" href={useBaseUrl('/videos/petoi-at-family.mp4')} download="petoi-at-family.mp4">Scarica MP4</a> · 720p · 01:10 · 12.9 MB
 
 **Petoi at Family** (70 s, in cinese). Il montaggio accelera più prove MuJoCo. Dopo la pianta, a 0:04 segui il percorso dalla cucina B3 alla porta P2 passando per il soggiorno H. A 0:16 osserva il nuovo percorso dopo lo spostamento, a 0:26 il promemoria e la risposta, a 0:40 la spiegazione tecnica.
 
@@ -19,7 +23,7 @@ Quattro servomotori muovono le zampe a contatto col suolo. Forze esterne simulan
 
 Partendo da zero, il robot usa la trama del pavimento e un singolo raggio infrarosso orientato in 15 direzioni per cercare passaggi. Tre viste per sosta, a sinistra, al centro e a destra, producono 213 immagini in 71 soste. Non servono scansioni con telefono o AprilTag. Una persona assegna i nomi alle stanze.
 
-![Tre viste per sosta, corrispondenze e mappa sparsa](@site/docs/practices/quadruped/quaddle-mujoco/figs/petoi-ai-family/mapping.webp)
+![Tre viste per sosta, corrispondenze e mappa sparsa](@site/docs/practices/quadruped/petoi-at-family/figs/mapping.webp)
 
 **Dove sono?** Si associano i punti RootSIFT da posizioni vicine e si triangolano i raggi visivi. Altezza e montaggio della camera vincolano la scala. Ruotare amplia la vista, ma per triangolare serve traslazione. I 29.763 record 3D possono includere duplicati. Bastano punti sparsi, senza ricostruzione densa o segmentazione semantica.
 
@@ -27,7 +31,7 @@ Partendo da zero, il robot usa la trama del pavimento e un singolo raggio infrar
 
 ## Quando può riprendere il cammino? \{#recovery}
 
-![Ricerca visiva del luogo e verifica PnP](@site/docs/practices/quadruped/quaddle-mujoco/figs/petoi-ai-family/localization.webp)
+![Ricerca visiva del luogo e verifica PnP](@site/docs/practices/quadruped/petoi-at-family/figs/localization.webp)
 
 1. **Fermarsi.** Visione e giroscopio seguono il moto. A riposo l’accelerometro indica la gravità. Dopo il sollevamento si scartano la traccia precedente e le immagini vecchie o mosse.
 
@@ -48,4 +52,4 @@ Partendo da zero, il robot usa la trama del pavimento e un singolo raggio infrar
 
 **Esercizio.** Perché tre viste per scansione danno 12 prove anziché 36? Conta le decisioni sulla posa. Visitare ogni stanza dimostra che tutto il pavimento è percorribile? I risultati riguardano solo questa pianta.
 
-[Avanti · Piano di prova su Scout](./petoi-ai-family-real.md)
+[Avanti · Piano di prova su Scout](./scout.md)

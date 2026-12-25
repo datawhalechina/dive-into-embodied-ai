@@ -1,15 +1,19 @@
 ---
-title: "petoi ai family · 家庭空间仿真实践"
-sidebar_position: 14
-displayed_sidebar: practicesQuaddleCourseSidebar
+title: "petoi at family · 家庭空间仿真实践"
+sidebar_position: 1
+displayed_sidebar: practicesPetoiFamilySidebar
 description: "小派从厨房出发去卧室提醒奶奶喝水。如果途中被抱到客厅，它还能找到卧室门吗？"
 ---
 
-# petoi ai family · 家庭空间仿真实践
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# petoi at family · 家庭空间仿真实践
 
 小派从厨房出发去卧室提醒奶奶喝水。如果途中被抱到客厅，它还能找到卧室门吗？
 
-<video controls playsInline preload="metadata" src={require('./figs/petoi-ai-family/petoi-at-family.mp4').default} poster={require('./figs/petoi-ai-family/poster.webp').default} style={{width: '100%'}} />
+<video controls playsInline preload="metadata" src={useBaseUrl('/videos/petoi-at-family.mp4')} poster={require('./figs/poster.webp').default} style={{width: '100%'}} />
+
+<a className="button button--primary button--sm" href={useBaseUrl('/videos/petoi-at-family.mp4')} download="petoi-at-family.mp4">下载 MP4</a> · 720p · 01:10 · 12.9 MB
 
 **《小派在家 · petoi at family》**（70 秒）。这是多次 MuJoCo 实验的加速剪辑。先看户型，约 4 秒看厨房 B3 经客厅 H 到卧室门口 P2，16 秒看外力搬运后的重新规划，26 秒看提醒和回应，40 秒起看技术拆解。
 
@@ -19,7 +23,7 @@ description: "小派从厨房出发去卧室提醒奶奶喝水。如果途中被
 
 从空地图开始，机器人看地面纹理，用单束红外测距扫过 15 个角度，寻找可走方向和门洞。每次停下向左、中、右各拍一张，71 个停靠点留下 213 张参考图。无需手机预扫或 AprilTag。房间名由人补充。
 
-![三向采图、跨视角匹配与稀疏地图](./figs/petoi-ai-family/mapping.webp)
+![三向采图、跨视角匹配与稀疏地图](./figs/mapping.webp)
 
 **我在哪里？** 相邻位置观察同一处纹理，用 RootSIFT 匹配，再用不同位置的视线三角化。已知相机高度和安装外参提供尺度约束。原地转头能扩大视野，三角化还需要平移。地图有 29,763 条三维地标记录，同一物点可能重复。这一步只需要稀疏点，无需稠密重建或语义分割。
 
@@ -27,7 +31,7 @@ description: "小派从厨房出发去卧室提醒奶奶喝水。如果途中被
 
 ## 被抱走后，什么时候才能重新迈步？ \{#recovery}
 
-![视觉地点检索和 PnP 几何验证](./figs/petoi-ai-family/localization.webp)
+![视觉地点检索和 PnP 几何验证](./figs/localization.webp)
 
 1. **停步取新帧。** 行走时靠视觉和陀螺仪跟踪，静止时用加速度计估计重力方向。被搬动后旧轨迹失效，丢弃旧帧和运动中的扫描帧。
 
@@ -48,4 +52,4 @@ description: "小派从厨房出发去卧室提醒奶奶喝水。如果途中被
 
 **练习。** 每次重定位拍三张图，为什么分母是 12 而非 36？试着按“是否输出一次可执行的位姿”划分试验。再想想，走遍四个房间能否证明整片地面可通行？这些记录只描述当前户型，不能外推到新家庭。
 
-[下一步 · Scout 真机验证计划](./petoi-ai-family-real.md)
+[下一步 · Scout 真机验证计划](./scout.md)

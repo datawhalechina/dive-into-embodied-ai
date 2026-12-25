@@ -1,17 +1,17 @@
 ---
-title: "petoi ai family · Scout hardware test plan"
-sidebar_position: 15
-displayed_sidebar: practicesQuaddleCourseSidebar
+title: "petoi at family · Scout hardware test plan"
+sidebar_position: 2
+displayed_sidebar: practicesPetoiFamilySidebar
 description: "First, reach one door and stop under supervision. This is a test plan for an early Scout development unit. Hardware results are pending."
 ---
 
-# petoi ai family · Scout hardware test plan
+# petoi at family · Scout hardware test plan
 
 First, reach one door and stop under supervision. This is a test plan for an early Scout development unit. Hardware results are pending.
 
 ## Inspect the actual Scout \{#hardware}
 
-![Proposed camera, gimbal and body IMU layout](@site/docs/practices/quadruped/quaddle-mujoco/figs/petoi-ai-family/hardware.webp)
+![Proposed camera, gimbal and body IMU layout](@site/docs/practices/quadruped/petoi-at-family/figs/hardware.webp)
 
 This diagram shows a proposal. Record board revision, power, ports, head travel and ranging functions. Check raw data access before ordering parts.
 
@@ -32,4 +32,4 @@ This diagram shows a proposal. Record board revision, power, ports, head travel 
 
 Simulation uses a separate localization process over loopback on one computer. A home server will initially store maps, retrieve candidates and estimate pose. The robot will sample sensors, walk, stop for obstacles and reject expired results. Images stay local by default. Remote cloud service is future work.
 
-**Exercise.** Delay a confident pre-pickup reply. The robot should stay stopped, reject the old result and replan only after a fresh verified scan. Silence must time out. Compare with [simulation recovery](./petoi-ai-family.md#recovery).
+**Exercise.** Delay a confident pre-pickup reply. The robot should stay stopped, reject the old result and replan only after a fresh verified scan. Silence must time out. Compare with [simulation recovery](./index.md#recovery).

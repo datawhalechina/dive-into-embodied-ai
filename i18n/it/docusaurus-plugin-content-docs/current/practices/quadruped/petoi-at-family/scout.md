@@ -1,17 +1,17 @@
 ---
-title: "petoi ai family · Piano di prova su Scout"
-sidebar_position: 15
-displayed_sidebar: practicesQuaddleCourseSidebar
+title: "petoi at family · Piano di prova su Scout"
+sidebar_position: 2
+displayed_sidebar: practicesPetoiFamilySidebar
 description: "Il primo obiettivo è raggiungere una porta e fermarsi sotto supervisione. Il piano riguarda una versione preliminare di Scout. Mancano ancora risultati reali."
 ---
 
-# petoi ai family · Piano di prova su Scout
+# petoi at family · Piano di prova su Scout
 
 Il primo obiettivo è raggiungere una porta e fermarsi sotto supervisione. Il piano riguarda una versione preliminare di Scout. Mancano ancora risultati reali.
 
 ## Controllare lo Scout disponibile \{#hardware}
 
-![Disposizione proposta di camera, supporto mobile e IMU](@site/docs/practices/quadruped/quaddle-mujoco/figs/petoi-ai-family/hardware.webp)
+![Disposizione proposta di camera, supporto mobile e IMU](@site/docs/practices/quadruped/petoi-at-family/figs/hardware.webp)
 
 Lo schema è una proposta. Annotare scheda, alimentazione, porte, corsa della testa e misurazione delle distanze. Verificare i dati grezzi prima degli acquisti.
 
@@ -32,4 +32,4 @@ Lo schema è una proposta. Annotare scheda, alimentazione, porte, corsa della te
 
 La simulazione usa un processo separato sullo stesso computer tramite loopback. Un server domestico conserverà la mappa, cercherà candidati e stimerà la posa. Il robot gestirà sensori, passo, ostacoli e validità dei risultati. Le immagini resteranno locali per impostazione predefinita. Il cloud remoto sarà valutato in seguito.
 
-**Esercizio.** Ritardare una posa affidabile ottenuta prima dello spostamento. Il robot deve restare fermo, scartarla e ripianificare solo dopo una nuova scansione verificata. Il silenzio deve generare una scadenza. Confrontare il [recupero simulato](./petoi-ai-family.md#recovery).
+**Esercizio.** Ritardare una posa affidabile ottenuta prima dello spostamento. Il robot deve restare fermo, scartarla e ripianificare solo dopo una nuova scansione verificata. Il silenzio deve generare una scadenza. Confrontare il [recupero simulato](./index.md#recovery).

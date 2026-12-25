@@ -1,15 +1,19 @@
 ---
-title: "petoi ai family · Home simulation lab"
-sidebar_position: 14
-displayed_sidebar: practicesQuaddleCourseSidebar
+title: "petoi at family · Home simulation lab"
+sidebar_position: 1
+displayed_sidebar: practicesPetoiFamilySidebar
 description: "Xiaopai sets off from the kitchen to remind Grandma to drink water. Can it find her bedroom if someone moves it to the living room?"
 ---
 
-# petoi ai family · Home simulation lab
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# petoi at family · Home simulation lab
 
 Xiaopai sets off from the kitchen to remind Grandma to drink water. Can it find her bedroom if someone moves it to the living room?
 
-<video controls playsInline preload="metadata" src={require('@site/docs/practices/quadruped/quaddle-mujoco/figs/petoi-ai-family/petoi-at-family.mp4').default} poster={require('@site/docs/practices/quadruped/quaddle-mujoco/figs/petoi-ai-family/poster.webp').default} style={{width: '100%'}} />
+<video controls playsInline preload="metadata" src={useBaseUrl('/videos/petoi-at-family.mp4')} poster={require('@site/docs/practices/quadruped/petoi-at-family/figs/poster.webp').default} style={{width: '100%'}} />
+
+<a className="button button--primary button--sm" href={useBaseUrl('/videos/petoi-at-family.mp4')} download="petoi-at-family.mp4">Download MP4</a> · 720p · 01:10 · 12.9 MB
 
 **Petoi at Family** (70 s, Mandarin). This accelerated montage combines several MuJoCo runs. Watch the floor plan, the route from kitchen B3 via living room H to bedroom door P2 at 0:04, replanning after pickup at 0:16, the reminder and reply at 0:26, and the technical overview at 0:40.
 
@@ -19,7 +23,7 @@ Four leg servos drive ground contact. External forces simulate pickup. The contr
 
 Starting with a blank map, the robot reads floor texture and sweeps a single infrared beam across 15 angles to find passages. Left, center and right views at 71 stops yield 213 reference images. No phone scan or AprilTags are needed. A person supplies room names.
 
-![Three views per stop, matching across viewpoints and sparse mapping](@site/docs/practices/quadruped/quaddle-mujoco/figs/petoi-ai-family/mapping.webp)
+![Three views per stop, matching across viewpoints and sparse mapping](@site/docs/practices/quadruped/petoi-at-family/figs/mapping.webp)
 
 **Where am I?** Match RootSIFT features between nearby positions and triangulate their viewing rays. Camera height and mounting geometry constrain scale. Panning widens coverage but triangulation needs translation. The 29,763 sparse 3D records can include repeated landmarks. This step needs neither dense reconstruction nor semantic segmentation.
 
@@ -27,7 +31,7 @@ Starting with a blank map, the robot reads floor texture and sweeps a single inf
 
 ## When can walking resume after pickup? \{#recovery}
 
-![Visual place retrieval and PnP verification](@site/docs/practices/quadruped/quaddle-mujoco/figs/petoi-ai-family/localization.webp)
+![Visual place retrieval and PnP verification](@site/docs/practices/quadruped/petoi-at-family/figs/localization.webp)
 
 1. **Stop for fresh frames.** Vision and gyro track motion. Stationary acceleration gives gravity direction. After pickup invalidate the track and discard stale or moving scan frames.
 
@@ -48,4 +52,4 @@ Starting with a blank map, the robot reads floor texture and sweeps a single inf
 
 **Exercise.** Why do three views per scan yield 12 trials, not 36? Count pose decisions. Does visiting every room prove that the entire floor is traversable? Results apply only to this layout.
 
-[Next · Scout hardware test plan](./petoi-ai-family-real.md)
+[Next · Scout hardware test plan](./scout.md)

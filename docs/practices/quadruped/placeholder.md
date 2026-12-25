@@ -16,7 +16,7 @@ displayed_sidebar: practicesQuadrupedSidebar
 | 分章主线 | [从零到一搭建四足机器人](./cs123/intro) | 沿着 8 章主线，从 MuJoCo 执行器、正逆运动学、Pupper 建模走到开环步态、PPO 训练、LLM 控制与视觉追球 |
 | 跨平台运控与 Sim2Sim | [Unitree Go2 运控｜MJX（ROCm / CUDA）](/docs/practices/amd/unitree-rl-mjx) | 基于 MuJoCo MJX / JAX 在 AMD 与 NVIDIA 单卡（8 GB 显存）上训练 Go2 速度策略，导出 ONNX 直通官方 C++ 仿真部署栈（也可在 [在线仿真](/simulation) 零配置试玩） |
 | 旗舰全栈专栏 | [Petoi Quaddle 从零到一：控制 · VLA · Harness](./quaddle-mujoco/) | 12 章 + 3 篇附录贯通五层系统栈：浏览器 WASM 46 项技能、残差 PPO 爬阶（9/9）、10GB 显存 SmolVLA（L2 90% / L3 80% / L4 85%）、具身 Harness 故障注入与 OpenCat 桥接 |
-| petoi ai family | [家庭空间仿真实践](/docs/practices/quadruped/quaddle-mujoco/petoi-ai-family) | 70 秒视频、建图与抱走重定位 · [Scout 真机验证计划](/docs/practices/quadruped/quaddle-mujoco/petoi-ai-family-real) |
+| 家庭空间智能 | [petoi at family](/docs/practices/quadruped/petoi-at-family) | 70 秒视频、建图与抱走重定位 · [Scout 真机验证计划](/docs/practices/quadruped/petoi-at-family/scout) |
 | 跨仿真验证 | [Sim2Sim 验证指南](./sim2sim/placeholder) | 跨物理引擎策略迁移对齐、五大高频失败排查清单与 Go2 / Flamingo 实战入口 |
 | 真机部署 | [Sim2Real 工程部署指南](./sim2real-guide/placeholder) | 从仿真策略到真实四足硬件的系统辨识、域随机化、安全保护与逐级上线流程 |
 
