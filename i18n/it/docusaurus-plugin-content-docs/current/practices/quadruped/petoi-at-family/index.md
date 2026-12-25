@@ -13,7 +13,7 @@ Xiaopai parte dalla cucina per ricordare alla nonna di bere. Saprà trovare la c
 
 <video controls playsInline preload="metadata" src={useBaseUrl('/videos/petoi-at-family.mp4')} poster={require('@site/docs/practices/quadruped/petoi-at-family/figs/poster.webp').default} style={{width: '100%'}} />
 
-<a className="button button--primary button--sm" href={useBaseUrl('/videos/petoi-at-family.mp4')} download="petoi-at-family.mp4">Scarica MP4</a> · 720p · 01:10 · 12.9 MB
+<a className="button button--primary button--sm" href={useBaseUrl('/videos/petoi-at-family.mp4')} download="petoi-at-family.mp4">Scarica MP4</a> · 1080p · 01:10 · 23.0 MB
 
 **Petoi at Family** (70 s, in cinese). Il montaggio accelera più prove MuJoCo. Dopo la pianta, a 0:04 segui il percorso dalla cucina B3 alla porta P2 passando per il soggiorno H. A 0:16 osserva il nuovo percorso dopo lo spostamento, a 0:26 il promemoria e la risposta, a 0:40 la spiegazione tecnica.
 

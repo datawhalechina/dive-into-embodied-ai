@@ -13,7 +13,7 @@ Xiaopai sets off from the kitchen to remind Grandma to drink water. Can it find 
 
 <video controls playsInline preload="metadata" src={useBaseUrl('/videos/petoi-at-family.mp4')} poster={require('@site/docs/practices/quadruped/petoi-at-family/figs/poster.webp').default} style={{width: '100%'}} />
 
-<a className="button button--primary button--sm" href={useBaseUrl('/videos/petoi-at-family.mp4')} download="petoi-at-family.mp4">Download MP4</a> · 720p · 01:10 · 12.9 MB
+<a className="button button--primary button--sm" href={useBaseUrl('/videos/petoi-at-family.mp4')} download="petoi-at-family.mp4">Download MP4</a> · 1080p · 01:10 · 23.0 MB
 
 **Petoi at Family** (70 s, Mandarin). This accelerated montage combines several MuJoCo runs. Watch the floor plan, the route from kitchen B3 via living room H to bedroom door P2 at 0:04, replanning after pickup at 0:16, the reminder and reply at 0:26, and the technical overview at 0:40.
 
