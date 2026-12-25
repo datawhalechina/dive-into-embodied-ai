@@ -13,7 +13,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <video controls playsInline preload="metadata" src={useBaseUrl('/videos/petoi-at-family.mp4')} poster={require('./figs/poster.webp').default} style={{width: '100%'}} />
 
-<a className="button button--primary button--sm" href={useBaseUrl('/videos/petoi-at-family.mp4')} download="petoi-at-family.mp4">下载 MP4</a> · 720p · 01:10 · 12.9 MB
+<a className="button button--primary button--sm" href={useBaseUrl('/videos/petoi-at-family.mp4')} download="petoi-at-family.mp4">下载 MP4</a> · 1080p · 01:10 · 23.0 MB
 
 **《小派在家 · petoi at family》**（70 秒）。这是多次 MuJoCo 实验的加速剪辑。先看户型，约 4 秒看厨房 B3 经客厅 H 到卧室门口 P2，16 秒看外力搬运后的重新规划，26 秒看提醒和回应，40 秒起看技术拆解。
 
