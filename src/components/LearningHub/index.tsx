@@ -1,6 +1,7 @@
 import React, {useEffect, useState} from 'react';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import useBrokenLinks from '@docusaurus/useBrokenLinks';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
 import {ArrowDown, ArrowRight, ArrowUpRight, PawPrint, Footprints, Bot, Cpu, Brain, ScanEye, Activity, Layers, ShieldCheck} from 'lucide-react';
@@ -31,6 +32,7 @@ function CourseList({courses}: {courses: Course[]}) {
 }
 
 function PracticeSection({group}: {group: PracticeGroup}) {
+  useBrokenLinks().collectAnchor(group.id);
   const text = hubText();
   const [feature, ...courses] = group.courses;
   return <section id={group.id} className={styles.practiceSection} aria-labelledby={`${group.id}-title`} data-hub-section>
@@ -55,6 +57,7 @@ function PracticeSection({group}: {group: PracticeGroup}) {
 }
 
 function FoundationSection({group}: {group: FoundationGroup}) {
+  useBrokenLinks().collectAnchor(group.id);
   const text = hubText();
   const Icon = icons[group.id];
   return <section id={group.id} className={styles.module} aria-labelledby={`${group.id}-title`} data-hub-section>

@@ -2,6 +2,7 @@ import {translate} from '@docusaurus/Translate';
 import React, {useEffect, useState} from 'react';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import useBrokenLinks from '@docusaurus/useBrokenLinks';
 import Layout from '@theme/Layout';
 import {ArrowRight, ArrowUpRight, Play, SlidersHorizontal, Move3D, Crosshair, Pause} from 'lucide-react';
 import g1PushGif from '@site/docs/practices/humanoid/unitree-g1/figs/unitree-g1-push.gif';
@@ -216,6 +217,8 @@ function Community() {
 }
 
 export default function Home(): React.JSX.Element {
+  useBrokenLinks().collectAnchor('learning-paths');
+
   return (
     <Layout wrapperClassName={styles.homeLayout} title={translate({message: "动手学具身智能"})} description={translate({message: "Datawhale 开源具身智能学习站：具身导论、理论基础与项目实战，连接机器人学习、论文、数据集和开源工具。"})}>
       <main className={styles.home}>
