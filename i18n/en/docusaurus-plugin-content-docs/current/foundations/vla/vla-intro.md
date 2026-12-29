@@ -103,3 +103,11 @@ The series guide and all 18 chapters (Chapters 1–18) are translated into Engli
 - [16. Egocentric Human Video Transfer & Large-Scale Real-Robot Data: EgoHumanoid, AgiBot World, and Cross-Embodiment Pretraining](/docs/foundations/vla/human-video-and-cross-embodiment-data)
 - [17. Force-Aware and Visuo-Tactile VLA Frontier: Sparsh, ForceVLA, and Tactile-VLA](/docs/foundations/vla/tactile-and-force-aware-vla)
 - [18. Deformable Object Manipulation Frontier: SoftGym, GarmentLab, and DexGarmentLab](/docs/foundations/vla/deformable-object-manipulation)
+
+## 7. Reading Together with the World Models (WAM) Track \{#world-model-bridge}
+
+Reactive VLAs map multimodal observations directly into executable actions, whereas frontier **World-Action Models (WAMs)** couple "future world evolution prediction" and "action generation" inside a single unified framework:
+
+- [World Models: Introduction](/docs/foundations/world-model/intro): overview of model-based RL, generative video world models, and JEPA tracks
+- [World Models Chapter 6: World-Action Models (WAM) Frontier: DreamZero, Cosmos Policy, and the V-JEPA 2-AC Unified Paradigm](/docs/foundations/world-model/world-action-models-and-vjepa2): contrasts end-to-end reactive VLAs against latent-space JEPA planning, latent-frame-injected policy-world-value modeling, and 14B video-diffusion joint action generation, with a design-space matrix, multi-GPU compute boundaries, and engineering pitfalls
+- [World Models Chapter 4: Generative Video World Models and 3DGS Real-to-Sim Physics Alignment](/docs/foundations/world-model/video-world-models-and-real2sim) and [Chapter 5: Physics-Informed World Models and Automated Policy Evaluation](/docs/foundations/world-model/world-model-eval-and-physics): dive deeper into contact hallucination mechanisms and automated policy-evaluation gates against self-correcting artifacts

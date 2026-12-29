@@ -103,3 +103,11 @@ Questa guida introduttiva e tutti i capitoli della serie (capitoli 1–18) sono 
 - [16. Trasferimento da video umani in prima persona e dati reali su larghissima scala: EgoHumanoid, AgiBot World e pre-addestramento cross-embodiment](/docs/foundations/vla/human-video-and-cross-embodiment-data)
 - [17. Frontiere dei VLA force-aware e visuo-tattili: Sparsh, ForceVLA e Tactile-VLA](/docs/foundations/vla/tactile-and-force-aware-vla)
 - [18. Frontiere della manipolazione di oggetti deformabili: SoftGym, GarmentLab e DexGarmentLab](/docs/foundations/vla/deformable-object-manipulation)
+
+## 7. Lettura coordinata con il filone dei modelli del mondo (WAM) \{#world-model-bridge}
+
+I VLA reattivi mappano direttamente le osservazioni multimodali in azioni eseguibili, mentre i più recenti **modelli mondo-azione** (World-Action Models, WAM) accoppiano in un quadro unificato la «previsione dell'evoluzione futura del mondo» e la «generazione di azioni»:
+
+- [Modelli del mondo (World Model): guida introduttiva](/docs/foundations/world-model/intro): panoramica delle tre linee tecnologiche (RL basato su modello, modelli del mondo video generativi e JEPA) e dei quattro utilizzi nell'IA incarnata
+- [Modelli del mondo Capitolo 6: Frontiere dei modelli mondo-azione (World-Action Models): DreamZero, Cosmos Policy e il paradigma unificato di V-JEPA 2-AC](/docs/foundations/world-model/world-action-models-and-vjepa2): confronto tra VLA reattivi end-to-end e pianificazione JEPA nello spazio latente, unificazione politica-mondo-valore tramite iniezione di frame latenti e diffusione video congiunta da 14B, con matrice dello spazio di progettazione, confini computazionali multi-GPU e trappole ingegneristiche
+- [Modelli del mondo Capitolo 4: Modelli del mondo video generativi e allineamento fisico Real-to-Sim con 3DGS](/docs/foundations/world-model/video-world-models-and-real2sim) e [Capitolo 5: Modelli del mondo fisicamente consapevoli e valutazione automatica delle politiche](/docs/foundations/world-model/world-model-eval-and-physics): approfondimento rispettivamente sull'origine delle allucinazioni di contatto e sui gate di valutazione automatica contro gli artefatti autocorrettivi

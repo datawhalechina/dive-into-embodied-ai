@@ -196,6 +196,7 @@ const translatedPages = [
   'build/docs/foundations/world-model/cardreamer-right-turn.html',
   'build/docs/foundations/world-model/video-world-models-and-real2sim.html',
   'build/docs/foundations/world-model/world-model-eval-and-physics.html',
+  'build/docs/foundations/world-model/world-action-models-and-vjepa2.html',
   'build/docs/practices/humanoid/placeholder.html',
   'build/docs/practices/humanoid/balance-control/placeholder.html',
   'build/docs/practices/humanoid/balance-control/lipm-sandbox.html',

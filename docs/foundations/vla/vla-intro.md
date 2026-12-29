@@ -101,3 +101,11 @@ displayed_sidebar: foundationsVlaSidebar
 - [16. 人类第一视角视频迁移与超大规模真机数据：EgoHumanoid、AgiBot World 与跨本体预训练](/docs/foundations/vla/human-video-and-cross-embodiment-data)
 - [17. 力感知与视触觉 VLA 前沿：Sparsh、ForceVLA 与 Tactile-VLA](/docs/foundations/vla/tactile-and-force-aware-vla)
 - [18. 可变形物体操作前沿：SoftGym、GarmentLab 与 DexGarmentLab](/docs/foundations/vla/deformable-object-manipulation)
+
+## 7. 与世界模型（WAM）主线的协同阅读 \{#world-model-bridge}
+
+反应式 VLA 直接将多模态观测映射为可执行动作，而前沿的**世界动作模型**（World-Action Models, WAM）进一步将“未来世界演化预测”与“动作生成”耦合进统一框架：
+
+- [世界模型(World Model)导读](/docs/foundations/world-model/intro)：建立模型化 RL、生成式视频世界模型与 JEPA 三条路线总览
+- [世界模型第 6 章：世界动作模型（World-Action Models）前沿：DreamZero、Cosmos Policy 与 V-JEPA 2-AC 统一范式](/docs/foundations/world-model/world-action-models-and-vjepa2)：对比端到端反应式 VLA 与潜空间 JEPA 规划、潜帧注入策略-世界-价值统一体及 14B 视频扩散联合动作范式，附设计空间矩阵、多卡 GPU 算力边界与工程陷阱
+- [世界模型第 4 章：生成式视频世界模型与 3DGS Real-to-Sim 物理对齐](/docs/foundations/world-model/video-world-models-and-real2sim) 与 [第 5 章：物理感知世界模型与策略自动评测](/docs/foundations/world-model/world-model-eval-and-physics)：分别深入接触幻觉成因与防自愈幻觉的策略自动评测门禁
