@@ -122,6 +122,7 @@ const translatedPages = [
   'build/docs/foundations/controllers/integration.html',
   'build/docs/foundations/controllers/practice-roadmap.html',
   'build/docs/foundations/simulation/intro.html',
+  'build/docs/foundations/simulation/gpu-simulators-and-world-models.html',
   'build/docs/foundations/vlm/intro.html',
   'build/docs/foundations/vla/vla-intro.html',
   'build/docs/foundations/vla/vla_landscape.html',
