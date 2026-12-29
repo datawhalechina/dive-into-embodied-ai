@@ -70,20 +70,21 @@ Image observations + language instructions
 | 16 | Egocentric human video transfer & large-scale real-robot data | How EgoHumanoid, latent action learning, AgiBot World, and cross-embodiment pretraining recipes break through the data ceiling |
 | 17 | Force-aware & visuo-tactile VLA frontier | How Sparsh self-supervised touch representations, ForceVLA dynamic routing, and Tactile-VLA break through vision-only contact blind spots |
 | 18 | Deformable object manipulation frontier | How SoftGym, GarmentLab, and DexGarmentLab advance cloth/garment simulation, data collection, HALO hierarchical policies, and Sim2Real, plus a pure-CPU cloth smoke sandbox |
+| 19 | Spatial-reasoning VLAs & next-gen open foundations | How MolmoAct / MolmoAct2, InternVLA-M1, GR00T N1.5/N1.6, and WALL-OSS-0.5 advance depth/trace reasoning, per-layer KV flow matching, FLARE implicit alignment, and gradient-bridged co-training |
 
 ## 5. Reading guide \{#5-阅读建议}
 
-- Recommended sequence: `1 -> 2 -> 3 -> ... -> 18`
-- Engineering & deployment focus: prioritize `5 -> 10 -> 13 -> 14 -> 15 -> 16 -> 17 -> 18 -> 11`
-- Open-weights selection focus: prioritize `5 -> 8 -> 14 -> 15 -> 16 -> 17 -> 18 -> 13`
-- Action modeling focus: prioritize `6 -> 7 -> 8 -> 9 -> 15 -> 16 -> 17 -> 18`
+- Recommended sequence: `1 -> 2 -> 3 -> ... -> 19`
+- Engineering & deployment focus: prioritize `5 -> 10 -> 13 -> 14 -> 15 -> 16 -> 17 -> 18 -> 19 -> 11`
+- Open-weights selection focus: prioritize `5 -> 8 -> 14 -> 19 -> 15 -> 16 -> 17 -> 18 -> 13`
+- Action modeling focus: prioritize `6 -> 7 -> 8 -> 9 -> 15 -> 16 -> 17 -> 18 -> 19`
 - Contact & force/tactile manipulation focus: prioritize `6 -> 7 -> 8 -> 13 -> 15 -> 17 -> 18`
-- Data & scaling focus: prioritize `4 -> 8 -> 9 -> 16 -> 18 -> 11`
-- Frontier trends focus: prioritize `1 -> 9 -> 11 -> 12 -> 15 -> 16 -> 17 -> 18`
+- Data & scaling focus: prioritize `4 -> 8 -> 9 -> 16 -> 19 -> 18 -> 11`
+- Frontier trends focus: prioritize `1 -> 9 -> 11 -> 12 -> 15 -> 16 -> 17 -> 18 -> 19`
 
 ## 6. Chapter directory \{#6-章节目录}
 
-The series guide and all 18 chapters (Chapters 1–18) are translated into English.
+The series guide and all 19 chapters (Chapters 1–19) are translated into English.
 
 - [1. A line from language to action](/docs/foundations/vla/vla_landscape)
 - [2. RT-1: why 3 Hz, why 256 bins](/docs/foundations/vla/rt1_architecture)
@@ -103,6 +104,7 @@ The series guide and all 18 chapters (Chapters 1–18) are translated into Engli
 - [16. Egocentric Human Video Transfer & Large-Scale Real-Robot Data: EgoHumanoid, AgiBot World, and Cross-Embodiment Pretraining](/docs/foundations/vla/human-video-and-cross-embodiment-data)
 - [17. Force-Aware and Visuo-Tactile VLA Frontier: Sparsh, ForceVLA, and Tactile-VLA](/docs/foundations/vla/tactile-and-force-aware-vla)
 - [18. Deformable Object Manipulation Frontier: SoftGym, GarmentLab, and DexGarmentLab](/docs/foundations/vla/deformable-object-manipulation)
+- [19. Spatial-Reasoning VLAs and Next-Generation Open Foundations: MolmoAct / MolmoAct2, InternVLA-M1, GR00T N1.5/N1.6, and WALL-OSS-0.5](/docs/foundations/vla/action-reasoning-and-nextgen-open-vlas)
 
 ## 7. Reading Together with the World Models (WAM) Track \{#world-model-bridge}
 
