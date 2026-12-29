@@ -1,28 +1,120 @@
-import React, {useEffect, useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import useBrokenLinks from '@docusaurus/useBrokenLinks';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
-import {ArrowDown, ArrowRight, ArrowUpRight, PawPrint, Footprints, Bot, Cpu, Brain, ScanEye, Activity, Layers, ShieldCheck} from 'lucide-react';
-import {foundationGroups, practiceGroups, type Course, type PracticeGroup, type FoundationGroup} from './data';
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  PawPrint,
+  Footprints,
+  Bot,
+  Cpu,
+  Brain,
+  ScanEye,
+  Activity,
+  Layers,
+  ShieldCheck,
+  Play,
+  Code2,
+  RotateCcw,
+  SearchX,
+} from 'lucide-react';
+import {
+  foundationGroups,
+  planningCourses,
+  practiceGroups,
+  HARDWARE_TIERS,
+  TOPIC_TAGS,
+  type Course,
+  type HardwareTier,
+  type TopicTag,
+  type PracticeGroup,
+  type FoundationGroup,
+} from './data';
 import {hubText} from './messages';
 import ParticleScene from './ParticleScene';
 import ModuleDiagram from './ModuleDiagram';
 import CategoryMotion from './CategoryMotion';
 import styles from './styles.module.css';
 
-const icons = {quadruped: PawPrint, humanoid: Footprints, 'robot-arm': Bot, amd: Cpu, decision: Brain, control: Activity, perception: ScanEye, engineering: Layers};
+const icons = {
+  quadruped: PawPrint,
+  humanoid: Footprints,
+  'robot-arm': Bot,
+  amd: Cpu,
+  decision: Brain,
+  control: Activity,
+  perception: ScanEye,
+  engineering: Layers,
+};
 
-function CourseList({courses}: {courses: Course[]}) {
+type HubText = ReturnType<typeof hubText>;
+
+type FilterState = {
+  hardware: HardwareTier | null;
+  topics: TopicTag[];
+  interactiveOnly: boolean;
+};
+
+const EMPTY_FILTER: FilterState = {hardware: null, topics: [], interactiveOnly: false};
+
+function hardwareLabel(tier: HardwareTier, text: HubText): string {
+  switch (tier) {
+    case 'browser': return text.hardwareBrowser;
+    case 'cpu': return text.hardwareCpu;
+    case 'gpu': return text.hardwareGpu;
+    case 'real': return text.hardwareReal;
+  }
+}
+
+function topicLabel(topic: TopicTag, text: HubText): string {
+  switch (topic) {
+    case 'rua': return text.topicRua;
+    case 'vla': return text.topicVla;
+    case 'rl': return text.topicRl;
+    case 'world-model': return text.topicWorldModel;
+    case 'humanoid': return text.topicHumanoid;
+    case 'quadruped': return text.topicQuadruped;
+    case 'arm': return text.topicArm;
+    case 'mobile-manipulation': return text.topicMobileManipulation;
+  }
+}
+
+function matchesFilter(course: Course, filter: FilterState): boolean {
+  if (filter.hardware !== null && !course.hardware.includes(filter.hardware)) return false;
+  if (filter.topics.length > 0 && !filter.topics.some(topic => course.topics.includes(topic))) return false;
+  if (filter.interactiveOnly && !course.interactive) return false;
+  return true;
+}
+
+function CourseBadges({course, text, showTopics = false}: {course: Course; text: HubText; showTopics?: boolean}) {
+  const hasHints = Boolean(course.interactive || course.hasCode);
+  const topicText = !course.tags && showTopics && course.topics.length > 0
+    ? course.topics.map(topic => topicLabel(topic, text)).join(' · ')
+    : undefined;
+  const tagText = course.tags ?? topicText;
+  if (!course.meta && !hasHints && !tagText) return null;
+  return <div className={styles.badgeRow}>
+    {course.meta && <span className={`${styles.metaBadge} ${styles[`meta_${course.tone ?? 'free'}`]}`}>{course.meta}</span>}
+    {course.interactive && <span className={`${styles.hintBadge} ${styles.hintInteractive}`}>
+      <Play size={11} aria-hidden="true" />{text.cardInteractive}
+    </span>}
+    {course.hasCode && <span className={`${styles.hintBadge} ${styles.hintCode}`}>
+      <Code2 size={12} aria-hidden="true" />{text.cardCode}
+    </span>}
+    {tagText && <span className={styles.tags}>{tagText}</span>}
+  </div>;
+}
+
+function CourseList({courses, text, showTopics = false}: {courses: Course[]; text: HubText; showTopics?: boolean}) {
   return <ul className={styles.courseList}>{courses.map(course => <li key={course.to}>
     <Link className={styles.courseLink} to={course.to}>
-      <div>
-        <div className={styles.courseTitleRow}>
-          <h3>{course.title}</h3>
-          {course.meta && <span className={`${styles.metaBadge} ${styles[`meta_${course.tone ?? 'free'}`]}`}>{course.meta}</span>}
-          {course.tags && <span className={styles.tags}>{course.tags}</span>}
-        </div>
+      <div className={styles.courseBody}>
+        <h3>{course.title}</h3>
+        <CourseBadges course={course} text={text} showTopics={showTopics} />
         {course.description && <p>{course.description}</p>}
       </div>
       <ArrowUpRight size={18} aria-hidden="true" />
@@ -31,46 +123,65 @@ function CourseList({courses}: {courses: Course[]}) {
   </li>)}</ul>;
 }
 
-function PracticeSection({group}: {group: PracticeGroup}) {
+function PracticeSection({
+  group,
+  filteredCourses,
+  text,
+}: {
+  group: PracticeGroup;
+  filteredCourses: Course[];
+  text: HubText;
+}) {
   useBrokenLinks().collectAnchor(group.id);
-  const text = hubText();
-  const [feature, ...courses] = group.courses;
+  const originalFeatureTo = group.courses[0]?.to;
+  const showFeature = filteredCourses.length > 0 && filteredCourses[0].to === originalFeatureTo;
+  const feature = showFeature ? filteredCourses[0] : undefined;
+  const listCourses = showFeature ? filteredCourses.slice(1) : filteredCourses;
+  const imageUrl = useBaseUrl(group.image);
+
   return <section id={group.id} className={styles.practiceSection} aria-labelledby={`${group.id}-title`} data-hub-section>
     <header className={styles.sectionHeader}>
       <div><p className={styles.eyebrow}>{group.title}</p><h2 id={`${group.id}-title`}>{group.lead}</h2><p className={styles.sectionDescription}>{group.description}</p></div>
       <Link className={styles.textLink} to={group.overview}>{text.allSeries}<ArrowRight size={17} aria-hidden="true" /></Link>
     </header>
-    <div className={styles.seriesContent}>
+    {feature ? <div className={styles.seriesContent}>
       <Link className={styles.feature} to={feature.to}>
-        <div className={styles.featureImage}><img src={useBaseUrl(group.image)} alt={group.alt} loading="lazy" width="720" height="540" /></div>
+        <div className={styles.featureImage}><img src={imageUrl} alt={group.alt} loading="lazy" width="720" height="540" /></div>
         <div className={styles.featureBody}>
-          <div className={styles.featureMetaRow}>
-            {feature.meta && <span className={`${styles.metaBadge} ${styles[`meta_${feature.tone ?? 'free'}`]}`}>{feature.meta}</span>}
-            {feature.tags && <span className={styles.tags}>{feature.tags}</span>}
-          </div>
-          <h3>{feature.title}</h3><p>{feature.description}</p><span className={styles.textLink}>{text.startCourse}<ArrowUpRight size={17} aria-hidden="true" /></span>
+          <CourseBadges course={feature} text={text} />
+          <h3>{feature.title}</h3>
+          <p>{feature.description}</p>
+          <span className={styles.textLink}>{text.startCourse}<ArrowUpRight size={17} aria-hidden="true" /></span>
         </div>
       </Link>
-      <CourseList courses={courses} />
-    </div>
+      {listCourses.length > 0 && <CourseList courses={listCourses} text={text} />}
+    </div> : <div className={styles.seriesListOnly}>
+      <CourseList courses={listCourses} text={text} />
+    </div>}
   </section>;
 }
 
-function FoundationSection({group}: {group: FoundationGroup}) {
+function FoundationSection({
+  group,
+  filteredCourses,
+  text,
+}: {
+  group: FoundationGroup;
+  filteredCourses: Course[];
+  text: HubText;
+}) {
   useBrokenLinks().collectAnchor(group.id);
-  const text = hubText();
   const Icon = icons[group.id];
   return <section id={group.id} className={styles.module} aria-labelledby={`${group.id}-title`} data-hub-section>
     <div className={styles.moduleHeader}><Icon size={20} aria-hidden="true" /><p>{group.title}</p></div>
     <ModuleDiagram kind={group.id} />
     <h2 id={`${group.id}-title`}>{group.lead}</h2><p className={styles.sectionDescription}>{group.description}</p>
-    <CourseList courses={group.courses} />
+    <CourseList courses={filteredCourses} text={text} showTopics />
     <Link className={styles.textLink} to={group.project}>{text.apply}<ArrowRight size={17} aria-hidden="true" /></Link>
   </section>;
 }
 
-function RuaSpotlight({kind}: {kind: 'practices' | 'foundations'}) {
-  const text = hubText();
+function RuaSpotlight({kind, text}: {kind: 'practices' | 'foundations'; text: HubText}) {
   const isPractice = kind === 'practices';
   const links = isPractice
     ? [
@@ -112,21 +223,165 @@ function RuaSpotlight({kind}: {kind: 'practices' | 'foundations'}) {
   </section>;
 }
 
+function FilterBar({
+  filter,
+  shown,
+  total,
+  isFiltered,
+  text,
+  onHardwareChange,
+  onTopicToggle,
+  onInteractiveToggle,
+  onReset,
+}: {
+  filter: FilterState;
+  shown: number;
+  total: number;
+  isFiltered: boolean;
+  text: HubText;
+  onHardwareChange: (value: HardwareTier | null) => void;
+  onTopicToggle: (value: TopicTag) => void;
+  onInteractiveToggle: () => void;
+  onReset: () => void;
+}) {
+  const countLabel = text.filterCount
+    .replace('{shown}', String(shown))
+    .replace('{total}', String(total));
+
+  return <section className={styles.filterBar} aria-label={text.filterRegionLabel}>
+    <div className={styles.filterRow}>
+      <div className={styles.filterGroup} role="group" aria-label={text.filterHardwareLabel}>
+        <span className={styles.filterLabel}>{text.filterHardwareLabel}</span>
+        <div className={styles.pillList}>
+          <button
+            type="button"
+            className={`${styles.filterPill} ${filter.hardware === null ? styles.filterPillActive : ''}`}
+            aria-pressed={filter.hardware === null}
+            onClick={() => onHardwareChange(null)}
+          >
+            {text.filterHardwareAll}
+          </button>
+          {HARDWARE_TIERS.map(tier => <button
+            key={tier}
+            type="button"
+            className={`${styles.filterPill} ${filter.hardware === tier ? styles.filterPillActive : ''}`}
+            aria-pressed={filter.hardware === tier}
+            onClick={() => onHardwareChange(tier)}
+          >
+            {hardwareLabel(tier, text)}
+          </button>)}
+        </div>
+      </div>
+      <div className={styles.filterMeta}>
+        <span className={styles.filterCount} aria-live="polite" aria-atomic="true">{countLabel}</span>
+        <button
+          type="button"
+          className={styles.filterReset}
+          onClick={onReset}
+          disabled={!isFiltered}
+        >
+          <RotateCcw size={14} aria-hidden="true" />
+          <span>{text.filterReset}</span>
+        </button>
+      </div>
+    </div>
+    <div className={styles.filterRow}>
+      <div className={styles.filterGroup} role="group" aria-label={text.filterTopicLabel}>
+        <span className={styles.filterLabel}>{text.filterTopicLabel}</span>
+        <div className={styles.pillList}>
+          {TOPIC_TAGS.map(topic => {
+            const selected = filter.topics.includes(topic);
+            return <button
+              key={topic}
+              type="button"
+              className={`${styles.filterPill} ${selected ? styles.filterPillActive : ''}`}
+              aria-pressed={selected}
+              onClick={() => onTopicToggle(topic)}
+            >
+              {topicLabel(topic, text)}
+            </button>;
+          })}
+        </div>
+      </div>
+      <button
+        type="button"
+        className={`${styles.interactiveToggle} ${filter.interactiveOnly ? styles.interactiveToggleActive : ''}`}
+        aria-pressed={filter.interactiveOnly}
+        onClick={onInteractiveToggle}
+      >
+        <Play size={13} aria-hidden="true" />
+        <span>{text.filterInteractiveOnly}</span>
+      </button>
+    </div>
+  </section>;
+}
+
 export default function LearningHub({kind}: {kind: 'practices' | 'foundations'}) {
   const text = hubText();
   const isPractice = kind === 'practices';
   const groups = isPractice ? practiceGroups() : foundationGroups();
+  const planning = isPractice ? planningCourses() : [];
   const {i18n} = useDocusaurusContext();
   const [active, setActive] = useState('');
   const [paused, setPaused] = useState(false);
+  const [filter, setFilter] = useState<FilterState>(EMPTY_FILTER);
+  const pendingScrollRef = useRef<string | null>(null);
+
+  const isFiltered = filter.hardware !== null || filter.topics.length > 0 || filter.interactiveOnly;
+
+  const filteredGroups = groups
+    .map(group => ({group, courses: group.courses.filter(course => matchesFilter(course, filter))}))
+    .filter(entry => entry.courses.length > 0);
+  const filteredPlanning = planning.filter(course => matchesFilter(course, filter));
+
+  const totalCount = groups.reduce((sum, group) => sum + group.courses.length, 0) + planning.length;
+  const shownCount = filteredGroups.reduce((sum, entry) => sum + entry.courses.length, 0) + filteredPlanning.length;
+  const visibleIds = new Set(filteredGroups.map(entry => entry.group.id));
+  const visibleSectionKey = filteredGroups.map(entry => entry.group.id).join(',');
+
   const title = isPractice ? text.practices : text.foundations;
   const description = isPractice ? text.practiceDescription : text.foundationDescription;
 
+  const resetFilters = () => setFilter(EMPTY_FILTER);
+  const handleHardwareChange = (hardware: HardwareTier | null) => setFilter(prev => ({...prev, hardware}));
+  const handleTopicToggle = (topic: TopicTag) => setFilter(prev => ({
+    ...prev,
+    topics: prev.topics.includes(topic) ? prev.topics.filter(item => item !== topic) : [...prev.topics, topic],
+  }));
+  const handleInteractiveToggle = () => setFilter(prev => ({...prev, interactiveOnly: !prev.interactiveOnly}));
+
+  const handleAnchorClick = (groupId: string) => {
+    setActive(groupId);
+    if (!visibleIds.has(groupId)) {
+      pendingScrollRef.current = groupId;
+      resetFilters();
+    }
+  };
+
+  useEffect(() => {
+    const targetId = pendingScrollRef.current;
+    if (!targetId) return;
+    const target = document.getElementById(targetId);
+    if (!target) return;
+    pendingScrollRef.current = null;
+    target.scrollIntoView({behavior: 'auto', block: 'start'});
+  }, [visibleSectionKey]);
+
   useEffect(() => {
     const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-hub-section]'));
+    if (sections.length === 0) {
+      setActive('');
+      return undefined;
+    }
     const update = () => {
       const threshold = window.innerWidth < 768 ? 100 : 210;
-      const eligible = sections.map(section => ({id: section.id, top: section.getBoundingClientRect().top})).filter(section => section.top <= threshold);
+      const eligible = sections
+        .map(section => ({id: section.id, top: section.getBoundingClientRect().top}))
+        .filter(section => section.top <= threshold);
+      if (eligible.length === 0) {
+        setActive('');
+        return;
+      }
       const nearestTop = Math.max(...eligible.map(section => section.top));
       const row = eligible.filter(section => Math.abs(section.top - nearestTop) < 2);
       // Two knowledge modules share a row on desktop. Keep the selected module
@@ -141,20 +396,29 @@ export default function LearningHub({kind}: {kind: 'practices' | 'foundations'})
     window.addEventListener('scroll', onScroll, {passive: true});
     window.addEventListener('resize', onScroll);
     return () => {cancelAnimationFrame(frame); window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll);};
-  }, [kind]);
+  }, [kind, visibleSectionKey]);
 
   return <Layout title={title} description={description}>
     <main className={styles.hub} data-learning-hub={kind} data-motion-paused={paused}>
       <nav className={styles.seriesNav} aria-label={isPractice ? text.quickNavigation : text.modulesNavigation}>
         <div className={styles.navInner}><div className={styles.navLinks}>
-          {groups.map(group => <a href={`#${group.id}`} key={group.id} onClick={() => setActive(group.id)} aria-current={active === group.id ? 'location' : undefined}>
+          {groups.map(group => <a
+            href={`#${group.id}`}
+            key={group.id}
+            data-dimmed={isFiltered && !visibleIds.has(group.id) ? 'true' : undefined}
+            onClick={() => handleAnchorClick(group.id)}
+            aria-current={active === group.id ? 'location' : undefined}
+          >
             <CategoryMotion kind={group.id} /><span>{group.title}</span>
           </a>)}
         </div></div>
       </nav>
       <header className={styles.hero}>
         <div className={styles.heroCopy}><p className={styles.eyebrow}>{title}</p><h1>{isPractice ? text.practiceTitle : text.foundationTitle}</h1><p className={styles.heroDescription}>{description}</p>
-          <div className={styles.heroActions}><a className="site-button site-button--primary" href={`#${groups[0].id}`}>{isPractice ? text.explore : text.exploreTheory}<ArrowDown size={16} aria-hidden="true" /></a>
+          <div className={styles.heroActions}>
+            <a className="site-button site-button--primary" href={`#${groups[0].id}`} onClick={() => handleAnchorClick(groups[0].id)}>
+              {isPractice ? text.explore : text.exploreTheory}<ArrowDown size={16} aria-hidden="true" />
+            </a>
             <Link className={styles.textLink} to={isPractice ? '/simulation' : '/practices'}>{isPractice ? text.simulation : text.viewPractices}<ArrowUpRight size={16} aria-hidden="true" /></Link>
           </div>
         </div><ParticleScene kind={kind} paused={paused} onToggle={() => setPaused(value => !value)} />
@@ -165,17 +429,45 @@ export default function LearningHub({kind}: {kind: 'practices' | 'foundations'})
             {index > 0 && <ArrowRight size={18} aria-hidden="true" />}<span>{label}</span>
           </React.Fragment>)}
         </div>}
-        <RuaSpotlight kind={kind} />
-        <div className={isPractice ? styles.practiceGroups : styles.moduleGrid}>
-          {isPractice ? (groups as PracticeGroup[]).map(group => <PracticeSection key={group.id} group={group} />)
-            : (groups as FoundationGroup[]).map(group => <FoundationSection key={group.id} group={group} />)}
-        </div>
-        {isPractice && <aside className={styles.planning}><div><h2>{text.planning}</h2><p>{text.planningDescription}</p></div><div>
-          <Link to="/docs/practices/mobile-manipulation/placeholder">{text.mobile}<ArrowUpRight size={16} aria-hidden="true" /></Link>
-          <Link to="/docs/practices/mobile-manipulation/navigation-basics/placeholder">{text.mobileNav}<ArrowUpRight size={16} aria-hidden="true" /></Link>
-          <Link to="/docs/practices/mobile-manipulation/vision-language-nav/placeholder">{text.mobileVln}<ArrowUpRight size={16} aria-hidden="true" /></Link>
-          <Link to="/docs/practices/mobile-manipulation/mobile-manip-demo/placeholder">{text.mobileDemo}<ArrowUpRight size={16} aria-hidden="true" /></Link>
-        </div></aside>}
+        <FilterBar
+          filter={filter}
+          shown={shownCount}
+          total={totalCount}
+          isFiltered={isFiltered}
+          text={text}
+          onHardwareChange={handleHardwareChange}
+          onTopicToggle={handleTopicToggle}
+          onInteractiveToggle={handleInteractiveToggle}
+          onReset={resetFilters}
+        />
+        {!isFiltered && <RuaSpotlight kind={kind} text={text} />}
+        {shownCount === 0 ? <section className={styles.emptyState} aria-label={text.emptyTitle}>
+          <span className={styles.emptyIcon} aria-hidden="true"><SearchX size={28} /></span>
+          <h2>{text.emptyTitle}</h2>
+          <p>{text.emptyDescription}</p>
+          <div className={styles.emptyActions}>
+            <button type="button" className="site-button site-button--primary" onClick={resetFilters}>
+              <RotateCcw size={15} aria-hidden="true" />{text.emptyReset}
+            </button>
+            <Link className={styles.textLink} to={isPractice ? '/foundations' : '/practices'}>
+              {isPractice ? text.viewFoundations : text.viewPractices}<ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+        </section> : <>
+          {filteredGroups.length > 0 && <div className={isPractice ? styles.practiceGroups : styles.moduleGrid}>
+            {isPractice
+              ? filteredGroups.map(entry => <PracticeSection key={entry.group.id} group={entry.group as PracticeGroup} filteredCourses={entry.courses} text={text} />)
+              : filteredGroups.map(entry => <FoundationSection key={entry.group.id} group={entry.group as FoundationGroup} filteredCourses={entry.courses} text={text} />)}
+          </div>}
+          {isPractice && filteredPlanning.length > 0 && <aside className={styles.planning}>
+            <div><h2>{text.planning}</h2><p>{text.planningDescription}</p></div>
+            <div className={styles.planningLinks}>
+              {filteredPlanning.map(item => <Link key={item.to} to={item.to}>
+                <span>{item.title}</span><ArrowUpRight size={16} aria-hidden="true" />
+              </Link>)}
+            </div>
+          </aside>}
+        </>}
         <section className={styles.bridge}>
           <h2>{text.bridgeTitle}</h2><p>{isPractice ? text.bridgePractice : text.bridgeTheory}</p>
           <Link className="site-button site-button--primary" to={isPractice ? '/foundations' : '/practices'}>{isPractice ? text.viewFoundations : text.viewPractices}<ArrowRight size={16} aria-hidden="true" /></Link>

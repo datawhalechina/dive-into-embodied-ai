@@ -3000,6 +3000,78 @@
   "hub.ruaQuickLinks": {
     "message": "Accesso rapido ai capitoli"
   },
+  "hub.filter.regionLabel": {
+    "message": "Filtra corsi e argomenti"
+  },
+  "hub.filter.hardwareLabel": {
+    "message": "Requisiti hardware"
+  },
+  "hub.filter.hardwareAll": {
+    "message": "Tutti"
+  },
+  "hub.filter.topicLabel": {
+    "message": "Argomenti"
+  },
+  "hub.filter.interactiveOnly": {
+    "message": "Laboratori interattivi"
+  },
+  "hub.filter.reset": {
+    "message": "Reimposta filtri"
+  },
+  "hub.filter.count": {
+    "message": "{shown} di {total} risultati"
+  },
+  "hub.hardware.browser": {
+    "message": "Nel browser"
+  },
+  "hub.hardware.cpu": {
+    "message": "Solo CPU"
+  },
+  "hub.hardware.gpu": {
+    "message": "GPU"
+  },
+  "hub.hardware.real": {
+    "message": "Hardware reale"
+  },
+  "hub.topic.rua": {
+    "message": "RUA"
+  },
+  "hub.topic.vla": {
+    "message": "VLA"
+  },
+  "hub.topic.rl": {
+    "message": "RL"
+  },
+  "hub.topic.world-model": {
+    "message": "Modelli del mondo"
+  },
+  "hub.topic.humanoid": {
+    "message": "Umanoide"
+  },
+  "hub.topic.quadruped": {
+    "message": "Quadrupede"
+  },
+  "hub.topic.arm": {
+    "message": "Braccio robotico"
+  },
+  "hub.topic.mobile-manipulation": {
+    "message": "Manipolazione mobile"
+  },
+  "hub.card.interactive": {
+    "message": "Laboratorio interattivo"
+  },
+  "hub.card.code": {
+    "message": "Codice sorgente"
+  },
+  "hub.empty.title": {
+    "message": "Nessun corso corrispondente"
+  },
+  "hub.empty.description": {
+    "message": "Prova ad ampliare i requisiti hardware, rimuovere alcuni argomenti o reimpostare i filtri per visualizzare tutti i contenuti."
+  },
+  "hub.empty.reset": {
+    "message": "Mostra tutti i corsi"
+  },
   "path.algo.vlaTitle": {
     "message": "Guida VLA in 14 capitoli"
   },

@@ -2771,6 +2771,78 @@
   "hub.ruaQuickLinks": {
     "message": "Quick Links"
   },
+  "hub.filter.regionLabel": {
+    "message": "Filter courses and tracks"
+  },
+  "hub.filter.hardwareLabel": {
+    "message": "Hardware"
+  },
+  "hub.filter.hardwareAll": {
+    "message": "All"
+  },
+  "hub.filter.topicLabel": {
+    "message": "Topics"
+  },
+  "hub.filter.interactiveOnly": {
+    "message": "Interactive labs"
+  },
+  "hub.filter.reset": {
+    "message": "Reset filters"
+  },
+  "hub.filter.count": {
+    "message": "Showing {shown} of {total}"
+  },
+  "hub.hardware.browser": {
+    "message": "Browser"
+  },
+  "hub.hardware.cpu": {
+    "message": "CPU-only"
+  },
+  "hub.hardware.gpu": {
+    "message": "GPU"
+  },
+  "hub.hardware.real": {
+    "message": "Real hardware"
+  },
+  "hub.topic.rua": {
+    "message": "RUA"
+  },
+  "hub.topic.vla": {
+    "message": "VLA"
+  },
+  "hub.topic.rl": {
+    "message": "RL"
+  },
+  "hub.topic.world-model": {
+    "message": "World Models"
+  },
+  "hub.topic.humanoid": {
+    "message": "Humanoid"
+  },
+  "hub.topic.quadruped": {
+    "message": "Quadruped"
+  },
+  "hub.topic.arm": {
+    "message": "Robot Arm"
+  },
+  "hub.topic.mobile-manipulation": {
+    "message": "Mobile Manipulation"
+  },
+  "hub.card.interactive": {
+    "message": "Interactive lab"
+  },
+  "hub.card.code": {
+    "message": "Source code"
+  },
+  "hub.empty.title": {
+    "message": "No matching courses found"
+  },
+  "hub.empty.description": {
+    "message": "Try broadening the hardware tier, clearing some topic tags, or resetting all filters to view everything."
+  },
+  "hub.empty.reset": {
+    "message": "Show all courses"
+  },
   "quaddle.sim.sectionLabel": {
     "message": "Quaddle real-time physics simulator and controller"
   },
