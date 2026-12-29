@@ -48,6 +48,7 @@ const sources = [
   'src/components/LearningHub/messages.ts',
   ...walk('src/theme/DocItem/TOC').filter(file => /\.tsx?$/.test(file)),
   ...walk('src/components/docs/introduction').filter(file => /\.tsx?$/.test(file)),
+  ...walk('src/components/docs/practices/RuaSafetyPlayground').filter(file => /\.tsx?$/.test(file)),
 ];
 let checked = 0;
 function checkMessage(file, key, message) {

@@ -5,6 +5,8 @@ displayed_sidebar: practicesRobotArmSidebar
 description: "Build a zero-dependency, pure Python 3 standard-library 20 Hz tabletop arm kinematics sandbox aligned with RUA Theory Chapter 2—implementing MCP JSON-RPC 2.0 skill contracts, braking-distance speed limits, rate-limit-exempt latched emergency stops, UNKNOWN_STATE isolation, and dual-frame TemporalVerifier fault self-recovery."
 ---
 
+import RuaSafetyPlayground from '@site/src/components/docs/practices/RuaSafetyPlayground';
+
 # RUA Robot-Arm MCP Sandbox: Contracts, Guardrails, and Fault Self-Recovery
 
 In [RUA Theory Chapter 2: Low-Latency Runtime Architecture, MCP Tool Contracts, Temporal Verifiers, and Safety Guardrails](/docs/foundations/agentic-robotics/rua-runtime-and-safety), we derived a four-layer runtime blueprint combining "slow reasoning + a fast deterministic shell." However, theoretical equations and pseudocode easily gloss over critical edge cases during engineering implementation: does the gate fail closed when `t_stamp` is missing (`None`)? When `irreversible_contact` (such as gripper grasping) encounters an RPC timeout, why does a blind retry knock the already-grasped object loose? When the upper layer emits a stray motion command right after an emergency stop latches, will the rate limiter drop the stop packet?
@@ -63,6 +65,17 @@ flowchart TB
 | `policy_graph.py` | Minimal declarative Policy Graph multi-step executor decoupled from fault injection, featuring `PolicyGraph.validate()` topology & `TOOL_SPECS` allowlist checks, semantic precondition gating, ordered rollback edges, `UNKNOWN_STATE` read-only re-observation routing, and `max_visits` / `max_total_steps` loop guards | [§2 Layered Runtime Architecture](/docs/foundations/agentic-robotics/rua-runtime-and-safety#runtime-architecture) |
 | `run_sandbox.py` | Full 10-scenario × (`naive` vs `harness`) comparison CLI, plus `--experiment {matrix,frame-age,policy-graph,all}` (default `matrix`), supporting table & `--json` output and trace export | [§6 Mapping & Reproducible Experiments](/docs/foundations/agentic-robotics/rua-runtime-and-safety#mapping-and-repro) |
 | `tests/test_rua_sandbox.py` | 25 deterministic `unittest` cases covering contracts, guardrail equations, nonzero frame-age braking comparison, E-stop, Watchdog, safety-bypass dedupe semantics, persistent idempotency, `UNKNOWN_STATE`, Policy Graph orchestration & rollback edges, `--stdio` round-trip, and the full scenario matrix | — |
+
+### 2.1 Interactive Playground: Safety Guardrails, Fault Injection, and Self-Recovery \{#interactive-playground}
+
+The interactive playground below is a client-side TypeScript kinematic and protocol replica of `codes/practices/robot-arm/rua-mcp-sandbox/` (with zero external physics dependencies), deterministically mirroring the Python sandbox's core constants, closed-form braking-distance speed bound, 10 tool contracts, rate-limit-exempt bypass E-stop, `state_version` optimistic lock, `UNKNOWN_STATE` isolation, and dual-frame `TemporalVerifier`. You can switch fault-injection presets, drag the `frame_age_s` and `loc_residual_m` sliders, or click the top-down tabletop workspace canvas to move the target point and watch the braking safety halo tighten alongside the four-way state-machine verdicts and live `SkillReceipt` audit log.
+
+<RuaSafetyPlayground />
+
+**Scope boundaries between the browser playground and the Python `--stdio` sandbox** (verified against the source):
+
+- **Contracts and mathematical model matched 1-to-1**: The tabletop workspace $x \in [0.15, 0.65]\text{ m}$, $y \in [-0.35, 0.35]\text{ m}$, $z \in [0.02, 0.45]\text{ m}$, `camera_pillar` keep-out zone, braking-distance speed-bound parameters, cache-free `safe_stop`/`estop` bypass (`cache = false`), `reset_estop` idempotency-key deduplication, and `irreversible_contact` timeout transition into `UNKNOWN_STATE` all align directly with the Python implementation (and this browser replica does not connect to Python `--stdio` or simulate MuJoCo contact dynamics).
+- **Intentional browser-proxy tightenings and simplifications**: The playground enforces strict boolean `=== true` validation on `operator_ack` for `reset_estop` (whereas `mcp_server.py:174` currently uses `bool(...)`, see the note in [§4.1](#latency-age-estop-matrix)); the receipt ledger resides only in page memory without writing JSONL to disk, and it does not replace the 10-scenario batch comparison matrix in `run_sandbox.py` or subprocess JSON-RPC 2.0 messaging over `mcp_server.py --stdio`.
 
 ## 3. Core Mathematical Constraints and Engineering Implementation \{#math-and-safety}
 

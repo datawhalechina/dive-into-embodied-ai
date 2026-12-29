@@ -5,6 +5,8 @@ displayed_sidebar: practicesRobotArmSidebar
 description: "基于纯 Python 3 标准库打造零外部依赖的 20 Hz 桌面机械臂运动学沙盒，对齐 RUA 理论第 2 章实现 MCP JSON-RPC 2.0 技能契约、制动距离限速、免节流锁存急停、UNKNOWN_STATE 隔离与双帧 TemporalVerifier 故障自恢复。"
 ---
 
+import RuaSafetyPlayground from '@site/src/components/docs/practices/RuaSafetyPlayground';
+
 # RUA 机械臂 MCP 沙盒实战：契约、护栏与故障自恢复
 
 在 [RUA 理论第 2 章：低延迟运行时架构、MCP 工具契约、时序验证器与安全围栏](/docs/foundations/agentic-robotics/rua-runtime-and-safety) 中，我们系统推导了“慢推理 + 快确定性外壳”的四层运行时蓝图。然而，理论公式和伪代码很容易让人忽略工程落地的边界细节：当 `t_stamp` 缺失为 `None` 时门禁是否安全闭合？当 `irreversible_contact`（如夹爪抓取）发生 RPC 超时时，为什么盲目重试会把已抓稳的物体挤掉？当急停锁存后上层又吐出一条残留运动指令时，节流器会不会把停机包吞掉？
@@ -63,6 +65,17 @@ flowchart TB
 | `policy_graph.py` | 与故障注入解耦的最小声明式 Policy Graph 多步执行器，含 `PolicyGraph.validate()` 拓扑与 `TOOL_SPECS` 白名单校验、语义前置条件拦截、有序回滚边、`UNKNOWN_STATE` 只读重观测路由及 `max_visits` / `max_total_steps` 环路保护 | [§2 运行时分层](/docs/foundations/agentic-robotics/rua-runtime-and-safety#runtime-architecture) |
 | `run_sandbox.py` | 10 个场景 ×（`naive` vs `harness`）全量对照 CLI，新增 `--experiment {matrix,frame-age,policy-graph,all}`（默认 `matrix`），支持表格与 `--json` 输出及 trace 导出 | [§6 对照映射与实验复现](/docs/foundations/agentic-robotics/rua-runtime-and-safety#mapping-and-repro) |
 | `tests/test_rua_sandbox.py` | 25 项确定性 `unittest` 测试，覆盖契约、护栏公式、非零帧龄制动对照、急停、Watchdog、安全旁路去重语义、持久化幂等、`UNKNOWN_STATE`、Policy Graph 编排与回滚边、`--stdio` 往返与全场景矩阵 | — |
+
+### 2.1 在线交互演示台：安全围栏、故障注入与自恢复 \{#interactive-playground}
+
+下方交互演示台在浏览器端以纯 TypeScript（零外部物理依赖）确定性镜像上述 Python 沙盒的核心常量、闭式制动限速、10 项工具契约、免节流旁路急停、乐观版本锁、`UNKNOWN_STATE` 隔离与双帧 `TemporalVerifier`。你可以直接切换故障场景预设、拖动帧龄与定位残差滑块或点击俯视工作空间画布修改目标点，对照观察制动安全光晕收紧、状态机四向判决与实时 `SkillReceipt` 审计回执。
+
+<RuaSafetyPlayground />
+
+**浏览器演示台与 Python `--stdio` 沙盒的对照边界**（核对真实源码）：
+
+- **严格一致的核心契约与数学模型**：桌面工作空间 $x \in [0.15, 0.65]\text{ m}$、$y \in [-0.35, 0.35]\text{ m}$、$z \in [0.02, 0.45]\text{ m}$、`camera_pillar` 禁入盒、制动距离限速参数、`safe_stop`/`estop` 无缓存旁路（`cache = false`）、`reset_estop` 保留幂等去重、以及 `irreversible_contact` 超时置入 `UNKNOWN_STATE` 的语义均与源码逐项对齐。
+- **有意识收紧或简化的浏览器代理差异**：演示台对 `reset_estop` 的确认参数执行严格布尔 `=== true` 校验（源码 `mcp_server.py:174` 当前使用 `bool(...)`，见 [§4.1](#latency-age-estop-matrix) 注记）；回执账本仅驻留当前页面内存，不读写磁盘 JSONL，也不替代 `run_sandbox.py` 的 10 场景批量对照矩阵或 `mcp_server.py --stdio` 子进程 JSON-RPC 2.0 协议交互。
 
 ## 3. 核心数学约束与工程实现 \{#math-and-safety}
 

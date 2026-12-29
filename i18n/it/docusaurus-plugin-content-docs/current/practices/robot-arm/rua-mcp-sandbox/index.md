@@ -4,6 +4,7 @@ title: "Sandbox MCP per RUA su bracci robotici: contratti, barriere di sicurezza
 displayed_sidebar: practicesRobotArmSidebar
 description: "Sandbox cinematico da tavolo a 20 Hz per braccio robotico nella sola libreria standard di Python 3 senza dipendenze esterne, allineato al Capitolo 2 della teoria RUA con contratti di abilità MCP JSON-RPC 2.0, limitazione di velocità con distanza di frenata, arresto di emergenza con blocco esente da limitazione della frequenza, isolamento UNKNOWN_STATE e auto-ripristino tramite Temporal Verifier a doppio fotogramma."
 ---
+import RuaSafetyPlayground from '@site/src/components/docs/practices/RuaSafetyPlayground';
 
 # Sandbox MCP per RUA su bracci robotici: contratti, barriere di sicurezza e auto-ripristino dai guasti
 
@@ -63,6 +64,17 @@ flowchart TB
 | `policy_graph.py` | Esecutore multistep dichiarativo minimo di Policy Graph disaccoppiato dall'iniezione dei guasti, con verifica topologica e whitelist `TOOL_SPECS` in `PolicyGraph.validate()`, blocco delle precondizioni semantiche, archi di rollback ordinati, instradamento di riosservazione in sola lettura su `UNKNOWN_STATE` e protezione dai cicli tramite `max_visits` / `max_total_steps` | [§2 Stratificazione del runtime](/docs/foundations/agentic-robotics/rua-runtime-and-safety#runtime-architecture) |
 | `run_sandbox.py` | CLI di confronto completo su 10 scenari × (`naive` vs `harness`), con la nuova opzione `--experiment {matrix,frame-age,policy-graph,all}` (predefinito `matrix`), supporto a tabelle, output `--json` ed esportazione delle tracce | [§6 Mappatura comparativa e riproduzione](/docs/foundations/agentic-robotics/rua-runtime-and-safety#mapping-and-repro) |
 | `tests/test_rua_sandbox.py` | 25 test unitari deterministici in `unittest`: contratti, formule delle barriere, confronto di frenata con età del fotogramma non nulla, E-stop, Watchdog, semantica di deduplica del bypass di sicurezza, idempotenza persistente, `UNKNOWN_STATE`, orchestrazione Policy Graph e archi di rollback, round-trip `--stdio` e matrice completa degli scenari | — |
+
+### 2.1 Console interattiva online: barriere di sicurezza, iniezione di guasti e auto-ripristino \{#interactive-playground}
+
+La console interattiva qui sotto replica in modo deterministico nel browser, in puro TypeScript (senza dipendenze fisiche esterne), le costanti fondamentali della sandbox Python descritta sopra: la limitazione di velocità con distanza di frenata in forma chiusa, i 10 contratti degli strumenti, l'arresto di emergenza con blocco (E-stop) tramite bypass esente da throttling, il lock ottimistico sulla versione dello stato, l'isolamento `UNKNOWN_STATE` e il verificatore temporale (`TemporalVerifier`) a finestra scorrevole a doppio fotogramma. Puoi cambiare direttamente i preset degli scenari di guasto, trascinare gli slider per `frame_age_s` e `loc_residual_m` oppure fare clic sulla vista dall'alto dello spazio di lavoro per spostare il bersaglio, osservando come si restringe l'alone di sicurezza in frenata, il verdetto a quattro stati e i log di audit `SkillReceipt` in tempo reale.
+
+<RuaSafetyPlayground />
+
+**Confini di equivalenza tra la console nel browser e la sandbox Python `--stdio`** (verificati sul codice sorgente reale; replica cinematica e di protocollo lato client di `codes/practices/robot-arm/rua-mcp-sandbox/`, che non si connette a Python `--stdio` né simula la dinamica di contatto MuJoCo):
+
+- **Contratti principali e modello matematico rigorosamente allineati**: lo spazio di lavoro da tavolo $x \in [0.15, 0.65]\text{ m}$, $y \in [-0.35, 0.35]\text{ m}$, $z \in [0.02, 0.45]\text{ m}$, il box vietato `camera_pillar`, i parametri della limitazione di velocità con distanza di frenata, il bypass senza cache per `safe_stop`/`estop` (`cache = false`), la deduplica idempotente mantenuta per `reset_estop` e l'ingresso in `UNKNOWN_STATE` su timeout di `irreversible_contact` corrispondono voce per voce al codice sorgente.
+- **Differenze intenzionalmente più restrittive o semplificate nel proxy browser**: la console applica un controllo booleano rigoroso `=== true` al parametro `operator_ack` di `reset_estop` (il sorgente `mcp_server.py:174` usa attualmente `bool(...)`, vedi la nota in [§4.1](#latency-age-estop-matrix)); il registro delle ricevute risiede solo nella memoria della pagina corrente, non legge né scrive JSONL su disco e non sostituisce la matrice comparativa batch su 10 scenari di `run_sandbox.py` né l'interazione JSON-RPC 2.0 via sottoprocesso `mcp_server.py --stdio`.
 
 ## 3. Vincoli matematici fondamentali e implementazione ingegneristica \{#math-and-safety}
 

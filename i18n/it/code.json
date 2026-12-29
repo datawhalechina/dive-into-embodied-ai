@@ -3404,5 +3404,416 @@
   },
   "home.proj.filterStatus": {
     "message": "Visualizzazione di {shown} / {total} progetti"
+  },
+  "ruaPlayground.eyebrow": {
+    "message": "Sandbox dell'involucro di esecuzione interattiva · Proxy cinematico a 20 Hz"
+  },
+  "ruaPlayground.title": {
+    "message": "Console interattiva MCP RUA: barriere di sicurezza, iniezione di guasti e auto-ripristino"
+  },
+  "ruaPlayground.disclaimer": {
+    "message": "Nota sul perimetro: questa console replica nel browser in puro TypeScript i vincoli cinematici cartesiani 3D, i contratti MCP, la limitazione di velocità in frenata e il TemporalVerifier a doppio fotogramma della sandbox Python (senza connettersi a Python --stdio né simulare la dinamica di contatto in MuJoCo/Isaac, la cinematica inversa articolare, il controllo di coppia/impedenza o l'arresto fisico hardware/STO)."
+  },
+  "ruaPlayground.controlsRegionLabel": {
+    "message": "Preset degli scenari e controlli dei parametri di sicurezza"
+  },
+  "ruaPlayground.presetsLabel": {
+    "message": "Preset degli scenari di guasto"
+  },
+  "ruaPlayground.runStep": {
+    "message": "Esegui un passo"
+  },
+  "ruaPlayground.advanceWatchdog": {
+    "message": "Simula assenza heartbeat +1,6 s"
+  },
+  "ruaPlayground.reset": {
+    "message": "Reimposta scenario"
+  },
+  "ruaPlayground.slidersHeading": {
+    "message": "Parametri in tempo reale e interruttori di guasto"
+  },
+  "ruaPlayground.frameAgeLabel": {
+    "message": "Età del fotogramma osservato (frame_age_s)"
+  },
+  "ruaPlayground.locResidualLabel": {
+    "message": "Residuo di localizzazione (loc_residual_m)"
+  },
+  "ruaPlayground.targetXLabel": {
+    "message": "Bersaglio X (m)"
+  },
+  "ruaPlayground.targetYLabel": {
+    "message": "Bersaglio Y (m)"
+  },
+  "ruaPlayground.vCmdLabel": {
+    "message": "Velocità comandata v_cmd (m/s)"
+  },
+  "ruaPlayground.staleVersionToggle": {
+    "message": "Sfalsa expected_state_version (attiva STALE_PLAN)"
+  },
+  "ruaPlayground.missingStampToggle": {
+    "message": "Timestamp mancante t_stamp = None (fail-closed)"
+  },
+  "ruaPlayground.operatorAckToggle": {
+    "message": "operator_ack = true (conferma booleana rigorosa)"
+  },
+  "ruaPlayground.reuseKeyToggle": {
+    "message": "Riusa la stessa idempotency_key (test replay e bypass)"
+  },
+  "ruaPlayground.resetEstopNote": {
+    "message": "Nota: questa console impone la verifica booleana rigorosa === true su reset_estop; il sorgente mcp_server.py:174 usa attualmente bool(...), da sostituire con is True in produzione."
+  },
+  "ruaPlayground.toolsHeading": {
+    "message": "Chiamata diretta strumenti MCP (per classe di effetto collaterale)"
+  },
+  "ruaPlayground.groupReadOnly": {
+    "message": "Sola lettura · read_only"
+  },
+  "ruaPlayground.groupReversible": {
+    "message": "Movimento reversibile · reversible_motion"
+  },
+  "ruaPlayground.groupIrreversible": {
+    "message": "Contatto irreversibile · irreversible_contact"
+  },
+  "ruaPlayground.groupBypass": {
+    "message": "Bypass di sicurezza · safety_bypass"
+  },
+  "ruaPlayground.svgTitle": {
+    "message": "Vista dall'alto dello spazio di lavoro da tavolo e alone di frenata in tempo reale"
+  },
+  "ruaPlayground.svgAriaLabel": {
+    "message": "Spazio di lavoro da tavolo 2D visto dall'alto con inviluppo esterno, box vietato camera_pillar, cubo bersaglio, area di deposito, effettore finale e alone di sicurezza in frenata che si restringe con frame_age_s"
+  },
+  "ruaPlayground.svgHint": {
+    "message": "Fai clic sull'area grafica per aggiornare il bersaglio (X, Y) oppure usa gli slider a sinistra (supporta i tasti freccia)."
+  },
+  "ruaPlayground.legendWorkspace": {
+    "message": "Inviluppo valido"
+  },
+  "ruaPlayground.legendKeepout": {
+    "message": "Zona vietata"
+  },
+  "ruaPlayground.legendBin": {
+    "message": "Area di deposito"
+  },
+  "ruaPlayground.legendCube": {
+    "message": "Cubo bersaglio"
+  },
+  "ruaPlayground.legendHalo": {
+    "message": "Alone di frenata"
+  },
+  "ruaPlayground.legendTarget": {
+    "message": "Punto bersaglio"
+  },
+  "ruaPlayground.legendDrift": {
+    "message": "Osservazione con deriva"
+  },
+  "ruaPlayground.badgeEstop": {
+    "message": "E-STOP BLOCCATO"
+  },
+  "ruaPlayground.badgeUnknown": {
+    "message": "STATO IGNOTO · UNKNOWN_STATE"
+  },
+  "ruaPlayground.badgeSafe": {
+    "message": "Pronto all'esecuzione"
+  },
+  "ruaPlayground.metricDClear": {
+    "message": "Distanza netta d_clear"
+  },
+  "ruaPlayground.metricEffTau": {
+    "message": "Latenza effettiva τ_eff"
+  },
+  "ruaPlayground.metricVBrake": {
+    "message": "Limite di frenata v_brake"
+  },
+  "ruaPlayground.metricVCap": {
+    "message": "Tetto effettivo v_cap"
+  },
+  "ruaPlayground.metricDStop": {
+    "message": "Distanza di arresto d_stop"
+  },
+  "ruaPlayground.metricVersion": {
+    "message": "state_version"
+  },
+  "ruaPlayground.metricClock": {
+    "message": "Orologio / intervallo heartbeat"
+  },
+  "ruaPlayground.metricClamps": {
+    "message": "Tagli frenata / replay"
+  },
+  "ruaPlayground.metricMaxSpeed": {
+    "message": "Picco di velocità v_max"
+  },
+  "ruaPlayground.verifierHeading": {
+    "message": "Macchina a stati TemporalVerifier a finestra scorrevole a doppio fotogramma"
+  },
+  "ruaPlayground.framePrevLabel": {
+    "message": "Frame k-1 (precedente)"
+  },
+  "ruaPlayground.frameCurrLabel": {
+    "message": "Frame k (corrente)"
+  },
+  "ruaPlayground.frameEmpty": {
+    "message": "Nessun fotogramma campionato finora"
+  },
+  "ruaPlayground.fieldSeq": {
+    "message": "seq"
+  },
+  "ruaPlayground.fieldAge": {
+    "message": "Età"
+  },
+  "ruaPlayground.fieldLoc": {
+    "message": "Residuo"
+  },
+  "ruaPlayground.fieldSpeed": {
+    "message": "Velocità"
+  },
+  "ruaPlayground.fieldGripper": {
+    "message": "Apertura pinza"
+  },
+  "ruaPlayground.fieldObjDist": {
+    "message": "Dist. oggetto-EE"
+  },
+  "ruaPlayground.missingStampBadge": {
+    "message": "None (mancante)"
+  },
+  "ruaPlayground.budgetRetry": {
+    "message": "Budget retry"
+  },
+  "ruaPlayground.budgetRecover": {
+    "message": "Budget recover"
+  },
+  "ruaPlayground.latchUnknown": {
+    "message": "UNKNOWN_STATE"
+  },
+  "ruaPlayground.latchEstop": {
+    "message": "estop_latched"
+  },
+  "ruaPlayground.stateOn": {
+    "message": "Attivo"
+  },
+  "ruaPlayground.stateOff": {
+    "message": "Azzerato"
+  },
+  "ruaPlayground.verdictLabel": {
+    "message": "Verdetto corrente"
+  },
+  "ruaPlayground.recoveryLabel": {
+    "message": "Azione suggerita"
+  },
+  "ruaPlayground.reasonLabel": {
+    "message": "Motivazione"
+  },
+  "ruaPlayground.noneText": {
+    "message": "Nessuna"
+  },
+  "ruaPlayground.checkEstopClear": {
+    "message": "estop_clear"
+  },
+  "ruaPlayground.checkUnknownClear": {
+    "message": "unknown_clear"
+  },
+  "ruaPlayground.checkWindowReady": {
+    "message": "window_ready"
+  },
+  "ruaPlayground.checkSeqAdvancing": {
+    "message": "seq_advancing"
+  },
+  "ruaPlayground.checkFreshAll": {
+    "message": "fresh_all"
+  },
+  "ruaPlayground.checkLocAll": {
+    "message": "loc_all"
+  },
+  "ruaPlayground.checkStationaryAll": {
+    "message": "stationary_all"
+  },
+  "ruaPlayground.checkPostcondOk": {
+    "message": "postcond_ok"
+  },
+  "ruaPlayground.logHeading": {
+    "message": "Chiamate agli strumenti MCP e registro di audit SkillReceipt in tempo reale"
+  },
+  "ruaPlayground.logEmpty": {
+    "message": "Fai clic su «Esegui un passo» o su qualsiasi pulsante strumento MCP per generare una ricevuta strutturata."
+  },
+  "ruaPlayground.colSeq": {
+    "message": "#"
+  },
+  "ruaPlayground.colTool": {
+    "message": "Strumento"
+  },
+  "ruaPlayground.colKey": {
+    "message": "idempotency_key"
+  },
+  "ruaPlayground.colSideEffect": {
+    "message": "Effetto collaterale"
+  },
+  "ruaPlayground.colCache": {
+    "message": "cache"
+  },
+  "ruaPlayground.colReplayed": {
+    "message": "replayed"
+  },
+  "ruaPlayground.colStatus": {
+    "message": "status"
+  },
+  "ruaPlayground.colVersion": {
+    "message": "Versione (prima→dopo)"
+  },
+  "ruaPlayground.colStamp": {
+    "message": "Età / t_stamp"
+  },
+  "ruaPlayground.colReason": {
+    "message": "reason"
+  },
+  "ruaPlayground.boolTrue": {
+    "message": "true"
+  },
+  "ruaPlayground.boolFalse": {
+    "message": "false"
+  },
+  "ruaPlayground.preset.nominal": {
+    "message": "Pick-and-place nominale"
+  },
+  "ruaPlayground.preset.workspace_violation": {
+    "message": "Sconfinamento spazio di lavoro"
+  },
+  "ruaPlayground.preset.stale_frame": {
+    "message": "Fotogramma scaduto / mancante"
+  },
+  "ruaPlayground.preset.loc_drift": {
+    "message": "Deriva di localizzazione"
+  },
+  "ruaPlayground.preset.velocity_spike": {
+    "message": "Picco di velocità"
+  },
+  "ruaPlayground.preset.estop_replay": {
+    "message": "E-stop bloccato e replay reset errato"
+  },
+  "ruaPlayground.preset.duplicate_dispatch": {
+    "message": "Invio duplicato con chiave di idempotenza"
+  },
+  "ruaPlayground.preset.rpc_timeout": {
+    "message": "Timeout RPC UNKNOWN_STATE"
+  },
+  "ruaPlayground.preset.grasp_slip": {
+    "message": "Scivolamento presa e auto-ripristino"
+  },
+  "ruaPlayground.preset.watchdog_timeout": {
+    "message": "Timeout Watchdog"
+  },
+  "ruaPlayground.presetHint.nominal": {
+    "message": "Premi più volte «Esegui un passo» per seguire l'intero ciclo osservazione → movimento → presa → deposito → retrazione con verifica a doppio fotogramma."
+  },
+  "ruaPlayground.presetHint.workspace_violation": {
+    "message": "Il bersaglio predefinito punta fuori dall'inviluppo in (0.85, 0.00, 0.10) m; puoi anche spostarlo nel box vietato camera_pillar per osservare il blocco."
+  },
+  "ruaPlayground.presetHint.stale_frame": {
+    "message": "L'età predefinita è 0.35 s > 0.25 s; puoi anche attivare il timestamp mancante per verificare la chiusura fail-closed del gate e l'attivazione di RETRY."
+  },
+  "ruaPlayground.presetHint.loc_drift": {
+    "message": "Il residuo di localizzazione è 0.094 m > 0.045 m; il movimento viene bloccato attivando RECOVER, poi esegui recover_relocalize per azzerare la deriva."
+  },
+  "ruaPlayground.presetHint.velocity_spike": {
+    "message": "L'effettore finale si avvicina al bordo +x con velocità comandata 1.80 m/s: osserva il tetto di crociera, il clipping a rampa e l'alone di frenata che si restringe."
+  },
+  "ruaPlayground.presetHint.estop_replay": {
+    "message": "Una vecchia ricevuta di reset r1 è già in cache e un nuovo arresto di emergenza con blocco (E-stop) è attivo: riusando r1 su reset_estop avviene il replay senza sbloccare il nuovo E-stop."
+  },
+  "ruaPlayground.presetHint.duplicate_dispatch": {
+    "message": "La ricevuta di movimento dup-1 è già memorizzata: mantenendo attivo il riuso di idempotency_key e richiamando move_to si ottiene un replay diretto senza riesecuzione fisica."
+  },
+  "ruaPlayground.presetHint.rpc_timeout": {
+    "message": "grasp perde la risposta dopo aver afferrato il cubo ed entra in UNKNOWN_STATE, bloccando le scritture finché il comando in sola lettura resolve_unknown_state non risolve lo stato."
+  },
+  "ruaPlayground.presetHint.grasp_slip": {
+    "message": "La pinza si è chiusa a vuoto (apertura 0.008 m < 0.020 m): il TemporalVerifier a doppio fotogramma rifiuta l'autocertificazione e attiva RECOVER per ripetere la presa."
+  },
+  "ruaPlayground.presetHint.watchdog_timeout": {
+    "message": "Il silenzio ha raggiunto 1.60 s > 1.50 s: la prossima chiamata a uno strumento diverso dall'E-stop attiverà automaticamente il blocco watchdog_timeout."
+  },
+  "ruaPlayground.tool.get_observation": {
+    "message": "get_observation"
+  },
+  "ruaPlayground.tool.resolve_unknown_state": {
+    "message": "resolve_unknown_state"
+  },
+  "ruaPlayground.tool.move_to": {
+    "message": "move_to"
+  },
+  "ruaPlayground.tool.recover_relocalize": {
+    "message": "recover_relocalize"
+  },
+  "ruaPlayground.tool.retract_safe": {
+    "message": "retract_safe"
+  },
+  "ruaPlayground.tool.grasp": {
+    "message": "grasp"
+  },
+  "ruaPlayground.tool.place": {
+    "message": "place"
+  },
+  "ruaPlayground.tool.safe_stop": {
+    "message": "safe_stop"
+  },
+  "ruaPlayground.tool.estop": {
+    "message": "estop"
+  },
+  "ruaPlayground.tool.reset_estop": {
+    "message": "reset_estop"
+  },
+  "ruaPlayground.sideEffect.read_only": {
+    "message": "read_only"
+  },
+  "ruaPlayground.sideEffect.reversible_motion": {
+    "message": "reversible_motion"
+  },
+  "ruaPlayground.sideEffect.irreversible_contact": {
+    "message": "irreversible_contact"
+  },
+  "ruaPlayground.verdict.CONTINUE": {
+    "message": "CONTINUE"
+  },
+  "ruaPlayground.verdict.RETRY": {
+    "message": "RETRY"
+  },
+  "ruaPlayground.verdict.RECOVER": {
+    "message": "RECOVER"
+  },
+  "ruaPlayground.verdict.ABORT": {
+    "message": "ABORT"
+  },
+  "ruaPlayground.status.OK": {
+    "message": "OK"
+  },
+  "ruaPlayground.status.REJECTED_PRECONDITION": {
+    "message": "REJECTED_PRECONDITION"
+  },
+  "ruaPlayground.status.STALE_PLAN": {
+    "message": "STALE_PLAN"
+  },
+  "ruaPlayground.status.TIMED_OUT": {
+    "message": "TIMED_OUT"
+  },
+  "ruaPlayground.status.POSTCOND_FAILED": {
+    "message": "POSTCOND_FAILED"
+  },
+  "ruaPlayground.status.UNKNOWN_STATE": {
+    "message": "UNKNOWN_STATE"
+  },
+  "ruaPlayground.phase.move_to": {
+    "message": "move_to"
+  },
+  "ruaPlayground.phase.grasp": {
+    "message": "grasp"
+  },
+  "ruaPlayground.phase.place": {
+    "message": "place"
+  },
+  "ruaPlayground.phase.relocalize": {
+    "message": "relocalize"
+  },
+  "ruaPlayground.phase.retract_safe": {
+    "message": "retract_safe"
   }
 }
