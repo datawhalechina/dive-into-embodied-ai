@@ -125,6 +125,7 @@ const translatedPages = [
   'build/docs/foundations/agentic-robotics/building-and-evolving-agents.html',
   'build/docs/foundations/perception/tactile-and-dexterous-manipulation.html',
   'build/docs/practices/robot-arm/rua-mcp-sandbox.html',
+  'build/docs/practices/robot-arm/imitation-learning/placeholder.html',
 ];
 assert(translatedPages.length > 2, 'Missing introduction pages');
 for (const locale of locales) {

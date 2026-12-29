@@ -21,7 +21,7 @@ displayed_sidebar: practicesRobotArmSidebar
 | 数据与算法讲义 | [LeRobot 中文课程讲义](./data-collection/lerobot-course) | 系统梳理经典机器人学瓶颈、`LeRobotDataset` 数据结构与端到端机器人学习工具链 |
 | 真机部署 | [SO-101 + LeRobot 真机教程](./data-collection/so101-lerobot-real) | 完成 SO-101 机械臂串口连通、低风险回零安全检查与首次真机动作回放 |
 | RUA 与安全执行 | [RUA 机械臂 MCP 沙盒实战](./rua-mcp-sandbox) | 纯 Python 3 标准库实现 20 Hz 桌面抓放沙盒、MCP JSON-RPC 2.0 契约、硬安全围栏、8 类故障注入与双帧时序自恢复 |
-| 工程扩展 | [ROS 2 机械臂控制](./ros2-arm-control/placeholder) / [自定义模仿学习训练](./imitation-learning/placeholder) | `ros2_control` + MoveIt 2 真机控制链路与自定义任务遥操作数据采集、训练闭环 |
+| 工程扩展 | [ROS 2 机械臂控制](./ros2-arm-control/placeholder) / [具身数据飞轮与评测基准](./imitation-learning/placeholder) | `ros2_control` + MoveIt 2 真机控制链路与 LeRobot 数据格式、采集形态、混训配方及五大开源基准全景 |
 
 ## 🎬 典型演示 \{#demos}
 
@@ -72,7 +72,7 @@ displayed_sidebar: practicesRobotArmSidebar
 | [LeRobot 中文课程讲义](./data-collection/lerobot-course) | Hugging Face Robotics Course Unit 0–2 中文重排：平面机械臂运动学、`LeRobotDataset` 时序结构与数据驱动方法演进 |
 | [SO-101 + LeRobot 真机教程](./data-collection/so101-lerobot-real) | Ubuntu 环境配置、USB 串口与供电排查、Home 回零安全测试与真机动作回放清单 |
 | [ROS 2 机械臂控制实战](./ros2-arm-control/placeholder) | `ros2_control` 硬件接口、MoveIt 2 轨迹规划与机械臂安全执行链路 |
-| [自定义任务模仿学习训练](./imitation-learning/placeholder) | 自定义任务遥操作数据采集、数据清洗与 ACT / Diffusion Policy 端到端闭环 |
+| [具身数据飞轮与开源评测基准全景](./imitation-learning/placeholder) | LeRobotDataset 格式与陷阱、UMI vs 主从遥操作对比、真机/仿真/人类视频混训配方、五大开源基准横向对照与防评测过拟合清单 |
 
 ### 4. RUA 运行时与安全执行 \{#rua-safety}
 

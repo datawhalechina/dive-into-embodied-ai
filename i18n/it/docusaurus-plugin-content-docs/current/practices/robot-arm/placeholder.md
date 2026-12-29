@@ -21,7 +21,7 @@ Incentrata su bracci robotici e manipolazione bimanuale da tavolo, questa sezion
 | Dispense su dati e algoritmi | [Dispense del corso LeRobot in cinese](/docs/practices/robot-arm/data-collection/lerobot-course) | Sintesi sistematica dei colli di bottiglia della robotica classica, della struttura dati `LeRobotDataset` e della toolchain end-to-end di apprendimento robotico |
 | Deployment su hardware reale | [Tutorial hardware SO-101 + LeRobot](/docs/practices/robot-arm/data-collection/so101-lerobot-real) | Connettività seriale del braccio robotico SO-101, verifiche di sicurezza per il ritorno a basso rischio alla posizione di home e prima riproduzione di azioni su robot reale |
 | RUA ed esecuzione sicura | [Laboratorio sandbox MCP per RUA su bracci robotici](/docs/practices/robot-arm/rua-mcp-sandbox) | Sandbox da tavolo pick-and-place a 20 Hz nella sola libreria standard di Python 3, contratti JSON-RPC 2.0 MCP, barriere di sicurezza rigide, iniezione di 8 classi di guasti e auto-ripristino temporale a doppio fotogramma |
-| Estensioni ingegneristiche | [Controllo bracci con ROS 2](/docs/practices/robot-arm/ros2-arm-control/placeholder) / [Addestramento di apprendimento per imitazione personalizzato](/docs/practices/robot-arm/imitation-learning/placeholder) | Catena di controllo su robot reale con `ros2_control` + MoveIt 2 e ciclo chiuso di raccolta dati teleoperata e addestramento per compiti personalizzati |
+| Estensioni ingegneristiche | [Controllo bracci con ROS 2](/docs/practices/robot-arm/ros2-arm-control/placeholder) / [Data flywheel embodied e benchmark di valutazione](/docs/practices/robot-arm/imitation-learning/placeholder) | Catena di controllo su robot reale con `ros2_control` + MoveIt 2 e panoramica su formato dati LeRobot, modalità di raccolta, ricette di co-addestramento e cinque principali benchmark open source |
 
 ## 🎬 Dimostrazioni principali \{#demos}
 
@@ -72,7 +72,7 @@ Colma l'ultimo miglio tra «comprensione del dataset → padronanza della toolch
 | [Dispense del corso LeRobot in cinese](/docs/practices/robot-arm/data-collection/lerobot-course) | Riorganizzazione in cinese delle Unità 0–2 dell'Hugging Face Robotics Course: cinematica di bracci planari, struttura temporale di `LeRobotDataset` ed evoluzione dei metodi guidati dai dati |
 | [Tutorial hardware SO-101 + LeRobot](/docs/practices/robot-arm/data-collection/so101-lerobot-real) | Configurazione dell'ambiente Ubuntu, diagnostica di porta seriale USB e alimentazione, test di sicurezza di ritorno alla posizione di home e checklist di riproduzione delle azioni su robot reale |
 | [Controllo di bracci robotici con ROS 2](/docs/practices/robot-arm/ros2-arm-control/placeholder) | Interfaccia hardware `ros2_control`, pianificazione di traiettorie con MoveIt 2 e catena di esecuzione sicura per bracci robotici |
-| [Addestramento di apprendimento per imitazione per compiti personalizzati](/docs/practices/robot-arm/imitation-learning/placeholder) | Raccolta dati teleoperata per compiti personalizzati, pulizia dei dati e ciclo chiuso end-to-end con ACT / Diffusion Policy |
+| [Data flywheel embodied e panoramica dei benchmark open source](/docs/practices/robot-arm/imitation-learning/placeholder) | Formato e insidie di `LeRobotDataset`, confronto UMI vs teleoperazione leader-follower, ricette di co-addestramento robot reale / simulazione / video umani, confronto incrociato di cinque benchmark open source e checklist contro l'overfitting nella valutazione |
 
 ### 4. Runtime RUA ed esecuzione sicura \{#rua-safety}
 
