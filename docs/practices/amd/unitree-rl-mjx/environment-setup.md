@@ -98,4 +98,4 @@ uv pip install --extra-index-url https://stable.repo.amd.com/rocm/whl-next/ \
 
 ---
 
-下一步：[2. 训练 Go2 速度策略 →](./training.md)
+下一步：[2. 训练 Go2 速度策略 →](./training)

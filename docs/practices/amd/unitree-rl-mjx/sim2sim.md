@@ -7,7 +7,7 @@ description: "将 MJX 训练出的 Go2 策略导出为 ONNX，装入未改动的
 
 # 3. ONNX 导出与官方栈 Sim2Sim
 
-训练在 MJX 中完成，但策略最终要跑在 Unitree 官方的部署栈上。本章将 [上一节](./training.md) 训练出的 `params.bin` 导出为 ONNX，装进**未做任何修改的**官方 `unitree_mujoco` 仿真桥 + Go2 C++ 控制器，走完 `Passive → FixStand → Velocity` 状态机并执行速度指令。
+训练在 MJX 中完成，但策略最终要跑在 Unitree 官方的部署栈上。本章将 [上一节](./training) 训练出的 `params.bin` 导出为 ONNX，装进**未做任何修改的**官方 `unitree_mujoco` 仿真桥 + Go2 C++ 控制器，走完 `Passive → FixStand → Velocity` 状态机并执行速度指令。
 
 ## 第一步：导出并安装策略 \{#export-policy}
 
@@ -90,4 +90,4 @@ cmake --build build/unitree_mujoco -j
 
 ---
 
-上一步：[← 2. 训练 Go2 速度策略](./training.md) · 返回：[Go2 四足运控总览](./index.md) · 延伸：[在线仿真试玩 Go2](/simulation)
+上一步：[← 2. 训练 Go2 速度策略](./training) · 返回：[Go2 四足运控总览](/docs/practices/amd/unitree-rl-mjx) · 延伸：[在线仿真试玩 Go2](/simulation)

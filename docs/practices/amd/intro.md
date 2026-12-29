@@ -30,7 +30,7 @@ description: "AMD 异构计算与端侧机器人实战导览：汇总 AUP Learni
 | [玩转 Pupper 四足机器人](/docs/practices/amd/pupper-control/intro) | `codes/practices/amd/cs123/6.rl_pupper` | 8 进程 CPU MuJoCo `3.7.0`（250 Hz）+ R9700 PPO MLP `[256, 256]`（50 Hz） | PyTorch `2.10.0+rocm7.0` / HIP `7.0.51831`、SB3、Gymnasium | `v1`（300 万步）`58.97` 分 / 存活 83.4%；`v2 stable`（2000 万步，约 53 分 32 秒）`81.09` 分 / 100% / 全场景 RMSE `0.101 m/s`；`v3 precision`（追加 1000 万步，约 24 分 08 秒）综合 **`84.48`** 分 / 存活 **100%** / 全场景线速度 RMSE **`0.062 m/s`**（平移 `0.080 m/s`、偏航 `0.151 rad/s`、平均倾角 `3.45°`）；VLA 线为技能接口设计路线，**暂无实测延迟数值** |
 
 :::note[Go2 训练基线口径说明]
-[Go2 运控总览页](/docs/practices/amd/unitree-rl-mjx) 的旧摘要表格目前仅记录了 **ROCm 7.2.4（Ubuntu 24.04）约 7.9 小时** 的初始基线；而 [环境安装页](/docs/practices/amd/unitree-rl-mjx/environment-setup) 与 [训练页](/docs/practices/amd/unitree-rl-mjx/training) 已补入 **Ubuntu 26.04.1 LTS + ROCm 10.2.0 + `jax==0.11.2`** 的完整 9.84 亿步实测（`16,136 s` / `4.48 小时` / `62.4k steps/s` / ONNX 最大误差 `1.91e-6`），以及 **ROCm 10.1.0 + `jax==0.11.1`** 的短预算验证（`20,971,520` 步参数下实际执行 `22,413,312` 步，耗时 `835.7 s`，吞吐约 `58.3k steps/s`，回报 `39.80`，ONNX 最大误差 `1.13e-6`，20 s 行走 `7.77 m`）。本总览页同时列出两代 ROCm 基线以消除口径偏差。
+[Go2 运控总览页](/docs/practices/amd/unitree-rl-mjx)、[环境安装页](/docs/practices/amd/unitree-rl-mjx/environment-setup) 与 [训练页](/docs/practices/amd/unitree-rl-mjx/training) 现已统一按两代软件栈拆分记录：**ROCm 7.2.4**（Ubuntu 24.04 + `jax==0.11.0`，`wall_s: 28,285.8 s`，训练评估终值 `51.20`，`eval.json` 32 回合 `58.81`），对比 **NVIDIA A40**（`21,117.8 s` / `58.82`）；以及 **Ubuntu 26.04.1 LTS + `whl-next`** 下的 **ROCm 10.1.0 + `jax==0.11.1`** 短预算验证（`22,413,312` 步耗时 `835.7 s`，吞吐约 `58.3k steps/s`，回报 `39.80`，ONNX 误差 `1.13e-6`，20 s 行走 `7.77 m`）与 **ROCm 10.2.0 + `jax==0.11.2`** 完整 9.84 亿步实测（`16,136 s` / `4.48 小时` / `62.4k steps/s` / 提速 `1.76×` / 终值 `51.20` / ONNX 误差 `1.91e-6`）。
 :::
 
 选型与复现时还应特别关注四条实测边界结论：
@@ -47,15 +47,15 @@ description: "AMD 异构计算与端侧机器人实战导览：汇总 AUP Learni
 | # | 所属项目 | 子页面入口 | 核心内容 | 验证状态 |
 | ---: | :--- | :--- | :--- | :--- |
 | 1 | AUP 云算力 | [AUP Learning Cloud 云算力](/docs/practices/amd/aup-learning-cloud) | 浏览器使用 Ryzen AI APU 的 JupyterHub / Code Server、与 Radeon Cloud 对比、`rocm-smi` 自检与 20 GB 持久化规范 | 内测平台参考规格（无本仓 NPU 实测） |
-| 2 | Go2 MJX | [Go2 运控总览](/docs/practices/amd/unitree-rl-mjx) | 移植 `unitree_rl_mjlab@1425b15f` 的亮点、预训练成品 `policies/go2/velocity/v0/` 与目录布局 | ROCm 7.2.4 / CUDA 基线（新版详见第 3、4 项） |
+| 2 | Go2 MJX | [Go2 运控总览](/docs/practices/amd/unitree-rl-mjx) | 移植 `unitree_rl_mjlab@1425b15f` 的两代栈基线、MJX→ONNX→官方 C++ 架构图、ROCm 排错表与预训练成品 `policies/go2/velocity/v0/` | R9700（7.2.4 / 10.1 / 10.2）与 A40 基线已拆分对齐 |
 | 3 | Go2 MJX | [1. 环境安装与硬件约束](/docs/practices/amd/unitree-rl-mjx/environment-setup) | `uv` 多后端安装、27 MB Go2 网格 SHA-256 校验、ROCm 10.1 / 10.2 `whl-next` 说明、`gfx1201` 已知约束与显存需求 | R9700（7.2.4 / 10.1 / 10.2）与 A40 / 3090 已实测 |
-| 4 | Go2 MJX | [2. 训练 Go2 速度策略](/docs/practices/amd/unitree-rl-mjx/training) | 4000 万步冒烟训练、9.8 亿步完整训练、输出产物（`metrics.jsonl` / `params.bin` / `trajectory.npz` / `run.json`）与离线 GIF 渲染 | R9700 7.9 h（7.2.4）与 4.48 h（10.2.0）已实测 |
+| 4 | Go2 MJX | [2. 训练 Go2 速度策略](/docs/practices/amd/unitree-rl-mjx/training) | `rsl_rl ↔ brax` PPO 配置映射、底层绕过补丁数据流、两代栈耗时与评估口径对比、离线 GIF 渲染与排错 | R9700 7.9 h（7.2.4）与 4.48 h（10.2.0）已实测 |
 | 5 | Go2 MJX | [3. ONNX 导出与官方栈 Sim2Sim](/docs/practices/amd/unitree-rl-mjx/sim2sim) | 归一化烘焙 ONNX + `deploy.yaml` 数值合同（`< 1e-5`）、未改动的官方 C++ 栈构建、DDS `-n lo` 与 FIFO 手柄测试、稳态误差对比 | R9700 导出与官方栈 Sim2Sim 闭环已实测 |
 | 6 | MicroDuck RL | [MicroDuck RL｜AMD ROCm](/docs/practices/amd/microduck-rl) | 从源码编译 ROCm Warp / MuJoCo Warp、三层兼容修复、动态接触落球回归、1,500 次 update 续训、checkpoint 回放与作废反例 | R9700 实验分支已验证（`152 passed`） |
 | 7 | ACT 双臂 | [ACT 双臂操作训练｜AMD ROCm](/docs/practices/amd/vla-act) | 隔离 ROCm 锁文件、BF16 10,001 步训练、断点续训、20 回合 MuJoCo EGL 闭环评测与 MP4/GIF/关键帧自动产物 | R9700 实测（`10/20`，`50%`） |
-| 8 | Pupper 四足 | [玩转 Pupper 四足机器人](/docs/practices/amd/pupper-control/intro) | 旗舰双主线定位、与《从零到一搭建四足机器人》的内容边界、推荐学习顺序与项目交付要求 | 项目导览 |
+| 8 | Pupper 四足 | [玩转 Pupper 四足机器人](/docs/practices/amd/pupper-control/intro) | 双主线架构图、`v1/v2/v3` 已核实基线与 `vx=0.2 m/s` 边界表、ROCm/HIP/权限/EGL 排错表与项目交付要求 | 项目导览（Locomotion 已实测 / VLA 为设计规范） |
 | 9 | Pupper 四足 | [Pupper Locomotion｜强化学习运动策略](/docs/practices/amd/pupper-control/locomotion) | HIP 语义与设备权限检查、48 维观测、12 维 PD 残差、12 项奖励、固定 15 回合基准、`v1/v2/v3` 实测曲线与 `vx=0.2 m/s` 失败分析 | R9700 2026-08-11 实测（`84.48` 分） |
-| 10 | Pupper 四足 | [Pupper VLA｜视觉-语言-动作智能](/docs/practices/amd/pupper-control/vla) | 面向“找到红色的球并走过去”的 9 模块实验主线、`observe/walk/turn/stop/get_state` 技能边界与异常验收标准 | 接口设计与实验主线（暂无实测数值） |
+| 10 | Pupper 四足 | [Pupper VLA｜视觉-语言-动作智能](/docs/practices/amd/pupper-control/vla) | 分层数据流与急停旁路图、`observe/walk/turn/stop/get_state` 契约规范（含超时/降级字段）与五层故障排查表 | 接口设计规范（暂无实测延迟数值） |
 
 ## 2. AMD 异构计算栈与端侧部署映射 \{#amd-heterogeneous-stack}
 
