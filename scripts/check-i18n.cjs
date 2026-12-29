@@ -162,6 +162,7 @@ const translatedPages = [
   'build/docs/foundations/agentic-robotics/ros2-mcp-and-skill-servers.html',
   'build/docs/foundations/agentic-robotics/multi-robot-rua-orchestration.html',
   'build/docs/foundations/agentic-robotics/constraint-and-code-as-policies.html',
+  'build/docs/foundations/agentic-robotics/realtime-rua-harnesses-and-benchmarks.html',
   'build/docs/foundations/perception/sensor-calibration-sim2real.html',
   'build/docs/foundations/perception/odo-timestamps-state-estimation.html',
   'build/docs/foundations/perception/sensor-projection.html',

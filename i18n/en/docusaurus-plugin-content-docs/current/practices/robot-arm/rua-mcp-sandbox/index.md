@@ -350,6 +350,7 @@ When `--output-dir` is enabled, each run exports per-tick auditable `<scenario>_
 - [RUA Theory Chapter 1: From VLA to RUA](/docs/foundations/agentic-robotics/from-vla-to-rua)
 - [RUA Theory Chapter 2: Low-Latency Runtime Architecture, MCP Tool Contracts, Temporal Verifiers, and Safety Guardrails](/docs/foundations/agentic-robotics/rua-runtime-and-safety)
 - [RUA Theory Chapter 3: Building & Evolving](/docs/foundations/agentic-robotics/building-and-evolving-agents)
+- [RUA Theory Chapter 7: Real-Time RUA Architectures, Open-Source Unified Harnesses, and Dynamic Evaluation Benchmarks](/docs/foundations/agentic-robotics/realtime-rua-harnesses-and-benchmarks)
 - [Quaddle Chapter 9: Embodied Harness Architecture: LLM, Agent, Harness & Skill Roles](/docs/practices/quadruped/quaddle-mujoco/robot-harness)
 - [Quaddle Chapter 10: Fault Injection, Pluggable LLM & VLA-in-Harness](/docs/practices/quadruped/quaddle-mujoco/harness-vla-faults)
 - [Quaddle Chapter 11: Sim2Real (Part 1): OpenCat Protocol, Serial Bridge & Bench Safety](/docs/practices/quadruped/quaddle-mujoco/sim2real-opencat)

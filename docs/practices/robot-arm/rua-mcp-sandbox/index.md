@@ -350,6 +350,7 @@ OK
 - [RUA 理论第 1 章：从 VLA 到 RUA](/docs/foundations/agentic-robotics/from-vla-to-rua)
 - [RUA 理论第 2 章：低延迟运行时架构、MCP 工具契约、时序验证器与安全围栏](/docs/foundations/agentic-robotics/rua-runtime-and-safety)
 - [RUA 理论第 3 章：Building 与 Evolving](/docs/foundations/agentic-robotics/building-and-evolving-agents)
+- [RUA 理论第 7 章：实时 RUA 架构演进、开源统一 Harness 与动态评测基准](/docs/foundations/agentic-robotics/realtime-rua-harnesses-and-benchmarks)
 - [Quaddle 第 9 章：具身 Harness 架构与五元分工](/docs/practices/quadruped/quaddle-mujoco/robot-harness)
 - [Quaddle 第 10 章：故障注入、可插拔 LLM 与 VLA-in-Harness](/docs/practices/quadruped/quaddle-mujoco/harness-vla-faults)
 - [Quaddle 第 11 章：OpenCat 协议与串口桥接](/docs/practices/quadruped/quaddle-mujoco/sim2real-opencat)

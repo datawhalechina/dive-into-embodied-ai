@@ -349,6 +349,7 @@ Quando è abilitato `--output-dir`, ogni esecuzione esporta una traccia `<scenar
 - [Capitolo 1 della teoria RUA: da VLA a RUA](/docs/foundations/agentic-robotics/from-vla-to-rua)
 - [Capitolo 2 della teoria RUA: architettura runtime a bassa latenza, contratti di strumenti MCP, verificatore temporale e barriere di sicurezza](/docs/foundations/agentic-robotics/rua-runtime-and-safety)
 - [Capitolo 3 della teoria RUA: Building ed Evolving](/docs/foundations/agentic-robotics/building-and-evolving-agents)
+- [Capitolo 7 della teoria RUA: evoluzione dell'architettura RUA in tempo reale, harness unificati open source e benchmark dinamici](/docs/foundations/agentic-robotics/realtime-rua-harnesses-and-benchmarks)
 - [Quaddle Capitolo 9: architettura Harness e ruoli a cinque livelli](/docs/practices/quadruped/quaddle-mujoco/robot-harness) (attualmente in cinese)
 - [Quaddle Capitolo 10: iniezione di guasti, LLM intercambiabili e VLA-in-Harness](/docs/practices/quadruped/quaddle-mujoco/harness-vla-faults) (attualmente in cinese)
 - [Quaddle Capitolo 11: protocollo OpenCat e ponte seriale](/docs/practices/quadruped/quaddle-mujoco/sim2real-opencat) (attualmente in cinese)
