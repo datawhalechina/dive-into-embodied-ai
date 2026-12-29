@@ -2313,7 +2313,7 @@
     "message": "Locomozione Go2 · MJX (ROCm / CUDA)"
   },
   "home.more.go2Desc": {
-    "message": "Addestra politiche Go2 su GPU da 8 GB ed esporta ONNX nello stack ufficiale Sim2Sim"
+    "message": "Addestrabile su GPU da 8 GB di VRAM; convergenza completa su R9700 (ROCm 10.2) in circa 4,5 h con collegamento diretto allo stack ufficiale C++ Sim2Sim."
   },
   "home.more.go2Badge": {
     "message": "AMD / MJX"
@@ -2322,10 +2322,10 @@
     "message": "Quadrupede / VLA"
   },
   "home.more.mobileTitle": {
-    "message": "Manipolazione mobile e navigazione (SLAM / VLN)"
+    "message": "Manipolazione mobile e navigazione autonoma (SLAM / VLN)"
   },
   "home.more.mobileDesc": {
-    "message": "Integra SLAM + Nav2, navigazione visione-linguaggio e coordinazione base mobile + braccio"
+    "message": "Collega SLAM + Nav2, navigazione visione-linguaggio (VLN), accoppiamento cinematico whole-body e orchestrazione di compiti a lungo orizzonte RUA."
   },
   "home.more.mobileBadge": {
     "message": "Mobile manip"
@@ -2574,22 +2574,22 @@
     "message": "Zero setup · Browser"
   },
   "path.meta.read": {
-    "message": "Base · Lettura"
+    "message": "Browser · Guida illustrata"
   },
   "path.meta.cpu": {
-    "message": "Base · Solo CPU"
+    "message": "Solo CPU · Locale"
   },
   "path.meta.theory": {
     "message": "Mappa · Consultazione"
   },
   "path.meta.gpu": {
-    "message": "Avanzato · 1 GPU"
+    "message": "Avanzato · GPU singola"
   },
   "path.meta.gpu10": {
     "message": "Avanzato · 10GB+ VRAM"
   },
   "path.meta.rl": {
-    "message": "Fondamenti · RL"
+    "message": "Solo CPU · Basi RL"
   },
   "path.meta.eng": {
     "message": "Ingegneria · Hardware"
@@ -2598,13 +2598,13 @@
     "message": "Robot reale · Low cost"
   },
   "path.meta.cloud": {
-    "message": "Cloud · Zero driver"
+    "message": "Browser · Cloud senza driver"
   },
   "path.meta.rocm": {
-    "message": "Avanzato · ROCm / CUDA"
+    "message": "GPU singola · ROCm / CUDA"
   },
   "path.meta.rocm2": {
-    "message": "Pratica · GPU Radeon"
+    "message": "GPU singola · Radeon"
   },
   "home.proj.heading": {
     "message": "Progetti chiave: scegline uno ed eseguilo."
@@ -2619,7 +2619,7 @@
     "message": "Intermedio · ROCm / CUDA"
   },
   "home.proj.duckShort": {
-    "message": "PPO parallelo su MuJoCo Warp e salto ostacoli in 12 passi."
+    "message": "PPO parallelo su MuJoCo Warp e curriculum in 12 passi per salto e rialzata."
   },
   "home.proj.actBadge": {
     "message": "Intermedio · 1 GPU"
@@ -2634,7 +2634,7 @@
     "message": "Costruisci un quadrupede da zero (CS123)"
   },
   "home.more.cs123Short": {
-    "message": "8 capitoli: PD, FK/IK, andature, RL e inseguimento visivo"
+    "message": "Anello chiuso in 8 capitoli: da PD, FK/IK e andature all’inseguimento visivo"
   },
   "home.more.cs123Badge": {
     "message": "Base · CPU"
@@ -2999,5 +2999,92 @@
   },
   "hub.ruaQuickLinks": {
     "message": "Accesso rapido ai capitoli"
+  },
+  "path.algo.vlaTitle": {
+    "message": "Guida VLA in 14 capitoli"
+  },
+  "path.algo.vlaDesc": {
+    "message": "Da RT-1 / ACT / π₀.₅ alla distribuzione a tripla frequenza e al confronto SmolVLA / OpenVLA-OFT / GR00T N1"
+  },
+  "path.meta.vlaGuide": {
+    "message": "Solo CPU · 14 capitoli"
+  },
+  "path.algo.ruaTitle": {
+    "message": "Teoria degli agenti RUA (5 capitoli)"
+  },
+  "path.algo.ruaDesc": {
+    "message": "I capitoli 0–4 coprono barriere di sicurezza a runtime, evoluzione ad anello chiuso e MCP nativo su ROS 2"
+  },
+  "path.meta.ruaTheory": {
+    "message": "Solo CPU · Teoria"
+  },
+  "path.hw.sim2realTitle": {
+    "message": "Guida Sim2Real per quadrupedi"
+  },
+  "path.hw.sim2realDesc": {
+    "message": "Verifica ordine dei giunti, polarità e zero, latenza di comunicazione e arresto d’emergenza a livelli L0–L3"
+  },
+  "path.meta.sim2real": {
+    "message": "Robot reale · Checklist"
+  },
+  "path.amd.mjxTitle": {
+    "message": "Quadrupede Go2 MJX (ROCm 10.2)"
+  },
+  "path.amd.mjxDesc": {
+    "message": "Addestrabile con 8 GB di VRAM; convergenza completa su R9700 in circa 4,5 h"
+  },
+  "path.amd.duckTitle": {
+    "message": "MicroDuck RL · AMD ROCm"
+  },
+  "path.amd.duckDesc": {
+    "message": "Compila MuJoCo Warp su R9700, risolvi i contatti dinamici e addestra la camminata bipede PPO"
+  },
+  "home.tier.browser": {
+    "message": "Browser · Zero setup"
+  },
+  "home.tier.cpu": {
+    "message": "Solo CPU"
+  },
+  "home.tier.gpu": {
+    "message": "GPU singola"
+  },
+  "home.tier.real": {
+    "message": "Robot reale"
+  },
+  "home.more.ruaTitle": {
+    "message": "Sandbox MCP per braccio robotico RUA"
+  },
+  "home.more.ruaShort": {
+    "message": "Sandbox pick-and-place a 20 Hz in sola libreria standard Python 3, zero dipendenze, con 25 test unitari deterministici, limiti di frenata e isolamento UNKNOWN_STATE."
+  },
+  "home.more.vlaTitle": {
+    "message": "VLA (14 cap.) e distribuzione edge a tripla frequenza"
+  },
+  "home.more.vlaShort": {
+    "message": "Confronto tra SmolVLA / OpenVLA-OFT / GR00T N1 e disaccoppiamento asincrono Agent 1 Hz / VLA 50 Hz / PD 500 Hz."
+  },
+  "home.more.sim2simTitle": {
+    "message": "Manuale di validazione Sim2Sim / Sim2Real per quadrupedi"
+  },
+  "home.more.sim2simShort": {
+    "message": "Allinea mappatura dei giunti, quaternioni, ritardo FIFO e verifica ONNX a tre livelli, con checklist di sicurezza e arresto d’emergenza graduale."
+  },
+  "home.more.simLabTitle": {
+    "message": "Laboratorio di simulazione online"
+  },
+  "home.more.simLabShort": {
+    "message": "Controlla senza installazioni 7 robot MuJoCo WASM nel browser (Quaddle / Go2 / G1 / H1 / H1-2 / Pupper / MicroDuck)."
+  },
+  "home.more.so101Short": {
+    "message": "Collegamento hardware, verifica porta seriale, anello di controllo minimo e riproduzione azioni LeRobot."
+  },
+  "home.proj.filterAll": {
+    "message": "Tutti"
+  },
+  "home.proj.filterAria": {
+    "message": "Filtra i progetti per requisiti hardware"
+  },
+  "home.proj.filterStatus": {
+    "message": "Visualizzazione di {shown} / {total} progetti"
   }
 }

@@ -2268,7 +2268,7 @@
     "message": "Go2 locomotion · MJX (ROCm / CUDA)"
   },
   "home.more.go2Desc": {
-    "message": "Train Go2 velocity policies on an 8GB GPU and export ONNX directly to the official Sim2Sim stack"
+    "message": "Trains in 8 GB VRAM; converges in ~4.5h on R9700 (ROCm 10.2) and connects straight to the official C++ Sim2Sim stack."
   },
   "home.more.go2Badge": {
     "message": "AMD / MJX"
@@ -2280,7 +2280,7 @@
     "message": "Mobile manipulation & navigation (SLAM / VLN)"
   },
   "home.more.mobileDesc": {
-    "message": "Connect SLAM + Nav2, vision-language navigation, and mobile-base + arm whole-body coordination"
+    "message": "Connect SLAM + Nav2, vision-language navigation (VLN), whole-body kinematic coupling, and long-horizon RUA task orchestration."
   },
   "home.more.mobileBadge": {
     "message": "Mobile manip"
@@ -2459,6 +2459,18 @@
   "path.algo.hint": {
     "message": "Knows PyTorch"
   },
+  "path.algo.vlaTitle": {
+    "message": "14-chapter VLA guide"
+  },
+  "path.algo.vlaDesc": {
+    "message": "Connect RT-1 / ACT / π₀.₅, tri-rate edge deployment, and a SmolVLA / OpenVLA-OFT / GR00T N1 comparison"
+  },
+  "path.algo.ruaTitle": {
+    "message": "RUA agent theory (5 docs)"
+  },
+  "path.algo.ruaDesc": {
+    "message": "Chapters 0–4 cover runtime safety guardrails, closed-loop evolution, and native ROS 2 MCP"
+  },
   "path.algo.s1Title": {
     "message": "Fill control & frame gaps"
   },
@@ -2489,6 +2501,12 @@
   "path.hw.s1Desc": {
     "message": "Map rewards, policies, and parallel GPU physics to control loops"
   },
+  "path.hw.sim2realTitle": {
+    "message": "Quadruped Sim2Real deployment guide"
+  },
+  "path.hw.sim2realDesc": {
+    "message": "Verify joint order, polarity/zero offsets, bus latency, and staged L0–L3 E-stop checks"
+  },
   "path.hw.s2Title": {
     "message": "CAN / MCU & calibration"
   },
@@ -2513,6 +2531,18 @@
   "path.amd.s1Desc": {
     "message": "Launch JupyterHub and ROCm directly in your browser"
   },
+  "path.amd.mjxTitle": {
+    "message": "Go2 locomotion · MJX (ROCm 10.2)"
+  },
+  "path.amd.mjxDesc": {
+    "message": "Trains in 8 GB VRAM; converges in ~4.5h on R9700"
+  },
+  "path.amd.duckTitle": {
+    "message": "MicroDuck RL · AMD ROCm"
+  },
+  "path.amd.duckDesc": {
+    "message": "Compile MuJoCo Warp on R9700, fix dynamic contacts, and train bipedal PPO"
+  },
   "path.amd.s2Title": {
     "message": "Go2 MJX on ROCm 10"
   },
@@ -2529,10 +2559,16 @@
     "message": "Zero setup · Browser"
   },
   "path.meta.read": {
-    "message": "Beginner · Reading"
+    "message": "Browser · Reading guide"
   },
   "path.meta.cpu": {
-    "message": "Beginner · CPU ready"
+    "message": "CPU-only · Runs locally"
+  },
+  "path.meta.vlaGuide": {
+    "message": "CPU-only · 14 chapters"
+  },
+  "path.meta.ruaTheory": {
+    "message": "CPU-only · Theory track"
   },
   "path.meta.theory": {
     "message": "Skill tree · Lookup"
@@ -2544,7 +2580,10 @@
     "message": "Advanced · 10GB+ VRAM"
   },
   "path.meta.rl": {
-    "message": "Foundations · RL"
+    "message": "CPU-only · RL basics"
+  },
+  "path.meta.sim2real": {
+    "message": "Real robot · Bring-up checklist"
   },
   "path.meta.eng": {
     "message": "Engineering · Hardware"
@@ -2553,16 +2592,64 @@
     "message": "Real robot · Low cost"
   },
   "path.meta.cloud": {
-    "message": "Cloud · Zero driver setup"
+    "message": "Browser · Zero-install cloud"
   },
   "path.meta.rocm": {
-    "message": "Advanced · ROCm / CUDA"
+    "message": "Single GPU · ROCm / CUDA"
   },
   "path.meta.rocm2": {
-    "message": "Hands-on · Radeon GPU"
+    "message": "Single GPU · Radeon"
+  },
+  "home.tier.browser": {
+    "message": "Browser · Zero setup"
+  },
+  "home.tier.cpu": {
+    "message": "CPU-only"
+  },
+  "home.tier.gpu": {
+    "message": "Single GPU"
+  },
+  "home.tier.real": {
+    "message": "Real robot"
+  },
+  "home.proj.filterAll": {
+    "message": "All"
+  },
+  "home.proj.filterAria": {
+    "message": "Filter projects by hardware requirement"
+  },
+  "home.proj.filterStatus": {
+    "message": "Showing {shown} / {total} projects"
   },
   "home.proj.heading": {
     "message": "Flagship projects—pick one and run it."
+  },
+  "home.more.ruaTitle": {
+    "message": "RUA Robot-Arm MCP Sandbox"
+  },
+  "home.more.ruaShort": {
+    "message": "Zero-dependency Python 3 stdlib 20 Hz pick-and-place sandbox with 25 deterministic unit tests, braking speed limits, and UNKNOWN_STATE isolation."
+  },
+  "home.more.vlaTitle": {
+    "message": "14-chapter VLA track & tri-rate edge deployment"
+  },
+  "home.more.vlaShort": {
+    "message": "Compares SmolVLA, OpenVLA-OFT, and GR00T N1, and breaks down async decoupling (Agent 1 Hz / VLA 50 Hz / PD 500 Hz)."
+  },
+  "home.more.sim2simTitle": {
+    "message": "Quadruped Sim2Sim / Sim2Real validation guide"
+  },
+  "home.more.sim2simShort": {
+    "message": "Align joint mapping, quaternions, FIFO delays, and 3-tier ONNX checks, leading into hardware safety and staged E-stop checklists."
+  },
+  "home.more.simLabTitle": {
+    "message": "Online simulation lab"
+  },
+  "home.more.simLabShort": {
+    "message": "Control 7 MuJoCo WASM robots with zero setup (Quaddle, Go2, G1, H1, H1-2, Pupper, and MicroDuck)."
+  },
+  "home.more.so101Short": {
+    "message": "Hardware connectivity, serial port checks, minimal control loops, and LeRobot action playback."
   },
   "home.proj.g1Badge": {
     "message": "Advanced · GPU / Browser"
