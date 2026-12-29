@@ -22,7 +22,7 @@ MODEL_PATH = (
     / "pupper_v3.xml"
 )
 
-# 对外统一用 FL/FR/RL/RR + HAA/HFE/KFE；映射到真实模型的 body/joint/site 命名。
+# 对外统一用 FL/FR/RL/RR + HFE/HAA/KFE（Pupper v3 实机 _1/_2/_3 顺序）；映射到真实模型的 body/joint/site 命名。
 LEG_ORDER = ("FL", "FR", "RL", "RR")
 LEG_PREFIX = {
     "FL": "leg_front_l",
@@ -40,7 +40,7 @@ HIP_OFFSETS = {
 
 
 def joint_names(leg: str) -> tuple[str, str, str]:
-    """(HAA, HFE, KFE) 三个 hinge 关节名。"""
+    """(HFE, HAA, KFE) 三个 hinge 关节名（对应 Pupper v3 的 _1/_2/_3）。"""
     p = LEG_PREFIX[leg]
     return (f"{p}_1", f"{p}_2", f"{p}_3")
 
@@ -50,7 +50,7 @@ def foot_site_name(leg: str) -> str:
 
 
 class PupperLegIK:
-    """按腿求解真实 Pupper 的 (HAA, HFE, KFE)。
+    """按腿求解真实 Pupper 的 (HFE, HAA, KFE)（对应 _1/_2/_3）。
 
     自带一份内部 MjData 做 IK：把 base 放到原点+单位姿态，于是 site 的世界坐标
     就等于 base 系坐标，DLS 直接在世界系迭代即可。求解只用到目标腿的 3 个 DOF，
@@ -91,10 +91,10 @@ class PupperLegIK:
         return d.site_xpos[self.site[leg]].copy()
 
     def fk(self, q: np.ndarray, *, leg: str) -> np.ndarray:
-        """(HAA, HFE, KFE) → foot site 在 base 系的 (x, y, z)。"""
+        """(HFE, HAA, KFE) → foot site 在 base 系的 (x, y, z)。"""
         q = np.asarray(q, dtype=float)
         if q.shape != (3,):
-            raise ValueError("q 必须是 (HAA, HFE, KFE)")
+            raise ValueError("q 必须是 (HFE, HAA, KFE)")
         return self._foot(q, leg)
 
     def ik(
@@ -108,7 +108,7 @@ class PupperLegIK:
         damping: float = 1e-3,
         step: float = 0.8,
     ) -> np.ndarray:
-        """base 系足端目标 → (HAA, HFE, KFE)，DLS 迭代，带关节限位裁剪。"""
+        """base 系足端目标 → (HFE, HAA, KFE)，DLS 迭代，带关节限位裁剪。"""
         target = np.asarray(foot_xyz, dtype=float)
         if target.shape != (3,):
             raise ValueError("foot_xyz 必须是长度为 3 的向量")

@@ -68,27 +68,26 @@
     <rect x="-58" y="-38" width="116" height="76" rx="9" class="body"/>
     <text x="-43" y="7" class="code">body</text>
 
-    <!-- faint before axes -->
-    <path d="M0 0 H140" class="axis-faint"/>
-    <path d="M0 0 L0 -130" class="axis-faint"/>
+    <!-- faint before axes (only show original +y dashed so labels never collide) -->
     <path d="M0 0 L-90 64" class="axis-faint"/>
-    <text x="148" y="5" class="small">原局部 x</text>
-    <text x="8" y="-136" class="small">原局部 z</text>
-    <text x="-135" y="82" class="small">原局部 y</text>
+    <text x="-148" y="84" class="small">原局部 y</text>
 
-    <!-- rotated axes for q around x -->
-    <path d="M0 0 H150" class="axis-x"/>
+    <!-- rotated axes for +90 deg around +X: x' = +x, y' = +z (up), z' = -y (right-back) -->
+    <path d="M0 0 H148" class="axis-x"/>
     <path d="M0 0 L0 -145" class="axis-y"/>
-    <path d="M0 0 L0 145" class="axis-z"/>
-    <text x="158" y="6" class="label">局部 x</text>
-    <text x="10" y="-154" class="label">局部 y</text>
-    <text x="10" y="160" class="label">局部 z = joint axis</text>
+    <path d="M0 0 L90 -64" class="axis-z"/>
+    <text x="156" y="4" class="label">局部 x</text>
+    <text x="156" y="22" class="small">（= 原 x）</text>
+    <text x="10" y="-154" class="label">局部 y（= 原 z）</text>
+    <text x="96" y="-74" class="label">局部 z = 关节轴</text>
+    <text x="96" y="-54" class="small">（= 原 -y，HFE 俯仰）</text>
 
-    <path d="M-72 -78 C-118 -34 -119 48 -72 88" class="turn"/>
-    <text x="-204" y="-18" class="label">绕 X 约 90°</text>
+    <!-- Right-hand rule +90 deg around +X: curls UP from original +y toward +z -->
+    <path d="M-76 62 C-116 24 -116 -46 -72 -84" class="turn"/>
+    <text x="-140" y="-104" class="label">绕 +X 转 +90°</text>
   </g>
 
-  <rect x="172" y="525" width="780" height="44" rx="9" fill="#f8fafc" stroke="#d8e1ec" stroke-width="1.3"/>
-  <text x="196" y="552" class="code">quat=&quot;0.707105 0.707108 0 0&quot;  ≈  (cos 45°, sin 45°, 0, 0)</text>
-  <text x="650" y="552" class="label">所以它表示绕 X 轴转 90°</text>
+  <rect x="64" y="525" width="992" height="44" rx="9" fill="#f8fafc" stroke="#d8e1ec" stroke-width="1.3"/>
+  <text x="84" y="552" class="code">quat=&quot;0.707105 0.707108 0 0&quot; ≈ (cos 45°, sin 45°, 0, 0)</text>
+  <text x="614" y="552" class="label">绕 +X 转 +90° 后，局部 z 指向父系 -Y（左右向）</text>
 </svg>

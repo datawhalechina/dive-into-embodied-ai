@@ -33,7 +33,7 @@
     </sensor>
     <actuator>
         <!-- 12 个 general actuator 分别驱动四条腿的 3 个转动关节，顺序与 keyframe.ctrl 保持一致。 -->
-        <!-- 前右腿：髋外展/内收、髋俯仰、膝关节。 -->
+        <!-- 前右腿：髋俯仰（HFE，_1）、髋外展/内收（HAA，_2）、膝俯仰（KFE，_3）；Pupper v3 实机顺序为 HFE→HAA→KFE。 -->
         <general joint="leg_front_r_1" name="leg_front_r_1" />
         <general joint="leg_front_r_2" name="leg_front_r_2" />
         <general joint="leg_front_r_3" name="leg_front_r_3" />
@@ -116,7 +116,7 @@
             <body name="leg_front_r_1" pos="0.075 -0.0835 0" quat="0.707105 0.707108 0 0"
                 gravcomp="0">
                 <inertial pos="0 0 0" mass="0.18" diaginertia="7.4e-05 5.8e-05 4.8e-05" />
-                <!-- 第 1 轴：髋外展/内收。 -->
+                <!-- 第 1 轴：髋俯仰（HFE，quat 绕 +X 转 +90° 后局部 +Z 指向机身 -Y 左右向）。 -->
                 <joint name="leg_front_r_1" pos="0 0 0" axis="0 0 1" range="-1.22 2.51" />
                 <geom pos="0 0 -0.028" quat="1.32679e-06 0 0 1" type="mesh" contype="0"
                     conaffinity="0" group="1" density="0" mesh="LegAssemblyForFlangedv26_001" />
@@ -124,7 +124,7 @@
                     quat="0.707107 2.24089e-06 -0.707107 4.83018e-06" gravcomp="0">
                     <inertial pos="0 -0.0334 0.05419" quat="0.903877 0.427791 0 0" mass="0.186"
                         diaginertia="0.000113 9.74951e-05 4.65049e-05" />
-                    <!-- 第 2 轴：髋俯仰。 -->
+                    <!-- 第 2 轴：髋外展/内收（HAA，叠加绕局部 Y 转 -90° 后局部 +Z 指向机身 -X 前后向）。 -->
                     <joint name="leg_front_r_2" pos="0 0 0" axis="0 0 1" range="-0.42 3.14" />
                     <geom size="0.025 0.015" pos="0 -0.0494 0.0685" quat="0.707105 0 0.707108 0"
                         type="cylinder" class="collision" />
