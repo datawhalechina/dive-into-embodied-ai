@@ -128,6 +128,8 @@ const translatedPages = [
   'build/docs/foundations/vla/pi0_foundation_model.html',
   'build/docs/foundations/vla/pi05_open_world.html',
   'build/docs/foundations/vla/rtc_realtime_execution.html',
+  'build/docs/foundations/vla/pi06_online_learning.html',
+  'build/docs/foundations/vla/pi07_steerable_emergence.html',
   'build/docs/foundations/vla/edge-deployment-and-tri-rate-architecture.html',
   'build/docs/foundations/world-model/intro.html',
   'build/docs/foundations/rl-for-robotics/intro.html',
