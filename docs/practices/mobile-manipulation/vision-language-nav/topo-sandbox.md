@@ -6,6 +6,8 @@ displayed_sidebar: practicesMobileManipulationSidebar
 description: "纯 Python 3 标准库室内语义拓扑图 VLN 规划与防死循环探索沙盒：增量拓扑建图、动态封路与解封、heapq Dijkstra 确定性最短路径、访问频次惩罚前沿打分、周期成环守卫与诚实停机判据。"
 ---
 
+import VlnTopoPlayground from '@site/src/components/docs/practices/VlnTopoPlayground';
+
 # 语义拓扑图 VLN 规划与防死循环探索沙盒
 
 在上一章 [视觉语言导航（VLN）实战](/docs/practices/mobile-manipulation/vision-language-nav/placeholder) 中，我们梳理了从 3D 语义场景图、语义前沿探索到 RUA 长程编排的完整路线。然而，只停留在概念框图很容易掩盖四个反复导致导航失败的工程细节：
@@ -61,6 +63,20 @@ flowchart TB
 - **在线信念图 `SemanticTopoMap`**：从空图起步，仅在机器人到达节点时通过 `_reveal_from_node` 获得当前节点、相邻 1 跳边及其封路状态、邻接节点坐标与代理语义分 `V_sem`；而节点是否真的是目标 `is_goal`，**必须物理到达该节点后才揭晓**。
 
 这一设计保证了 `blocked_corridor_bypass` 中机器人不会提前绕开未知封路，也保证了 `semantic_trap_antiloop` 中机器人会先被高语义干扰房间吸引、实地复核失败后再触发防抖动与逃逸逻辑。
+
+### 1.2 交互式浏览器演示台：VLN 拓扑规划与防死循环探索 \{#interactive-playground}
+
+下面的纯 TypeScript 浏览器组件（零外部依赖）1:1 镜像 `topo_map.py`、`planner.py` 与 `simulation.py`，可在无 Python 环境下直接单步回放 5 组室内场景与 3 种对照策略，并实时验证以下工程机理：
+
+- **点击边或键盘切换动态障碍**：在拓扑图 SVG 上点击任意**已观测边**（或聚焦下方对应边按钮后按 `Enter` / `Space`），即可对走廊实时封路或解封，观察 `replans` 计数、Dijkstra 规划路径绕行以及诚实停机判据的即时变化；
+- **权重与访问上限消融**：拖拽 $\alpha$、$\beta$、$\gamma$、$\lambda$（`visit_penalty`）与 `max_node_visits`，对照下方候选用效分解表（$U_{\text{topo}}$、$V_{\text{sem}}$、$C_{\text{geo}}$、$I_{\text{exp}}$、$-\lambda n_t$）及同场景三策略汇总表；
+- **隔离候选而不断边**：在 `semantic_trap_antiloop`（默认停在 `t = 4`）与 `dead_end_and_cycle_guard`（默认停在 `t = 7`）中，可直观看到被标记为「隔离」的诱饵节点仍保留通行连线，机器人可安全借道撤离或复核死胡同区域。
+
+<VlnTopoPlayground />
+
+:::note[浏览器代理与 Python 源码对照边界]
+无手动障碍覆盖、使用默认权重时，该组件的全部 15 条回合结果（`success`、`stop_reason`、`moves`、`replans`、`cycles_detected`、`quarantined_nodes`、`trajectory` 与 `SPL`）及 3 组策略汇总均与 `python3 run_sandbox.py --scenario all --strategy all --json` 严格对齐。手动切换边障碍或调整权重仅用于在线教学推演，不改变后文第 4 节记录的 Python 3.14.5 基准输出，亦不代表真实 VLM 感知、Habitat 仿真或 Nav2 真机测试结果。
+:::
 
 ## 2. 数学模型与防死循环判据 \{#math-and-guard}
 

@@ -5258,5 +5258,359 @@
   },
   "bimanualPlayground.presetHint.disturbance_recovery": {
     "message": "Injects (0, 10, -6) N and 0.8 N·m impulses over 0.5–0.8 s plus a (-2, 2, -1) mm step offset. Switch to rigid independent PD to compare its 194.31 N spike against compliant absorption (35.93 N)."
+  },
+  "vlnTopoPlayground.eyebrow": {
+    "message": "Interactive Topological Navigation Lab · Pure TypeScript Deterministic Surrogate"
+  },
+  "vlnTopoPlayground.title": {
+    "message": "VLN Semantic Topological Graph Exploration, Obstacle Replanning & Anti-Loop Playground"
+  },
+  "vlnTopoPlayground.disclaimer": {
+    "message": "Notice: This browser widget mirrors codes/practices/mobile-manipulation/vln-topo-sandbox/ 1:1 in pure TypeScript (zero external dependencies), including the incremental belief topological graph, deterministic 3-tuple Dijkstra tie-breaking, visit-frequency-penalized frontier utility scoring, and the AntiLoopVerifier guard. Weights (α=1.0, β=0.08, γ=0.35, λ=0.25) and node V_sem values are idealized deterministic surrogate parameters and do not represent real VLM inference, Habitat/Matterport3D benchmarks, or physical Nav2 chassis validation."
+  },
+  "vlnTopoPlayground.controlsRegionLabel": {
+    "message": "Scenario presets, strategy selection, and playback controls"
+  },
+  "vlnTopoPlayground.scenariosLabel": {
+    "message": "Indoor topological scenarios (5)"
+  },
+  "vlnTopoPlayground.strategiesLabel": {
+    "message": "Planning & guard strategies (3)"
+  },
+  "vlnTopoPlayground.play": {
+    "message": "Play"
+  },
+  "vlnTopoPlayground.pause": {
+    "message": "Pause"
+  },
+  "vlnTopoPlayground.stepBack": {
+    "message": "Step back"
+  },
+  "vlnTopoPlayground.stepForward": {
+    "message": "Step forward"
+  },
+  "vlnTopoPlayground.resetScenario": {
+    "message": "Reset"
+  },
+  "vlnTopoPlayground.paramsHeading": {
+    "message": "Frontier utility weights & anti-loop parameters"
+  },
+  "vlnTopoPlayground.alphaLabel": {
+    "message": "Semantic guidance weight α"
+  },
+  "vlnTopoPlayground.betaLabel": {
+    "message": "Path cost weight β"
+  },
+  "vlnTopoPlayground.gammaLabel": {
+    "message": "Exploration gain weight γ"
+  },
+  "vlnTopoPlayground.visitPenaltyLabel": {
+    "message": "Visit-frequency penalty weight λ (visit_penalty)"
+  },
+  "vlnTopoPlayground.visitPenaltyLockedHint": {
+    "message": "Active baseline is naive_no_penalty: λ is locked to 0.00 and the anti-loop guard is disabled."
+  },
+  "vlnTopoPlayground.maxNodeVisitsLabel": {
+    "message": "Per-node visit cap max_node_visits"
+  },
+  "vlnTopoPlayground.guardDisabledHint": {
+    "message": "AntiLoopVerifier quarantine is disabled under this strategy; cycles and visit-cap breaches are logged only."
+  },
+  "vlnTopoPlayground.showOracleLabel": {
+    "message": "Debug overlay: reveal unvisited ground-truth goal & pending blocks"
+  },
+  "vlnTopoPlayground.goalInstructionLabel": {
+    "message": "Natural-language goal instruction"
+  },
+  "vlnTopoPlayground.manualOverridesHeading": {
+    "message": "Manual dynamic obstacle overrides"
+  },
+  "vlnTopoPlayground.manualOverridesEmpty": {
+    "message": "Click any observed edge in the topological graph (or an edge button below) to block or unblock it live and trigger replanning."
+  },
+  "vlnTopoPlayground.clearOverrides": {
+    "message": "Clear all manual obstacles"
+  },
+  "vlnTopoPlayground.removeOverrideAria": {
+    "message": "Remove manual obstacle override on edge {edge}"
+  },
+  "vlnTopoPlayground.overrideBlockedTag": {
+    "message": "Manual block @ t={step}"
+  },
+  "vlnTopoPlayground.overrideUnblockedTag": {
+    "message": "Manual unblock @ t={step}"
+  },
+  "vlnTopoPlayground.edgeControlsLabel": {
+    "message": "Observed edge obstacle toggles (keyboard Enter / Space):"
+  },
+  "vlnTopoPlayground.edgeStatusOpen": {
+    "message": "Open"
+  },
+  "vlnTopoPlayground.edgeStatusBlocked": {
+    "message": "Blocked"
+  },
+  "vlnTopoPlayground.edgeToggleAria": {
+    "message": "Toggle corridor {u} — {v} ({length} m), current status: {status}"
+  },
+  "vlnTopoPlayground.scenario.nominal": {
+    "message": "nominal · Standard apartment"
+  },
+  "vlnTopoPlayground.scenario.blocked_corridor_bypass": {
+    "message": "blocked_corridor_bypass · Blocked corridor detour"
+  },
+  "vlnTopoPlayground.scenario.blocked_no_bypass": {
+    "message": "blocked_no_bypass · Blocked with no bypass"
+  },
+  "vlnTopoPlayground.scenario.semantic_trap_antiloop": {
+    "message": "semantic_trap_antiloop · Semantic decoy trap"
+  },
+  "vlnTopoPlayground.scenario.dead_end_and_cycle_guard": {
+    "message": "dead_end_and_cycle_guard · 3-node cycle & dead end"
+  },
+  "vlnTopoPlayground.goal.nominal": {
+    "message": "Go to the kitchen counter to find the red mug (kitchen)"
+  },
+  "vlnTopoPlayground.goal.blocked_corridor_bypass": {
+    "message": "Cross the main corridor to reach the lab supply rack (lab_goal)"
+  },
+  "vlnTopoPlayground.goal.blocked_no_bypass": {
+    "message": "Enter the server room to inspect the green beacon (server_goal, fire door closes dynamically)"
+  },
+  "vlnTopoPlayground.goal.semantic_trap_antiloop": {
+    "message": "Traverse the low-score east corridor to find the red toolbox (workshop_goal)"
+  },
+  "vlnTopoPlayground.goal.dead_end_and_cycle_guard": {
+    "message": "Search the closed office wing for the missing blue keycard (no goal in scene)"
+  },
+  "vlnTopoPlayground.presetHint.nominal": {
+    "message": "Unblocked standard apartment with a clear semantic gradient. All 3 strategies produce identical results: reaching kitchen in 3 moves, l_i = p_i = 7.5 m, SPL = 1.0, 0 replans, and 0 cycles; click living — hallway at t=1 to test live obstacle detouring via dining."
+  },
+  "vlnTopoPlayground.presetHint.blocked_corridor_bypass": {
+    "message": "Arriving at corridor_gate dynamically triggers a block on (corridor_gate, lab_goal) (barrier_closed). All 3 strategies trigger 1 replan and detour via north_hall → pantry, arriving in 6 moves with post-event l_i = 11.0 m, p_i = 15.0 m, and SPL = 0.7333."
+  },
+  "vlnTopoPlayground.presetHint.blocked_no_bypass": {
+    "message": "The sole fire door leading to server_goal closes dynamically (fire_door_closed). Both naive_no_penalty (18 moves, 14 cycles) and visit_penalty_no_guard (18 moves, 4 cycles) exhaust the step budget; visit_penalty performs an honest stop (NO_VALIDATED_BYPASS) in just 4 moves (10.5 m)."
+  },
+  "vlnTopoPlayground.presetHint.semantic_trap_antiloop": {
+    "message": "High-semantic distractors trap_a (0.95) and trap_b (0.90) induce ping-pong oscillation. naive_no_penalty loops for 20 moves and fails (16 cycles, S_i = 0, SPL = 0.0); visit_penalty_no_guard escapes in 10 moves (4 cycles, SPL = 0.2727); visit_penalty quarantines both decoys and arrives in 8 moves (1 cycle, SPL = 0.3333, l_i = 6.0 m)."
+  },
+  "vlnTopoPlayground.presetHint.dead_end_and_cycle_guard": {
+    "message": "loop_a/b/c form a three-node high-score decoy cycle with no goal in the scene. Both unguarded strategies burn all 20 moves and fail (12 / 4 cycles); visit_penalty catches the period-3 cycle at step 7, quarantines all three nodes, transits through loop_b to verify storage, and issues an honest stop (CYCLE_GUARD_STOP) at step 9."
+  },
+  "vlnTopoPlayground.strategy.naive_no_penalty": {
+    "message": "naive_no_penalty · No penalty / no guard"
+  },
+  "vlnTopoPlayground.strategy.visit_penalty_no_guard": {
+    "message": "visit_penalty_no_guard · Penalty only / no guard"
+  },
+  "vlnTopoPlayground.strategy.visit_penalty": {
+    "message": "visit_penalty · Penalty + anti-loop guard"
+  },
+  "vlnTopoPlayground.stop.GOAL_REACHED": {
+    "message": "Goal reached · GOAL_REACHED"
+  },
+  "vlnTopoPlayground.stop.NO_VALIDATED_BYPASS": {
+    "message": "Honest stop · NO_VALIDATED_BYPASS"
+  },
+  "vlnTopoPlayground.stop.CYCLE_GUARD_STOP": {
+    "message": "Honest stop · CYCLE_GUARD_STOP"
+  },
+  "vlnTopoPlayground.stop.STEP_BUDGET_EXHAUSTED": {
+    "message": "Budget exhausted · STEP_BUDGET_EXHAUSTED"
+  },
+  "vlnTopoPlayground.stop.NO_CANDIDATE_LEFT": {
+    "message": "No candidates left · NO_CANDIDATE_LEFT"
+  },
+  "vlnTopoPlayground.customParamsBanner": {
+    "message": "Custom weights or manual obstacle overrides are active; KPIs and the comparison table have been recomputed live. Click \"Reset\" or \"Clear all manual obstacles\" to restore the Python default baseline."
+  },
+  "vlnTopoPlayground.alertBlockChanged": {
+    "message": "Corridor passability changed at this step; the planner cleared its stale path and triggered Dijkstra replanning."
+  },
+  "vlnTopoPlayground.alertCycleDetected": {
+    "message": "Detected period-{period} cycle: {nodes}."
+  },
+  "vlnTopoPlayground.alertCycleQuarantinedSuffix": {
+    "message": " The guard quarantined these nodes from goal candidacy while preserving their incident edges for safe transit connectivity."
+  },
+  "vlnTopoPlayground.alertCycleLoggedSuffix": {
+    "message": " Guard is disabled under this strategy; logged without quarantining."
+  },
+  "vlnTopoPlayground.alertVisitCap": {
+    "message": "Node {node} reached {count} visits, exceeding the visit cap."
+  },
+  "vlnTopoPlayground.alertHonestBypass": {
+    "message": "Honest stop (NO_VALIDATED_BYPASS): no unvisited, non-quarantined reachable frontier remains; the robot refuses false completion (claimed_done = false)."
+  },
+  "vlnTopoPlayground.alertHonestCycle": {
+    "message": "Honest stop (CYCLE_GUARD_STOP): all remaining candidate regions were quarantined by cycle/visit-cap guards; false completion refused (claimed_done = false)."
+  },
+  "vlnTopoPlayground.alertBudgetExhausted": {
+    "message": "Step budget exhausted (STEP_BUDGET_EXHAUSTED): failed to reach the goal and did not trigger an honest-stop criterion."
+  },
+  "vlnTopoPlayground.kpiStepLabel": {
+    "message": "Current step / traversed path"
+  },
+  "vlnTopoPlayground.kpiSplLabel": {
+    "message": "Optimal path l_i / episode SPL"
+  },
+  "vlnTopoPlayground.kpiUnreachable": {
+    "message": "Unreachable"
+  },
+  "vlnTopoPlayground.kpiReplansLabel": {
+    "message": "Replans / observed blocked edges"
+  },
+  "vlnTopoPlayground.kpiCyclesLabel": {
+    "message": "Cycles detected / visit-cap breaches"
+  },
+  "vlnTopoPlayground.kpiQuarantinedLabel": {
+    "message": "Quarantined nodes (transit preserved)"
+  },
+  "vlnTopoPlayground.kpiHonestLabel": {
+    "message": "Honest stop / claimed_done"
+  },
+  "vlnTopoPlayground.kpiNone": {
+    "message": "None"
+  },
+  "vlnTopoPlayground.mapHeading": {
+    "message": "Online belief topological graph vs. unobserved ground-truth outline"
+  },
+  "vlnTopoPlayground.mapStepBadge": {
+    "message": "t = {step} / {total} · Nodes {known}/{all}"
+  },
+  "vlnTopoPlayground.mapAriaLabel": {
+    "message": "Interactive semantic topological graph: solid edges represent corridors observed by the robot, dashed outlines represent unrevealed regions, and clicking an observed edge toggles dynamic obstacle blocking and triggers replanning"
+  },
+  "vlnTopoPlayground.scrubberLabel": {
+    "message": "Time-step playback scrubber (t)"
+  },
+  "vlnTopoPlayground.legendRobot": {
+    "message": "Current pose"
+  },
+  "vlnTopoPlayground.legendFrontier": {
+    "message": "Unvisited frontier (n=0)"
+  },
+  "vlnTopoPlayground.legendVisit1": {
+    "message": "Visited 1x"
+  },
+  "vlnTopoPlayground.legendVisit2": {
+    "message": "Visited 2x"
+  },
+  "vlnTopoPlayground.legendVisit3": {
+    "message": "Visited 3+x"
+  },
+  "vlnTopoPlayground.legendQuarantined": {
+    "message": "Quarantined (transit OK)"
+  },
+  "vlnTopoPlayground.legendGoal": {
+    "message": "Confirmed goal"
+  },
+  "vlnTopoPlayground.legendUnknown": {
+    "message": "Unobserved node"
+  },
+  "vlnTopoPlayground.legendPlanned": {
+    "message": "Dijkstra planned path"
+  },
+  "vlnTopoPlayground.legendWalked": {
+    "message": "Traversed trajectory"
+  },
+  "vlnTopoPlayground.legendBlocked": {
+    "message": "Blocked corridor"
+  },
+  "vlnTopoPlayground.svgUnknownTag": {
+    "message": "Unknown"
+  },
+  "vlnTopoPlayground.svgQuarantineTag": {
+    "message": "Quar."
+  },
+  "vlnTopoPlayground.svgOracleGoalTag": {
+    "message": "Truth goal"
+  },
+  "vlnTopoPlayground.svgOracleEventTag": {
+    "message": "Pending block"
+  },
+  "vlnTopoPlayground.svgBlockedTag": {
+    "message": "Blocked"
+  },
+  "vlnTopoPlayground.candidatesHeading": {
+    "message": "Candidate frontier utility breakdown U_topo (current step)"
+  },
+  "vlnTopoPlayground.candidatesEmpty": {
+    "message": "No selectable non-quarantined reachable candidates at this step."
+  },
+  "vlnTopoPlayground.colNode": {
+    "message": "Candidate node"
+  },
+  "vlnTopoPlayground.colUtility": {
+    "message": "U_topo"
+  },
+  "vlnTopoPlayground.colSem": {
+    "message": "V_sem"
+  },
+  "vlnTopoPlayground.colGeo": {
+    "message": "C_geo (m)"
+  },
+  "vlnTopoPlayground.colExp": {
+    "message": "I_exp"
+  },
+  "vlnTopoPlayground.colVisit": {
+    "message": "Penalty (-λ·n_t)"
+  },
+  "vlnTopoPlayground.colPath": {
+    "message": "Dijkstra path"
+  },
+  "vlnTopoPlayground.selectedTag": {
+    "message": "Selected"
+  },
+  "vlnTopoPlayground.visitedTag": {
+    "message": "Revisit"
+  },
+  "vlnTopoPlayground.eventsHeading": {
+    "message": "Guard & dynamic block event timeline"
+  },
+  "vlnTopoPlayground.eventsEmpty": {
+    "message": "No dynamic block or anti-loop guard events triggered up to this step."
+  },
+  "vlnTopoPlayground.eventBlocked": {
+    "message": "Blocked"
+  },
+  "vlnTopoPlayground.eventUnblocked": {
+    "message": "Unblocked"
+  },
+  "vlnTopoPlayground.eventQuarantined": {
+    "message": "Quarantined candidate {node} (transit edges preserved)"
+  },
+  "vlnTopoPlayground.trajectoryLabel": {
+    "message": "Trajectory"
+  },
+  "vlnTopoPlayground.compareHeading": {
+    "message": "Live 3-strategy comparison for active scenario (click a row to switch)"
+  },
+  "vlnTopoPlayground.colStrategy": {
+    "message": "Strategy"
+  },
+  "vlnTopoPlayground.colStopReason": {
+    "message": "Stop criterion"
+  },
+  "vlnTopoPlayground.colMoves": {
+    "message": "Moves"
+  },
+  "vlnTopoPlayground.colPathRatio": {
+    "message": "p_i / l_i (m)"
+  },
+  "vlnTopoPlayground.colReplans": {
+    "message": "Replans"
+  },
+  "vlnTopoPlayground.colCycles": {
+    "message": "Cycles"
+  },
+  "vlnTopoPlayground.colHonest": {
+    "message": "Honest stop"
+  },
+  "vlnTopoPlayground.yesLabel": {
+    "message": "Yes"
+  },
+  "vlnTopoPlayground.noLabel": {
+    "message": "No"
   }
 }

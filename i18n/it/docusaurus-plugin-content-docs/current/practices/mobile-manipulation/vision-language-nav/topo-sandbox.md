@@ -6,6 +6,8 @@ displayed_sidebar: practicesMobileManipulationSidebar
 description: "Sandbox in sola libreria standard di Python 3 per la pianificazione VLN su grafo topologico semantico in interni e l'esplorazione anti-ciclo: costruzione topologica incrementale, chiusura e sblocco dinamici dei passaggi, cammino minimo deterministico con Dijkstra via heapq, valutazione delle frontiere con penalità per frequenza di visita, guardia per cicli periodici e criteri di arresto onesto."
 ---
 
+import VlnTopoPlayground from '@site/src/components/docs/practices/VlnTopoPlayground';
+
 # Sandbox di pianificazione VLN su grafo topologico semantico ed esplorazione anti-ciclo
 
 Nel capitolo precedente, [Navigazione visione-linguaggio (VLN) in pratica](/docs/practices/mobile-manipulation/vision-language-nav/placeholder), abbiamo tracciato il percorso completo dai grafi di scena semantici 3D all'esplorazione semantica delle frontiere fino all'orchestrazione RUA a lungo orizzonte. Tuttavia, fermarsi ai soli schemi concettuali tende a nascondere quattro dettagli ingegneristici che causano ripetutamente il fallimento della navigazione:
@@ -61,6 +63,20 @@ Per impedire al pianificatore di sbirciare la risposta globale, lo stato è sepa
 - **Grafo di credenza online `SemanticTopoMap`**: parte da un grafo vuoto e, solo quando il robot raggiunge fisicamente un nodo, riceve tramite `_reveal_from_node` il nodo corrente, gli archi adiacenti a 1 hop con il relativo stato di chiusura, le coordinate dei nodi vicini e il surrogato di valore semantico `V_sem`; la conferma che un nodo sia effettivamente il bersaglio `is_goal` **viene rivelata soltanto dopo l'arrivo fisico su quel nodo**.
 
 Questa separazione garantisce che in `blocked_corridor_bypass` il robot non aggiri in anticipo una chiusura non ancora osservata, e che in `semantic_trap_antiloop` venga dapprima attratto dalle stanze distrattore ad alta semantica per poi attivare, dopo la verifica sul posto fallita, le logiche anti-oscillazione e di uscita.
+
+### 1.2 Dashboard interattiva nel browser: pianificazione topologica VLN ed esplorazione anti-ciclo \{#interactive-playground}
+
+Il componente browser in TypeScript puro qui sotto (zero dipendenze esterne) replica 1:1 `topo_map.py`, `planner.py` e `simulation.py`, consentendo di riprodurre passo dopo passo tutti i 5 scenari in interni e le 3 strategie a confronto anche senza ambiente Python, verificando in tempo reale i seguenti meccanismi ingegneristici:
+
+- **Clic su arco o tastiera per commutare ostacoli dinamici**: fai clic su un qualsiasi **arco osservato** nel grafo SVG (oppure seleziona il pulsante dell'arco corrispondente qui sotto e premi `Invio` / `Spazio`) per bloccare o sbloccare un corridoio in tempo reale, osservando la variazione immediata del contatore `replans`, la deviazione del cammino minimo di Dijkstra e l'attivazione dei criteri di arresto onesto;
+- **Ablazione dei pesi e del limite visite**: regola $\alpha$, $\beta$, $\gamma$, $\lambda$ (`visit_penalty`) e `max_node_visits`, confrontando direttamente la tabella di scomposizione dell'utilità dei candidati ($U_{\text{topo}}$, $V_{\text{sem}}$, $C_{\text{geo}}$, $I_{\text{exp}}$, $-\lambda n_t$) e la tabella riepilogativa delle tre strategie sullo scenario corrente;
+- **Isolamento dei candidati preservando gli archi di transito**: in `semantic_trap_antiloop` (posizionato di default a `t = 4`) e `dead_end_and_cycle_guard` (di default a `t = 7`), si vede chiaramente che i nodi esca marcati come isolati mantengono intatti i collegamenti di transito, permettendo al robot di attraversarli in sicurezza per uscire o per ispezionare il vicolo cieco.
+
+<VlnTopoPlayground />
+
+:::note[Confini di corrispondenza tra il proxy nel browser e il codice sorgente Python]
+Senza sovrascritture manuali sugli archi e con i pesi predefiniti, tutti i 15 risultati d'episodio del componente (`success`, `stop_reason`, `moves`, `replans`, `cycles_detected`, `quarantined_nodes`, `trajectory` e `SPL`) e i riepiloghi delle 3 strategie coincidono rigorosamente con `python3 run_sandbox.py --scenario all --strategy all --json`. La commutazione manuale degli ostacoli sugli archi e la regolazione dei pesi servono esclusivamente all'esplorazione didattica interattiva: non modificano gli output di benchmark su Python 3.14.5 riportati nella Sezione 4 e non rappresentano valutazioni con percezione VLM reale, simulazione Habitat o test fisici su robot con Nav2.
+:::
 
 ## 2. Modello matematico e criteri del verificatore anti-ciclo \{#math-and-guard}
 

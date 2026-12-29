@@ -6,6 +6,8 @@ displayed_sidebar: practicesMobileManipulationSidebar
 description: "Pure Python 3 standard-library indoor semantic topological graph VLN planning and anti-loop exploration sandbox: incremental topology mapping, dynamic corridor blocking and unblocking, deterministic heapq Dijkstra shortest paths, visit-frequency-penalized frontier scoring, periodic cycle guards, and honest-stop criteria."
 ---
 
+import VlnTopoPlayground from '@site/src/components/docs/practices/VlnTopoPlayground';
+
 # Semantic Topological Graph VLN Planning & Anti-Loop Exploration Sandbox
 
 In the previous chapter, [Vision-Language Navigation (VLN) Lab](/docs/practices/mobile-manipulation/vision-language-nav/placeholder), we laid out the end-to-end roadmap from 3D semantic scene graphs and semantic frontier exploration to RUA long-horizon orchestration. Relying on conceptual block diagrams alone, however, easily hides four engineering details that repeatedly cause navigation failures:
@@ -61,6 +63,20 @@ To prevent the planner from peeking at the global answer, state is strictly sepa
 - **Online Belief Graph (`SemanticTopoMap`)**: Starts from an empty graph and uses `_reveal_from_node` only when the robot arrives at a node to reveal the current node, incident 1-hop edges and their block status, adjacent node coordinates, and the semantic value surrogate `V_sem`. Whether a node is actually the goal (`is_goal`) **is revealed only after physically arriving at that node**.
 
 This design ensures that in `blocked_corridor_bypass` the robot cannot pre-detour around an unseen blockage, and in `semantic_trap_antiloop` the robot is first drawn into the high-semantic distractor rooms and only triggers anti-oscillation and escape logic after on-site verification fails.
+
+### 1.2 Interactive Browser Playground: VLN Topological Planning & Anti-Loop Exploration \{#interactive-playground}
+
+The pure TypeScript browser component below (zero external dependencies) mirrors `topo_map.py`, `planner.py`, and `simulation.py` 1:1, letting you step through all 5 indoor scenarios and 3 comparison strategies without a Python environment while verifying three core engineering mechanisms live:
+
+- **Click edges or use keyboard controls to toggle dynamic obstacles**: Click any **observed edge** on the topological SVG (or focus its corresponding edge button below and press `Enter` / `Space`) to block or unblock a corridor in real time, watching the `replans` count, Dijkstra detour path, and honest-stop criteria update immediately.
+- **Weight and visit-cap ablation**: Drag $\alpha$, $\beta$, $\gamma$, $\lambda$ (`visit_penalty`), and `max_node_visits` and inspect the candidate frontier utility breakdown table ($U_{\text{topo}}$, $V_{\text{sem}}$, $C_{\text{geo}}$, $I_{\text{exp}}$, $-\lambda n_t$) alongside the live 3-strategy summary table for the active scenario.
+- **Quarantine candidates without severing transit edges**: In `semantic_trap_antiloop` (paused by default at `t = 4`) and `dead_end_and_cycle_guard` (paused by default at `t = 7`), decoy nodes marked as quarantined retain their incident transit edges so the robot can safely pass through them to escape or verify dead-end regions.
+
+<VlnTopoPlayground />
+
+:::note[Browser Surrogate vs. Python Source Alignment]
+With no manual obstacle overrides and default weights, all 15 episode results (`success`, `stop_reason`, `moves`, `replans`, `cycles_detected`, `quarantined_nodes`, `trajectory`, and `SPL`) and all 3 strategy summaries in this widget match `python3 run_sandbox.py --scenario all --strategy all --json` identically. Manually toggling edge obstacles or adjusting weights is intended strictly for interactive exploration and does not alter the measured Python 3.14.5 benchmark outputs recorded in Section 4 below, nor does it represent real VLM perception, Habitat simulation, or physical Nav2 robot tests.
+:::
 
 ## 2. Mathematical Model and Anti-Loop Criteria \{#math-and-guard}
 

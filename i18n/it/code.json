@@ -5395,5 +5395,359 @@
   },
   "bimanualPlayground.presetHint.disturbance_recovery": {
     "message": "Tra 0.5 e 0.8 s vengono iniettati (0, 10, -6) N e 0.8 N·m con scostamento follower a gradino (-2, 2, -1) mm. Passa a \"PD rigido indipendente\" per confrontare il picco di 194.31 N con l'assorbimento cedevole (35.93 N)."
+  },
+  "vlnTopoPlayground.eyebrow": {
+    "message": "Laboratorio interattivo di navigazione topologica · Proxy deterministico in TypeScript puro"
+  },
+  "vlnTopoPlayground.title": {
+    "message": "Dashboard interattiva per esplorazione VLN su grafo topologico semantico, ripianificazione su ostacoli e logica anti-ciclo"
+  },
+  "vlnTopoPlayground.disclaimer": {
+    "message": "Dichiarazione: questo componente replica nel browser in TypeScript puro (zero dipendenze esterne) 1:1 il grafo topologico di credenza incrementale, il Dijkstra deterministico con spareggio a tre chiavi, la valutazione delle frontiere con penalità per frequenza di visita e la guardia AntiLoopVerifier presenti in codes/practices/mobile-manipulation/vln-topo-sandbox/. I pesi (α=1.0, β=0.08, γ=0.35, λ=0.25) e i punteggi V_sem dei nodi sono parametri surrogati idealizzati e deterministici; non rappresentano valutazioni su VLM reali, benchmark Habitat/Matterport3D né verifiche su robot fisico con Nav2."
+  },
+  "vlnTopoPlayground.controlsRegionLabel": {
+    "message": "Preset di scenario, selezione della strategia e controlli di riproduzione"
+  },
+  "vlnTopoPlayground.scenariosLabel": {
+    "message": "Scenari topologici in interni (5 preset)"
+  },
+  "vlnTopoPlayground.strategiesLabel": {
+    "message": "Strategie di pianificazione e guardia (3 modalità)"
+  },
+  "vlnTopoPlayground.play": {
+    "message": "Riproduci"
+  },
+  "vlnTopoPlayground.pause": {
+    "message": "Pausa"
+  },
+  "vlnTopoPlayground.stepBack": {
+    "message": "Indietro"
+  },
+  "vlnTopoPlayground.stepForward": {
+    "message": "Avanti"
+  },
+  "vlnTopoPlayground.resetScenario": {
+    "message": "Ripristina"
+  },
+  "vlnTopoPlayground.paramsHeading": {
+    "message": "Pesi di utilità delle frontiere e parametri anti-ciclo"
+  },
+  "vlnTopoPlayground.alphaLabel": {
+    "message": "Peso guida semantica α"
+  },
+  "vlnTopoPlayground.betaLabel": {
+    "message": "Peso costo di percorso β"
+  },
+  "vlnTopoPlayground.gammaLabel": {
+    "message": "Peso guadagno esplorativo γ"
+  },
+  "vlnTopoPlayground.visitPenaltyLabel": {
+    "message": "Peso penalità di visita λ (visit_penalty)"
+  },
+  "vlnTopoPlayground.visitPenaltyLockedHint": {
+    "message": "Modalità baseline naive_no_penalty attiva: λ = 0.00 fisso e guardia disattivata."
+  },
+  "vlnTopoPlayground.maxNodeVisitsLabel": {
+    "message": "Limite visite per singolo nodo max_node_visits"
+  },
+  "vlnTopoPlayground.guardDisabledHint": {
+    "message": "La strategia corrente disattiva l'isolamento forzato di AntiLoopVerifier: registra soltanto cicli e superamenti del limite."
+  },
+  "vlnTopoPlayground.showOracleLabel": {
+    "message": "Vista debug: rivela bersaglio ground-truth e chiusure non ancora osservate"
+  },
+  "vlnTopoPlayground.goalInstructionLabel": {
+    "message": "Istruzione obiettivo in linguaggio naturale"
+  },
+  "vlnTopoPlayground.manualOverridesHeading": {
+    "message": "Sovrascritture dinamiche manuali sugli archi"
+  },
+  "vlnTopoPlayground.manualOverridesEmpty": {
+    "message": "Fai clic su un arco osservato nel grafo topologico a destra (o sui pulsanti qui sotto) per bloccarlo o sbloccarlo in tempo reale e attivare la ripianificazione."
+  },
+  "vlnTopoPlayground.clearOverrides": {
+    "message": "Cancella tutti gli ostacoli manuali"
+  },
+  "vlnTopoPlayground.removeOverrideAria": {
+    "message": "Rimuovi la sovrascrittura manuale sull'arco {edge}"
+  },
+  "vlnTopoPlayground.overrideBlockedTag": {
+    "message": "Chiusura manuale @ t={step}"
+  },
+  "vlnTopoPlayground.overrideUnblockedTag": {
+    "message": "Sblocco manuale @ t={step}"
+  },
+  "vlnTopoPlayground.edgeControlsLabel": {
+    "message": "Attiva/disattiva ostacolo sugli archi osservati (supporta Invio / Spazio):"
+  },
+  "vlnTopoPlayground.edgeStatusOpen": {
+    "message": "Aperto"
+  },
+  "vlnTopoPlayground.edgeStatusBlocked": {
+    "message": "Bloccato"
+  },
+  "vlnTopoPlayground.edgeToggleAria": {
+    "message": "Commuta il corridoio {u} — {v} ({length} m), stato attuale: {status}"
+  },
+  "vlnTopoPlayground.scenario.nominal": {
+    "message": "nominal · Appartamento ordinario"
+  },
+  "vlnTopoPlayground.scenario.blocked_corridor_bypass": {
+    "message": "blocked_corridor_bypass · Deviazione su chiusura"
+  },
+  "vlnTopoPlayground.scenario.blocked_no_bypass": {
+    "message": "blocked_no_bypass · Chiusura senza deviazione"
+  },
+  "vlnTopoPlayground.scenario.semantic_trap_antiloop": {
+    "message": "semantic_trap_antiloop · Esca semantica"
+  },
+  "vlnTopoPlayground.scenario.dead_end_and_cycle_guard": {
+    "message": "dead_end_and_cycle_guard · Ciclo a 3 nodi"
+  },
+  "vlnTopoPlayground.goal.nominal": {
+    "message": "Raggiungi il piano della cucina per trovare la tazza rossa (kitchen)"
+  },
+  "vlnTopoPlayground.goal.blocked_corridor_bypass": {
+    "message": "Attraversa il corridoio principale per raggiungere lo scaffale del laboratorio (lab_goal)"
+  },
+  "vlnTopoPlayground.goal.blocked_no_bypass": {
+    "message": "Entra nella sala server per verificare il beacon verde (server_goal, porta tagliafuoco a chiusura dinamica)"
+  },
+  "vlnTopoPlayground.goal.semantic_trap_antiloop": {
+    "message": "Oltrepassa il corridoio est a basso punteggio per trovare la cassetta degli attrezzi rossa (workshop_goal)"
+  },
+  "vlnTopoPlayground.goal.dead_end_and_cycle_guard": {
+    "message": "Cerca il badge blu smarrito nell'ala uffici chiusa (nessun bersaglio nello scenario)"
+  },
+  "vlnTopoPlayground.presetHint.nominal": {
+    "message": "Appartamento ordinario senza chiusure e con gradiente semantico netto. Tutte e 3 le strategie ottengono esattamente lo stesso risultato: 3 passi fino a kitchen, l_i = p_i = 7.5 m, SPL = 1.0, zero ripianificazioni e zero cicli; a t=1 fai clic su living — hallway per provare in diretta chiusura e deviazione lungo dining."
+  },
+  "vlnTopoPlayground.presetHint.blocked_corridor_bypass": {
+    "message": "All'arrivo a corridor_gate si attiva la chiusura dinamica (corridor_gate, lab_goal) (barrier_closed). Tutte e 3 le strategie eseguono 1 ripianificazione e deviano lungo north_hall → pantry arrivando in 6 passi, con l_i = 11.0 m, p_i = 15.0 m e SPL = 0.7333 dopo l'evento."
+  },
+  "vlnTopoPlayground.presetHint.blocked_no_bypass": {
+    "message": "L'unica porta tagliafuoco verso server_goal si chiude dinamicamente (fire_door_closed). Sia naive_no_penalty (18 passi, 14 cicli) sia visit_penalty_no_guard (18 passi, 4 cicli) esauriscono il budget; visit_penalty si ferma onestamente in soli 4 passi (10.5 m) con NO_VALIDATED_BYPASS."
+  },
+  "vlnTopoPlayground.presetHint.semantic_trap_antiloop": {
+    "message": "Le stanze distrattore ad alta semantica trap_a (0.95) e trap_b (0.90) inducono un'oscillazione a ping-pong. naive_no_penalty gira sul posto e fallisce dopo 20 passi (16 cicli, SPL = 0.0); visit_penalty_no_guard esce in 10 passi (SPL = 0.2727); visit_penalty isola entrambi i distrattori e arriva in soli 8 passi (SPL = 0.3333, l_i = 6.0 m)."
+  },
+  "vlnTopoPlayground.presetHint.dead_end_and_cycle_guard": {
+    "message": "loop_a/b/c formano un anello esca ad alto punteggio a 3 nodi e lo scenario è privo di bersaglio. Entrambe le strategie senza guardia consumano tutti i 20 passi e falliscono (12 cicli / 4 cicli); visit_penalty intercetta il ciclo di periodo 3 a t=7 isolando i tre nodi, transita lungo loop_b per verificare storage e si arresta onestamente a t=9 con CYCLE_GUARD_STOP."
+  },
+  "vlnTopoPlayground.strategy.naive_no_penalty": {
+    "message": "naive_no_penalty · Nessuna penalità, nessuna guardia"
+  },
+  "vlnTopoPlayground.strategy.visit_penalty_no_guard": {
+    "message": "visit_penalty_no_guard · Sola penalità, nessuna guardia"
+  },
+  "vlnTopoPlayground.strategy.visit_penalty": {
+    "message": "visit_penalty · Penalità + guardia anti-ciclo"
+  },
+  "vlnTopoPlayground.stop.GOAL_REACHED": {
+    "message": "Raggiunto · GOAL_REACHED"
+  },
+  "vlnTopoPlayground.stop.NO_VALIDATED_BYPASS": {
+    "message": "Arresto onesto · NO_VALIDATED_BYPASS"
+  },
+  "vlnTopoPlayground.stop.CYCLE_GUARD_STOP": {
+    "message": "Arresto onesto · CYCLE_GUARD_STOP"
+  },
+  "vlnTopoPlayground.stop.STEP_BUDGET_EXHAUSTED": {
+    "message": "Budget esaurito · STEP_BUDGET_EXHAUSTED"
+  },
+  "vlnTopoPlayground.stop.NO_CANDIDATE_LEFT": {
+    "message": "Nessun candidato · NO_CANDIDATE_LEFT"
+  },
+  "vlnTopoPlayground.customParamsBanner": {
+    "message": "Pesi personalizzati o sovrascritture manuali sugli archi attivi: i KPI e la tabella comparativa sono ricalcolati in tempo reale. Fai clic su «Ripristina» o «Cancella tutti gli ostacoli manuali» per tornare alla baseline predefinita Python."
+  },
+  "vlnTopoPlayground.alertBlockChanged": {
+    "message": "Variazione dello stato di apertura/chiusura di un corridoio osservata in questo passo: il pianificatore ha scartato il vecchio percorso e avviato una ripianificazione con Dijkstra."
+  },
+  "vlnTopoPlayground.alertCycleDetected": {
+    "message": "Rilevato ciclo di periodo {period}: {nodes}."
+  },
+  "vlnTopoPlayground.alertCycleQuarantinedSuffix": {
+    "message": " La guardia ha isolato i nodi elencati come candidati obiettivo, mantenendo attivi gli archi collegati per consentire il transito sicuro."
+  },
+  "vlnTopoPlayground.alertCycleLoggedSuffix": {
+    "message": " La strategia corrente ha la guardia disattivata: esegue solo il conteggio senza isolare i nodi."
+  },
+  "vlnTopoPlayground.alertVisitCap": {
+    "message": "Il nodo {node} ha raggiunto {count} visite, superando il limite massimo consentito."
+  },
+  "vlnTopoPlayground.alertHonestBypass": {
+    "message": "Arresto onesto (NO_VALIDATED_BYPASS): non restano frontiere raggiungibili non visitate e non isolate; il robot rifiuta di dichiarare un falso completamento (claimed_done = false)."
+  },
+  "vlnTopoPlayground.alertHonestCycle": {
+    "message": "Arresto onesto (CYCLE_GUARD_STOP): tutte le aree candidate residue sono state isolate dalla guardia di ciclo o dal limite visite; nessun falso completamento dichiarato (claimed_done = false)."
+  },
+  "vlnTopoPlayground.alertBudgetExhausted": {
+    "message": "Budget di passi esaurito (STEP_BUDGET_EXHAUSTED): bersaglio non raggiunto e nessun criterio di arresto onesto attivato."
+  },
+  "vlnTopoPlayground.kpiStepLabel": {
+    "message": "Passo corrente / Percorso"
+  },
+  "vlnTopoPlayground.kpiSplLabel": {
+    "message": "Ottimo l_i / SPL episodio"
+  },
+  "vlnTopoPlayground.kpiUnreachable": {
+    "message": "Irraggiungibile"
+  },
+  "vlnTopoPlayground.kpiReplansLabel": {
+    "message": "Ripianificazioni / Archi bloccati"
+  },
+  "vlnTopoPlayground.kpiCyclesLabel": {
+    "message": "Cicli rilevati / Limiti visite"
+  },
+  "vlnTopoPlayground.kpiQuarantinedLabel": {
+    "message": "Nodi isolati (transito attivo)"
+  },
+  "vlnTopoPlayground.kpiHonestLabel": {
+    "message": "Arresto onesto / claimed_done"
+  },
+  "vlnTopoPlayground.kpiNone": {
+    "message": "Nessuno"
+  },
+  "vlnTopoPlayground.mapHeading": {
+    "message": "Grafo topologico di credenza online vs contorno ground-truth non osservato"
+  },
+  "vlnTopoPlayground.mapStepBadge": {
+    "message": "t = {step} / {total} · Nodi {known}/{all}"
+  },
+  "vlnTopoPlayground.mapAriaLabel": {
+    "message": "Grafo topologico semantico interattivo: le linee continue rappresentano i corridoi osservati dal robot, i contorni tratteggiati rappresentano le aree non ancora rivelate; fai clic su un arco osservato per commutare un ostacolo dinamico e avviare la ripianificazione"
+  },
+  "vlnTopoPlayground.scrubberLabel": {
+    "message": "Cursore temporale di riproduzione (t)"
+  },
+  "vlnTopoPlayground.legendRobot": {
+    "message": "Posizione attuale"
+  },
+  "vlnTopoPlayground.legendFrontier": {
+    "message": "Frontiera non visitata (n=0)"
+  },
+  "vlnTopoPlayground.legendVisit1": {
+    "message": "Visitato 1 volta"
+  },
+  "vlnTopoPlayground.legendVisit2": {
+    "message": "Visitato 2 volte"
+  },
+  "vlnTopoPlayground.legendVisit3": {
+    "message": "Visitato 3+ volte"
+  },
+  "vlnTopoPlayground.legendQuarantined": {
+    "message": "Isolato (transito OK)"
+  },
+  "vlnTopoPlayground.legendGoal": {
+    "message": "Bersaglio confermato"
+  },
+  "vlnTopoPlayground.legendUnknown": {
+    "message": "Nodo non osservato"
+  },
+  "vlnTopoPlayground.legendPlanned": {
+    "message": "Percorso pianificato Dijkstra"
+  },
+  "vlnTopoPlayground.legendWalked": {
+    "message": "Traiettoria percorsa"
+  },
+  "vlnTopoPlayground.legendBlocked": {
+    "message": "Corridoio bloccato"
+  },
+  "vlnTopoPlayground.svgUnknownTag": {
+    "message": "Ignoto"
+  },
+  "vlnTopoPlayground.svgQuarantineTag": {
+    "message": "Isol"
+  },
+  "vlnTopoPlayground.svgOracleGoalTag": {
+    "message": "Target GT"
+  },
+  "vlnTopoPlayground.svgOracleEventTag": {
+    "message": "Chiusura"
+  },
+  "vlnTopoPlayground.svgBlockedTag": {
+    "message": "Bloccato"
+  },
+  "vlnTopoPlayground.candidatesHeading": {
+    "message": "Tabella di scomposizione utilità candidati U_topo (passo decisionale corrente)"
+  },
+  "vlnTopoPlayground.candidatesEmpty": {
+    "message": "Nessun nodo candidato raggiungibile e non isolato disponibile al passo corrente."
+  },
+  "vlnTopoPlayground.colNode": {
+    "message": "Nodo candidato"
+  },
+  "vlnTopoPlayground.colUtility": {
+    "message": "U_topo"
+  },
+  "vlnTopoPlayground.colSem": {
+    "message": "V_sem"
+  },
+  "vlnTopoPlayground.colGeo": {
+    "message": "C_geo (m)"
+  },
+  "vlnTopoPlayground.colExp": {
+    "message": "I_exp"
+  },
+  "vlnTopoPlayground.colVisit": {
+    "message": "Penalità (-λ·n_t)"
+  },
+  "vlnTopoPlayground.colPath": {
+    "message": "Cammino Dijkstra"
+  },
+  "vlnTopoPlayground.selectedTag": {
+    "message": "Scelto"
+  },
+  "vlnTopoPlayground.visitedTag": {
+    "message": "Rivisitato"
+  },
+  "vlnTopoPlayground.eventsHeading": {
+    "message": "Cronologia eventi della guardia e chiusure dinamiche"
+  },
+  "vlnTopoPlayground.eventsEmpty": {
+    "message": "Nessuna chiusura dinamica o evento della guardia anti-ciclo registrato fino al passo corrente."
+  },
+  "vlnTopoPlayground.eventBlocked": {
+    "message": "Chiusura"
+  },
+  "vlnTopoPlayground.eventUnblocked": {
+    "message": "Sblocco"
+  },
+  "vlnTopoPlayground.eventQuarantined": {
+    "message": "Isolato candidato {node} (archi transitabili)"
+  },
+  "vlnTopoPlayground.trajectoryLabel": {
+    "message": "Traiettoria percorsa"
+  },
+  "vlnTopoPlayground.compareHeading": {
+    "message": "Confronto in tempo reale tra le tre strategie sullo scenario corrente (fai clic su una riga per selezionarla)"
+  },
+  "vlnTopoPlayground.colStrategy": {
+    "message": "Strategia"
+  },
+  "vlnTopoPlayground.colStopReason": {
+    "message": "Criterio di arresto"
+  },
+  "vlnTopoPlayground.colMoves": {
+    "message": "Passi"
+  },
+  "vlnTopoPlayground.colPathRatio": {
+    "message": "p_i / l_i (m)"
+  },
+  "vlnTopoPlayground.colReplans": {
+    "message": "Ripianif."
+  },
+  "vlnTopoPlayground.colCycles": {
+    "message": "Cicli"
+  },
+  "vlnTopoPlayground.colHonest": {
+    "message": "Arresto onesto"
+  },
+  "vlnTopoPlayground.yesLabel": {
+    "message": "Sì"
+  },
+  "vlnTopoPlayground.noLabel": {
+    "message": "No"
   }
 }
