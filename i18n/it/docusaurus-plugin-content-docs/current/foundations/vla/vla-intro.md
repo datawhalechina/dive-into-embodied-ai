@@ -75,7 +75,7 @@ Osservazioni visive + Istruzioni linguistiche
 
 ## 6. Indice dei capitoli \{#6-章节目录}
 
-Questa guida introduttiva e il capitolo 13 sono tradotti in italiano; i capitoli da 1 a 12 sono attualmente disponibili in cinese e mostrano un avviso di traduzione all'apertura.
+Questa guida introduttiva e i capitoli 1, 2 e 13 sono tradotti in italiano; i capitoli da 3 a 12 sono attualmente disponibili in cinese e mostrano un avviso di traduzione all'apertura.
 
 - [1. Una linea dal linguaggio all'azione](/docs/foundations/vla/vla_landscape)
 - [2. RT-1: perché 3 Hz e perché 256 bin](/docs/foundations/vla/rt1_architecture)

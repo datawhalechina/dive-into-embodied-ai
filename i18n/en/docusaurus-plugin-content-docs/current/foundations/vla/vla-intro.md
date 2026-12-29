@@ -75,7 +75,7 @@ Image observations + language instructions
 
 ## 6. Chapter directory \{#6-章节目录}
 
-Series guide and Chapter 13 are translated; Chapters 1–12 are currently in Chinese and display a translation notice when opened.
+Series guide and Chapters 1, 2, and 13 are translated; Chapters 3–12 are currently in Chinese and display a translation notice when opened.
 
 - [1. A line from language to action](/docs/foundations/vla/vla_landscape)
 - [2. RT-1: why 3 Hz, why 256 bins](/docs/foundations/vla/rt1_architecture)
