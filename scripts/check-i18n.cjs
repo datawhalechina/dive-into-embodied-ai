@@ -132,6 +132,7 @@ const translatedPages = [
   'build/docs/practices/mobile-manipulation/navigation-basics/placeholder.html',
   'build/docs/practices/mobile-manipulation/vision-language-nav/placeholder.html',
   'build/docs/practices/humanoid/task-planning-demo/placeholder.html',
+  'build/docs/practices/mobile-manipulation/mobile-manip-demo/placeholder.html',
 ];
 assert(translatedPages.length > 2, 'Missing introduction pages');
 for (const locale of locales) {
