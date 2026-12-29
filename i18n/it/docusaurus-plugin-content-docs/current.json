@@ -209,6 +209,15 @@
   "sidebar.foundationsWorldModelSidebar.link.← 理论基础": {
     "message": "← Fondamenti"
   },
+  "sidebar.foundationsOverviewSidebar.link.机器人使用智能体(RUA)": {
+    "message": "Agente per l'uso di robot (RUA)"
+  },
+  "sidebar.foundationsAgenticRoboticsSidebar.link.← 理论基础": {
+    "message": "← Fondamenti"
+  },
+  "sidebar.foundationsAgenticRoboticsSidebar.category.机器人使用智能体(RUA)": {
+    "message": "Agente per l'uso di robot (RUA)"
+  },
   "sidebar.practicesOverviewSidebar.link.← 项目实战": {
     "message": "← Progetti"
   },

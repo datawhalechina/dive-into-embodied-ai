@@ -19,6 +19,7 @@ This overview is translated; some linked foundation pages already have translati
 | Brain: Decision-making | [Reinforcement learning and control](./rl-for-robotics/intro) | How is RL applied to robots, including imitation learning (data-driven policy learning)? | Quadruped, biped, and robot arm projects |
 | Brain: Decision-making | [Vision–language–action models (VLA)](./vla/vla-intro) | What are current embodied foundation models doing? | VLA projects |
 | Brain: Decision-making | [World models](./world-model/intro) | How are world models applied in embodied scenarios? | VLA projects |
+| Brain: Decision-making | [Robot-Use Agents (RUA)](./agentic-robotics/intro) | How do foundation models and coding agents drive and evolve robot systems via tools, verification, and a Harness? | Quadruped, robot arm, and VLA-in-Harness projects |
 | Cerebellum: Motion control | [Reinforcement learning for control](./rl-for-robotics/ppo) | How does policy learning connect to continuous control and robot tasks? | Quadruped, biped, and robot arm projects |
 | Cerebellum: Motion control | [Controllers](./controllers/intro) | How do you progress from PID and LQR to MPC, impedance control, and ROS2 / simulation integration? | Joint control, trajectory tracking, and mobile robot projects |
 | Cerebellum: Motion control | [Motion planning](./robotics-and-ros2/moveit2_basics) | How do you move from robot models and coordinate trees into a MoveIt 2 planning loop? | Robot arm and mobile manipulation projects |
