@@ -1,0 +1,74 @@
+---
+title: "Serie bracci robotici"
+description: "Panoramica dei progetti su bracci robotici e manipolazione da tavolo: controllo continuo in MuJoCo e DDPG, apprendimento per imitazione bimanuale con ACT, VLA a lungo orizzonte con π₀.₅ + RECAP e deployment su hardware reale con LeRobot + SO-101."
+sidebar_position: 1
+displayed_sidebar: practicesRobotArmSidebar
+---
+
+# Serie bracci robotici
+
+Incentrata su bracci robotici e manipolazione bimanuale da tavolo, questa sezione collega tre filoni pratici principali: **simulazione fisica e controllo continuo (MuJoCo + DDPG)**, **apprendimento per imitazione e modelli fondazionali visione-linguaggio-azione (ACT + π₀.₅ RECAP)**, nonché **toolchain open source e deployment su hardware a basso costo (LeRobot + SO-101)**.
+
+## 🗂️ Panoramica dei progetti \{#projects}
+
+| Categoria | Progetto | Descrizione |
+| :--- | :--- | :--- |
+| Simulazione e controllo continuo | [Primi passi con MuJoCo](/docs/practices/robot-arm/mujoco-arm-pick-place) | Configura il primo ambiente fisico MuJoCo e acquisisci padronanza nel caricamento dei modelli MJCF e nell'interfaccia Python di controllo ad anello chiuso |
+| Simulazione e controllo continuo | [Esperimenti di controllo continuo DDPG (3 parti)](/docs/practices/robot-arm/ddpg-mujoco/reacher-v5) | Implementa DDPG in un unico file in puro PyTorch per affrontare in sequenza `InvertedPendulum`, l'inseguimento dell'estremità con `Reacher` e la spinta di oggetti con contatto in `Pusher` |
+| Apprendimento per imitazione e manipolazione bimanuale | [Addestramento alla manipolazione bimanuale con ACT](/docs/practices/vla/act) | Addestramento a 50k passi sui dati di dimostrazione ALOHA Transfer Cube, previsione a blocchi di azioni (Action Chunking) e valutazione ad anello chiuso su 20 episodi in MuJoCo |
+| Verifica nell'area AMD | [Addestramento alla manipolazione bimanuale con ACT｜AMD ROCm](/docs/practices/amd/vla-act) | Addestramento rapido di ACT in BF16 su GPU Radeon, ripresa dai checkpoint, valutazione ad anello chiuso ed esportazione delle riproduzioni |
+| Riproduzione VLA a lungo orizzonte | [π₀.₅ + RECAP: riproduzione in LIBERO](/docs/practices/vla/recap) | Basato su OpenPI e 4.096 rollout di LIBERO: addestramento della testa di valore distribuita, annotazione dei vantaggi e fine-tuning della politica ACP (advantage-conditioned policy) |
+| Dispense su dati e algoritmi | [Dispense del corso LeRobot in cinese](/docs/practices/robot-arm/data-collection/lerobot-course) | Sintesi sistematica dei colli di bottiglia della robotica classica, della struttura dati `LeRobotDataset` e della toolchain end-to-end di apprendimento robotico |
+| Deployment su hardware reale | [Tutorial hardware SO-101 + LeRobot](/docs/practices/robot-arm/data-collection/so101-lerobot-real) | Connettività seriale del braccio robotico SO-101, verifiche di sicurezza per il ritorno a basso rischio alla posizione di home e prima riproduzione di azioni su robot reale |
+| Estensioni ingegneristiche | [Controllo bracci con ROS 2](/docs/practices/robot-arm/ros2-arm-control/placeholder) / [Addestramento di apprendimento per imitazione personalizzato](/docs/practices/robot-arm/imitation-learning/placeholder) | Catena di controllo su robot reale con `ros2_control` + MoveIt 2 e ciclo chiuso di raccolta dati teleoperata e addestramento per compiti personalizzati |
+
+## 🎬 Dimostrazioni principali \{#demos}
+
+### Apprendimento per imitazione e manipolazione bimanuale / da tavolo VLA \{#vla-demos}
+
+| [![Passaggio bimanuale del cubo con ACT su ALOHA](@site/docs/practices/vla/act/figs/act_50k_success.gif)](/docs/practices/vla/act)<br/>**[ACT · Passaggio bimanuale del cubo su ALOHA](/docs/practices/vla/act)**<br/>Addestramento 50k · Blocchi d'azione da 100 frame · Valutazione su 20 episodi in MuJoCo | [![Manipolazione bimanuale con ACT su AMD ROCm](@site/docs/practices/amd/vla-act/figs/act_rocm_10k_success.gif)](/docs/practices/amd/vla-act)<br/>**[ACT · Manipolazione bimanuale su AMD ROCm](/docs/practices/amd/vla-act)**<br/>Radeon R9700 BF16 · Convergenza rapida a 10k e riproduzione ad anello chiuso | [![Manipolazione a lungo orizzonte con RECAP su LIBERO e curva di valore](@site/docs/practices/vla/recap/videos/state_030_success_value.gif)](/docs/practices/vla/recap)<br/>**[π₀.₅ + RECAP · Manipolazione a lungo orizzonte su LIBERO](/docs/practices/vla/recap)**<br/>Previsione distribuita del valore con OpenPI + fine-tuning condizionato al vantaggio con ACP |
+| :---: | :---: | :---: |
+
+### Controllo continuo in MuJoCo e baseline DDPG per bracci robotici \{#ddpg-demos}
+
+| [![Stabilizzazione continua del pendolo con DDPG InvertedPendulum](@site/docs/practices/robot-arm/ddpg-mujoco/invertedpendulum-v5/figs/invertedpendulum-success.gif)](/docs/practices/robot-arm/ddpg-mujoco/invertedpendulum-v5)<br/>**[DDPG InvertedPendulum-v5](/docs/practices/robot-arm/ddpg-mujoco/invertedpendulum-v5)**<br/>Baseline minima eseguibile Actor-Critic in spazio d'azione continuo | [![Inseguimento del bersaglio con braccio planare 2D DDPG Reacher](@site/docs/practices/robot-arm/ddpg-mujoco/reacher-v5/reacher-success.gif)](/docs/practices/robot-arm/ddpg-mujoco/reacher-v5)<br/>**[DDPG Reacher-v5](/docs/practices/robot-arm/ddpg-mujoco/reacher-v5)**<br/>Inseguimento in tempo reale di un bersaglio casuale con l'estremità di un braccio planare a 2-DoF | [![Spinta di oggetti con braccio robotico a 7 dimensioni DDPG Pusher](@site/docs/practices/robot-arm/ddpg-mujoco/pusher-v5/figs/pusher-baseline.gif)](/docs/practices/robot-arm/ddpg-mujoco/pusher-v5)<br/>**[DDPG Pusher-v5](/docs/practices/robot-arm/ddpg-mujoco/pusher-v5)**<br/>Manipolazione di spinta con contatto su braccio a 7-DoF e analisi delle ricompense sparse |
+| :---: | :---: | :---: |
+
+### Anteprima della toolchain LeRobot e primi passi su hardware reale \{#lerobot-demos}
+
+| [![Copertina delle dispense del corso LeRobot in cinese](@site/docs/practices/robot-arm/data-collection/lerobot-course/figs/banner.webp)](/docs/practices/robot-arm/data-collection/lerobot-course)<br/>**[Dispense del corso LeRobot in cinese](/docs/practices/robot-arm/data-collection/lerobot-course)**<br/>Riorganizzazione completa in cinese delle Unità 0–2: cinematica, progettazione dei dataset e paradigmi di apprendimento robotico | [![Confronto tra robotica classica e apprendimento robotico](@site/docs/practices/robot-arm/data-collection/lerobot-course/figs/classical-vs-robot-learning.webp)](/docs/practices/robot-arm/data-collection/so101-lerobot-real)<br/>**[Tutorial hardware SO-101 + LeRobot](/docs/practices/robot-arm/data-collection/so101-lerobot-real)**<br/>Dalla verifica della porta seriale e ritorno sicuro alla posizione di home alla riproduzione di traiettorie di base su braccio reale |
+| :---: | :---: |
+
+## 🧭 Struttura dei contenuti \{#outline}
+
+### 1. Simulazione MuJoCo e controllo continuo DDPG \{#mujoco-ddpg}
+
+Ideale come primo punto di ingresso per l'apprendimento per rinforzo sui bracci robotici: tutti gli script DDPG sono implementati in un singolo file in puro PyTorch (circa 330 righe), così da poter confrontare riga per riga `ReplayBuffer`, aggiornamento soft della rete target e progettazione del rumore di esplorazione con le formule.
+
+| Parte | Contenuto |
+| :--- | :--- |
+| [Primi passi con MuJoCo](/docs/practices/robot-arm/mujoco-arm-pick-place) | Installazione di MuJoCo, caricamento di scene MJCF e controllo interattivo in Python con `mujoco.viewer` |
+| [DDPG InvertedPendulum-v5](/docs/practices/robot-arm/ddpg-mujoco/invertedpendulum-v5) | Clipping delle azioni continue, bootstrapping dell'obiettivo TD e verifica di convergenza rapida in 20k passi |
+| [DDPG Reacher-v5](/docs/practices/robot-arm/ddpg-mujoco/reacher-v5) | Controllo in coppia dei giunti del braccio planare 2D, ricompensa sull'errore dell'effettore finale ed esportazione di registrazioni GIF |
+| [DDPG Pusher-v5](/docs/practices/robot-arm/ddpg-mujoco/pusher-v5) | Spinta di oggetti con contatto su braccio a 7 gradi di libertà, compromessi nelle ricompense multifase e confronto di baseline a 250k passi |
+
+### 2. Apprendimento per imitazione e manipolazione bimanuale / a lungo orizzonte VLA \{#vla-manipulation}
+
+Dalle politiche classiche di Action Chunking con CVAE + Transformer (ACT) all'auto-miglioramento guidato dal valore basato su modelli fondazionali visione-linguaggio-azione (π₀.₅) con RECAP.
+
+| Parte | Contenuto |
+| :--- | :--- |
+| [Addestramento alla manipolazione bimanuale con ACT (CUDA)](/docs/practices/vla/act) | Caricamento di 50 traiettorie dimostrative umane, Action Chunking a 100 frame, addestramento `bfloat16` e statistiche del tasso di successo su più episodi |
+| [Addestramento alla manipolazione bimanuale con ACT (AMD ROCm)](/docs/practices/amd/vla-act) | Lock isolato delle dipendenze ROCm, benchmark del throughput di addestramento BF16 su Radeon R9700, ripresa dai checkpoint ed esportazione video ad anello chiuso |
+| [π₀.₅ + RECAP: riproduzione a lungo orizzonte in LIBERO](/docs/practices/vla/recap) | Validazione dati con RLinf, addestramento distribuito della testa di valore, generazione delle etichette di vantaggio, fine-tuning della politica ACP e visualizzazione in tempo reale della curva di valore su LIBERO |
+
+### 3. Ingegneria dei dati con LeRobot e deployment reale su SO-101 \{#real-arm}
+
+Colma l'ultimo miglio tra «comprensione del dataset → padronanza della toolchain → esecuzione sicura sotto tensione su un braccio robotico reale».
+
+| Parte | Contenuto |
+| :--- | :--- |
+| [Dispense del corso LeRobot in cinese](/docs/practices/robot-arm/data-collection/lerobot-course) | Riorganizzazione in cinese delle Unità 0–2 dell'Hugging Face Robotics Course: cinematica di bracci planari, struttura temporale di `LeRobotDataset` ed evoluzione dei metodi guidati dai dati |
+| [Tutorial hardware SO-101 + LeRobot](/docs/practices/robot-arm/data-collection/so101-lerobot-real) | Configurazione dell'ambiente Ubuntu, diagnostica di porta seriale USB e alimentazione, test di sicurezza di ritorno alla posizione di home e checklist di riproduzione delle azioni su robot reale |
+| [Controllo di bracci robotici con ROS 2](/docs/practices/robot-arm/ros2-arm-control/placeholder) | Interfaccia hardware `ros2_control`, pianificazione di traiettorie con MoveIt 2 e catena di esecuzione sicura per bracci robotici |
+| [Addestramento di apprendimento per imitazione per compiti personalizzati](/docs/practices/robot-arm/imitation-learning/placeholder) | Raccolta dati teleoperata per compiti personalizzati, pulizia dei dati e ciclo chiuso end-to-end con ACT / Diffusion Policy |
