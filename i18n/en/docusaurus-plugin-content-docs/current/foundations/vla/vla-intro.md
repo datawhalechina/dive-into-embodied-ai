@@ -1,0 +1,90 @@
+---
+sidebar_position: 0
+title: "Series guide"
+displayed_sidebar: foundationsVlaSidebar
+---
+
+# Vision-language-action models (VLA): series guide
+
+**Prerequisites**
+- Familiarity with Transformer and autoregressive modeling basics.
+- Understanding of core vision encoder concepts (such as ViT and contrastive learning).
+- Awareness of states, actions, and control frequencies in robot control.
+
+**Objectives**
+- Build an overall learning map and understand chapter relationships across the VLA series.
+- Clarify the core technical questions and evolutionary arc covered in this series.
+- Provide goal-oriented reading orders to lower the barrier to later chapters.
+
+Vision-language-action (VLA) models unify image observations, language instructions, and continuous control into a single policy modeling pipeline. As an introductory guide, this chapter explains why VLAs emerged, what this series covers, and how to read it, providing shared context for the model and engineering details in subsequent chapters.
+
+## 1. What this series focuses on \{#1-本系列关注什么}
+
+Four core questions:
+
+- Why VLAs emerged and what problems they solve compared with traditional BC/RL
+- Why action representations diverged into tokenization and continuous generation paths
+- How data scale, model architecture, and deployment systems jointly determine the performance ceiling
+- What key constraints govern next-generation VLAs as they move from "can act" to "controllable, learnable, and generalizable"
+
+## 2. Target audience and prerequisites \{#2-适用读者与前置知识}
+
+Suitable for readers who want to study VLA papers and engineering implementations systematically, especially those working through the technical lineage of RT-1, RT-2, OpenVLA, ACT, Diffusion Policy, and pi0 / pi0.5 / pi0.6 / pi0.7.
+
+Recommended prerequisites:
+
+- Transformer / autoregressive modeling basics
+- Core vision encoder concepts (ViT, contrastive learning)
+- Fundamental concepts of state, action, and control frequency in robotics
+
+## 3. Knowledge map \{#3-知识地图}
+
+```text
+Image observations + language instructions
+  -> Visual encoding and semantic alignment
+  -> VLM / LLM backbone
+  -> Action modeling (tokens / diffusion / flow matching)
+  -> Real-time execution system (chunking / async control)
+  -> Online data feedback and policy updates
+```
+
+## 4. Chapter plan \{#4-章节安排}
+
+| Chapter | Core topic | Key question |
+|---|---|---|
+| 1 | VLA landscape and evolution | Why VLA became a mainline paradigm in embodied AI |
+| 2 | RT-1 architecture decisions | Engineering trade-offs behind 3 Hz and 256 bins |
+| 3 | RT-2 semantic transfer | Why VLM semantics emerge on physical robots |
+| 4 | Open X-Embodiment | How cross-embodiment data is standardized and mixed |
+| 5 | OpenVLA engineering | How closed-source paradigms are reproduced openly |
+| 6 | ACT action chunking | How to suppress long-horizon error compounding |
+| 7 | Diffusion Policy | How to model continuous multimodal action distributions |
+| 8 | pi0 foundation model | How VLM and action expert modules divide work and collaborate |
+| 9 | pi0.5 open world | Why cross-scene generalization requires hierarchical semantics |
+| 10 | RTC real-time execution | How slow inference fits inside hard real-time control |
+| 11 | pi0.6 online learning | How deployment experience feeds back into policy improvement |
+| 12 | pi0.7 steerability | How language steering and compositional generalization work in practice |
+
+## 5. Reading guide \{#5-阅读建议}
+
+- Recommended sequence: `1 -> 2 -> 3 -> ... -> 12`
+- Engineering & deployment focus: prioritize `5 -> 10 -> 11`
+- Action modeling focus: prioritize `6 -> 7 -> 8 -> 9`
+- Frontier trends focus: prioritize `1 -> 9 -> 11 -> 12`
+
+## 6. Chapter directory \{#6-章节目录}
+
+This series guide is translated; Chapters 1–12 linked below are currently available in Chinese and display a translation notice when opened.
+
+- [1. A line from language to action](/docs/foundations/vla/vla_landscape)
+- [2. RT-1: why 3 Hz, why 256 bins](/docs/foundations/vla/rt1_architecture)
+- [3. RT-2: how a robot arm learned to "put the apple on the number 3"](/docs/foundations/vla/rt2_semantic_transfer)
+- [4. Open X: data and cross-embodiment transfer](/docs/foundations/vla/openx_data_scaling)
+- [5. OpenVLA: reproduction and key trade-offs](/docs/foundations/vla/openvla_engineering)
+- [6. ACT: what to do when error grows as $O(L^T)$](/docs/foundations/vla/act_action_chunking)
+- [7. Diffusion Policy: action modeling](/docs/foundations/vla/diffusion_policy)
+- [8. pi0: architecture and training recipe](/docs/foundations/vla/pi0_foundation_model)
+- [9. pi0.5: open world and hierarchical execution](/docs/foundations/vla/pi05_open_world)
+- [10. RTC: real-time execution and system delivery](/docs/foundations/vla/rtc_realtime_execution)
+- [11. pi0.6: online closed loop and advantage-conditioned policies](/docs/foundations/vla/pi06_online_learning)
+- [12. pi0.7: steerability and compositional generalization (finale)](/docs/foundations/vla/pi07_steerable_emergence)

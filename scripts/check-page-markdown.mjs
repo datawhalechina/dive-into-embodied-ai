@@ -45,7 +45,7 @@ assert.throws(() => pageToMarkdown(parse('<button>Only chrome</button>'), url));
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const pages = [
   'build/docs/introduction/intro.html', 'build/en/docs/introduction/intro.html',
-  'build/en/docs/foundations/controllers/intro.html',
+  'build/en/docs/foundations/controllers/feedback-pid.html',
   'build/docs/foundations/rl-for-robotics/mdp.html',
   'build/en/docs/foundations/rl-for-robotics/mdp.html',
 ];

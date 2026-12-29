@@ -1,0 +1,90 @@
+---
+sidebar_position: 0
+title: "Introduzione"
+displayed_sidebar: foundationsVlaSidebar
+---
+
+# Guida introduttiva alla serie sui modelli Visione-Linguaggio-Azione (VLA)
+
+**Prerequisiti consigliati**
+- Avere basi di Transformer e modellazione autoregressiva.
+- Conoscere i concetti fondamentali dei codificatori visivi (come ViT e apprendimento contrastivo).
+- Comprendere stato, azione e frequenza di controllo nel controllo robotico.
+
+**Obiettivi di questa sezione**
+- Costruire la mappa generale di studio della serie VLA e le relazioni tra i capitoli.
+- Chiarire le domande tecniche centrali e il filo evolutivo attorno a cui ruota la serie.
+- Offrire un ordine di lettura orientato agli obiettivi per ridurre la soglia d'ingresso ai capitoli successivi.
+
+I modelli Visione-Linguaggio-Azione (Vision-Language-Action, VLA) unificano osservazioni visive, istruzioni linguistiche e controllo continuo all'interno di un'unica catena di modellazione delle politiche. Questo capitolo introduttivo spiega innanzitutto "perché nascono i VLA, che cosa copre questa serie e come leggerla", fornendo un contesto comune ai dettagli modellistici e ingegneristici dei capitoli successivi.
+
+## 1. Di cosa tratta questa serie \{#1-本系列关注什么}
+
+L'attenzione principale ruota attorno a quattro domande:
+
+- Perché emergono i VLA e quali limiti dei metodi tradizionali BC/RL superano
+- Perché la rappresentazione dell'azione si divide nei due filoni della tokenizzazione e della generazione continua
+- Come scala dei dati, architettura del modello e sistema di deployment determinano insieme il limite superiore delle prestazioni
+- Dal "saper fare" a "controllabile, apprendibile e generalizzabile": quali sono i vincoli chiave della prossima generazione di VLA
+
+## 2. Destinatari e prerequisiti \{#2-适用读者与前置知识}
+
+È pensata per chi desidera leggere in modo sistematico articoli e implementazioni ingegneristiche sui VLA, in particolare quando occorre comprendere la filiera tecnica di RT-1, RT-2, OpenVLA, ACT, Diffusion Policy, pi0/pi0.5/pi0.6/pi0.7.
+
+Prerequisiti consigliati:
+
+- Basi di Transformer / modellazione autoregressiva
+- Concetti di base dei codificatori visivi (ViT, apprendimento contrastivo)
+- Concetti fondamentali di stato, azione e frequenza di controllo nel controllo robotico
+
+## 3. Mappa delle conoscenze \{#3-知识地图}
+
+```text
+Osservazioni visive + Istruzioni linguistiche
+  -> Codifica visiva e allineamento semantico
+  -> Dorsale VLM / LLM
+  -> Modellazione dell'azione (token / diffusion / flow matching)
+  -> Sistema di esecuzione in tempo reale (chunking / controllo asincrono)
+  -> Ritorno dei dati online e aggiornamento della politica
+```
+
+## 4. Struttura dei capitoli \{#4-章节安排}
+
+| Capitolo | Tema centrale | Domanda principale |
+|------|----------|----------|
+| 1 | Panorama VLA ed evoluzione | Perché i VLA stanno diventando il filone principale dell'IA incarnata |
+| 2 | Scelte architetturali di RT-1 | I compromessi ingegneristici dietro 3 Hz e 256 bin |
+| 3 | Trasferimento semantico di RT-2 | Perché la semantica di un VLM emerge sul robot |
+| 4 | Open X-Embodiment | Come standardizzare e combinare dati provenienti da robot diversi |
+| 5 | Ingegnerizzazione di OpenVLA | Come un paradigma proprietario viene riprodotto in open source |
+| 6 | Action chunking in ACT | Come contenere l'accumulo di errori su orizzonti lunghi |
+| 7 | Diffusion Policy | Come modellare distribuzioni di azioni continue multimodali |
+| 8 | Modello fondazionale pi0 | Come collaborano e si dividono i ruoli VLM e action expert |
+| 9 | pi0.5 nel mondo aperto | Perché la generalizzazione tra scenari richiede una semantica gerarchica |
+| 10 | Esecuzione in tempo reale RTC | Come inserire un'inferenza lenta in un controllo hard real-time |
+| 11 | Apprendimento online pi0.6 | Come l'esperienza sul campo migliora retroattivamente la politica |
+| 12 | Guidabilità in pi0.7 | Come si realizzano la guida linguistica e la generalizzazione composizionale |
+
+## 5. Consigli di lettura \{#5-阅读建议}
+
+- Ordine consigliato: `1 -> 2 -> 3 -> ... -> 12`
+- Se sei orientato al deployment ingegneristico: leggi prima `5 -> 10 -> 11`
+- Se sei orientato alla modellazione dell'azione: leggi prima `6 -> 7 -> 8 -> 9`
+- Se sei orientato alle tendenze di frontiera: leggi prima `1 -> 9 -> 11 -> 12`
+
+## 6. Indice dei capitoli \{#6-章节目录}
+
+Questa guida introduttiva è in italiano; i capitoli dettagliati da 1 a 12 sono attualmente disponibili in cinese e mostrano un avviso di traduzione all'apertura.
+
+- [1. Una linea dal linguaggio all'azione](/docs/foundations/vla/vla_landscape)
+- [2. RT-1: perché 3 Hz e perché 256 bin](/docs/foundations/vla/rt1_architecture)
+- [3. RT-2: come un braccio robotico ha imparato a "mettere la mela sul numero 3"](/docs/foundations/vla/rt2_semantic_transfer)
+- [4. Open X: dati e trasferimento tra corpi robotici diversi](/docs/foundations/vla/openx_data_scaling)
+- [5. OpenVLA: riproduzione e scelte progettuali chiave](/docs/foundations/vla/openvla_engineering)
+- [6. ACT: che cosa fare quando l'errore cresce come $O(L^T)$](/docs/foundations/vla/act_action_chunking)
+- [7. Diffusion Policy: modellazione dell'azione](/docs/foundations/vla/diffusion_policy)
+- [8. pi0: architettura e ricetta di addestramento](/docs/foundations/vla/pi0_foundation_model)
+- [9. pi0.5: mondo aperto ed esecuzione gerarchica](/docs/foundations/vla/pi05_open_world)
+- [10. RTC: esecuzione in tempo reale e consegna di sistema](/docs/foundations/vla/rtc_realtime_execution)
+- [11. pi0.6: ciclo chiuso online e politiche condizionate al vantaggio](/docs/foundations/vla/pi06_online_learning)
+- [12. pi0.7: guidabilità e generalizzazione composizionale (capitolo finale)](/docs/foundations/vla/pi07_steerable_emergence)

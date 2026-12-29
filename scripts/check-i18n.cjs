@@ -112,6 +112,12 @@ const translatedPages = [
   'build/docs/foundations/rl-for-robotics/quick-reference.html',
   'build/docs/foundations/robotics-and-ros2/intro.html',
   'build/docs/practices/quadruped/quaddle-mujoco/controller-skills.html',
+  'build/docs/foundations/controllers/intro.html',
+  'build/docs/foundations/simulation/intro.html',
+  'build/docs/foundations/vlm/intro.html',
+  'build/docs/foundations/vla/vla-intro.html',
+  'build/docs/foundations/world-model/intro.html',
+  'build/docs/foundations/rl-for-robotics/intro.html',
 ];
 assert(translatedPages.length > 2, 'Missing introduction pages');
 for (const locale of locales) {
@@ -168,7 +174,7 @@ for (const locale of locales) {
     const alternate = file.replace('build/', `build/${locale}/`);
     assert(fs.existsSync(path.join(root, alternate)), `${locale}: missing tutorial route ${alternate}`);
   }
-  const fallbackPath = 'docs/foundations/controllers/intro';
+  const fallbackPath = 'docs/foundations/controllers/feedback-pid';
   const fallback = parse(`build/${locale}/${fallbackPath}.html`);
   const fallbackNotice = fallback.querySelector('[data-translation-notice="fallback"]');
   assert(fallbackNotice, `${locale}: missing fallback notice`);
