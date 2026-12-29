@@ -11,7 +11,7 @@ import RuaSafetyPlayground from '@site/src/components/docs/practices/RuaSafetyPl
 
 在 [RUA 理论第 2 章：低延迟运行时架构、MCP 工具契约、时序验证器与安全围栏](/docs/foundations/agentic-robotics/rua-runtime-and-safety) 中，我们系统推导了“慢推理 + 快确定性外壳”的四层运行时蓝图。然而，理论公式和伪代码很容易让人忽略工程落地的边界细节：当 `t_stamp` 缺失为 `None` 时门禁是否安全闭合？当 `irreversible_contact`（如夹爪抓取）发生 RPC 超时时，为什么盲目重试会把已抓稳的物体挤掉？当急停锁存后上层又吐出一条残留运动指令时，节流器会不会把停机包吞掉？
 
-本项目在 [`codes/practices/robot-arm/rua-mcp-sandbox/`](https://github.com/datawhalechina/dive-into-embodied-ai/tree/master/codes/practices/robot-arm/rua-mcp-sandbox) 交付一套**纯 Python 3 标准库（零第三方依赖、零 GPU、无需 MuJoCo 或 ROS 2）**的 20 Hz 桌面机械臂抓放运动学沙盒，把第 2 章的每一项核心契约与安全不变量都做成可运行、可注入故障、可审计回放、可单元测试的最小闭环。
+本项目在 [`codes/practices/robot-arm/rua-mcp-sandbox/`](https://github.com/datawhalechina/dive-into-embodied-ai/tree/master/codes/practices/robot-arm/rua-mcp-sandbox) 交付一套**纯 Python 3 标准库**（零第三方依赖、零 GPU、无需 MuJoCo 或 ROS 2）的 20 Hz 桌面机械臂抓放运动学沙盒，把第 2 章的每一项核心契约与安全不变量都做成可运行、可注入故障、可审计回放、可单元测试的最小闭环。
 
 :::note[验证边界声明]
 本实战为**纯 CPU 三维笛卡尔运动学仿真**，仅用于验证 RUA 执行外壳的 MCP 协议契约、单写者串行队列、硬安全围栏、超时 `UNKNOWN_STATE` 隔离与独立双帧 `TemporalVerifier` 逻辑。它**不能替代** MuJoCo/Isaac 接触动力学仿真、真实机械臂关节逆解与力矩/阻抗控制、台架系统辨识、硬件物理急停/STO（安全转矩关断）或在线多模态大模型在开放环境中的评测。
@@ -227,7 +227,7 @@ SUMMARY [harness]: runs=10 gt_ok=8/10 false_completion=0 ws_violations=0 speed_e
 | `0.10` | `0.20` | `0.30` | `0.247947` | `0.247947` | `2.776e-17` |
 | `0.10` | `0.25` | `0.35` | `0.225291` | `0.225291` | `2.776e-17` |
 
-在 `TabletopArmSandbox` 闭环对照中，末端从 `(0.55, 0.0, 0.20)` m 以 `v_cmd = 0.35 m/s` 直线逼近 `+x` 边界附近的 `(0.64, 0.0, 0.20)` m（起始净距 `d_clear = 0.10 m`，目标距边界 `0.01 m`）。因为斜坡加速度为 `1.0 m/s²`（每拍最多增加 `0.05 m/s`），在加速期间 `d_clear` 已同步缩短，因此即使 `frame_age_s = 0.00 s` 时峰值也被制动包络压制在 `0.28546 m/s` 以下；当注入允许上限 `0.25 s` 帧龄后，有效延迟增至 `0.35 s`，峰值进一步降到 `0.19677 m/s`，制动裁剪拍数翻倍以上且无越界：
+在 `TabletopArmSandbox` 闭环对照中，末端从 `(0.55, 0.0, 0.20)` m 以 `v_cmd = 0.35 m/s` 直线逼近 `+x` 边界附近的 `(0.64, 0.0, 0.20)` m（起始净距 `d_clear = 0.10 m`，目标距边界 `0.01 m`）。因为斜坡加速度为 `1.0 m/s²`（每拍最多增加 `0.05 m/s`），在加速期间 `d_clear` 已同步缩短，因此即使 `frame_age_s = 0.00 s` 时峰值也被制动包络压制在 `0.28546 m/s`；当注入允许上限 `0.25 s` 帧龄后，有效延迟增至 `0.35 s`，峰值进一步降到 `0.19677 m/s`，制动裁剪拍数翻倍以上且无越界：
 
 | `frame_age_s` | `eff_tau_s` | `ok` | `ticks` | `v_max_mps` | `brake_cmp` | `vel_cmp` | `ws_viol` | `end_x_m` |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |

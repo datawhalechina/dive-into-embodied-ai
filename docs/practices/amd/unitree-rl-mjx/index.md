@@ -21,9 +21,9 @@ description: "基于 MuJoCo MJX / JAX 的 Unitree Go2 强化学习运动控制�
 
 | 维度 | 实测结果 |
 | :--- | :--- |
-| **硬件与后端** | AMD Radeon AI PRO R9700（ROCm 7.2.4）/ NVIDIA A40 & RTX 3090（CUDA 12）/ CPU 测试 |
+| **硬件与后端** | AMD Radeon AI PRO R9700（ROCm 7.2.4，Ubuntu 24.04；ROCm 10.1 / 10.2，Ubuntu 26.04）/ NVIDIA A40 & RTX 3090（CUDA 12）/ CPU 测试 |
 | **显存需求** | 4096 并行环境峰值显存：ROCm 约 **4.6 GB**，CUDA 约 **1.5 GB**（**8 GB 显存即可训练**） |
-| **训练耗时** | 冒烟训练（4000 万步）约 20 分钟；完整 9.8 亿步：R9700 约 **7.9 小时**，A40 约 **5.5 小时**（留出指标统计不可区分） |
+| **训练耗时** | 冒烟训练（4000 万步）约 20 分钟；完整 9.8 亿步：R9700（ROCm 7.2.4）约 **7.9 小时**，R9700（ROCm 10.2.0 + `jax==0.11.2`）完整 9.84 亿步实测 **16,136 s**（约 **4.48 小时**，吞吐 **62.4k steps/s**，相对 ROCm 7.2.4 提速 **1.76×**，最终回报 `51.20`，ONNX 最大误差 `1.91e-6`，全量单测 `64 passed, 5 skipped`），A40 约 **5.5 小时**（留出指标统计不可区分） |
 | **部署闭环** | 归一化烘焙进 ONNX 图 + `deploy.yaml` 契约校验（JAX 与 ONNX 逐元素 `|Δ| < 1e-5`），直通官方 `unitree_mujoco` + `go2_ctrl` |
 | **成品策略** | 仓库附带预训练成品 `policies/go2/velocity/v0/`（ONNX + `deploy.yaml`），可直接跳过训练跑 Sim2Sim |
 

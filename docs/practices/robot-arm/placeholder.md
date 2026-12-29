@@ -7,7 +7,7 @@ displayed_sidebar: practicesRobotArmSidebar
 
 # 机械臂系列
 
-围绕机械臂与双臂桌面操作，串联**物理仿真与连续控制（MuJoCo + DDPG）**、**模仿学习与视觉-语言-动作大模型（ACT + π₀.₅ RECAP）**，以及**开源工具链与低成本硬件部署（LeRobot + SO-101）**三条实战主线。
+围绕机械臂与双臂桌面操作，串联**物理仿真与连续控制**（MuJoCo + DDPG）、**模仿学习与视觉-语言-动作大模型**（ACT + π₀.₅ RECAP），以及**开源工具链与低成本硬件部署**（LeRobot + SO-101）三条实战主线。
 
 ## 🗂️ 项目总览 \{#projects}
 

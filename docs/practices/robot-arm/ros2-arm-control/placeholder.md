@@ -100,7 +100,7 @@ stateDiagram-v2
 
 - **`on_init()`**：解析 URDF 中 `<ros2_control>` 传入的 `HardwareInfo` 参数，校验关节数量与接口名，**预分配全部容器内存**并将 `hw_states_`、`hw_commands_` 初始化为 `quiet_NaN()`；
 - **`on_configure()`**：打开总线设备（如 SocketCAN 套接字或串口）并读取驱动器标识与固件参数，此时**不使能电机动力**；
-- **`on_activate()`**：先读取当前真实编码器位置，再执行**无扰动初始化（Bumpless Transfer）**令 `hw_commands_[i] = hw_states_[i]`，随后才使能伺服驱动，防止启动瞬间猛跳向零位；
+- **`on_activate()`**：先读取当前真实编码器位置，再执行**无扰动初始化**（Bumpless Transfer）令 `hw_commands_[i] = hw_states_[i]`，随后才使能伺服驱动，防止启动瞬间猛跳向零位；
 - **`on_deactivate()`**：发送安全停机或下使能指令，交还控制权给硬件抱闸/安全态；
 - **`on_cleanup()` / `on_shutdown()` / `on_error()`**：释放通信句柄并确保处于安全失电/停机状态。
 
@@ -475,7 +475,7 @@ MoveIt Setup Assistant 自动生成的 `.srdf` 会包含如下自碰撞矩阵（
 
 OMPL 等采样规划器只产出**几何路径**（一系列关节空间离散点 $\{q_k\}$），不包含时间戳、速度与加速度。正如 [轨迹跟踪](/docs/foundations/controllers/trajectory-tracking) 所述，若控制器只收到位置点而没有平滑的时间与速度剖面，只能“硬追点”，容易激发抖动甚至过流。
 
-为了保护减速器、结构刚体与末端负载，合格轨迹应同时满足速度、加速度与**加加速度（Jerk，加速度的时间导数）**约束：
+为了保护减速器、结构刚体与末端负载，合格轨迹应同时满足速度、加速度与**加加速度**（Jerk，加速度的时间导数）约束：
 
 $$
 \begin{equation}\label{eq:ros2-arm-kinematic-limits}
@@ -496,7 +496,7 @@ q(\tau) = q_0 + (q_f - q_0)\left(10\tau^3 - 15\tau^4 + 6\tau^5\right), \qquad \t
 \end{equation}
 $$
 
-与三次多项式相比，式 $\eqref{eq:ros2-arm-quintic}$ 消除了起止点处的加速度跳变（其一阶与二阶导数在 $\tau=0,1$ 处均为 $0$，三阶导数全局有界），从而使启动和刹停都更加柔和。在多航点复杂路径上，工业工程通常结合**时间最优参数化（TOTG）**与**加加速度受限平滑（Ruckig）**来兼顾效率与平顺性。
+与三次多项式相比，式 $\eqref{eq:ros2-arm-quintic}$ 消除了起止点处的加速度跳变（其一阶与二阶导数在 $\tau=0,1$ 处均为 $0$，三阶导数全局有界），从而使启动和刹停都更加柔和。在多航点复杂路径上，工业工程通常结合**时间最优参数化**（TOTG）与**加加速度受限平滑**（Ruckig）来兼顾效率与平顺性。
 
 ### 5.2 TOTG vs Ruckig 与 MoveIt 2 Jazzy `response_adapters` 顺序 \{#totg-vs-ruckig}
 
@@ -610,7 +610,7 @@ sudo cyclictest -t -p99 -m -i200
 | :--- | :--- | :--- | :--- |
 | **第一层：规划层** | 速度/加速度/加加速度降额、Servo `joint_limit_margins`、Planning Scene 虚拟安全墙（桌面/支架/相机禁入区） | `joint_limits.yaml`、`servo_parameters.yaml`、SRDF / Scene | 提前规避奇异点、自碰撞与规划超速；**防不住控制器崩溃或总线异常** |
 | **第二层：控制与驱动层** | `<ros2_control>` 软件位置边界、控制器 `constraints`/`cmd_timeout`、硬件插件 `std::isfinite()` 与变化率钳位、MCU 看门狗与电流/力矩/过温限幅 | URDF、`ros2_controllers.yaml`、C++ `write()`、驱动器固件 | 拦截 `NaN`/异常阶跃与上位机断流；**防不住主电源故障或抱闸失效** |
-| **第三层：电气与机械层** | 物理急停按钮（E-Stop）、**STO（安全转矩关断）**硬回路、过流保险、机械硬止点与缓冲块、**断电机械抱闸** | 独立于 Linux/ROS 的硬件安全电路与关节模组 | 最终物理兜底；必须在软件启动前独立验证有效 |
+| **第三层：电气与机械层** | 物理急停按钮（E-Stop）、**STO**（安全转矩关断）硬回路、过流保险、机械硬止点与缓冲块、**断电机械抱闸** | 独立于 Linux/ROS 的硬件安全电路与关节模组 | 最终物理兜底；必须在软件启动前独立验证有效 |
 
 ### 7.2 物理急停、STO 与重负载防坠落警示 \{#estop-brake-warning}
 

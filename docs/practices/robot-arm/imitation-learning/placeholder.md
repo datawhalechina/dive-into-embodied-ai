@@ -7,7 +7,7 @@ description: "从自定义任务模仿学习升级到具身数据飞轮：LeRobo
 
 # 具身数据飞轮与开源评测基准全景
 
-相比从零写奖励函数做强化学习，**模仿学习（Imitation Learning）**让我们能够通过数十到上百条高质量示教快速跑通抓取、交接、插拔等桌面操作策略。但在真实工程里，“采一批示教 → 训一次模型 → 祈祷它上线能成”几乎一定会撞墙：分布偏移、多源数据无法拼接、离线 loss 好看但闭环崩盘、失败样本白白丢弃。
+相比从零写奖励函数做强化学习，**模仿学习**（Imitation Learning）让我们能够通过数十到上百条高质量示教快速跑通抓取、交接、插拔等桌面操作策略。但在真实工程里，“采一批示教 → 训一次模型 → 祈祷它上线能成”几乎一定会撞墙：分布偏移、多源数据无法拼接、离线 loss 好看但闭环崩盘、失败样本白白丢弃。
 
 真正能持续提升成功率的不是某一次调参，而是**具身数据飞轮（Embodied Data Flywheel）**：用标准化存储组织多模态轨迹，按任务阶段选择匹配的采集形态与混训配方，用可复现的开源基准与留出集做诚实评测，再把失败状态与专家纠偏回流成下一轮训练信号。
 
@@ -157,12 +157,12 @@ sample = dataset[100]
 
 ### 4.2 粗对齐与两阶段“预训练 → 微调”范式 \{#two-stage-mixing}
 
-跨源混训并不要求先彻底消灭 Embodiment Gap。[Open X-Embodiment](/docs/foundations/vla/openx_data_scaling) 证明了**粗对齐（Coarse Alignment）**即可产生可测量的正迁移：
+跨源混训并不要求先彻底消灭 Embodiment Gap。[Open X-Embodiment](/docs/foundations/vla/openx_data_scaling) 证明了**粗对齐**（Coarse Alignment）即可产生可测量的正迁移：
 
 - **输入/输出外壳对齐**：统一视觉视角槽位与分辨率（缺失相机槽位做 mask），统一动作张量维度上限（低维本体做 zero-padding），并在 prompt 中显式写入控制模态标记（如 [π₀.₅](/docs/foundations/vla/pi05_open_world) 的 `<control_mode>` 标记）以区分关节控制与末端控制；
 - **分数据集归一化**：各数据源在内部做分位数或统计归一化，避免跨平台量纲互毁，部署端再按目标机器人的统计量反归一化。
 
-在训练调度上，推荐遵循**“先广覆盖预训练、再目标域高质量微调”**的两阶段思路（呼应 [π₀](/docs/foundations/vla/pi0_foundation_model) 与 [π₀.₅](/docs/foundations/vla/pi05_open_world)）：
+在训练调度上，推荐遵循“**先广覆盖预训练、再目标域高质量微调**”的两阶段思路（呼应 [π₀](/docs/foundations/vla/pi0_foundation_model) 与 [π₀.₅](/docs/foundations/vla/pi05_open_world)）：
 
 1. **阶段一（预训练 / Co-training）**：混合跨机体机器人数据、仿真合成轨迹与语义/Web 多模态数据，重点构建稳健的视觉-语言表征、子任务分解能力与**从错误状态恢复的先验**；可对样本量极不均衡的数据源做幂律重加权（如 π₀ 采用 $n^{0.43}$ 对任务-机体组合降权，避免单一大数据源垄断梯度）。
 2. **阶段二（目标域后训练 / 微调）**：收窄到目标本体、目标控制频率与高质量任务示教，让策略学出流畅、精准、少犹豫的执行风格；对于具备语言子任务层的 VLA，可叠加贴合低层策略能力边界的专家语言纠偏标注（如 π₀.₅ 中的 `VI` 数据），同时保留少量语义监督防止灾难性遗忘。
@@ -327,7 +327,7 @@ $$
 | **Background Textures（背景纹理）** | 场景表面与桌面纹理替换 | 防止视觉编码器死记背景图案 |
 | **Sensor Noise（传感器噪声）** | 高斯/运动模糊、雾化等成像退化与光度畸变 | 模拟真实相机退化与光学干扰 |
 
-论文定性指出两类极具警示价值的失效模式：一是许多在原版 LIBERO 上表现极佳的模型，面对**相机视角或初始位姿微调**及**多维组合扰动**时出现断崖式退化；二是对**语言改写看似“稳定”**并不一定是语言理解强——在更深层探针下，部分模型即便删改指令也给出相近动作，暴露出退化为纯视觉-动作（VA）策略的**“语言忽略（Language Ignorance）”**现象。
+论文定性指出两类极具警示价值的失效模式：一是许多在原版 LIBERO 上表现极佳的模型，面对**相机视角或初始位姿微调**及**多维组合扰动**时出现断崖式退化；二是对语言改写看似“**稳定**”并不一定是语言理解强——在更深层探针下，部分模型即便删改指令也给出相近动作，暴露出退化为纯视觉-动作（VA）策略的“**语言忽略**（Language Ignorance）”现象。
 
 **（B）LIBERO-PRO：5 维反死记硬背（Beyond Memorization）审计**
 
@@ -359,7 +359,7 @@ $$
 
 #### 7.2.4 RoboTwin 2.0：双臂数字孪生与强域随机化数据飞轮 \{#robotwin2}
 
-[RoboTwin 2.0](https://github.com/RoboTwin-Platform/RoboTwin)（[`arXiv:2506.18088`](https://arxiv.org/abs/2506.18088)，项目主页 [robotwin-platform.github.io](https://robotwin-platform.github.io/)）基于 **SAPIEN** 物理引擎，瞄准**双臂协同操作（bimanual manipulation）**的规模化自动采数与抗域差评测：
+[RoboTwin 2.0](https://github.com/RoboTwin-Platform/RoboTwin)（[`arXiv:2506.18088`](https://arxiv.org/abs/2506.18088)，项目主页 [robotwin-platform.github.io](https://robotwin-platform.github.io/)）基于 **SAPIEN** 物理引擎，瞄准**双臂协同操作**（bimanual manipulation）的规模化自动采数与抗域差评测：
 
 - **任务、资产与跨本体覆盖**：内置 **50** 个双臂操作任务；配套 `RoboTwin-OD` 物体库含 **731** 个物体实例、覆盖 **147** 个类别并附带语义与操作可供性标注；原生支持 **5 种双臂本体**——`Aloha-AgileX`、`Franka`、`Piper`、`UR5`、`ARX-X5`。
 - **自动化管线与本体感知适配**：结合多模态大模型（MLLM）与仿真闭环验证自动生成并自修正任务执行代码；针对不同机械臂自由度与可达空间差异（如高自由度/大工作空间的 `Franka`/`UR5` 与规划空间更受限的低自由度平台 `Aloha-AgileX`/`Piper`/`ARX-X5` 在顶抓 vs 侧抓可行性上的差别），执行**本体感知的抓取姿态适配（embodiment-aware grasp adaptation）**。
