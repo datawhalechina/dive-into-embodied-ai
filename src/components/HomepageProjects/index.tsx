@@ -143,8 +143,8 @@ export default function HomepageProjects(): React.JSX.Element {
       tiers: ['browser', 'cpu'],
     },
     {
-      title: translate({id: 'home.more.vlaTitle', message: 'VLA 17 章与端侧三频部署'}),
-      description: translate({id: 'home.more.vlaShort', message: '串联 15–17 章双臂/跨本体/视触觉 VLA，内置 RTC 轨迹平滑与三频异步交互实验室。'}),
+      title: translate({id: 'home.more.vlaTitle', message: 'VLA 19 章与端侧三频部署'}),
+      description: translate({id: 'home.more.vlaShort', message: '贯通 15–19 章双臂、跨本体、视触觉（Sparsh / ForceVLA / Tactile-VLA）、软体与空间推理 VLA，内置 RTC 与三频交互台。'}),
       to: '/docs/foundations/vla/edge-deployment-and-tri-rate-architecture',
       icon: Layers,
       tiers: ['browser', 'cpu', 'gpu'],
@@ -158,10 +158,10 @@ export default function HomepageProjects(): React.JSX.Element {
     },
     {
       title: translate({id: 'home.more.bimanualTitle', message: '双臂协同阻抗与内力沙盒'}),
-      description: translate({id: 'home.more.bimanualShort', message: '纯标准库 500 Hz 6-DoF 闭链沙盒，含 11 项单测、加权伪逆缩放不变性、内力钳位与滑移救援。'}),
+      description: translate({id: 'home.more.bimanualShort', message: '纯标准库 500 Hz 6-DoF 闭链沙盒与网页交互台，含 11 项单测、加权伪逆缩放不变性、内力钳位与滑移救援。'}),
       to: '/docs/practices/robot-arm/bimanual-impedance-sandbox',
       icon: Scale,
-      tiers: ['cpu'],
+      tiers: ['browser', 'cpu'],
     },
     {
       title: translate({id: 'home.more.lipmTitle', message: 'LIPM 抗推平衡与交互实验室'}),

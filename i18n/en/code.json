@@ -1908,13 +1908,13 @@
     "message": "Vision–language–action models"
   },
   "hub.vlaDescription": {
-    "message": "Complete Ch. 1–17 track (including bimanual, cross-embodiment, and visuo-tactile VLA) with built-in RTC and tri-rate async playgrounds, linking to ACT / RECAP / Quaddle code."
+    "message": "Complete Ch. 1–19 track (including bimanual, cross-embodiment, Sparsh / ForceVLA / Tactile-VLA, deformable object manipulation, and spatial-reasoning VLAs) with built-in RTC and tri-rate async playgrounds, linking to ACT / RECAP / Quaddle code."
   },
   "hub.world": {
     "message": "World models"
   },
   "hub.worldDescription": {
-    "message": "Covers DreamerV3 / CarDreamer, video diffusion and 3DGS Real-to-Sim alignment, plus RoboScape / WorldEval / dWorldEval physics evaluation."
+    "message": "Covers DreamerV3 / CarDreamer, video diffusion and 3DGS Real-to-Sim alignment, RoboScape / WorldEval / dWorldEval physics evaluation, and Ch. 6 WAM / V-JEPA 2-AC."
   },
   "hub.controllers": {
     "message": "Controllers: PID → LQR → MPC"
@@ -2487,16 +2487,16 @@
     "message": "Knows PyTorch"
   },
   "path.algo.vlaTitle": {
-    "message": "17-chapter VLA guide"
+    "message": "19-chapter VLA guide"
   },
   "path.algo.vlaDesc": {
     "message": "Connect RT-1 / ACT / π₀.₅, tri-rate edge deployment, and a SmolVLA / OpenVLA-OFT / GR00T N1 comparison"
   },
   "path.algo.ruaTitle": {
-    "message": "RUA agent theory (6 docs)"
+    "message": "RUA agent theory (8 docs)"
   },
   "path.algo.ruaDesc": {
-    "message": "Chapters 0–5 cover runtime safety guardrails, closed-loop evolution, native ROS 2 MCP, and multi-robot orchestration"
+    "message": "Chapters 0–7 cover runtime safety guardrails, closed-loop evolution, native ROS 2 MCP, multi-robot orchestration, CaP/MOKA/ReKep constraint planning, and real-time Harness/RUABench"
   },
   "path.algo.s1Title": {
     "message": "Fill control & frame gaps"
@@ -2592,7 +2592,7 @@
     "message": "CPU-only · Runs locally"
   },
   "path.meta.vlaGuide": {
-    "message": "CPU-only · 17 chapters"
+    "message": "CPU-only · 19 chapters"
   },
   "path.meta.ruaTheory": {
     "message": "CPU-only · Theory track"
@@ -2658,16 +2658,16 @@
     "message": "Zero-dependency Python 3 20 Hz pick-and-place sandbox with 25 deterministic unit tests, braking speed limits, UNKNOWN_STATE isolation, and an interactive playground."
   },
   "home.more.vlaTitle": {
-    "message": "17-chapter VLA track & tri-rate edge deployment"
+    "message": "19-chapter VLA track & tri-rate edge deployment"
   },
   "home.more.vlaShort": {
-    "message": "Covers Ch. 15–17 (bimanual, cross-embodiment, and visuo-tactile VLA) with built-in RTC trajectory smoothing and tri-rate async interactive labs."
+    "message": "Covers Ch. 15–19 (bimanual, cross-embodiment, visuo-tactile Sparsh / ForceVLA / Tactile-VLA, deformable, and spatial-reasoning VLAs) with built-in RTC trajectory smoothing and tri-rate async interactive labs."
   },
   "home.more.bimanualTitle": {
     "message": "Bimanual Cooperative Impedance & Internal-Force Sandbox"
   },
   "home.more.bimanualShort": {
-    "message": "Zero-dependency stdlib 500 Hz 6-DoF closed-chain sandbox with 11 unit tests, weighted pseudoinverse scale invariance, internal-force clamping, and slip rescue."
+    "message": "Zero-dependency stdlib 500 Hz 6-DoF closed-chain sandbox & interactive browser playground with 11 unit tests, weighted pseudoinverse scale invariance, internal-force clamping, and slip rescue."
   },
   "home.more.lipmTitle": {
     "message": "LIPM Push-Recovery Balance & Interactive Lab"
@@ -2784,7 +2784,13 @@
     "message": "Bimanual cooperative impedance & internal-force sandbox"
   },
   "hub.bimanualSandboxDescription": {
-    "message": "Zero-dependency Python stdlib 500 Hz 6-DoF closed-chain sandbox: 11 unit tests, weighted pseudoinverse scale invariance, null-space clamping, and slip rescue."
+    "message": "Zero-dependency Python stdlib 500 Hz 6-DoF closed-chain sandbox & interactive browser playground: 11 unit tests, weighted pseudoinverse scale invariance, null-space clamping, and slip rescue."
+  },
+  "hub.rekepSandbox": {
+    "message": "ReKep 2D relational keypoint constraint sandbox"
+  },
+  "hub.rekepSandboxDescription": {
+    "message": "Zero-dependency Python stdlib SE(2) constraint-optimization sandbox: 11 unit tests, damped LM anti-tunneling, conflict rejection, NaN fail-closed, and bounded backtracking."
   },
   "hub.ruaFoundationsEyebrow": {
     "message": "New Track · Theory"
@@ -2793,7 +2799,7 @@
     "message": "RUA & Agentic Robotics: From VLA to Safe Embodied Agents"
   },
   "hub.ruaFoundationsDescription": {
-    "message": "All 6 chapters live (0–5): clarify how RUA divides work with VLAs and world models, and unpack Acting / Building / Evolving, low-latency runtimes, native ROS 2 MCP bridging, and multi-robot orchestration."
+    "message": "All 8 chapters live (0–7): clarify how RUA divides work with VLAs and world models, and unpack Acting / Building / Evolving, low-latency runtimes, native ROS 2 MCP bridging, multi-robot orchestration, CaP/MOKA/ReKep constraint planning, and real-time Harness/RUABench."
   },
   "hub.ruaFoundationsCta": {
     "message": "Explore RUA Guide"
@@ -2815,6 +2821,12 @@
   },
   "hub.ruaCh5": {
     "message": "5. Multi-Robot Orchestration & Scene Graphs"
+  },
+  "hub.ruaCh6": {
+    "message": "6. Constraint & Code-as-Policies Planning (CaP / MOKA / ReKep)"
+  },
+  "hub.ruaCh7": {
+    "message": "7. Real-Time Harness & RUABench"
   },
   "hub.ruaCrossSandbox": {
     "message": "Lab: RUA Robot-Arm MCP Sandbox"

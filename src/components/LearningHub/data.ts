@@ -51,14 +51,16 @@ export type FoundationGroup = {id: string; title: string; lead: string; descript
 //   src/components/QuaddleSimulator, src/components/docs/practices/MicroDuckLesson,
 //   src/components/docs/practices/RuaSafetyPlayground,
 //   src/components/docs/practices/LipmBalancePlayground,
+//   src/components/docs/practices/BimanualImpedancePlayground,
 //   src/components/docs/foundations/vla/ActionChunkingPlayground,
 //   src/components/docs/foundations/vla/TriRateTimelinePlayground,
 //   src/components/docs/tutorial/simulation/gymnasium/CartPolePyodide,
 //   src/components/docs/tutorial/rl/dqn/DqnViz,
 //   src/pages/perception/sensor-calibration-playground.jsx
 // - Verified codes/ directories under codes/practices/** and codes/foundations/**
-//   (incl. rua-mcp-sandbox, bimanual-impedance-sandbox, vln-topo-sandbox,
-//   lipm-capture-point-sandbox, and codes/practices/vla/{act,quaddle-data,recap})
+//   (incl. rua-mcp-sandbox, rekep-constraint-sandbox, bimanual-impedance-sandbox,
+//   deformable-cloth-sandbox, vln-topo-sandbox, lipm-capture-point-sandbox,
+//   and codes/practices/vla/{act,quaddle-data,recap})
 
 export function practiceGroups(): PracticeGroup[] {
   const t = hubText();
@@ -93,7 +95,8 @@ export function practiceGroups(): PracticeGroup[] {
         {title: t.act, to: '/docs/practices/vla/act', description: t.actDescription, tags: 'ACT · ALOHA', meta: t.metaMidGpu, tone: 'gpu', hardware: ['gpu'], topics: ['arm', 'vla'], hasCode: true},
         {title: t.mujoco, to: '/docs/practices/robot-arm/mujoco-arm-pick-place', description: t.mujocoDescription, meta: t.metaIntroCpu, tone: 'free', hardware: ['cpu'], topics: ['arm']},
         {title: t.ruaSandbox, to: '/docs/practices/robot-arm/rua-mcp-sandbox', description: t.ruaSandboxDescription, tags: 'MCP · Guardrails · 25 Tests', meta: t.metaBrowser, tone: 'free', hardware: ['browser', 'cpu'], topics: ['arm', 'rua'], interactive: true, hasCode: true},
-        {title: t.bimanualSandbox, to: '/docs/practices/robot-arm/bimanual-impedance-sandbox', description: t.bimanualSandboxDescription, tags: '6-DoF · Impedance · 11 Tests', meta: t.metaIntroCpu, tone: 'free', hardware: ['cpu'], topics: ['arm'], hasCode: true},
+        {title: t.bimanualSandbox, to: '/docs/practices/robot-arm/bimanual-impedance-sandbox', description: t.bimanualSandboxDescription, tags: '6-DoF · Impedance · 11 Tests', meta: t.metaBrowser, tone: 'free', hardware: ['browser', 'cpu'], topics: ['arm'], interactive: true, hasCode: true},
+        {title: t.rekepSandbox, to: '/docs/practices/robot-arm/rekep-constraint-sandbox', description: t.rekepSandboxDescription, tags: 'SE(2) · LM · 11 Tests', meta: t.metaIntroCpu, tone: 'free', hardware: ['cpu'], topics: ['arm', 'rua'], hasCode: true},
         {title: t.ddpg, to: '/docs/practices/robot-arm/ddpg-mujoco/reacher-v5', meta: t.metaIntroCpu, tone: 'free', hardware: ['cpu'], topics: ['arm', 'rl'], children: [
           {title: 'InvertedPendulum', to: '/docs/practices/robot-arm/ddpg-mujoco/invertedpendulum-v5'},
           {title: 'Reacher', to: '/docs/practices/robot-arm/ddpg-mujoco/reacher-v5'},

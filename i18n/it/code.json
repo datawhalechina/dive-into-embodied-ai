@@ -2220,13 +2220,13 @@
     "message": "Modelli visione–linguaggio–azione"
   },
   "hub.vlaDescription": {
-    "message": "Percorso completo dei capitoli 1–17 (inclusi VLA bimanuali, cross-embodiment e visuo-tattili), con laboratori interattivi RTC e inferenza tri-frequenza collegati ai progetti ACT / RECAP / Quaddle."
+    "message": "Percorso completo dei capitoli 1–19 (inclusi VLA bimanuali, cross-embodiment, Sparsh / ForceVLA / Tactile-VLA, manipolazione di oggetti deformabili e VLA con ragionamento spaziale), con laboratori interattivi RTC e inferenza asincrona tri-frequenza collegati ai progetti ACT / RECAP / Quaddle."
   },
   "hub.world": {
     "message": "Modelli del mondo"
   },
   "hub.worldDescription": {
-    "message": "Copre DreamerV3 / CarDreamer, modelli video generativi e allineamento Real-to-Sim con 3DGS, oltre alla valutazione fisica con RoboScape / WorldEval / dWorldEval."
+    "message": "Copre DreamerV3 / CarDreamer, modelli video generativi e allineamento Real-to-Sim con 3DGS, valutazione fisica con RoboScape / WorldEval / dWorldEval e il capitolo 6 su WAM / V-JEPA 2-AC."
   },
   "hub.controllers": {
     "message": "Controllori: PID → LQR → MPC"
@@ -3345,7 +3345,13 @@
     "message": "Sandbox di impedenza cooperativa bimanuale e forze interne"
   },
   "hub.bimanualSandboxDescription": {
-    "message": "Sandbox a catena chiusa 6-DoF a 500 Hz in sola libreria standard Python: 11 test unitari, pseudo-inversa pesata invariante di scala, clamping nello spazio nullo e recupero da slittamento."
+    "message": "Sandbox a catena chiusa 6-DoF a 500 Hz in sola libreria standard Python e console interattiva nel browser: 11 test unitari, pseudo-inversa pesata invariante di scala, clamping nello spazio nullo e recupero da slittamento."
+  },
+  "hub.rekepSandbox": {
+    "message": "Sandbox di vincoli relazionali su punti chiave 2D ReKep"
+  },
+  "hub.rekepSandboxDescription": {
+    "message": "Sandbox di ottimizzazione a vincoli SE(2) nella sola libreria standard Python: 11 test unitari, LM smorzato anti-tunneling, rifiuto dei conflitti, fail-closed su NaN e backtracking limitato."
   },
   "hub.ruaFoundationsEyebrow": {
     "message": "Nuova serie · Percorso teorico"
@@ -3354,7 +3360,7 @@
     "message": "RUA e Robotica agentica: da VLA ad agenti incarnati sicuri e controllabili"
   },
   "hub.ruaFoundationsDescription": {
-    "message": "Tutti e 6 i capitoli pubblicati (0–5): chiarisce i ruoli rispetto a VLA e modelli del mondo e analizza Acting / Building / Evolving, runtime a bassa latenza, bridge MCP nativo per ROS 2 e orchestrazione multi-robot."
+    "message": "Tutti gli 8 capitoli pubblicati (0–7): chiarisce i ruoli rispetto a VLA e modelli del mondo e analizza Acting / Building / Evolving, runtime a bassa latenza, bridge MCP nativo per ROS 2, orchestrazione multi-robot, pianificazione a vincoli CaP/MOKA/ReKep e Harness in tempo reale / RUABench."
   },
   "hub.ruaFoundationsCta": {
     "message": "Apri la guida introduttiva RUA"
@@ -3376,6 +3382,12 @@
   },
   "hub.ruaCh5": {
     "message": "5. Orchestrazione multi-robot e grafo di scena"
+  },
+  "hub.ruaCh6": {
+    "message": "6. Pianificazione a vincoli e Code as Policies (CaP / MOKA / ReKep)"
+  },
+  "hub.ruaCh7": {
+    "message": "7. Harness in tempo reale e RUABench"
   },
   "hub.ruaCrossSandbox": {
     "message": "Pratica: Sandbox MCP per RUA su bracci robotici"
@@ -3468,19 +3480,19 @@
     "message": "Mostra tutti i corsi"
   },
   "path.algo.vlaTitle": {
-    "message": "Guida VLA in 17 capitoli"
+    "message": "Guida VLA in 19 capitoli"
   },
   "path.algo.vlaDesc": {
     "message": "Da RT-1 / ACT / π₀.₅ alla distribuzione a tripla frequenza e al confronto SmolVLA / OpenVLA-OFT / GR00T N1"
   },
   "path.meta.vlaGuide": {
-    "message": "Solo CPU · 17 capitoli"
+    "message": "Solo CPU · 19 capitoli"
   },
   "path.algo.ruaTitle": {
-    "message": "Teoria degli agenti RUA (6 capitoli)"
+    "message": "Teoria degli agenti RUA (8 capitoli)"
   },
   "path.algo.ruaDesc": {
-    "message": "I capitoli 0–5 coprono barriere di sicurezza a runtime, evoluzione ad anello chiuso, MCP nativo su ROS 2 e orchestrazione multi-robot"
+    "message": "I capitoli 0–7 coprono barriere di sicurezza a runtime, evoluzione ad anello chiuso, MCP nativo su ROS 2, orchestrazione multi-robot, pianificazione a vincoli CaP/MOKA/ReKep e Harness in tempo reale / RUABench"
   },
   "path.meta.ruaTheory": {
     "message": "Solo CPU · Teoria"
@@ -3525,16 +3537,16 @@
     "message": "Sandbox pick-and-place a 20 Hz in sola libreria standard Python 3, zero dipendenze, con 25 test unitari deterministici, limiti di frenata, isolamento UNKNOWN_STATE e console interattiva."
   },
   "home.more.vlaTitle": {
-    "message": "VLA (17 cap.) e distribuzione edge a tripla frequenza"
+    "message": "VLA (19 cap.) e distribuzione edge a tripla frequenza"
   },
   "home.more.vlaShort": {
-    "message": "Collega i cap. 15–17 su VLA bimanuali, cross-embodiment e visuo-tattili, con laboratori interattivi di smoothing RTC e inferenza asincrona tri-frequenza."
+    "message": "Collega i cap. 15–19 su VLA bimanuali, cross-embodiment, visuo-tattili (Sparsh / ForceVLA / Tactile-VLA), per oggetti deformabili e con ragionamento spaziale, con laboratori interattivi RTC e inferenza asincrona tri-frequenza."
   },
   "home.more.bimanualTitle": {
     "message": "Sandbox di impedenza cooperativa bimanuale e forze interne"
   },
   "home.more.bimanualShort": {
-    "message": "Sandbox a catena chiusa 6-DoF a 500 Hz in sola libreria standard: 11 test unitari, pseudo-inversa pesata invariante di scala, clamping delle forze interne e recupero da slittamento."
+    "message": "Sandbox a catena chiusa 6-DoF a 500 Hz in sola libreria standard e console interattiva nel browser: 11 test unitari, pseudo-inversa pesata invariante di scala, clamping delle forze interne e recupero da slittamento."
   },
   "home.more.lipmTitle": {
     "message": "Equilibrio anti-spinta LIPM e laboratorio interattivo"

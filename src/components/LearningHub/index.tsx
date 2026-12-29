@@ -196,6 +196,8 @@ function RuaSpotlight({kind, text}: {kind: 'practices' | 'foundations'; text: Hu
         {label: text.ruaCh3, to: '/docs/foundations/agentic-robotics/building-and-evolving-agents'},
         {label: text.ruaCh4, to: '/docs/foundations/agentic-robotics/ros2-mcp-and-skill-servers'},
         {label: text.ruaCh5, to: '/docs/foundations/agentic-robotics/multi-robot-rua-orchestration'},
+        {label: text.ruaCh6, to: '/docs/foundations/agentic-robotics/constraint-and-code-as-policies'},
+        {label: text.ruaCh7, to: '/docs/foundations/agentic-robotics/realtime-rua-harnesses-and-benchmarks'},
         {label: text.ruaCrossSandbox, to: '/docs/practices/robot-arm/rua-mcp-sandbox', cross: true},
       ];
   return <section id="rua-spotlight" className={styles.spotlight} aria-labelledby="rua-spotlight-title">
