@@ -243,8 +243,8 @@ for (const dirName of mobileManipAutogen) {
 const mobileManipDocs = listDocs(path.join(rootDir, 'docs', mobileManipDir));
 assert.equal(
   mobileManipDocs.length,
-  5,
-  `Expected 5 docs in docs/${mobileManipDir}, found ${mobileManipDocs.length}`,
+  6,
+  `Expected 6 docs in docs/${mobileManipDir}, found ${mobileManipDocs.length}`,
 );
 for (const docPath of mobileManipDocs) {
   assertDisplayedSidebar(docPath, 'practicesMobileManipulationSidebar');

@@ -245,6 +245,10 @@ export default function SensorCalibrationPlayground() {
             <Gamepad2 size={16} />
             在线仿真实验台
           </Link>
+          <Link to="/docs/practices/mobile-manipulation/sensor-sync-calib-sandbox" className="tw-inline-flex tw-items-center tw-gap-2 tw-rounded-md tw-border tw-border-slate-700 tw-bg-slate-900 tw-px-3 tw-py-2 tw-text-sm tw-font-medium tw-text-slate-200 hover:tw-border-sky-500 hover:tw-text-sky-200">
+            <ShieldCheck size={16} />
+            纯 CPU 校验沙盒
+          </Link>
         </div>
         <div className="tw-text-sm tw-font-semibold tw-text-slate-200">Sensor Calibration Playground</div>
         <button type="button" onClick={reset} className="tw-inline-flex tw-items-center tw-gap-2 tw-rounded-md tw-border tw-border-slate-700 tw-bg-slate-900 tw-px-3 tw-py-2 tw-text-sm tw-text-slate-100 hover:tw-border-sky-500">
