@@ -65,17 +65,19 @@ Osservazioni visive + Istruzioni linguistiche
 | 11 | Apprendimento online pi0.6 | Come l'esperienza sul campo migliora retroattivamente la politica |
 | 12 | Guidabilità in pi0.7 | Come si realizzano la guida linguistica e la generalizzazione composizionale |
 | 13 | Deployment edge e inferenza asincrona a tre frequenze | Come disaccoppiare a bassa latenza Agent 1Hz / VLA 50Hz / PD 500Hz con degradazione sicura |
+| 14 | Confronto tra VLA open-weights leggeri e modelli fondazionali umanoidi | Come scegliere tra SmolVLA, OpenVLA-OFT e GR00T N1 e come collegarli all'architettura edge a tre frequenze |
 
 ## 5. Consigli di lettura \{#5-阅读建议}
 
-- Ordine consigliato: `1 -> 2 -> 3 -> ... -> 13`
-- Se sei orientato al deployment ingegneristico: leggi prima `5 -> 10 -> 13 -> 11`
+- Ordine consigliato: `1 -> 2 -> 3 -> ... -> 14`
+- Se sei orientato al deployment ingegneristico: leggi prima `5 -> 10 -> 13 -> 14 -> 11`
+- Se sei orientato alla selezione open source: leggi prima `5 -> 8 -> 14 -> 13`
 - Se sei orientato alla modellazione dell'azione: leggi prima `6 -> 7 -> 8 -> 9`
 - Se sei orientato alle tendenze di frontiera: leggi prima `1 -> 9 -> 11 -> 12`
 
 ## 6. Indice dei capitoli \{#6-章节目录}
 
-Questa guida introduttiva e tutti i capitoli della serie (capitoli 1–13) sono tradotti in italiano.
+Questa guida introduttiva e tutti i capitoli della serie (capitoli 1–14) sono tradotti in italiano.
 
 - [1. Una linea dal linguaggio all'azione](/docs/foundations/vla/vla_landscape)
 - [2. RT-1: perché 3 Hz e perché 256 bin](/docs/foundations/vla/rt1_architecture)
@@ -90,3 +92,4 @@ Questa guida introduttiva e tutti i capitoli della serie (capitoli 1–13) sono 
 - [11. pi0.6: ciclo chiuso online e politiche condizionate al vantaggio](/docs/foundations/vla/pi06_online_learning)
 - [12. pi0.7: guidabilità e generalizzazione composizionale (capitolo finale)](/docs/foundations/vla/pi07_steerable_emergence)
 - [13. Deployment edge a bassa latenza e architettura di inferenza asincrona a tre frequenze (Agent 1Hz + VLA 50Hz + PD 500Hz)](/docs/foundations/vla/edge-deployment-and-tri-rate-architecture)
+- [14. Confronto tra VLA open-weights leggeri e modelli fondazionali umanoidi: SmolVLA, OpenVLA-OFT e GR00T N1](/docs/foundations/vla/open-weights-vla-and-humanoid-models)

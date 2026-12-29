@@ -133,6 +133,7 @@ const translatedPages = [
   'build/docs/foundations/vla/pi06_online_learning.html',
   'build/docs/foundations/vla/pi07_steerable_emergence.html',
   'build/docs/foundations/vla/edge-deployment-and-tri-rate-architecture.html',
+  'build/docs/foundations/vla/open-weights-vla-and-humanoid-models.html',
   'build/docs/foundations/world-model/intro.html',
   'build/docs/foundations/rl-for-robotics/intro.html',
   'build/docs/foundations/agentic-robotics/intro.html',

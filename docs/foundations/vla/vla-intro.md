@@ -65,11 +65,13 @@ displayed_sidebar: foundationsVlaSidebar
 | 11 | pi0.6 在线学习 | 部署经验如何反向驱动策略提升 |
 | 12 | pi0.7 可引导性 | 语言引导与组合泛化如何落地 |
 | 13 | 端侧部署与三频异步推理 | Agent 1Hz / VLA 50Hz / PD 500Hz 如何低延迟解耦与安全降级 |
+| 14 | 开源轻量 VLA 与人形基座横评 | SmolVLA、OpenVLA-OFT 与 GR00T N1 怎么选、怎么接端侧三频 |
 
 ## 5. 阅读建议
 
-- 推荐顺序:`1 -> 2 -> 3 -> ... -> 13`
-- 若偏工程部署:优先读 `5 -> 10 -> 13 -> 11`
+- 推荐顺序:`1 -> 2 -> 3 -> ... -> 14`
+- 若偏工程部署:优先读 `5 -> 10 -> 13 -> 14 -> 11`
+- 若偏开源选型:优先读 `5 -> 8 -> 14 -> 13`
 - 若偏动作建模:优先读 `6 -> 7 -> 8 -> 9`
 - 若偏前沿趋势:优先读 `1 -> 9 -> 11 -> 12`
 
@@ -88,3 +90,4 @@ displayed_sidebar: foundationsVlaSidebar
 - [11. pi0.6:在线闭环与优势策略](11.pi06_online_learning.md)
 - [12. pi0.7:可引导与组合泛化(终篇)](12.pi07_steerable_emergence.md)
 - [13. 端侧低延迟部署与三频异步推理架构（Agent 1Hz + VLA 50Hz + PD 500Hz）](13.edge-deployment-and-tri-rate-architecture.md)
+- [14. 开源轻量 VLA 与人形基座横评：SmolVLA、OpenVLA-OFT 与 GR00T N1](/docs/foundations/vla/open-weights-vla-and-humanoid-models)

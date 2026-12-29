@@ -56,12 +56,14 @@ flowchart LR
 - **单卡工作站 vs 集群分工（算力现实边界）**：
   - **单卡消费级/工作站 GPU（如 RTX 4080 SUPER 16GB）**：非常适合做 MuJoCo 仿真验证、SONIC C++ 部署栈联调、VR/手柄遥操作数据采集、LeRobot 数据清洗与 VLA 推理客户端调试。
   - **多卡集群（4–64+ GPU）**：承担 SONIC 基础全身控制器的全量预训练与 3B 级 Isaac-GR00T N1.7 的常规微调，再将微调权重接回本地工作站/真机闭环执行。
+- **架构演进对照**：关于 **`GR00T N1` 论文基线**（`arXiv:2503.14734`，`2.2B` Eagle-2 + DiT）与本页引用的 **`Isaac-GR00T N1.7`（`3B`、`Cosmos-Reason2-2B` + `GEAR-SONIC`）** 发行线之间的详细区分、跨机体适配器与开源协议对比，见 [VLA 第 14 章 §4.3：GR00T N1 基线与后续演进](/docs/foundations/vla/open-weights-vla-and-humanoid-models#groot-n1-evolution)。
 
 ## 4. 延伸阅读与站内联动 \{#next-steps}
 
 - **动手体验**：[在线仿真实验室（Unitree G1 + 外力推撞）](/simulation)
 - **基础平衡与跟踪专题**：[双足动态平衡与抗扰控制](../balance-control/placeholder) · [人形全身运动跟踪](../motion-tracking/placeholder) · [双足高层任务规划](../task-planning-demo/placeholder)
 - **同系列实操对照**：[两轮足 Flamingo · Isaac Lab 6 章完整课程](../flamingo-isaaclab/intro) · [MicroDuck RL 12 步跳墙课程](../microduck-rl/wall-curriculum)
+- **上层 VLA 架构横评**：[VLA 第 14 章：SmolVLA、OpenVLA-OFT 与 GR00T N1 横评](/docs/foundations/vla/open-weights-vla-and-humanoid-models#groot-n1)（含双系统公式、数据金字塔、许可边界与三频端侧映射）
 
 ---
 
