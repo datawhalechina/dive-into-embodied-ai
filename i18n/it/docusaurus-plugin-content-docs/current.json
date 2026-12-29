@@ -194,6 +194,9 @@
   "sidebar.foundationsOverviewSidebar.doc.视触觉感知与灵巧手操作": {
     "message": "Percezione visuo-tattile e manipolazione con mani articolate"
   },
+  "sidebar.foundationsOverviewSidebar.doc.执行器、遥操作与总线选型": {
+    "message": "Attuatori, teleoperazione e selezione dei bus"
+  },
   "sidebar.foundationsRoboticsAndRos2Sidebar.link.← 理论基础": {
     "message": "← Fondamenti"
   },

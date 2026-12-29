@@ -35,6 +35,7 @@ description: "具身智能硬件本体基础：自由度与构型、电机与减
 
 - **反射转子惯量（Armature）**：电机转子惯量 $J_m$ 经减速比 $N$ 折算到关节输出端会被放大 $N^2$ 倍（$J_{\text{ref}} = N^2 J_m$）。仿真中若漏填 MJCF 的 `armature`，策略在真机上极易抖动或发散。
 - **电压跌落与高保真执行器建模**：低成本伺服在多关节同时发力时会出现电池压降、静态库仑摩擦与齿轮背隙（参考 [MicroDuck RL](/docs/practices/humanoid/microduck-rl/) 中的 BAM 执行器与背隙建模）。
+- **深化专题推导**：完整的 QDD 准直驱、谐波减速器、线性推杆（滚珠丝杠 vs 行星滚柱丝杠）与串口总线舵机（Feetech STS3215）力学公式、低成本遥操作架构对比及 CAN-FD / EtherCAT 选型矩阵，见 [执行器、遥操作与总线选型](/docs/foundations/hardware/actuators-teleop-and-bus-architecture)。
 
 ## 3. 末端执行器与感知挂载 \{#end-effectors}
 
@@ -55,5 +56,5 @@ description: "具身智能硬件本体基础：自由度与构型、电机与减
 
 ## 延伸阅读与对应实战 \{#next-steps}
 
-- **底层通信与控制器**：[CAN 与 MCU 通信](/docs/foundations/communication/can-mcu) · [控制器：PID → LQR → MPC](/docs/foundations/controllers/intro)
+- **底层通信与控制器**：[执行器、遥操作与总线选型](/docs/foundations/hardware/actuators-teleop-and-bus-architecture) · [CAN 与 MCU 通信](/docs/foundations/communication/can-mcu) · [控制器：PID → LQR → MPC](/docs/foundations/controllers/intro)
 - **建模与实战**：[CS123 第 4 章：搭建四足机器人 MJCF](/docs/practices/quadruped/cs123/quadruped-mjcf) · [Flamingo 本体与执行器建模](/docs/practices/humanoid/flamingo-isaaclab/robot-and-env) · [SO-101 + LeRobot 真机教程](/docs/practices/robot-arm/data-collection/so101-lerobot-real)

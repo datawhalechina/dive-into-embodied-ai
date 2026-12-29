@@ -34,7 +34,8 @@ At the core of every robot joint is a combination of **motor + gearbox + encoder
 | **Bus servos (e.g., Feetech / Dynamixel)** | `100:1 – 300:1` | Integrated driver and magnetic encoder, low cost, easy wiring | Pronounced gear backlash, thermal drift, voltage sag, and nonlinear friction | SO-101, Pupper, MicroDuck, tabletop teaching platforms |
 
 - **Reflected rotor inertia (armature)**: Motor rotor inertia $J_m$ reflected to the joint output shaft across gear ratio $N$ is amplified by $N^2$ ($J_{\text{ref}} = N^2 J_m$). If `armature` is omitted in MJCF during simulation, the policy can easily jitter or diverge on real hardware.
-- **Voltage sag and high-fidelity actuator modeling**: Low-cost servos experience battery voltage sag, static Coulomb friction, and gear backlash when multiple joints exert torque simultaneously (see the BAM actuator and backlash modeling in [MicroDuck RL](/docs/practices/humanoid/microduck-rl/)).
+- **Voltage sag and high-fidelity actuator modeling**: Low-cost servos experience battery voltage sag, static Coulomb friction, and gear backlash when multiple joints exert torque simultaneously (see the BAM actuator and backlash modeling in [MicroDuck RL](/docs/practices/humanoid/microduck-rl/) (currently in Chinese)).
+- **In-depth topic derivations**: For full mechanical derivations of Quasi-Direct Drive (QDD), harmonic drives (strain-wave gears), linear actuators (ball screw vs. planetary roller screw), and serial bus servos (Feetech STS3215), along with low-cost teleoperation architecture comparisons and a CAN-FD / EtherCAT bus selection matrix, see [Actuators, teleoperation & bus selection](/docs/foundations/hardware/actuators-teleop-and-bus-architecture).
 
 ## 3. End-effectors and sensor mounting \{#end-effectors}
 
@@ -57,5 +58,5 @@ When bringing a real robot accurately into simulation (or selecting hardware for
 
 Linked chapters without an English translation yet will open in Chinese with a translation notice.
 
-- **Low-level communication and controllers**: [CAN and MCU communication](/docs/foundations/communication/can-mcu) · [Controllers: PID → LQR → MPC](/docs/foundations/controllers/intro)
-- **Modeling and projects**: [CS123 Chapter 4: Building a quadruped MJCF](/docs/practices/quadruped/cs123/quadruped-mjcf) · [Flamingo body and actuator modeling](/docs/practices/humanoid/flamingo-isaaclab/robot-and-env) · [SO-101 + LeRobot real-robot tutorial](/docs/practices/robot-arm/data-collection/so101-lerobot-real)
+- **Low-level communication and controllers**: [Actuators, teleoperation & bus selection](/docs/foundations/hardware/actuators-teleop-and-bus-architecture) · [CAN and MCU communication](/docs/foundations/communication/can-mcu) (currently in Chinese) · [Controllers: PID → LQR → MPC](/docs/foundations/controllers/intro)
+- **Modeling and projects**: [CS123 Chapter 4: Building a quadruped MJCF](/docs/practices/quadruped/cs123/quadruped-mjcf) (currently in Chinese) · [Flamingo body and actuator modeling](/docs/practices/humanoid/flamingo-isaaclab/robot-and-env) (currently in Chinese) · [SO-101 + LeRobot real-robot tutorial](/docs/practices/robot-arm/data-collection/so101-lerobot-real) (currently in Chinese)

@@ -23,7 +23,7 @@ displayed_sidebar: practicesSo101CourseSidebar
 - 一台 Linux 主机（建议 Ubuntu 22.04）
 - Python 3.10+ 与可用虚拟环境
 - 已安装 `git` 与 `pip`
-- SO-101 机械臂已完成基础供电与通讯连接
+- SO-101 机械臂已完成基础供电与通讯连接（**关键安全提醒**：若使用混合减速比主臂配高力矩从臂，`7.4 V` 主臂与 `12 V` 从臂严禁混接电源，详见 [执行器、遥操作与总线选型](/docs/foundations/hardware/actuators-teleop-and-bus-architecture)）
 
 ## 第一步：准备软件环境
 
@@ -80,5 +80,6 @@ ls /dev/ttyUSB*
 
 - 基于这个流程补一份“数据采集 -> 清洗 -> 回放”的完整实践记录。
 - 把你在 SO-101 上验证通过的配置沉淀为项目模板，便于复用。
+- 若需理解 SO-101 主/从臂混合减速比（`1:147` / `1:191` / `1:345`）、供电隔离防呆以及与 ALOHA / GELLO / UMI / VR 遥操作和总线选型的横向对比，延伸阅读 [执行器、遥操作与总线选型](/docs/foundations/hardware/actuators-teleop-and-bus-architecture)。
 - 若需将机械臂接入标准运动规划与安全控制框架，延伸阅读 [ROS 2 机械臂控制实战](/docs/practices/robot-arm/ros2-arm-control/placeholder)（MoveIt 2 + `ros2_control` 硬件接口、轨迹时间参数化与真机分级上电验收）。
 - 若准备在 SO-101 采集的 `LeRobotDataset` 上微调轻量视觉-语言-动作策略，延伸阅读 [VLA 第 14 章：开源轻量 VLA 与人形基座横评（SmolVLA 路线）](/docs/foundations/vla/open-weights-vla-and-humanoid-models#smolvla)（跳层裁剪、`~100M` Flow Matching 动作专家、Apache-2.0 协议与选型决策矩阵）。

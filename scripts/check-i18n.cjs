@@ -164,6 +164,7 @@ const translatedPages = [
   'build/docs/practices/mobile-manipulation/mobile-manip-demo/placeholder.html',
   'build/docs/foundations/intro.html',
   'build/docs/foundations/hardware/placeholder.html',
+  'build/docs/foundations/hardware/actuators-teleop-and-bus-architecture.html',
   'build/docs/foundations/perception/placeholder.html',
   'build/docs/foundations/rl-for-robotics/dynamic-programming.html',
   'build/docs/foundations/rl-for-robotics/monte-carlo.html',
