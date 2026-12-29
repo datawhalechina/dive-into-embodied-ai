@@ -172,6 +172,7 @@ const translatedPages = [
   'build/docs/practices/mobile-manipulation/placeholder.html',
   'build/docs/practices/mobile-manipulation/navigation-basics/placeholder.html',
   'build/docs/practices/mobile-manipulation/vision-language-nav/placeholder.html',
+  'build/docs/practices/mobile-manipulation/vision-language-nav/topo-sandbox.html',
   'build/docs/practices/humanoid/task-planning-demo/placeholder.html',
   'build/docs/practices/mobile-manipulation/mobile-manip-demo/placeholder.html',
   'build/docs/foundations/intro.html',

@@ -116,6 +116,8 @@ The symbols in Equation $\eqref{eq:vln-frontier-score}$ are defined below (note:
 | $I_{\text{exp}}(f)$ | Unknown-region information gain | e.g., connected frontier length, newly observable unknown voxels/cells, or unvisited-area bonus to avoid premature semantic local optima |
 | $\alpha,\; \beta,\; \gamma \ge 0$ | Non-negative trade-off coefficients | Control semantic guidance strength, travel penalty, and exploration coverage; emphasize $V_{\text{sem}}$ when the target is likely nearby, and retain balanced $I_{\text{exp}}$ and $C_{\text{geo}}$ penalties when exploring large blind regions |
 
+> **Pure-CPU Hands-On Verification**: To compare "no-penalty infinite loops vs. visit-frequency penalty vs. standalone cycle guards and honest stops" alongside dynamic corridor blocking and Dijkstra replanning, run the companion zero-dependency [Semantic Topological Graph VLN Planning & Anti-Loop Exploration Sandbox](/docs/practices/mobile-manipulation/vision-language-nav/topo-sandbox).
+
 ### 3.2 VLM Zero-Shot Waypoint Planning, Video VLAs, and Open-Knowledge Composition \{#vlm-vla-paradigms}
 
 When environments change rapidly, when heavy 3D reconstruction pipelines are undesirable, or when a single model should map streaming video directly to multi-task navigation behaviors, the community has explored a second family of paradigms:
@@ -242,6 +244,7 @@ The table below catalogs seven recurring VLN and long-horizon semantic navigatio
 ### 6.2 Theory Prerequisites, Cross-Module Links, and Practice Entry Points \{#related-links}
 
 - **Reproducible Navigation & Harness Labs in This Repo**:
+  - [Semantic Topological Graph VLN Planning & Anti-Loop Exploration Sandbox (Pure CPU · 12 Unit Tests)](/docs/practices/mobile-manipulation/vision-language-nav/topo-sandbox)
   - [Petoi Quaddle Ch. 6: VLA Hierarchy & Data Engineering](/docs/practices/quadruped/quaddle-mujoco/vla-data)
   - [Petoi Quaddle Ch. 7: SmolVLA Fine-Tuning, 8.2× Speedup & Temporal Ensembling](/docs/practices/quadruped/quaddle-mujoco/vla-training)
   - [Petoi Quaddle Ch. 8: End-to-End VLA Ceilings & Task Decomposition (L3/L4)](/docs/practices/quadruped/quaddle-mujoco/vla-decomposition)

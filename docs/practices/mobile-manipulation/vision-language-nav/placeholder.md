@@ -116,6 +116,8 @@ $$
 | $I_{\text{exp}}(f)$ | 未知区域信息增益 | 如前沿边界连通长度、可揭示的未知体素/栅格面积或未访问区域奖励，避免过早陷入语义局部最优 |
 | $\alpha,\; \beta,\; \gamma \ge 0$ | 非负权衡系数 | 分别控制语义引导强度、路程惩罚与探索覆盖偏好；在已知“目标大概率就在附近”时侧重 $V_{\text{sem}}$，在盲区大房间探索初期需维持合理的 $I_{\text{exp}}$ 与 $C_{\text{geo}}$ 约束 |
 
+> **纯 CPU 动手验证**：想亲手对照“无访问惩罚死循环 vs 访问频次惩罚 vs 独立成环守卫与诚实停机”以及动态封路 Dijkstra 重规划，请直接运行配套零依赖沙盒 [语义拓扑图 VLN 规划与防死循环探索沙盒](/docs/practices/mobile-manipulation/vision-language-nav/topo-sandbox)。
+
 ### 3.2 VLM 零样本路点规划、视频 VLA 与开放知识集成 \{#vlm-vla-paradigms}
 
 当场景动态变化剧烈、不想维护重型 3D 重建管线，或希望模型直接从视频流端到端响应多种导航任务时，社区探索出了另一组范式：
@@ -242,6 +244,7 @@ flowchart TB
 ### 6.2 理论前置、跨模块联动与实战入口 \{#related-links}
 
 - **站内可复现导航与 Harness 实战**：
+  - [语义拓扑图 VLN 规划与防死循环探索沙盒（纯 CPU · 12 项单测）](/docs/practices/mobile-manipulation/vision-language-nav/topo-sandbox)
   - [Petoi Quaddle 第 6 章：VLA 分层架构与数据工程](/docs/practices/quadruped/quaddle-mujoco/vla-data)
   - [Petoi Quaddle 第 7 章：SmolVLA 微调、8.2× 加速与 Temporal Ensembling](/docs/practices/quadruped/quaddle-mujoco/vla-training)
   - [Petoi Quaddle 第 8 章：端到端 VLA 天花板与任务分解（L3/L4）](/docs/practices/quadruped/quaddle-mujoco/vla-decomposition)

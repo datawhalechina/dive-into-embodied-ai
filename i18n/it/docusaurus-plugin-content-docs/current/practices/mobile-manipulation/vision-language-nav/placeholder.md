@@ -116,6 +116,8 @@ Nella $\eqref{eq:vln-frontier-score}$, i simboli hanno il seguente significato (
 | $I_{\text{exp}}(f)$ | Guadagno informativo nell'area sconosciuta | Es. lunghezza connessa del fronte, volume di voxel/celle sconosciute potenzialmente osservabili o bonus per aree non visitate, per evitare minimi locali semantici prematuri |
 | $\alpha,\; \beta,\; \gamma \ge 0$ | Coefficienti di compromesso non negativi | Regolano rispettivamente intensità della guida semantica, penalità di percorso e preferenza per la copertura esplorativa; quando il bersaglio è probabilmente vicino si privilegia $V_{\text{sem}}$, mentre nelle fasi iniziali in grandi ambienti ciechi vanno preservati vincoli adeguati su $I_{\text{exp}}$ e $C_{\text{geo}}$ |
 
+> **Verifica pratica su sola CPU**: per confrontare di persona «ciclo infinito senza penalità di visita vs penalità per frequenza di visita vs guardia indipendente anti-ciclo e arresto onesto» nonché la ripianificazione Dijkstra con chiusura dinamica dei passaggi, eseguire direttamente la sandbox correlata a zero dipendenze [Sandbox di pianificazione VLN su grafo topologico semantico ed esplorazione anti-ciclo](/docs/practices/mobile-manipulation/vision-language-nav/topo-sandbox).
+
 ### 3.2 Pianificazione di waypoint zero-shot con VLM, VLA video e integrazione a conoscenza aperta \{#vlm-vla-paradigms}
 
 Quando la scena cambia rapidamente, quando si vuole evitare il peso di una pipeline di ricostruzione 3D completa, oppure quando si desidera che un modello risponda end-to-end da flusso video a più compiti di navigazione, la comunità ha esplorato un secondo insieme di paradigmi:
@@ -242,6 +244,7 @@ La tabella seguente organizza le sette classi di guasto più ricorrenti nella VL
 ### 6.2 Prerequisiti teorici, collegamenti tra moduli e accessi pratici \{#related-links}
 
 - **Navigazione e pratica Harness riproducibili nel sito**:
+  - [Sandbox di pianificazione VLN su grafo topologico semantico ed esplorazione anti-ciclo (sola CPU · 12 test unitari)](/docs/practices/mobile-manipulation/vision-language-nav/topo-sandbox)
   - [Petoi Quaddle Capitolo 6: Architettura gerarchica VLA e ingegneria dei dati](/docs/practices/quadruped/quaddle-mujoco/vla-data) (attualmente in cinese)
   - [Petoi Quaddle Capitolo 7: Fine-tuning SmolVLA, accelerazione 8.2× e Temporal Ensembling](/docs/practices/quadruped/quaddle-mujoco/vla-training) (attualmente in cinese)
   - [Petoi Quaddle Capitolo 8: Limite end-to-end dei VLA e scomposizione dei compiti (L3/L4)](/docs/practices/quadruped/quaddle-mujoco/vla-decomposition) (attualmente in cinese)
