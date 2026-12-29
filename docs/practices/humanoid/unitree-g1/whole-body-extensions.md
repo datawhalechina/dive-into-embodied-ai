@@ -60,7 +60,7 @@ flowchart LR
 ## 4. 延伸阅读与站内联动 \{#next-steps}
 
 - **动手体验**：[在线仿真实验室（Unitree G1 + 外力推撞）](/simulation)
-- **基础平衡与跟踪专题**：[双足动态平衡与抗扰控制](../balance-control/placeholder.md) · [人形全身运动跟踪](../motion-tracking/placeholder.md) · [双足高层任务规划](../task-planning-demo/placeholder.md)
+- **基础平衡与跟踪专题**：[双足动态平衡与抗扰控制](../balance-control/placeholder) · [人形全身运动跟踪](../motion-tracking/placeholder) · [双足高层任务规划](../task-planning-demo/placeholder)
 - **同系列实操对照**：[两轮足 Flamingo · Isaac Lab 6 章完整课程](../flamingo-isaaclab/intro) · [MicroDuck RL 12 步跳墙课程](../microduck-rl/wall-curriculum)
 
 ---
