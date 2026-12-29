@@ -1782,7 +1782,7 @@
     "message": "Metti le tue idee nelle mani di un robot."
   },
   "hub.armDescription": {
-    "message": "Collega simulazione, dimostrazioni e bracci reali attraverso controllo continuo e apprendimento per imitazione."
+    "message": "Collega simulazione, dimostrazioni e bracci reali dal controllo continuo all'apprendimento per imitazione fino alla sandbox sicura MCP per RUA."
   },
   "hub.amdLead": {
     "message": "Esplora un’altra piattaforma di calcolo."
@@ -1926,7 +1926,7 @@
     "message": "Decidi cosa fare dopo."
   },
   "hub.brainDescription": {
-    "message": "Parti da ricompense e strategie per comprendere apprendimento per rinforzo, VLA e modelli del mondo."
+    "message": "Parti da ricompense e strategie per comprendere apprendimento per rinforzo, VLA, modelli del mondo e agenti per l'uso di robot (RUA)."
   },
   "hub.controlLead": {
     "message": "Rendi ogni movimento più preciso."
@@ -2945,5 +2945,59 @@
   "quaddle.skill.kjumpSlide": { "message": "Salto sciv." },
   "quaddle.skill.kbf": { "message": "Impulso ind." },
   "quaddle.skill.kff": { "message": "Impulso av." },
-  "quaddle.skill.kflipRoll": { "message": "Rotolamento" }
+  "quaddle.skill.kflipRoll": { "message": "Rotolamento" },
+  "hub.rua": {
+    "message": "Agente per l'uso di robot (RUA)"
+  },
+  "hub.ruaDescription": {
+    "message": "Disaccoppiamento su doppia scala temporale, contratti MCP, Temporal Verifier, barriere di sicurezza rigide e ciclo chiuso offline Building / Evolving."
+  },
+  "hub.ruaSandbox": {
+    "message": "Sandbox MCP per RUA su bracci robotici"
+  },
+  "hub.ruaSandboxDescription": {
+    "message": "Sandbox pick-and-place a 20 Hz nella sola libreria standard di Python: contratti JSON-RPC 2.0, limite da distanza di frenata, arresto di emergenza con blocco esente da limitazione della frequenza e auto-ripristino su 8 classi di guasti."
+  },
+  "hub.ruaFoundationsEyebrow": {
+    "message": "Nuova serie · Percorso teorico"
+  },
+  "hub.ruaFoundationsTitle": {
+    "message": "RUA e Robotica agentica: da VLA ad agenti incarnati sicuri e controllabili"
+  },
+  "hub.ruaFoundationsDescription": {
+    "message": "Tutti e 4 i capitoli pubblicati: chiarisce i ruoli rispetto a VLA e modelli del mondo e analizza i paradigmi Acting / Building / Evolving, il runtime a bassa latenza, i contratti MCP, il Temporal Verifier e le barriere di sicurezza rigide."
+  },
+  "hub.ruaFoundationsCta": {
+    "message": "Apri la guida introduttiva RUA"
+  },
+  "hub.ruaCh0": {
+    "message": "0. Guida introduttiva e mappa di studio"
+  },
+  "hub.ruaCh1": {
+    "message": "1. Da VLA a RUA"
+  },
+  "hub.ruaCh2": {
+    "message": "2. Runtime, MCP e barriere di sicurezza"
+  },
+  "hub.ruaCh3": {
+    "message": "3. Building ed Evolving"
+  },
+  "hub.ruaCrossSandbox": {
+    "message": "Pratica: Sandbox MCP per RUA su bracci robotici"
+  },
+  "hub.ruaPracticesEyebrow": {
+    "message": "Sola CPU · Zero dipendenze"
+  },
+  "hub.ruaPracticesTitle": {
+    "message": "Sandbox MCP per RUA su bracci robotici: contratti, barriere di sicurezza e auto-ripristino dai guasti"
+  },
+  "hub.ruaPracticesDescription": {
+    "message": "Zero dipendenze esterne e zero GPU, con 17 test unitari e una matrice di guasti su 10 scenari eseguibili in meno di 1 secondo: verifica registro di idempotenza, lock ottimistico state_version, isolamento UNKNOWN_STATE e auto-ripristino tramite Temporal Verifier a doppio fotogramma."
+  },
+  "hub.ruaPracticesCta": {
+    "message": "Apri il laboratorio Sandbox MCP"
+  },
+  "hub.ruaQuickLinks": {
+    "message": "Accesso rapido ai capitoli"
+  }
 }

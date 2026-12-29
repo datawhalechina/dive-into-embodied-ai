@@ -1737,7 +1737,7 @@
     "message": "Put your ideas in a robot’s hands."
   },
   "hub.armDescription": {
-    "message": "Connect simulation, demonstrations, and real robot arms through continuous control and imitation learning."
+    "message": "Connect simulation, demonstrations, and real robot arms through continuous control, imitation learning, and the RUA MCP safety sandbox."
   },
   "hub.amdLead": {
     "message": "Explore another computing platform."
@@ -1881,7 +1881,7 @@
     "message": "Decide what to do next."
   },
   "hub.brainDescription": {
-    "message": "Start with rewards and policies to understand reinforcement learning, VLA, and world models."
+    "message": "Start with rewards and policies to understand reinforcement learning, VLA, world models, and Robot-Use Agents (RUA)."
   },
   "hub.controlLead": {
     "message": "Make every movement count."
@@ -2629,6 +2629,60 @@
   },
   "hub.meta.notes": {
     "message": "Experiment notes"
+  },
+  "hub.rua": {
+    "message": "Robot-Use Agents (RUA)"
+  },
+  "hub.ruaDescription": {
+    "message": "Dual-timescale decoupling, MCP contracts, Temporal Verifier, hard safety guardrails, and offline Building / Evolving loops."
+  },
+  "hub.ruaSandbox": {
+    "message": "RUA Robot-Arm MCP Sandbox"
+  },
+  "hub.ruaSandboxDescription": {
+    "message": "Pure Python stdlib 20 Hz pick-and-place sandbox: JSON-RPC 2.0 contracts, braking-distance speed limits, rate-limit-exempt latched E-stop, and 8-class fault self-recovery."
+  },
+  "hub.ruaFoundationsEyebrow": {
+    "message": "New Track · Theory"
+  },
+  "hub.ruaFoundationsTitle": {
+    "message": "RUA & Agentic Robotics: From VLA to Safe Embodied Agents"
+  },
+  "hub.ruaFoundationsDescription": {
+    "message": "All 4 chapters live: clarify how RUA divides work with VLAs and world models, and unpack Acting / Building / Evolving, low-latency runtimes, MCP contracts, Temporal Verifiers, and hard safety guardrails."
+  },
+  "hub.ruaFoundationsCta": {
+    "message": "Explore RUA Guide"
+  },
+  "hub.ruaCh0": {
+    "message": "0. Series Guide & Map"
+  },
+  "hub.ruaCh1": {
+    "message": "1. From VLA to RUA"
+  },
+  "hub.ruaCh2": {
+    "message": "2. Runtime, MCP & Guardrails"
+  },
+  "hub.ruaCh3": {
+    "message": "3. Building & Evolving"
+  },
+  "hub.ruaCrossSandbox": {
+    "message": "Lab: RUA Robot-Arm MCP Sandbox"
+  },
+  "hub.ruaPracticesEyebrow": {
+    "message": "CPU-Only · Zero-Dependency Lab"
+  },
+  "hub.ruaPracticesTitle": {
+    "message": "RUA Robot-Arm MCP Sandbox: Contracts, Guardrails & Self-Recovery"
+  },
+  "hub.ruaPracticesDescription": {
+    "message": "Zero external dependencies and no GPU—run 17 unit tests and a 10-scenario fault matrix in under 1 s to verify idempotency ledgers, state_version optimistic locking, UNKNOWN_STATE isolation, and dual-frame TemporalVerifier self-recovery."
+  },
+  "hub.ruaPracticesCta": {
+    "message": "Open MCP Sandbox Lab"
+  },
+  "hub.ruaQuickLinks": {
+    "message": "Quick Links"
   },
   "quaddle.sim.sectionLabel": {
     "message": "Quaddle real-time physics simulator and controller"

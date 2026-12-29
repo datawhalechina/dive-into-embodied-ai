@@ -85,6 +85,27 @@
 .loop {display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 1rem 2rem; padding: 1.6rem 1rem; margin-bottom: 3rem; border-block: 1px solid var(--site-border);}
 .loop span {font-weight: 600; font-size: .9375rem;}
 .loop > svg {color: var(--site-blue);}
+.spotlight {display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(260px, .85fr); gap: 2rem; align-items: center; margin-bottom: 2.25rem; padding: 1.75rem 2rem; border-radius: 22px; background: linear-gradient(135deg, var(--site-panel) 0%, var(--site-panel) 62%, rgba(0, 102, 204, .045) 100%); border: 1px solid var(--site-border); border-left: 4px solid var(--site-blue); scroll-margin-top: 170px;}
+:global([data-theme='dark']) .spotlight {background: linear-gradient(135deg, var(--site-panel) 0%, var(--site-panel) 62%, rgba(117, 184, 255, .07) 100%);}
+.spotlightMain {min-width: 0;}
+.spotlightEyebrowRow {display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin-bottom: .9rem;}
+.spotlightIcon {display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px; background: rgba(38, 115, 72, .11); color: var(--site-accent-green);}
+:global([data-theme='dark']) .spotlightIcon {background: rgba(132, 214, 167, .14);}
+.spotlightTitle {font-size: clamp(1.35rem, 2.2vw, 1.75rem); font-weight: 650; line-height: 1.35; letter-spacing: -.03em; color: var(--site-ink); text-wrap: balance;}
+.spotlightDescription {margin-top: .7rem; max-width: 44rem; color: var(--site-muted); font-size: .9375rem; line-height: 1.7;}
+.spotlightActions {display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: 1.35rem;}
+.spotlightLinks {display: flex; flex-direction: column; min-width: 0; padding-left: 1.75rem; border-left: 1px solid var(--site-border);}
+.spotlightLinksLabel {font-size: .75rem; font-weight: 600; color: var(--site-muted); letter-spacing: .02em; margin-bottom: .35rem;}
+.spotlightLinks ul {list-style: none; padding: 0; margin: 0;}
+.spotlightLinks li + li {border-top: 1px solid var(--site-border);}
+.spotlightLinks a {display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 44px; padding-block: .55rem; color: var(--site-ink); font-size: .875rem; font-weight: 500; line-height: 1.45; transition: color .2s;}
+.spotlightLinks a svg {flex-shrink: 0; color: var(--site-muted); transition: color .2s, transform .2s;}
+.spotlightLinks a:hover {color: var(--site-blue);}
+.spotlightLinks a:hover svg {color: var(--site-blue); transform: translate(2px, -2px);}
+.spotlightLinks a.spotlightCrossLink, .spotlightLinks a.spotlightCrossLink svg {color: var(--site-accent-green);}
+.spotlightLinks a.spotlightCrossLink:hover, .spotlightLinks a.spotlightCrossLink:hover svg {color: var(--site-blue);}
+.spotlight a:focus-visible {outline: 3px solid var(--site-blue); outline-offset: 2px; border-radius: 6px;}
+.spotlightActions a:focus-visible {border-radius: 999px;}
 .moduleGrid {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem;}
 .module {padding: 2rem 2.25rem; background: var(--site-panel); border-radius: 24px; scroll-margin-top: 180px; display: flex; flex-direction: column; align-items: flex-start;}
 .moduleHeader {display: flex; align-items: center; gap: .65rem; color: var(--site-blue); font-size: .875rem; font-weight: 600;}
@@ -109,6 +130,8 @@
   .seriesContent {gap: 1.75rem;}
   .module {padding: 1.6rem;}
   .sectionHeader {align-items: flex-start; flex-direction: column; gap: .7rem;}
+  .spotlight {grid-template-columns: 1fr; gap: 1.5rem; padding: 1.5rem 1.6rem;}
+  .spotlightLinks {padding-left: 0; padding-top: 1.25rem; border-left: 0; border-top: 1px solid var(--site-border);}
 }
 @media (max-width: 767px) {
   .hero, .content, .navInner {width: calc(100% - 2.5rem);}
@@ -133,8 +156,9 @@
   .loop {gap: .55rem; padding-inline: 0; margin-bottom: 1.5rem;}
   .loop span {font-size: .8rem;}
   .loop > svg {width: 14px;}
+  .spotlight {padding: 1.35rem 1.25rem; border-radius: 18px; scroll-margin-top: 90px; margin-bottom: 1.75rem;}
 }
 @media (prefers-reduced-motion: reduce) {
   .hub *, .hub *::before, .hub *::after {transition: none !important; animation: none !important; scroll-behavior: auto !important;}
-  .feature:hover, .feature:hover img, .courseLink:hover > svg {transform: none;}
+  .feature:hover, .feature:hover img, .courseLink:hover > svg, .spotlightLinks a:hover svg {transform: none;}
 }

@@ -3,7 +3,7 @@ import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
-import {ArrowDown, ArrowRight, ArrowUpRight, PawPrint, Footprints, Bot, Cpu, Brain, ScanEye, Activity, Layers} from 'lucide-react';
+import {ArrowDown, ArrowRight, ArrowUpRight, PawPrint, Footprints, Bot, Cpu, Brain, ScanEye, Activity, Layers, ShieldCheck} from 'lucide-react';
 import {foundationGroups, practiceGroups, type Course, type PracticeGroup, type FoundationGroup} from './data';
 import {hubText} from './messages';
 import ParticleScene from './ParticleScene';
@@ -20,6 +20,7 @@ function CourseList({courses}: {courses: Course[]}) {
         <div className={styles.courseTitleRow}>
           <h3>{course.title}</h3>
           {course.meta && <span className={`${styles.metaBadge} ${styles[`meta_${course.tone ?? 'free'}`]}`}>{course.meta}</span>}
+          {course.tags && <span className={styles.tags}>{course.tags}</span>}
         </div>
         {course.description && <p>{course.description}</p>}
       </div>
@@ -62,6 +63,49 @@ function FoundationSection({group}: {group: FoundationGroup}) {
     <h2 id={`${group.id}-title`}>{group.lead}</h2><p className={styles.sectionDescription}>{group.description}</p>
     <CourseList courses={group.courses} />
     <Link className={styles.textLink} to={group.project}>{text.apply}<ArrowRight size={17} aria-hidden="true" /></Link>
+  </section>;
+}
+
+function RuaSpotlight({kind}: {kind: 'practices' | 'foundations'}) {
+  const text = hubText();
+  const isPractice = kind === 'practices';
+  const links = isPractice
+    ? [
+        {label: text.ruaCh2, to: '/docs/foundations/agentic-robotics/rua-runtime-and-safety'},
+        {label: text.ruaCh0, to: '/docs/foundations/agentic-robotics/intro'},
+      ]
+    : [
+        {label: text.ruaCh0, to: '/docs/foundations/agentic-robotics/intro'},
+        {label: text.ruaCh1, to: '/docs/foundations/agentic-robotics/from-vla-to-rua'},
+        {label: text.ruaCh2, to: '/docs/foundations/agentic-robotics/rua-runtime-and-safety'},
+        {label: text.ruaCh3, to: '/docs/foundations/agentic-robotics/building-and-evolving-agents'},
+        {label: text.ruaCrossSandbox, to: '/docs/practices/robot-arm/rua-mcp-sandbox', cross: true},
+      ];
+  return <section id="rua-spotlight" className={styles.spotlight} aria-labelledby="rua-spotlight-title">
+    <div className={styles.spotlightMain}>
+      <div className={styles.spotlightEyebrowRow}>
+        <span className={styles.spotlightIcon} aria-hidden="true"><ShieldCheck size={20} /></span>
+        <span className={`${styles.metaBadge} ${styles.meta_free}`}>{isPractice ? text.ruaPracticesEyebrow : text.ruaFoundationsEyebrow}</span>
+        <span className={styles.tags}>{isPractice ? 'MCP · Guardrails · Verifier' : 'Acting · Building · Evolving'}</span>
+      </div>
+      <h2 id="rua-spotlight-title" className={styles.spotlightTitle}>{isPractice ? text.ruaPracticesTitle : text.ruaFoundationsTitle}</h2>
+      <p className={styles.spotlightDescription}>{isPractice ? text.ruaPracticesDescription : text.ruaFoundationsDescription}</p>
+      <div className={styles.spotlightActions}>
+        <Link className="site-button site-button--primary" to={isPractice ? '/docs/practices/robot-arm/rua-mcp-sandbox' : '/docs/foundations/agentic-robotics/intro'}>
+          {isPractice ? text.ruaPracticesCta : text.ruaFoundationsCta}<ArrowRight size={16} aria-hidden="true" />
+        </Link>
+      </div>
+    </div>
+    <div className={styles.spotlightLinks}>
+      <p className={styles.spotlightLinksLabel}>{text.ruaQuickLinks}</p>
+      <ul aria-label={text.ruaQuickLinks}>
+        {links.map(item => <li key={item.to}>
+          <Link className={item.cross ? styles.spotlightCrossLink : undefined} to={item.to}>
+            <span>{item.label}</span><ArrowUpRight size={15} aria-hidden="true" />
+          </Link>
+        </li>)}
+      </ul>
+    </div>
   </section>;
 }
 
@@ -118,6 +162,7 @@ export default function LearningHub({kind}: {kind: 'practices' | 'foundations'})
             {index > 0 && <ArrowRight size={18} aria-hidden="true" />}<span>{label}</span>
           </React.Fragment>)}
         </div>}
+        <RuaSpotlight kind={kind} />
         <div className={isPractice ? styles.practiceGroups : styles.moduleGrid}>
           {isPractice ? (groups as PracticeGroup[]).map(group => <PracticeSection key={group.id} group={group} />)
             : (groups as FoundationGroup[]).map(group => <FoundationSection key={group.id} group={group} />)}

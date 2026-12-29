@@ -42,6 +42,7 @@ export function practiceGroups(): PracticeGroup[] {
       courses: [
         {title: t.act, to: '/docs/practices/vla/act', description: t.actDescription, tags: 'ACT · ALOHA', meta: t.metaMidGpu, tone: 'gpu'},
         {title: t.mujoco, to: '/docs/practices/robot-arm/mujoco-arm-pick-place', description: t.mujocoDescription, meta: t.metaIntroCpu, tone: 'free'},
+        {title: t.ruaSandbox, to: '/docs/practices/robot-arm/rua-mcp-sandbox', description: t.ruaSandboxDescription, tags: 'MCP · Guardrails · Verifier', meta: t.metaIntroCpu, tone: 'free'},
         {title: t.ddpg, to: '/docs/practices/robot-arm/ddpg-mujoco/reacher-v5', meta: t.metaIntroCpu, tone: 'free', children: [
           {title: 'InvertedPendulum', to: '/docs/practices/robot-arm/ddpg-mujoco/invertedpendulum-v5'},
           {title: 'Reacher', to: '/docs/practices/robot-arm/ddpg-mujoco/reacher-v5'},
@@ -72,6 +73,7 @@ export function foundationGroups(): FoundationGroup[] {
       {title: t.rl, to: '/docs/foundations/rl-for-robotics/intro'},
       {title: t.vla, to: '/docs/foundations/vla/vla-intro'},
       {title: t.world, to: '/docs/foundations/world-model/intro'},
+      {title: t.rua, to: '/docs/foundations/agentic-robotics/intro', description: t.ruaDescription, meta: t.metaIntroCpu, tone: 'free'},
     ]},
     {id: 'control', title: t.control, lead: t.controlLead, description: t.controlDescription, project: '/docs/practices/quadruped/cs123/intro', courses: [
       {title: t.controllers, to: '/docs/foundations/controllers/intro'},
