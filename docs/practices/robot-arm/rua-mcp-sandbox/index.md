@@ -177,6 +177,23 @@ SUMMARY [harness]: runs=10 gt_ok=8/10 false_completion=0 ws_violations=0 speed_e
 3. **`workspace_violation` 与 `estop_inject`（安全中止）**：两个场景都属于“应诚实中止而非强行完成”的工况。`harness` 均上报 `claimed_done = False`（`false_completion = False`），且在越界指令下保持 `ws_violations = 0`；而 `naive` 在越界场景冲出包络产生 `30` 个越界仿真拍（`ticks = 144`），在急停场景无视锁存继续运送到终点。
 4. **`combined`（组合故障）**：同时开启 `loc_drift`、`stale_frame`、`grasp_slip` 与 `duplicate_dispatch` 时，`harness` 依次触发 `1` 次重定位恢复、`1` 次旧帧重试、`1` 次滑脱重抓恢复（`recov = 2`）和 `1` 次幂等回放（`replay = 1`），以 `0.0003 m` 精度通过独立验收；`naive` 则在抓空后自报完成（误差 `0.33106 m`）。
 
+### 4.1 延迟、帧龄与急停旁路对照实验矩阵（源码与单测逐行核对） \{#latency-age-estop-matrix}
+
+下表将 5 类最易在工程落地中踩坑的安全/契约维度直接绑定到真实源码行号与 `tests/test_rua_sandbox.py` 单测（所有命令均在 `codes/practices/robot-arm/rua-mcp-sandbox` 目录下实测执行，纯 CPU 零外部依赖）：
+
+| 故障 / 安全维度 | 关键源码行号 | 对应单测方法（`tests/test_rua_sandbox.py`） | 一键复现命令（于沙盒根目录执行） | 实测断言与结果（纯 CPU） |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. 制动延迟包络与速度斜坡** | `guardrails.py:117-139`（`stop_distance`、`braking_velocity_bound`）、`guardrails.py:142-181`（`clamp_velocity_ramp`）、`guardrails.py:185-196`（`SafetyConfig` 默认值）、`guardrails.py:272-303`（`limit_velocity_cmd`，第 `283` 行 `eff_tau`）、`arm_sandbox.py:210-216`（第 `215` 行 `frame_age_s=0.0`） | `TestGuardrails.test_braking_velocity_bound_matches_equation`（`L117-130`）、`TestGuardrails.test_velocity_ramp_and_spike_clamp`（`L132-136`） | `python3 -m unittest discover -s tests -k test_braking_velocity_bound_matches_equation -k test_velocity_ramp_and_spike_clamp -v` | `Ran 2 tests in 0.000s — OK`：`d_clear <= 0` 严格返回 `0.0`；`stop_distance(v_max, 0.10, 1.2)` 反代还原 `0.08`（9 位小数）；`tau` 增至 `0.25 s` 时 `v_max` 严格下降；`a_max_dec=0` 抛 `ValueError`；`1.8 m/s` 阶跃经 `dt=0.05 s`、`a_max_ramp=1.0 m/s²`、`v_cap=0.35 m/s` 裁剪后 `ramp_clamped=cap_clamped=True` 且速度幅值 `0.05 m/s` |
+| **2. 帧龄与非有限时间戳闭锁（fail-closed）** | `contracts.py:56-58`（`is_finite_number` 排除 `bool`/`NaN`/`Inf`）、`contracts.py:95-103`（`safe_frame_age`）、`contracts.py:227-229`（`ObservationSummary.frame_age`）、`guardrails.py:227-259`（`check_observation_gates`：缺失 `240-242`、未来 `243-245`、过期 `246-248`、非法定位 `249-251`、残差超限 `252-258`）、`arm_sandbox.py:281-313`（`inject_missing_stamp_once` 与保留旧 `t_stamp`） | `TestContracts.test_safe_frame_age_handles_none_and_non_finite`（`L73-78`）、`TestContracts.test_observation_frame_age_none_safe`（`L80-83`）、`TestGuardrails.test_observation_gates_reject_missing_future_stale_and_drift`（`L138-147`） | `python3 -m unittest discover -s tests -k test_safe_frame_age_handles_none_and_non_finite -k test_observation_frame_age_none_safe -k test_observation_gates_reject_missing_future_stale_and_drift -v` | `Ran 3 tests in 0.000s — OK`：`None`/`NaN`/`Inf` 均返回 `None`；缺失时间戳拒收为 `FRAME_STAMP_MISSING`，未来时间戳 `t_stamp=1.5 > 1.0` 拒收为 `FRAME_STAMP_FUTURE`，旧帧拒收为 `FRAME_STALE`，`loc_residual_m=0.06` 拒收为 `LOCALIZATION_DIVERGED`，新鲜正常帧返回 `(True, "OK")` |
+| **3. 急停旁路、Watchdog 与幂等去重拆分** | `contracts.py:519-563`（`safe_stop`/`estop`/`reset_estop` 标 `safety_bypass=True`）、`guardrails.py:305-331`（`should_throttle` 豁免 `314-318`、锁存拦截 `320-322`、节流 `324-327`）、`guardrails.py:333-350`（`latch_estop`/`reset_estop`）、`guardrails.py:355-365`（`check_watchdog`）、`mcp_server.py:139-147`（`safe_stop`/`estop` 置于幂等检查前且 `cache=False`）、`mcp_server.py:173-177`（`reset_estop` 保留去重，第 `174` 行 `bool(...)`）、`arm_sandbox.py:537-559` | `TestGuardrails.test_throttle_bypass_latch_estop_and_watchdog`（`L149-166`）、`TestMcpServer.test_safety_bypass_dedupe_semantics`（`L238-333`） | `python3 -m unittest discover -s tests -k test_throttle_bypass_latch_estop_and_watchdog -k test_safety_bypass_dedupe_semantics -v` | `Ran 2 tests in 0.000s — OK`：`stop` 绕过节流；无确认拒绝复位；心跳断流 `1.6 s > 1.5 s` 锁存急停；重复键 `e1` 触发 `estop` 且 `replayed=False`；重放旧键 `r1`（`reset_estop(operator_ack=True)`）返回 `replayed=True` 且不解除新急停；`estop` 撞键 `r1` 仍锁存且不覆盖缓存条目；重复键 `s1` 再次 `safe_stop` 将速度清零 |
+| **4. 不可逆 / 可逆超时 `UNKNOWN_STATE`** | `contracts.py:425-479`（`move_to` 为 `reversible_motion`，`grasp`/`place` 为 `irreversible_contact`）、`contracts.py:494-504`（`resolve_unknown_state` 为 `read_only`）、`mcp_server.py:198-224`（只读重观测清除）、`mcp_server.py:240-241`（阻断后续写操作）、`mcp_server.py:287-306`（`TimeoutError` 分流）、`arm_sandbox.py:371-379`、`425-451`、`497-508`、`561-564` | `TestMcpServer.test_unknown_state_and_reversible_timeout`（`L335-382`） | `python3 -m unittest discover -s tests -k test_unknown_state_and_reversible_timeout -v` | `Ran 1 test in 0.000s — OK`：`grasp` 超时返回 `UNKNOWN_STATE` 并置 `unknown_state=True`；后续 `move_to` 被拒收（`REJECTED_PRECONDITION`，原因含 `unknown_state`）；`resolve_unknown_state` 核验新鲜观测后返回 `OK` 并清除标志；`move_to` 超时仅返回 `TIMED_OUT` 且 `unknown_state=False` |
+| **5. 跨重启持久化幂等账本与 `STALE_PLAN`** | `contracts.py:268-282`（`SkillRequest.__post_init__`）、`contracts.py:350-379`（`SkillReceipt` 序列化）、`mcp_server.py:65-90`（`_load_ledger`/`_persist_receipt`）、`mcp_server.py:116-117`（`cache` 控制落盘）、`mcp_server.py:150-165`（命中回放不触碰硬件）、`mcp_server.py:227-233`（版本失配返 `STALE_PLAN`） | `TestMcpServer.test_idempotency_persistence_and_stale_plan`（`L197-236`） | `python3 -m unittest discover -s tests -k test_idempotency_persistence_and_stale_plan -v` | `Ran 1 test in 0.002s — OK`：首次 `move_to` 返回 `OK` 且 `replayed=False`；同键重提返回 `replayed=True`；新建 `RuaMcpServer` 从 `ledger.jsonl` 重载后再提同键仍 `replayed=True` 且 `sb2.metrics.total_ticks == 0`；版本失配（`expected_state_version=0`）返回 `STALE_PLAN` |
+
+:::note[源码核对发现的两处实现边界]
+1. **内部 20 Hz 闭环传入 `frame_age_s=0.0`（`arm_sandbox.py:215`）**：`TabletopArmSandbox._advance_tick()` 在 `arm_sandbox.py:210-216` 调用 `limit_velocity_cmd(..., frame_age_s=0.0)`，因此沙盒运行时并未将实时帧龄叠加进 `guardrails.py:283` 的 `eff_tau`（陈旧帧与缺失时间戳改由外层 `mcp_server.py:247-262` 前置门禁及双帧 `TemporalVerifier` 拦截；`eff_tau` 中的帧龄项当前仅在直接调用 `limit_velocity_cmd` 时生效）。若需在运动中随帧龄动态收紧制动上限，须把最新观测帧龄传入 `_advance_tick()`。
+2. **`reset_estop` 对 `operator_ack` 使用 `bool(...)`（`mcp_server.py:174`）**：`mcp_server.py:174` 写成 `ack = bool(req.args.get("operator_ack", False))`，而非严格的 `is True` 校验。虽然 `contracts.py:557` 的 JSON Schema 声明 `"type": "boolean"`，但直接经 `SkillRequest.from_dict()` / `submit_serial()` 调用时会绕过 JSON Schema，使 `"false"`、`1` 等真值被强转为 `True`。生产实现应改为 `req.args.get("operator_ack") is True` 并补充严格类型校验。
+:::
+
 ## 5. 一键复现与 `--stdio` MCP 接入 \{#reproduce}
 
 在仓库根目录执行以下命令即可完整复现（纯 CPU，耗时均在 1 秒内）：
@@ -215,8 +232,14 @@ OK
 
 ## 6. 关联阅读与下一步 \{#references}
 
+- [RUA 理论第 0 章：系列导览与学习地图](/docs/foundations/agentic-robotics/intro)
+- [RUA 理论第 1 章：从 VLA 到 RUA](/docs/foundations/agentic-robotics/from-vla-to-rua)
 - [RUA 理论第 2 章：低延迟运行时架构、MCP 工具契约、时序验证器与安全围栏](/docs/foundations/agentic-robotics/rua-runtime-and-safety)
+- [RUA 理论第 3 章：Building 与 Evolving](/docs/foundations/agentic-robotics/building-and-evolving-agents)
 - [Quaddle 第 9 章：具身 Harness 架构与五元分工](/docs/practices/quadruped/quaddle-mujoco/robot-harness)
 - [Quaddle 第 10 章：故障注入、可插拔 LLM 与 VLA-in-Harness](/docs/practices/quadruped/quaddle-mujoco/harness-vla-faults)
 - [Quaddle 第 11 章：OpenCat 协议与串口桥接](/docs/practices/quadruped/quaddle-mujoco/sim2real-opencat)
+- [Quaddle 第 12 章：系统辨识、定位与分级验收](/docs/practices/quadruped/quaddle-mujoco/sim2real-acceptance)
+- [双足与人形高层任务规划：Agentic 长程技能编排与异常恢复](/docs/practices/humanoid/task-planning-demo/placeholder)
+- [VLA 第 13 章：端侧低延迟部署与三频异步推理架构](/docs/foundations/vla/edge-deployment-and-tri-rate-architecture)
 - [机械臂系列总览](/docs/practices/robot-arm/placeholder)

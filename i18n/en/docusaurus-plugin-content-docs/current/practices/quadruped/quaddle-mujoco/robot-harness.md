@@ -57,4 +57,13 @@ OPENBLAS_NUM_THREADS=1 .venv-rl/bin/python -m harness.mission_runner \
 
 Open `outputs/harness-nominal/index.html` to scrub synchronized ground-truth vs odometry trajectories, event logs, and onboard `head_cam` evidence frames.
 
-Continue to [Chapter 10: Fault Injection, Pluggable LLM & VLA-in-Harness](./harness-vla-faults).
+Continue to [Chapter 10: Fault Injection, Pluggable LLM & VLA-in-Harness](/docs/practices/quadruped/quaddle-mujoco/harness-vla-faults).
+
+## 5. Related Chapters and Bidirectional Links \{#references}
+
+- [RUA Theory Chapter 0: Series Guide & Learning Map](/docs/foundations/agentic-robotics/intro)
+- [RUA Theory Chapter 2: Low-Latency Runtime Architecture, MCP Tool Contracts, Temporal Verifiers, and Safety Guardrails](/docs/foundations/agentic-robotics/rua-runtime-and-safety)
+- [RUA Theory Chapter 3: Building & Evolving](/docs/foundations/agentic-robotics/building-and-evolving-agents)
+- [RUA Robot-Arm MCP Sandbox: Contracts, Guardrails, and Fault Self-Recovery](/docs/practices/robot-arm/rua-mcp-sandbox) (direct link to [§4.1 Latency, Frame-Age, and E-Stop Bypass Experimental Matrix](/docs/practices/robot-arm/rua-mcp-sandbox#latency-age-estop-matrix))
+- [Bipedal and Humanoid High-Level Task Planning: Agentic Long-Horizon Skill Orchestration and Fault Recovery](/docs/practices/humanoid/task-planning-demo/placeholder)
+- [Quaddle Chapter 10: Fault Injection, Pluggable LLM & VLA-in-Harness](/docs/practices/quadruped/quaddle-mujoco/harness-vla-faults)

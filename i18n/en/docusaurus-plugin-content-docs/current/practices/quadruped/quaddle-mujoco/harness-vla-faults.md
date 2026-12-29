@@ -79,4 +79,14 @@ OPENBLAS_NUM_THREADS=1 .venv-rl/bin/python tests_harness_and_bridge.py
 
 Verified Mode A reference output (MuJoCo 3.16.0, seed 7000): `verified: true` in `10.5 s`, injected stale frame blocked once (`stale_rejects: 1`) with immediate `stop`, and `85` upstream 10 Hz calls compressed by `OpenCatBridge` into `8` clean OpenCat serial tokens (`kwkF ×4`, `ktrR ×2`, `kbalance ×2`).
 
-For the general theoretical framework behind this chapter's fault gates, independent verifier, `PlannerBackend` fallbacks, and `OpenCatBridge` throttling and E-stop guards (latency budget equations, frame-age and braking-distance bounds, Temporal Verifier state machine, and hard safety guardrails), see [RUA Chapter 2: Low-Latency Runtime Architecture, MCP Tool Contracts, Temporal Verifiers, and Safety Guardrails](/docs/foundations/agentic-robotics/rua-runtime-and-safety). Continue to **Module 5**: [Chapter 11: OpenCat Protocol & Serial Bridge](./sim2real-opencat).
+For the general theoretical framework behind this chapter's fault gates, independent verifier, `PlannerBackend` fallbacks, and `OpenCatBridge` throttling and E-stop guards (latency budget equations, frame-age and braking-distance bounds, Temporal Verifier state machine, and hard safety guardrails), see [RUA Chapter 2: Low-Latency Runtime Architecture, MCP Tool Contracts, Temporal Verifiers, and Safety Guardrails](/docs/foundations/agentic-robotics/rua-runtime-and-safety). Continue to **Module 5**: [Chapter 11: OpenCat Protocol & Serial Bridge](/docs/practices/quadruped/quaddle-mujoco/sim2real-opencat).
+
+## Related Chapters and Bidirectional Links \{#references}
+
+- [RUA Theory Chapter 0: Series Guide & Learning Map](/docs/foundations/agentic-robotics/intro)
+- [RUA Theory Chapter 2: Low-Latency Runtime Architecture, MCP Tool Contracts, Temporal Verifiers, and Safety Guardrails](/docs/foundations/agentic-robotics/rua-runtime-and-safety)
+- [RUA Theory Chapter 3: Building & Evolving](/docs/foundations/agentic-robotics/building-and-evolving-agents)
+- [RUA Robot-Arm MCP Sandbox: Contracts, Guardrails, and Fault Self-Recovery](/docs/practices/robot-arm/rua-mcp-sandbox) (direct link to [§4.1 Latency, Frame-Age, and E-Stop Bypass Experimental Matrix](/docs/practices/robot-arm/rua-mcp-sandbox#latency-age-estop-matrix))
+- [Bipedal and Humanoid High-Level Task Planning: Agentic Long-Horizon Skill Orchestration and Fault Recovery](/docs/practices/humanoid/task-planning-demo/placeholder)
+- [Quaddle Chapter 9: Embodied Harness Architecture: LLM, Agent, Harness & Skill Roles](/docs/practices/quadruped/quaddle-mujoco/robot-harness)
+- [Quaddle Chapter 11: OpenCat Protocol & Serial Bridge](/docs/practices/quadruped/quaddle-mujoco/sim2real-opencat)

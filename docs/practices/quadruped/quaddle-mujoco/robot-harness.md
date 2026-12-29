@@ -79,4 +79,13 @@ OPENBLAS_NUM_THREADS=1 .venv-rl/bin/python -m harness.mission_runner \
 - 右侧面板列出每张机载前视相机（`head_cam`）实拍画面、帧龄与“已采纳 / 已拒绝”判定；
 - 原始日志保存在每个子目录的 `trace.json` 与根目录的 `summary.json`。
 
-名义工况下三种模式都能拿满分——真正的差距只有在注入传感器故障和接入 VLA 后才会暴露。进入 [第 10 章：故障注入、可插拔 LLM 与 VLA-in-Harness 闭环实战](./harness-vla-faults)。
+名义工况下三种模式都能拿满分——真正的差距只有在注入传感器故障和接入 VLA 后才会暴露。进入 [第 10 章：故障注入、可插拔 LLM 与 VLA-in-Harness 闭环实战](/docs/practices/quadruped/quaddle-mujoco/harness-vla-faults)。
+
+## 5. 关联章节与双向链接 \{#references}
+
+- [RUA 理论第 0 章：系列导览与学习地图](/docs/foundations/agentic-robotics/intro)
+- [RUA 理论第 2 章：低延迟运行时架构、MCP 工具契约、时序验证器与安全围栏](/docs/foundations/agentic-robotics/rua-runtime-and-safety)
+- [RUA 理论第 3 章：Building 与 Evolving](/docs/foundations/agentic-robotics/building-and-evolving-agents)
+- [RUA 机械臂 MCP 沙盒实战：契约、护栏与故障自恢复](/docs/practices/robot-arm/rua-mcp-sandbox)（直达 [§4.1 延迟、帧龄与急停旁路对照实验矩阵](/docs/practices/robot-arm/rua-mcp-sandbox#latency-age-estop-matrix)）
+- [双足与人形高层任务规划：Agentic 长程技能编排与异常恢复](/docs/practices/humanoid/task-planning-demo/placeholder)
+- [Quaddle 第 10 章：故障注入、可插拔 LLM 与 VLA-in-Harness 闭环实战](/docs/practices/quadruped/quaddle-mujoco/harness-vla-faults)

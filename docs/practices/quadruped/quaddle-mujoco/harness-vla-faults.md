@@ -115,4 +115,14 @@ OPENBLAS_NUM_THREADS=1 .venv-rl/bin/python tests_harness_and_bridge.py
 - 注入的旧帧被准确拦截 1 次（`stale_rejects: 1`），拦截瞬间强制切入 `stop`；
 - 上层 10 Hz 累计发出 `85` 次技能调用，经 `OpenCatBridge` 去重与节流后仅向串口发射 `8` 条有效 OpenCat 令牌（`kwkF ×4`、`ktrR ×2`、`kbalance ×2`），省去 90% 冗余写串口开销。
 
-仿真世界里的五层系统已经彻底合龙。关于本章故障门禁、独立评审器、`PlannerBackend` 兜底与 `OpenCatBridge` 节流/急停背后的通用理论框架（延迟预算方程、帧龄与制动距离上界、Temporal Verifier 状态机及硬安全围栏），可对照阅读 [RUA 第 2 章：低延迟运行时架构、MCP 工具契约、时序验证器与安全围栏](/docs/foundations/agentic-robotics/rua-runtime-and-safety)。最后两章进入 **模块 5：Sim2Real 与真机预备**，在 [第 11 章：OpenCat 协议与串口桥接](./sim2real-opencat) 中，我们把刚导出的 `trace.json` 送进真机桥接层做台架前验证。
+仿真世界里的五层系统已经彻底合龙。关于本章故障门禁、独立评审器、`PlannerBackend` 兜底与 `OpenCatBridge` 节流/急停背后的通用理论框架（延迟预算方程、帧龄与制动距离上界、Temporal Verifier 状态机及硬安全围栏），可对照阅读 [RUA 第 2 章：低延迟运行时架构、MCP 工具契约、时序验证器与安全围栏](/docs/foundations/agentic-robotics/rua-runtime-and-safety)。最后两章进入 **模块 5：Sim2Real 与真机预备**，在 [第 11 章：OpenCat 协议与串口桥接](/docs/practices/quadruped/quaddle-mujoco/sim2real-opencat) 中，我们把刚导出的 `trace.json` 送进真机桥接层做台架前验证。
+
+## 关联章节与双向链接 \{#references}
+
+- [RUA 理论第 0 章：系列导览与学习地图](/docs/foundations/agentic-robotics/intro)
+- [RUA 理论第 2 章：低延迟运行时架构、MCP 工具契约、时序验证器与安全围栏](/docs/foundations/agentic-robotics/rua-runtime-and-safety)
+- [RUA 理论第 3 章：Building 与 Evolving](/docs/foundations/agentic-robotics/building-and-evolving-agents)
+- [RUA 机械臂 MCP 沙盒实战：契约、护栏与故障自恢复](/docs/practices/robot-arm/rua-mcp-sandbox)（直达 [§4.1 延迟、帧龄与急停旁路对照实验矩阵](/docs/practices/robot-arm/rua-mcp-sandbox#latency-age-estop-matrix)）
+- [双足与人形高层任务规划：Agentic 长程技能编排与异常恢复](/docs/practices/humanoid/task-planning-demo/placeholder)
+- [Quaddle 第 9 章：具身 Harness 架构与五元分工](/docs/practices/quadruped/quaddle-mujoco/robot-harness)
+- [Quaddle 第 11 章：OpenCat 协议与串口桥接](/docs/practices/quadruped/quaddle-mujoco/sim2real-opencat)
