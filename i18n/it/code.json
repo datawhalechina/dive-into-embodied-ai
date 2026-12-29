@@ -3815,5 +3815,335 @@
   },
   "ruaPlayground.phase.retract_safe": {
     "message": "retract_safe"
+  },
+  "triRatePlayground.eyebrow": {
+    "message": "Simulatore interattivo di temporizzazione asincrona a tre frequenze · Simulazione deterministica a seme fisso da 6.0 s"
+  },
+  "triRatePlayground.title": {
+    "message": "Simulatore di jitter e degradazione sicura per inferenza asincrona a tre frequenze (Agent 1 Hz / VLA 50 Hz / PD 500 Hz)"
+  },
+  "triRatePlayground.disclaimer": {
+    "message": "Dichiarazione: questo componente esegue nel browser una simulazione concettuale di 6.0 s in puro TypeScript con PRNG a seme fisso, allineata rigorosamente ai valori predefiniti di SafetyConfig (§6.3) e alle equazioni (§5.2) del Capitolo 13; la latenza baseline VLA predefinita (97 ms) e il jitter (20 ms) riprendono gli ordini di grandezza di riferimento dell'articolo del Capitolo 10. Non costituisce un benchmark misurato su Jetson Orin, x86 IPC o AMD ROCm e non sostituisce stress test su kernel real-time né l'arresto di emergenza fisico/STO su robot reale."
+  },
+  "triRatePlayground.controlsRegionLabel": {
+    "message": "Preset di scenario e controlli di riproduzione"
+  },
+  "triRatePlayground.presetsLabel": {
+    "message": "Scenari predefiniti"
+  },
+  "triRatePlayground.play": {
+    "message": "Riproduci"
+  },
+  "triRatePlayground.pause": {
+    "message": "Pausa"
+  },
+  "triRatePlayground.stepForward": {
+    "message": "Avanza +0.10 s"
+  },
+  "triRatePlayground.resetScenario": {
+    "message": "Reimposta scenario"
+  },
+  "triRatePlayground.slidersHeading": {
+    "message": "Parametri di latenza, chunking e jitter"
+  },
+  "triRatePlayground.vlmLatencyLabel": {
+    "message": "Latenza di ragionamento Agent / VLM (ms)"
+  },
+  "triRatePlayground.vlaLatencyLabel": {
+    "message": "Latenza di inferenza VLA baseline (ms)"
+  },
+  "triRatePlayground.chunkHorizonLabel": {
+    "message": "Lunghezza Action Chunk H (passi a 50 Hz)"
+  },
+  "triRatePlayground.networkJitterLabel": {
+    "message": "Ampiezza jitter di coda inferenza / rete (ms)"
+  },
+  "triRatePlayground.pdJitterLabel": {
+    "message": "Ampiezza jitter di scheduling a 500 Hz (ms)"
+  },
+  "triRatePlayground.faultsHeading": {
+    "message": "Iniezione guasti ed E-stop esente da throttling"
+  },
+  "triRatePlayground.faultAgentDisconnect": {
+    "message": "Disconnessione heartbeat Agent (0–4.8 s, attiva L1)"
+  },
+  "triRatePlayground.faultVlaStall": {
+    "message": "Stallo breve VLA (< 0.40 s, L2 recuperabile)"
+  },
+  "triRatePlayground.faultVlaLongOutage": {
+    "message": "Interruzione prolungata VLA (≥ 0.40 s, blocco L3)"
+  },
+  "triRatePlayground.faultNanChunk": {
+    "message": "Inietta action chunk NaN (t = 2.20 s, blocco L3)"
+  },
+  "triRatePlayground.obsFaultLabel": {
+    "message": "Guasto timestamp osservazione (t = 2.20–2.30 s, fail-closed)"
+  },
+  "triRatePlayground.obsFault.none": {
+    "message": "Normale"
+  },
+  "triRatePlayground.obsFault.stale": {
+    "message": "Scaduto >0.25 s"
+  },
+  "triRatePlayground.obsFault.future_skew": {
+    "message": "Timestamp futuro +20 ms"
+  },
+  "triRatePlayground.triggerSafeStop": {
+    "message": "Attiva safe_stop al cursore (esente da throttling)"
+  },
+  "triRatePlayground.triggerEstop": {
+    "message": "Attiva estop al cursore (esente da throttling)"
+  },
+  "triRatePlayground.resetPanelHeading": {
+    "message": "Verifica interattiva del reset idempotente reset_estop"
+  },
+  "triRatePlayground.resetKeyLabel": {
+    "message": "idempotency_key"
+  },
+  "triRatePlayground.resetOperatorAckLabel": {
+    "message": "operator_ack === true (conferma booleana rigorosa)"
+  },
+  "triRatePlayground.resetFaultsClearedLabel": {
+    "message": "all_faults_cleared === true (guasti risolti)"
+  },
+  "triRatePlayground.resetSendBtn": {
+    "message": "Invia reset_estop al cursore"
+  },
+  "triRatePlayground.resetNote": {
+    "message": "Nota: il reset svuota il vecchio buffer di chunk e ritorna prima in L2 in attesa di un nuovo blocco; riusare una chiave già in cache riproduce la vecchia ricevuta senza sbloccare un E-stop appena attivato."
+  },
+  "triRatePlayground.kpiRatiosLabel": {
+    "message": "Quote stati L0–L3 (3000 passi)"
+  },
+  "triRatePlayground.kpiTransitionsUnit": {
+    "message": "transizioni di stato"
+  },
+  "triRatePlayground.kpiVlaLatencyLabel": {
+    "message": "VLA P50 / P99 / Max"
+  },
+  "triRatePlayground.kpiJitterRatioLabel": {
+    "message": "Rapporto jitter di coda P99 / P50"
+  },
+  "triRatePlayground.kpiPdBudgetLabel": {
+    "message": "Caso peggiore 500 Hz / budget"
+  },
+  "triRatePlayground.kpiPdJitterLabel": {
+    "message": "Jitter picco-picco 500 Hz J_pd"
+  },
+  "triRatePlayground.kpiRtcMarginLabel": {
+    "message": "RTC d medio / margine H−s"
+  },
+  "triRatePlayground.kpiSpscLabel": {
+    "message": "Passaggi SPSC / bypass E-stop"
+  },
+  "triRatePlayground.budgetPassTag": {
+    "message": "Entro budget"
+  },
+  "triRatePlayground.budgetFailTag": {
+    "message": "Oltre budget"
+  },
+  "triRatePlayground.timelineHeading": {
+    "message": "Tracce temporali asincrone a tre frequenze e passaggi Triple-Buffer SPSC (0–6 s)"
+  },
+  "triRatePlayground.timelineAriaLabel": {
+    "message": "Grafico temporale asincrono a tre tracce: heartbeat e blocchi di ragionamento Agent 1 Hz, blocchi di inferenza VLA 50 Hz con scambio slot SPSC, e banda cromatica dei quattro livelli di sicurezza PD 500 Hz"
+  },
+  "triRatePlayground.timelineHint": {
+    "message": "Fai clic in un punto qualsiasi della timeline o trascina il cursore sottostante per ispezionare l'istantanea e gli slot SPSC a ogni istante."
+  },
+  "triRatePlayground.trackAgentLabel": {
+    "message": "Agent 1 Hz"
+  },
+  "triRatePlayground.trackVlaLabel": {
+    "message": "VLA 50 Hz"
+  },
+  "triRatePlayground.trackPdLabel": {
+    "message": "PD 500 Hz"
+  },
+  "triRatePlayground.spscHeading": {
+    "message": "Slot Triple-Buffer SPSC al cursore (permutazione ternaria lock-free)"
+  },
+  "triRatePlayground.spscRoleRead": {
+    "message": "READ (esclusivo PD)"
+  },
+  "triRatePlayground.spscRoleWrite": {
+    "message": "WRITE (esclusivo VLA)"
+  },
+  "triRatePlayground.spscRoleReady": {
+    "message": "READY (slot di passaggio)"
+  },
+  "triRatePlayground.bufferHeading": {
+    "message": "Buffer passi residui del chunk corrente (a zero entra in L2)"
+  },
+  "triRatePlayground.bufferAriaLabel": {
+    "message": "Curva nel tempo dei passi residui dell'action chunk VLA, con soglia di avvio s e linea di guardia di esaurimento a zero"
+  },
+  "triRatePlayground.curvesHeading": {
+    "message": "Curve di riferimento giunto, velocità limitata e subentro smorzamento"
+  },
+  "triRatePlayground.curvesAriaLabel": {
+    "message": "Tre sottocurve sincronizzate: posizione di riferimento e comandata q_ref / q_cmd, velocità limitata dq_cmd con tratteggio dei limiti L0/L1, e gradini di subentro smorzamento kp_scale e kd_scale"
+  },
+  "triRatePlayground.cursorLabel": {
+    "message": "Ispezione cursore temporale (s)"
+  },
+  "triRatePlayground.legendAgentOk": {
+    "message": "Agent heartbeat / pianificazione"
+  },
+  "triRatePlayground.legendAgentDrop": {
+    "message": "Agent perdita pacchetti / disconnesso"
+  },
+  "triRatePlayground.legendVlaOk": {
+    "message": "VLA completato nominalmente"
+  },
+  "triRatePlayground.legendVlaLate": {
+    "message": "VLA latenza oltre H−s (tratteggio)"
+  },
+  "triRatePlayground.legendVlaFault": {
+    "message": "VLA stallo / NaN / interruzione"
+  },
+  "triRatePlayground.legendQRef": {
+    "message": "Riferimento q_ref (tratteggiato)"
+  },
+  "triRatePlayground.legendQCmd": {
+    "message": "Limitato q_cmd (continuo)"
+  },
+  "triRatePlayground.legendKp": {
+    "message": "kp_scale (continuo)"
+  },
+  "triRatePlayground.legendKd": {
+    "message": "kd_scale (tratteggiato)"
+  },
+  "triRatePlayground.snapTime": {
+    "message": "Istante"
+  },
+  "triRatePlayground.snapState": {
+    "message": "Stato di sicurezza"
+  },
+  "triRatePlayground.snapPosVel": {
+    "message": "q_cmd / dq_cmd"
+  },
+  "triRatePlayground.snapGains": {
+    "message": "Fattori kp / kd"
+  },
+  "triRatePlayground.snapBuffer": {
+    "message": "Margine chunk"
+  },
+  "triRatePlayground.snapAges": {
+    "message": "Età obs / chunk / agent"
+  },
+  "triRatePlayground.invalidBadge": {
+    "message": "Non valido (fail-closed)"
+  },
+  "triRatePlayground.transitionsHeading": {
+    "message": "Tabella di audit delle transizioni di stato di sicurezza"
+  },
+  "triRatePlayground.transitionsEmpty": {
+    "message": "Stato L0_NOMINAL mantenuto per tutta la simulazione, senza degradazioni né transizioni E-stop."
+  },
+  "triRatePlayground.colIdx": {
+    "message": "#"
+  },
+  "triRatePlayground.colTime": {
+    "message": "t (s)"
+  },
+  "triRatePlayground.colTransition": {
+    "message": "Transizione (prima → dopo)"
+  },
+  "triRatePlayground.colReason": {
+    "message": "reason"
+  },
+  "triRatePlayground.colBypass": {
+    "message": "bypass_throttle"
+  },
+  "triRatePlayground.colGains": {
+    "message": "kp / kd"
+  },
+  "triRatePlayground.colAges": {
+    "message": "obs / chunk (ms)"
+  },
+  "triRatePlayground.colRem": {
+    "message": "Passi residui"
+  },
+  "triRatePlayground.resetLogHeading": {
+    "message": "Tabella di audit delle ricevute di reset idempotente reset_estop"
+  },
+  "triRatePlayground.resetLogEmpty": {
+    "message": "Nessuna chiamata di reset registrata; usa il pannello laterale o seleziona lo scenario «Bypass NaN/E-stop rigido e reset idempotente»."
+  },
+  "triRatePlayground.colKey": {
+    "message": "idempotency_key"
+  },
+  "triRatePlayground.colAck": {
+    "message": "ack===true"
+  },
+  "triRatePlayground.colCleared": {
+    "message": "cleared===true"
+  },
+  "triRatePlayground.colAccepted": {
+    "message": "accepted"
+  },
+  "triRatePlayground.colReplayed": {
+    "message": "replayed"
+  },
+  "triRatePlayground.colCachedState": {
+    "message": "state_after in cache"
+  },
+  "triRatePlayground.colLiveState": {
+    "message": "Stato effettivo"
+  },
+  "triRatePlayground.boolTrue": {
+    "message": "true"
+  },
+  "triRatePlayground.boolFalse": {
+    "message": "false"
+  },
+  "triRatePlayground.preset.nominal": {
+    "message": "Funzionamento nominale"
+  },
+  "triRatePlayground.preset.rtc_low_margin": {
+    "message": "Margine RTC ridotto"
+  },
+  "triRatePlayground.preset.agent_stale_l1": {
+    "message": "Timeout Agent con limite velocità L1"
+  },
+  "triRatePlayground.preset.vla_underrun_l2": {
+    "message": "Esaurimento chunk VLA e degradazione L2"
+  },
+  "triRatePlayground.preset.timeout_latch_l3": {
+    "message": "Blocco L3 per timeout di flusso"
+  },
+  "triRatePlayground.preset.nan_estop_reset": {
+    "message": "Bypass NaN/E-stop rigido e reset idempotente"
+  },
+  "triRatePlayground.presetHint.nominal": {
+    "message": "Latenza VLA predefinita 97 ms (ordine di grandezza di riferimento da π₀.₅ RTC nel Capitolo 10), jitter 20 ms, H = 25: il triplo buffer SPSC scambia fluidamente mantenendo L0_NOMINAL per tutta la durata."
+  },
+  "triRatePlayground.presetHint.rtc_low_margin": {
+    "message": "Con H = 14 e s = 7 (margine H−s = 7), la baseline di 140 ms più un jitter di coda asimmetrico da −13 a +65 ms (~10% di picchi positivi a coda pesante) porta d a superare il margine, attivando la decelerazione recuperabile L2 e il potenziamento di smorzamento 1.5×."
+  },
+  "triRatePlayground.presetHint.agent_stale_l1": {
+    "message": "L'heartbeat dell'Agent si interrompe da 0 s a 4.8 s; superato il timeout di 2.5 s degrada a L1_AGENT_STALE, limitando la velocità di giunto a ±1.0 rad/s (limite 0.5×), per poi tornare automaticamente a L0 al ripristino."
+  },
+  "triRatePlayground.presetHint.vla_underrun_l2": {
+    "message": "A t = 1.95 s viene iniettato un breve stallo VLA: l'età del chunk supera 0.35 s attivando L2_VLA_UNDERRUN (decadimento velocità 0.85× per passo, kd = 1.5×), con ripristino fluido a L0 prima del timeout di 0.40 s."
+  },
+  "triRatePlayground.presetHint.timeout_latch_l3": {
+    "message": "Da t = 2.00 s inizia un'interruzione prolungata del flusso VLA: dopo la fase di decelerazione in L2, al raggiungimento di max_underrun_s = 0.40 s il sistema scala e blocca L3_SAFE_DAMP_ESTOP (kp = 0, kd = 1.0)."
+  },
+  "triRatePlayground.presetHint.nan_estop_reset": {
+    "message": "A t = 2.20 s un action chunk NaN inietta il bypass immediato con blocco L3; seguono rst-0 (rifiutato per assenza di conferma operatore), il replay di rst-0 (senza sblocco) e il reset con rst-1 (ritorno in L2 finché il nuovo chunk non ripristina L0)."
+  },
+  "triRatePlayground.stateShort.L0": {
+    "message": "L0 Nominale"
+  },
+  "triRatePlayground.stateShort.L1": {
+    "message": "L1 Limite vel."
+  },
+  "triRatePlayground.stateShort.L2": {
+    "message": "L2 Decadimento"
+  },
+  "triRatePlayground.stateShort.L3": {
+    "message": "L3 E-stop blocco"
   }
 }
