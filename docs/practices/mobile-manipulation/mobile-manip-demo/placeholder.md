@@ -514,7 +514,7 @@ class FailClosedMMExecutor:
   - **高自由度全身控制参考**：[Unitree G1 全身控制拓展（GR00T WBC / SONIC）](/docs/practices/humanoid/unitree-g1/whole-body-extensions)
 - **核心理论前置**：
   - **坐标树与标定**：[运动学变换](/docs/foundations/robotics-and-ros2/kinematics_transform) · [tf2 坐标变换](/docs/foundations/robotics-and-ros2/tf2) · [传感器标定与 sim2real](/docs/foundations/perception/sensor-calibration-sim2real) · [ODO、时间戳与状态估计](/docs/foundations/perception/odo-timestamps-state-estimation) · [相机、LiDAR 与 IMU 外参与投影](/docs/foundations/perception/sensor-projection) · [在线标定与故障诊断](/docs/foundations/perception/online-calibration-diagnosis)
-  - **控制、力控与实时运行时**：[MPC 控制器原理](/docs/foundations/controllers/mpc) · [阻抗与力控](/docs/foundations/controllers/impedance-force-control) · [视触觉与灵巧手操作](/docs/foundations/perception/tactile-and-dexterous-manipulation) · [RTC 实时执行](/docs/foundations/vla/rtc_realtime_execution) · [端侧部署与三频异步推理架构](/docs/foundations/vla/edge-deployment-and-tri-rate-architecture) · [RUA 运行时与安全围栏](/docs/foundations/agentic-robotics/rua-runtime-and-safety) · [CAN 与 MCU 通信](/docs/foundations/communication/can-mcu)
+  - **控制、力控与实时运行时**：[MPC 控制器原理](/docs/foundations/controllers/mpc) · [阻抗与力控](/docs/foundations/controllers/impedance-force-control) · [视触觉与灵巧手操作](/docs/foundations/perception/tactile-and-dexterous-manipulation) · [RTC 实时执行](/docs/foundations/vla/rtc_realtime_execution) · [端侧部署与三频异步推理架构](/docs/foundations/vla/edge-deployment-and-tri-rate-architecture) · [RUA 运行时与安全围栏](/docs/foundations/agentic-robotics/rua-runtime-and-safety) · [多机协同 RUA 编排与共享空间记忆](/docs/foundations/agentic-robotics/multi-robot-rua-orchestration) · [CAN 与 MCU 通信](/docs/foundations/communication/can-mcu)
 
 ### 7.1 已核实一手参考文献 \{#references}
 
