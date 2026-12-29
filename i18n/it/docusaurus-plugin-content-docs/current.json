@@ -364,5 +364,188 @@
   },
   "sidebar.practicesQuaddleCourseSidebar.doc.附录 C：物理硬边界与模型近似": {
     "message": "Appendice C: Limiti fisici e approssimazioni"
+  },
+  "sidebar.overviewSidebar.link.零基础入门": {
+    "message": "Inizia da zero"
+  },
+  "sidebar.overviewSidebar.link.从0到1搭建四足机器人": {
+    "message": "Costruisci un quadrupede da zero"
+  },
+  "sidebar.foundationsOverviewSidebar.category.大脑：智能决策": {
+    "message": "Cervello: decisioni intelligenti"
+  },
+  "sidebar.foundationsOverviewSidebar.link.强化学习决策": {
+    "message": "Decisioni con apprendimento per rinforzo"
+  },
+  "sidebar.foundationsOverviewSidebar.link.视觉-语言-动作大模型(VLA)": {
+    "message": "Modelli Vision-Language-Action (VLA)"
+  },
+  "sidebar.foundationsOverviewSidebar.link.世界模型(World Model)": {
+    "message": "Modelli del mondo"
+  },
+  "sidebar.foundationsOverviewSidebar.category.小脑：运动控制": {
+    "message": "Cervelletto: controllo motorio"
+  },
+  "sidebar.foundationsOverviewSidebar.link.强化学习控制": {
+    "message": "Controllo con apprendimento per rinforzo"
+  },
+  "sidebar.foundationsOverviewSidebar.link.控制器": {
+    "message": "Controllori"
+  },
+  "sidebar.foundationsOverviewSidebar.link.运动规划": {
+    "message": "Pianificazione del movimento"
+  },
+  "sidebar.foundationsOverviewSidebar.category.感官：感知系统": {
+    "message": "Sensi: sistemi di percezione"
+  },
+  "sidebar.foundationsOverviewSidebar.doc.视觉语言大模型(VLM)": {
+    "message": "Modelli Vision-Language (VLM)"
+  },
+  "sidebar.foundationsOverviewSidebar.doc.定位、触觉与感知总览": {
+    "message": "Percezione, localizzazione e tatto"
+  },
+  "sidebar.foundationsOverviewSidebar.doc.传感器标定与 sim2real": {
+    "message": "Calibrazione dei sensori e sim2real"
+  },
+  "sidebar.foundationsOverviewSidebar.doc.ODO、时间戳与状态估计": {
+    "message": "Odometria, timestamp e stima dello stato"
+  },
+  "sidebar.foundationsOverviewSidebar.doc.相机、LiDAR 与 IMU 外参与投影": {
+    "message": "Estrinseci e proiezione di camera, LiDAR e IMU"
+  },
+  "sidebar.foundationsOverviewSidebar.doc.在线标定、评测与故障诊断": {
+    "message": "Calibrazione online, valutazione e diagnostica dei guasti"
+  },
+  "sidebar.foundationsOverviewSidebar.category.工程底座": {
+    "message": "Fondamenti di ingegneria"
+  },
+  "sidebar.foundationsOverviewSidebar.link.仿真工具": {
+    "message": "Strumenti di simulazione"
+  },
+  "sidebar.foundationsOverviewSidebar.link.ROS2": {
+    "message": "ROS2"
+  },
+  "sidebar.foundationsOverviewSidebar.doc.CAN 与 MCU 通信": {
+    "message": "Comunicazione CAN e MCU"
+  },
+  "sidebar.foundationsOverviewSidebar.doc.机械结构": {
+    "message": "Struttura meccanica"
+  },
+  "sidebar.foundationsOverviewSidebar.link.数据工程与模仿学习": {
+    "message": "Ingegneria dei dati e apprendimento per imitazione"
+  },
+  "sidebar.foundationsRoboticsAndRos2Sidebar.category.ROS2": {
+    "message": "ROS2"
+  },
+  "sidebar.foundationsSimulationSidebar.category.仿真工具": {
+    "message": "Strumenti di simulazione"
+  },
+  "sidebar.foundationsRlForRoboticsSidebar.category.强化学习与控制": {
+    "message": "Apprendimento per rinforzo e controllo"
+  },
+  "sidebar.foundationsControllersSidebar.category.控制器": {
+    "message": "Controllori"
+  },
+  "sidebar.foundationsControllersSidebar.doc.1. 闭环与 PID": {
+    "message": "1. Controllo ad anello chiuso e PID"
+  },
+  "sidebar.foundationsControllersSidebar.doc.2. PID 工程": {
+    "message": "2. Ingegneria del PID"
+  },
+  "sidebar.foundationsControllersSidebar.doc.3. LQR": {
+    "message": "3. LQR"
+  },
+  "sidebar.foundationsControllersSidebar.doc.4. 轨迹跟踪": {
+    "message": "4. Inseguimento di traiettoria"
+  },
+  "sidebar.foundationsControllersSidebar.doc.5. MPC": {
+    "message": "5. MPC"
+  },
+  "sidebar.foundationsControllersSidebar.doc.6. 阻抗与力控": {
+    "message": "6. Impedenza e controllo di forza"
+  },
+  "sidebar.foundationsControllersSidebar.doc.7. 系统集成": {
+    "message": "7. Integrazione di sistema"
+  },
+  "sidebar.foundationsControllersSidebar.doc.8. 练习路线": {
+    "message": "8. Percorso di esercizi"
+  },
+  "sidebar.foundationsVlmSidebar.category.视觉语言大模型(VLM)": {
+    "message": "Modelli Vision-Language (VLM)"
+  },
+  "sidebar.foundationsVlaSidebar.category.视觉-语言-动作大模型(VLA)": {
+    "message": "Modelli Vision-Language-Action (VLA)"
+  },
+  "sidebar.foundationsWorldModelSidebar.category.世界模型(World Model)": {
+    "message": "Modelli del mondo"
+  },
+  "sidebar.practicesAmdSidebar.doc.AUP Learning Cloud 云算力": {
+    "message": "AUP Learning Cloud"
+  },
+  "sidebar.practicesAmdSidebar.doc.MicroDuck RL｜AMD ROCm": {
+    "message": "MicroDuck RL · AMD ROCm"
+  },
+  "sidebar.practicesAmdSidebar.doc.ACT 双臂操作训练｜AMD ROCm": {
+    "message": "Addestramento bimanuale con ACT · AMD ROCm"
+  },
+  "sidebar.practicesAmdSidebar.category.玩转 Pupper 四足机器人": {
+    "message": "Esplora il quadrupede Pupper"
+  },
+  "sidebar.practicesAmdSidebar.doc.Pupper Locomotion｜强化学习运动策略": {
+    "message": "Pupper Locomotion · Politiche RL di locomozione"
+  },
+  "sidebar.practicesAmdSidebar.doc.Pupper VLA｜视觉-语言-动作智能": {
+    "message": "Pupper VLA · Intelligenza visione-linguaggio-azione"
+  },
+  "sidebar.practicesCs123CourseSidebar.category.从零到一搭建四足机器人": {
+    "message": "Costruisci un quadrupede da zero"
+  },
+  "sidebar.practicesCs123CourseSidebar.doc.1. 执行器与 PD 控制": {
+    "message": "1. Attuatori e controllo PD"
+  },
+  "sidebar.practicesCs123CourseSidebar.doc.2. 正运动学": {
+    "message": "2. Cinematica diretta"
+  },
+  "sidebar.practicesCs123CourseSidebar.doc.3. 逆运动学": {
+    "message": "3. Cinematica inversa"
+  },
+  "sidebar.practicesCs123CourseSidebar.doc.4. 搭建四足机器人": {
+    "message": "4. Costruzione del quadrupede"
+  },
+  "sidebar.practicesCs123CourseSidebar.doc.5. 步态控制": {
+    "message": "5. Controllo dell'andatura"
+  },
+  "sidebar.practicesCs123CourseSidebar.doc.6. 策略训练": {
+    "message": "6. Addestramento delle politiche"
+  },
+  "sidebar.practicesCs123CourseSidebar.doc.7. 语言控制": {
+    "message": "7. Controllo tramite linguaggio"
+  },
+  "sidebar.practicesCs123CourseSidebar.doc.8. 视觉感知": {
+    "message": "8. Percezione visiva"
+  },
+  "sidebar.practicesLerobotCourseSidebar.category.LeRobot 开源课程": {
+    "message": "Corso open source LeRobot"
+  },
+  "sidebar.practicesSo101CourseSidebar.category.SO-101 + LeRobot 真机教程": {
+    "message": "Tutorial hardware SO-101 + LeRobot"
+  },
+  "sidebar.practicesFlamingoCourseSidebar.doc.1. 本体建模与环境注册": {
+    "message": "1. Modellazione del corpo e registrazione dell'ambiente"
+  },
+  "sidebar.practicesFlamingoCourseSidebar.doc.2. 奖励设计与 PPO 训练": {
+    "message": "2. Progettazione delle ricompense e addestramento PPO"
+  },
+  "sidebar.practicesFlamingoCourseSidebar.doc.3. 约束式强化学习（CaT）": {
+    "message": "3. Apprendimento per rinforzo vincolato (CaT)"
+  },
+  "sidebar.practicesFlamingoCourseSidebar.doc.4. 策略导出与 MuJoCo Sim2Sim": {
+    "message": "4. Esportazione della politica e MuJoCo Sim2Sim"
+  },
+  "sidebar.practicesFlamingoCourseSidebar.doc.5. 鲁棒性与抗扰动评测": {
+    "message": "5. Valutazione della robustezza e reiezione ai disturbi"
+  },
+  "sidebar.practicesFlamingoCourseSidebar.doc.6. 项目复盘与工程交付": {
+    "message": "6. Retrospettiva del progetto e consegna ingegneristica"
   }
 }
