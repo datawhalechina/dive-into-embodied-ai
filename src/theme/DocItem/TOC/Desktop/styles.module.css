@@ -4,24 +4,64 @@
   max-height: calc(100vh - var(--ifm-navbar-height) - 2rem);
   overflow-y: auto;
   padding: 0.25rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--site-border) transparent;
 }
 
 .tocTitle {
   margin: 0 0 0.75rem;
-  padding-inline-start: 1rem;
+  padding-inline-start: 0.85rem;
   color: var(--site-muted);
-  font-size: 0.875rem;
-  font-weight: 600;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
 }
 
 .desktopToc :global(.table-of-contents__link) {
+  position: relative;
   display: block;
-  padding-block: 0.2rem;
+  padding: 0.26rem 0.6rem 0.26rem 0.85rem;
+  border-radius: 0 6px 6px 0;
+  color: var(--site-muted);
+  text-decoration: none;
+  transition: color 0.16s ease, background-color 0.16s ease;
+}
+
+.desktopToc :global(.table-of-contents__link::before) {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.28rem;
+  bottom: 0.28rem;
+  width: 2.5px;
+  border-radius: 999px;
+  background: var(--site-blue);
+  opacity: 0;
+  transform: scaleY(0.45);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.desktopToc :global(.table-of-contents__link:hover) {
+  color: var(--site-ink);
+  background: var(--site-canvas);
+  text-decoration: none;
 }
 
 .desktopToc :global(.table-of-contents__link--active) {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+  color: var(--site-blue);
+  background: var(--ifm-menu-color-background-active);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.desktopToc :global(.table-of-contents__link--active:hover) {
+  color: var(--site-blue);
+  background: var(--ifm-menu-color-background-active);
+}
+
+.desktopToc :global(.table-of-contents__link--active::before) {
+  opacity: 1;
+  transform: scaleY(1);
 }
 
 .interactiveModeLink {

@@ -12,7 +12,7 @@ export default function DocTable({id, caption, children}: DocTableProps) {
 
   return (
     <figure className="doc-table" id={id}>
-      {children}
+      <div className="doc-table-scroll">{children}</div>
       <figcaption>{caption}</figcaption>
     </figure>
   );
