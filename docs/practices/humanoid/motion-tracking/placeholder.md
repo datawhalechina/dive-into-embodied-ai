@@ -159,6 +159,8 @@ flowchart TB
 | **2. 解耦上下肢（Decoupled）** | 下肢 RL 走路 + 上肢独立 IK / 轨迹跟踪 | 工程模块化强，上肢可快速接入遥操作或 MoveIt；便于单边调试 | 把上肢动力学当成未建模扰动；大幅挥臂或重载时易失稳（缓解：将上肢关节/负载状态喂给下肢观测做 DR） |
 | **3. 分层 Latent WBC** | **NVIDIA GR00T WBC / GEAR-SONIC**（见 [Unitree G1 第 3 章](/docs/practices/humanoid/unitree-g1/whole-body-extensions#groot-wbc)） | 上层 VLA 专注“做什么”（低频 Latent Token），底层预训练解码器以 `50 Hz` 稳定协调 29-DoF“怎么做”，兼顾泛化与全身平衡 | 预训练与 3B 级 VLA 微调需多卡集群（4–64+ GPU）；单卡工作站更适合 MuJoCo 验证、C++20 + TensorRT / ONNX Runtime + SDK2 部署联调与客户端调试 |
 
+关于双臂闭链抓取矩阵、上肢连续控制（如 Figure Helix `35-DoF`）与双足全身移动操作（`GR00T N1.7 + GEAR-SONIC`）的边界对照，详见 [VLA 第 15 章：双臂协同与全身移动操作前沿](/docs/foundations/vla/bimanual-and-loco-manipulation)。
+
 ---
 
 ## 5. 残差 Sim2Real 校准与物理边界 \{#residual-sim2real}
@@ -216,4 +218,5 @@ $$
 - **无需动捕的课程学习路线**：[MicroDuck 12 步跳墙课程](/docs/practices/humanoid/microduck-rl/wall-curriculum)（串联跑跳滚翻与 `5 cm` 矮墙，含 `PPOWithSymmetry` 对称损失与突破 180°–220° 仰面势阱的 midroll 反向课程）
 - **动态平衡与残差对照**：[双足动态平衡与抗扰控制](/docs/practices/humanoid/balance-control/placeholder) · [Petoi Quaddle 残差 PPO 入门](/docs/practices/quadruped/quaddle-mujoco/residual-ppo)
 - **跨仿真验证工具链**：[Flamingo ONNX 导出与 MuJoCo Sim2Sim](/docs/practices/humanoid/flamingo-isaaclab/onnx-and-sim2sim) · [Sim2Sim 验证实战指南](/docs/practices/quadruped/sim2sim/placeholder)
+- **上层双臂与全身操作前沿**：[VLA 第 15 章：双臂协同与全身移动操作前沿（ALOHA / Helix / DexVLA）](/docs/foundations/vla/bimanual-and-loco-manipulation)
 - **零配置在线试玩**：打开 [在线仿真实验室](/simulation)，在 **Unitree G1 / H1 / H1-2 / MicroDuck** 上直接按 `P` 体验闭环推撞恢复。

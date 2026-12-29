@@ -159,6 +159,8 @@ flowchart TB
 | **2. Decoupled Upper & Lower** | Lower-body RL locomotion + independent upper-body IK / trajectory tracking | Clean modularity; easy to plug in teleoperation or MoveIt and debug upper/lower separately | Treats upper-body dynamics as unmodeled disturbance; large swings or heavy payloads risk instability (mitigation: feed upper-body states/loads as lower-body observations with DR) |
 | **3. Hierarchical Latent WBC** | **NVIDIA GR00T WBC / GEAR-SONIC** (see [Unitree G1 Chapter 3](/docs/practices/humanoid/unitree-g1/whole-body-extensions#groot-wbc) (currently in Chinese)) | Upper VLA focuses on *what* to do via low-rate latent tokens while the pretrained `50 Hz` decoder stabilizes 29-DoF *how* to balance and manipulate | Pretraining and 3B-scale VLA fine-tuning require multi-GPU clusters (4–64+ GPUs); single-GPU workstations fit MuJoCo validation, C++20 + TensorRT / ONNX Runtime + SDK2 integration, and client debugging |
 
+For a boundary comparison across bimanual closed-chain grasp matrices, continuous upper-body control (such as Figure Helix `35-DoF`), and bipedal whole-body loco-manipulation (`GR00T N1.7 + GEAR-SONIC`), see [VLA Chapter 15: Bimanual Manipulation and Whole-Body Loco-Manipulation Frontier](/docs/foundations/vla/bimanual-and-loco-manipulation).
+
 ---
 
 ## 5. Residual Sim2Real Calibration and Physical Boundaries \{#residual-sim2real}
@@ -216,4 +218,5 @@ Before exporting ONNX from your trainer to MuJoCo Sim2Sim or physical hardware, 
 - **MoCap-free curriculum learning**: [MicroDuck 12-step wall-jump curriculum](/docs/practices/humanoid/microduck-rl/wall-curriculum) (currently in Chinese) (chaining run, jump, roll, and a `5 cm` low wall, with `PPOWithSymmetry` mirror loss and midroll reverse curriculum to escape the 180°–220° supine potential well)
 - **Dynamic balance & residual baseline**: [Bipedal dynamic balance and disturbance rejection](/docs/practices/humanoid/balance-control/placeholder) · [Petoi Quaddle residual PPO foundations](/docs/practices/quadruped/quaddle-mujoco/residual-ppo)
 - **Cross-simulator verification toolchain**: [Flamingo ONNX export & MuJoCo Sim2Sim](/docs/practices/humanoid/flamingo-isaaclab/onnx-and-sim2sim) (currently in Chinese) · [Sim2Sim verification practical guide](/docs/practices/quadruped/sim2sim/placeholder)
+- **Upper-body bimanual & whole-body manipulation frontier**: [VLA Chapter 15: Bimanual Manipulation and Whole-Body Loco-Manipulation Frontier (ALOHA / Helix / DexVLA)](/docs/foundations/vla/bimanual-and-loco-manipulation)
 - **Zero-setup browser playground**: Open the [online simulation lab](/simulation) and press `P` on **Unitree G1 / H1 / H1-2 / MicroDuck** to test closed-loop push recovery live.

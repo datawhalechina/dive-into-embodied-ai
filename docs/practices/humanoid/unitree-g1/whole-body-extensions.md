@@ -63,7 +63,7 @@ flowchart LR
 - **动手体验**：[在线仿真实验室（Unitree G1 + 外力推撞）](/simulation)
 - **基础平衡与跟踪专题**：[双足动态平衡与抗扰控制](../balance-control/placeholder) · [人形全身运动跟踪](../motion-tracking/placeholder) · [双足高层任务规划](../task-planning-demo/placeholder)
 - **同系列实操对照**：[两轮足 Flamingo · Isaac Lab 6 章完整课程](../flamingo-isaaclab/intro) · [MicroDuck RL 12 步跳墙课程](../microduck-rl/wall-curriculum)
-- **上层 VLA 架构横评**：[VLA 第 14 章：SmolVLA、OpenVLA-OFT 与 GR00T N1 横评](/docs/foundations/vla/open-weights-vla-and-humanoid-models#groot-n1)（含双系统公式、数据金字塔、许可边界与三频端侧映射）
+- **上层 VLA 架构横评与前沿**：[VLA 第 14 章：SmolVLA、OpenVLA-OFT 与 GR00T N1 横评](/docs/foundations/vla/open-weights-vla-and-humanoid-models#groot-n1)（含双系统公式、数据金字塔、许可边界与三频端侧映射） · [VLA 第 15 章：双臂协同与全身移动操作前沿](/docs/foundations/vla/bimanual-and-loco-manipulation)（含闭链抓取矩阵、Helix 35-DoF 上肢边界与 DexVLA 插件式扩散专家）
 
 ---
 

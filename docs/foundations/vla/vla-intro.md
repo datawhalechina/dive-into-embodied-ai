@@ -66,14 +66,15 @@ displayed_sidebar: foundationsVlaSidebar
 | 12 | pi0.7 可引导性 | 语言引导与组合泛化如何落地 |
 | 13 | 端侧部署与三频异步推理 | Agent 1Hz / VLA 50Hz / PD 500Hz 如何低延迟解耦与安全降级 |
 | 14 | 开源轻量 VLA 与人形基座横评 | SmolVLA、OpenVLA-OFT 与 GR00T N1 怎么选、怎么接端侧三频 |
+| 15 | 双臂协同与全身移动操作前沿 | ALOHA 谱系、Figure Helix 双系统与 DexVLA 如何迈向闭链柔顺与全身耦合 |
 
 ## 5. 阅读建议
 
-- 推荐顺序:`1 -> 2 -> 3 -> ... -> 14`
-- 若偏工程部署:优先读 `5 -> 10 -> 13 -> 14 -> 11`
-- 若偏开源选型:优先读 `5 -> 8 -> 14 -> 13`
-- 若偏动作建模:优先读 `6 -> 7 -> 8 -> 9`
-- 若偏前沿趋势:优先读 `1 -> 9 -> 11 -> 12`
+- 推荐顺序:`1 -> 2 -> 3 -> ... -> 15`
+- 若偏工程部署:优先读 `5 -> 10 -> 13 -> 14 -> 15 -> 11`
+- 若偏开源选型:优先读 `5 -> 8 -> 14 -> 15 -> 13`
+- 若偏动作建模:优先读 `6 -> 7 -> 8 -> 9 -> 15`
+- 若偏前沿趋势:优先读 `1 -> 9 -> 11 -> 12 -> 15`
 
 ## 6. 章节目录
 
@@ -91,3 +92,4 @@ displayed_sidebar: foundationsVlaSidebar
 - [12. pi0.7:可引导与组合泛化(终篇)](12.pi07_steerable_emergence.md)
 - [13. 端侧低延迟部署与三频异步推理架构（Agent 1Hz + VLA 50Hz + PD 500Hz）](13.edge-deployment-and-tri-rate-architecture.md)
 - [14. 开源轻量 VLA 与人形基座横评：SmolVLA、OpenVLA-OFT 与 GR00T N1](/docs/foundations/vla/open-weights-vla-and-humanoid-models)
+- [15. 双臂协同操作与全身移动操作前沿：ALOHA、Helix 与 DexVLA](/docs/foundations/vla/bimanual-and-loco-manipulation)
