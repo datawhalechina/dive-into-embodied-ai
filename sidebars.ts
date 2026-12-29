@@ -291,6 +291,7 @@ const sidebars: SidebarsConfig = {
       collapsed: false,
       items: [
         'practices/robot-arm/rua-mcp-sandbox/index',
+        'practices/robot-arm/rekep-constraint-sandbox/index',
       ],
     },
     {

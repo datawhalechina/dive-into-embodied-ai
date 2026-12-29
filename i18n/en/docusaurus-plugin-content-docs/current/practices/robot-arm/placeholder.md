@@ -21,6 +21,7 @@ Centered on robot arms and bimanual tabletop manipulation, this track connects t
 | Data & algorithm notes | [LeRobot course notes in Chinese](/docs/practices/robot-arm/data-collection/lerobot-course) | Systematically review classical robotics bottlenecks, the `LeRobotDataset` data structure, and the end-to-end robot learning toolchain |
 | Real-robot deployment | [SO-101 + LeRobot hardware tutorial](/docs/practices/robot-arm/data-collection/so101-lerobot-real) (currently in Chinese) | Complete SO-101 serial port verification, low-risk safe homing checks, and first real-arm trajectory playback |
 | RUA & safe execution | [RUA robot-arm MCP sandbox](/docs/practices/robot-arm/rua-mcp-sandbox) | Pure Python 3 standard-library 20 Hz tabletop pick-and-place sandbox, MCP JSON-RPC 2.0 contracts, hard safety guardrails, 8 fault-injection scenarios & dual-frame temporal self-recovery |
+| RUA & safe execution | [ReKep-style 2D constraint optimization sandbox](/docs/practices/robot-arm/rekep-constraint-sandbox) | Pure Python 3 standard-library 2D `SE(2)` rigid attachment, damped LM multi-start & anti-tunneling path optimization, conflict rejection, and bounded backtrack monitoring (11 unit tests) |
 | Bimanual & compliant control | [Bimanual impedance & internal-force sandbox](/docs/practices/robot-arm/bimanual-impedance-sandbox) | Pure Python 3 standard-library `500 Hz` 6-DoF bimanual transport sandbox, weighted pseudoinverse with `m/mm` invariance, null-space clamping & friction-cone anti-slip rescue |
 | Engineering extensions | [ROS 2 arm control](/docs/practices/robot-arm/ros2-arm-control/placeholder) / [Embodied data flywheel & benchmarks](/docs/practices/robot-arm/imitation-learning/placeholder) | `ros2_control` + MoveIt 2 real-arm control stack, plus LeRobot dataset structure, collection modalities, data-mixing recipes, and five open manipulation benchmarks |
 
@@ -82,6 +83,7 @@ Turn the execution-harness blueprint from [RUA Theory Chapter 2](/docs/foundatio
 | Guide | Topics |
 | :--- | :--- |
 | [RUA robot-arm MCP sandbox](/docs/practices/robot-arm/rua-mcp-sandbox) | MCP JSON-RPC 2.0 tool contracts, single-writer serial queue & idempotent deduplication, braking-distance speed bounding, rate-limit-exempt latched E-stop, `UNKNOWN_STATE` isolation, and 10-scenario `naive` vs `harness` comparison |
+| [ReKep-style 2D relational keypoint constraint optimization sandbox](/docs/practices/robot-arm/rekep-constraint-sandbox) | 2D `SE(2)` rigid-body attachment propagation, three scalar constraint families with `fail-closed` checks, damped LM active-set Jacobian & segment-midpoint anti-tunneling optimization, four-state conflict rejection, and hysteresis/circuit-breaker backtrack monitoring |
 
 ### 5. Bimanual & compliant control \{#bimanual-impedance}
 
