@@ -279,6 +279,8 @@ class SafetyGuardrail:
         frame_age_s: float = 0.0,
     ) -> tuple[Vec3, dict[str, Any]]:
         """Bound EE velocity via workspace braking clearance and acceleration ramp."""
+        if not is_finite_number(frame_age_s):
+            raise ValueError(f"frame_age_s must be a finite number, got {frame_age_s!r}")
         d_clear = max(0.0, self.envelope.distance_to_boundary(curr_pos))
         eff_tau = self.config.tau_lat_s + max(0.0, float(frame_age_s))
         v_brake = braking_velocity_bound(d_clear, eff_tau, self.config.a_max_dec_mps2)

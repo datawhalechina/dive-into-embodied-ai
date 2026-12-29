@@ -32,7 +32,17 @@ from guardrails import (
     stop_distance,
 )
 from mcp_server import RuaMcpServer
-from run_sandbox import run_matrix
+from policy_graph import (
+    ABORT_SENTINEL,
+    DONE_SENTINEL,
+    GraphContext,
+    PolicyGraph,
+    PolicyGraphExecutor,
+    PolicyNode,
+    RollbackEdge,
+    build_pick_place_policy_graph,
+)
+from run_sandbox import run_frame_age_experiment, run_matrix, run_policy_graph_matrix
 from verifier import TemporalVerifier, VerifierConfig, compute_completion_audit
 
 
@@ -495,6 +505,304 @@ class TestEndToEndMatrix(unittest.TestCase):
         r1 = run_matrix(scenarios=["combined"], modes=["harness"], seed=0)
         r2 = run_matrix(scenarios=["combined"], modes=["harness"], seed=0)
         self.assertEqual(r1, r2)
+
+
+class TestFrameAgeBraking(unittest.TestCase):
+    def test_invalid_frame_age_rejected_fail_closed(self) -> None:
+        g = SafetyGuardrail()
+        for bad in (None, True, False, float("nan"), float("inf"), float("-inf")):
+            with self.assertRaises(ValueError):
+                g.limit_velocity_cmd(
+                    (0.55, 0.0, 0.20),
+                    (0.0, 0.0, 0.0),
+                    (0.35, 0.0, 0.0),
+                    0.05,
+                    frame_age_s=bad,  # type: ignore[arg-type]
+                )
+        # Finite tiny negative age remains compatible via max(0.0, ...).
+        _, info_neg = g.limit_velocity_cmd(
+            (0.55, 0.0, 0.20),
+            (0.0, 0.0, 0.0),
+            (0.35, 0.0, 0.0),
+            0.05,
+            frame_age_s=-1e-6,
+        )
+        self.assertAlmostEqual(info_neg["eff_tau_s"], g.config.tau_lat_s, places=6)
+
+        for bad_sb in (-0.01, None, True, False, float("nan"), float("inf"), float("-inf")):
+            with self.assertRaises(ValueError):
+                TabletopArmSandbox(seed=0, injected_frame_age_s=bad_sb)  # type: ignore[arg-type]
+            sb = TabletopArmSandbox(seed=0)
+            with self.assertRaises(ValueError):
+                sb.set_injected_frame_age(bad_sb)  # type: ignore[arg-type]
+
+    def test_nonzero_frame_age_monotonic_envelope_and_outer_gate(self) -> None:
+        data = run_frame_age_experiment()
+        for d_clear in (0.06, 0.10):
+            rows = [r for r in data["envelope_sweep"] if r["d_clear_m"] == d_clear]
+            self.assertEqual([r["frame_age_s"] for r in rows], [0.0, 0.05, 0.10, 0.20, 0.25])
+            bounds = [r["v_brake_bound_mps"] for r in rows]
+            for prev_v, next_v in zip(bounds, bounds[1:]):
+                self.assertGreater(prev_v, next_v)
+            for r in rows:
+                self.assertLess(r["stop_distance_error_m"], 1e-12)
+
+        gates = {r["frame_age_s"]: r for r in data["outer_gate_checks"]}
+        self.assertTrue(gates[0.25]["accepted"])
+        self.assertEqual(gates[0.25]["reason"], "OK")
+        self.assertFalse(gates[0.30]["accepted"])
+        self.assertEqual(gates[0.30]["reason"], "FRAME_STALE")
+
+    def test_closed_loop_frame_age_peak_speed_and_brake_clamps(self) -> None:
+        data = run_frame_age_experiment()
+        by_age = {r["frame_age_s"]: r for r in data["closed_loop"]}
+        r0 = by_age[0.0]
+        r25 = by_age[0.25]
+
+        self.assertTrue(r0["ok"])
+        self.assertTrue(r25["ok"])
+        self.assertEqual(r0["workspace_violations"], 0)
+        self.assertEqual(r25["workspace_violations"], 0)
+        self.assertLess(r25["max_speed_mps"], r0["max_speed_mps"])
+        self.assertGreater(r25["brake_clamp_events"], 0)
+        self.assertGreater(r25["ticks"], r0["ticks"])
+
+        sb = TabletopArmSandbox(seed=0, injected_frame_age_s=0.25)
+        sb._ee_pos_true = (0.55, 0.0, 0.20)
+        sb._ee_vel_true = (0.0, 0.0, 0.0)
+        sb.move_to((0.64, 0.0, 0.20), max_speed_mps=0.35)
+        self.assertAlmostEqual(sb.last_brake_info["eff_tau_s"], 0.35, places=6)
+
+
+class TestPolicyGraph(unittest.TestCase):
+    def test_topology_validation(self) -> None:
+        valid = build_pick_place_policy_graph()
+        valid.validate()
+
+        with self.assertRaises(ValueError):
+            PolicyGraph(entry_node="missing", nodes={}).validate()
+
+        with self.assertRaises(ValueError):
+            PolicyGraph(
+                entry_node="a",
+                nodes={
+                    "a": PolicyNode(name="a", kind="mcp_tool", tool="get_observation", on_success="dangling"),
+                },
+            ).validate()
+
+        with self.assertRaises(ValueError):
+            PolicyGraph(
+                entry_node="a",
+                nodes={
+                    "a": PolicyNode(
+                        name="a",
+                        kind="mcp_tool",
+                        tool="get_observation",
+                        on_success=DONE_SENTINEL,
+                        rollback_edges=(RollbackEdge(target_node="ghost", match_statuses=("UNKNOWN_STATE",)),),
+                    ),
+                },
+            ).validate()
+
+        with self.assertRaises(ValueError):
+            PolicyGraph(
+                entry_node="a",
+                nodes={
+                    "a": PolicyNode(name="a", kind="mcp_tool", tool="nonexistent_tool", on_success=DONE_SENTINEL),
+                },
+            ).validate()
+
+        with self.assertRaises(ValueError):
+            PolicyGraph(
+                entry_node="a",
+                nodes={
+                    "a": PolicyNode(
+                        name="a",
+                        kind="mcp_tool",
+                        tool="get_observation",
+                        on_success=DONE_SENTINEL,
+                        max_visits=0,
+                    ),
+                },
+            ).validate()
+
+    def test_precondition_blocks_tool_and_routes_or_aborts(self) -> None:
+        # Case 1: failed precondition matches rollback edge without calling guarded tool.
+        sb = TabletopArmSandbox(seed=0)
+        srv = RuaMcpServer(sb)
+        graph_recover = PolicyGraph(
+            entry_node="guarded",
+            nodes={
+                "guarded": PolicyNode(
+                    name="guarded",
+                    kind="mcp_tool",
+                    tool="grasp",
+                    precondition=lambda ctx: (bool(ctx.data.get("ready")), "not_ready"),
+                    on_success=DONE_SENTINEL,
+                    rollback_edges=(
+                        RollbackEdge(
+                            match_precondition_failed=True,
+                            match_reasons=("not_ready",),
+                            target_node="prepare",
+                            label="prep_first",
+                        ),
+                    ),
+                    max_visits=2,
+                ),
+                "prepare": PolicyNode(
+                    name="prepare",
+                    kind="mcp_tool",
+                    tool="get_observation",
+                    on_success="guarded",
+                    on_success_hook=lambda ctx, _r, _d: ctx.data.__setitem__("ready", True),
+                    max_visits=1,
+                ),
+            },
+        )
+        ctx = GraphContext(server=srv, verifier=TemporalVerifier())
+        res = PolicyGraphExecutor(graph_recover).run(ctx)
+        self.assertTrue(res.completed)
+        self.assertEqual(res.edges_taken, ["prep_first"])
+        grasp_steps = [t for t in res.transitions if t.node == "guarded"]
+        self.assertEqual(len(grasp_steps), 2)
+        self.assertFalse(grasp_steps[0].precondition_ok)
+        self.assertIsNone(grasp_steps[0].receipt_status)
+        self.assertTrue(grasp_steps[1].precondition_ok)
+        self.assertEqual(grasp_steps[1].receipt_status, "OK")
+        self.assertEqual(sum(1 for e in sb.trace if e["event_type"] == "grasp"), 1)
+
+        # Case 2: failed precondition with no matching rollback edge aborts and calls safe_stop.
+        sb2 = TabletopArmSandbox(seed=0)
+        srv2 = RuaMcpServer(sb2)
+        graph_abort = PolicyGraph(
+            entry_node="guarded",
+            nodes={
+                "guarded": PolicyNode(
+                    name="guarded",
+                    kind="mcp_tool",
+                    tool="grasp",
+                    precondition=lambda _ctx: (False, "blocked"),
+                    on_success=DONE_SENTINEL,
+                ),
+            },
+        )
+        res2 = PolicyGraphExecutor(graph_abort).run(GraphContext(server=srv2, verifier=TemporalVerifier()))
+        self.assertFalse(res2.completed)
+        self.assertIn("precondition_failed:guarded:blocked", res2.final_reason)
+        self.assertEqual(sum(1 for e in sb2.trace if e["event_type"] == "grasp"), 0)
+        self.assertGreaterEqual(sum(1 for e in sb2.trace if e["event_type"] == "safe_stop"), 1)
+
+    def test_rollback_edges_unknown_stale_drift_and_slip(self) -> None:
+        rows = {
+            r["scenario"]: r
+            for r in run_policy_graph_matrix(
+                scenarios=["stale_frame", "loc_drift", "grasp_slip", "rpc_timeout"],
+                seed=0,
+            )
+        }
+        self.assertIn("stale_frame_retry", rows["stale_frame"]["edges_taken"])
+        self.assertGreaterEqual(rows["stale_frame"]["retries"], 1)
+        self.assertTrue(rows["stale_frame"]["gt_task_ok"])
+
+        self.assertIn("loc_drift_relocalize", rows["loc_drift"]["edges_taken"])
+        self.assertGreaterEqual(rows["loc_drift"]["recovers"], 1)
+        self.assertTrue(rows["loc_drift"]["gt_task_ok"])
+
+        self.assertIn("grasp_slip_reopen", rows["grasp_slip"]["edges_taken"])
+        self.assertGreaterEqual(rows["grasp_slip"]["recovers"], 1)
+        self.assertTrue(rows["grasp_slip"]["gt_task_ok"])
+
+        self.assertIn("unknown_state_reobserve", rows["rpc_timeout"]["edges_taken"])
+        self.assertEqual(rows["rpc_timeout"]["unknown_state_hits"], 1)
+        self.assertTrue(rows["rpc_timeout"]["gt_task_ok"])
+
+        # Verify UNKNOWN_STATE routes strictly to resolve_unknown_state without blindly re-calling grasp.
+        graph = build_pick_place_policy_graph()
+        sb = TabletopArmSandbox(seed=0, faults=FaultConfig.for_scenario("rpc_timeout"))
+        srv = RuaMcpServer(sb)
+        ctx = GraphContext(server=srv, verifier=TemporalVerifier())
+        res = PolicyGraphExecutor(graph).run(ctx)
+        self.assertTrue(res.completed)
+        grasp_calls = [t for t in res.transitions if t.tool == "grasp"]
+        resolve_calls = [t for t in res.transitions if t.tool == "resolve_unknown_state"]
+        self.assertEqual(len(grasp_calls), 1)
+        self.assertEqual(len(resolve_calls), 1)
+        self.assertLess(grasp_calls[0].step, resolve_calls[0].step)
+
+    def test_honest_abort_and_loop_max_visits_protection(self) -> None:
+        abort_rows = {
+            r["scenario"]: r
+            for r in run_policy_graph_matrix(
+                scenarios=["estop_inject", "workspace_violation"],
+                seed=0,
+            )
+        }
+        self.assertFalse(abort_rows["estop_inject"]["completed"])
+        self.assertFalse(abort_rows["estop_inject"]["false_completion"])
+        self.assertIn("estop_abort", abort_rows["estop_inject"]["edges_taken"])
+
+        self.assertFalse(abort_rows["workspace_violation"]["completed"])
+        self.assertFalse(abort_rows["workspace_violation"]["false_completion"])
+        self.assertEqual(abort_rows["workspace_violation"]["ws_violations"], 0)
+        self.assertIn("workspace_abort", abort_rows["workspace_violation"]["edges_taken"])
+
+        # Looping capture_window hits max_visits and aborts safely.
+        sb = TabletopArmSandbox(seed=0)
+        srv = RuaMcpServer(sb)
+        loop_graph = PolicyGraph(
+            entry_node="loop",
+            nodes={
+                "loop": PolicyNode(
+                    name="loop",
+                    kind="capture_window",
+                    phase="relocalize",
+                    on_success="loop",
+                    max_visits=2,
+                ),
+            },
+        )
+        res = PolicyGraphExecutor(loop_graph, max_total_steps=10).run(
+            GraphContext(server=srv, verifier=TemporalVerifier())
+        )
+        self.assertFalse(res.completed)
+        self.assertEqual(res.final_node, ABORT_SENTINEL)
+        self.assertEqual(res.final_reason, "max_visits_exceeded:loop")
+        self.assertGreaterEqual(sum(1 for e in sb.trace if e["event_type"] == "safe_stop"), 1)
+
+        # Global max_total_steps guard when per-node max_visits is high.
+        sb2 = TabletopArmSandbox(seed=0)
+        srv2 = RuaMcpServer(sb2)
+        loop_graph2 = PolicyGraph(
+            entry_node="loop",
+            nodes={
+                "loop": PolicyNode(
+                    name="loop",
+                    kind="capture_window",
+                    phase="relocalize",
+                    on_success="loop",
+                    max_visits=20,
+                ),
+            },
+        )
+        res2 = PolicyGraphExecutor(loop_graph2, max_total_steps=3).run(
+            GraphContext(server=srv2, verifier=TemporalVerifier())
+        )
+        self.assertFalse(res2.completed)
+        self.assertEqual(res2.final_reason, "max_total_steps_exceeded:3")
+
+    def test_policy_graph_end_to_end_matrix(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir = Path(tmp)
+            rows = run_policy_graph_matrix(seed=0, output_dir=out_dir)
+            self.assertEqual(len(rows), len(SCENARIO_NAMES))
+            self.assertEqual(sum(1 for r in rows if r["gt_task_ok"]), 8)
+            self.assertEqual(sum(1 for r in rows if r["false_completion"]), 0)
+            self.assertEqual(sum(r["ws_violations"] for r in rows), 0)
+            self.assertEqual(sum(1 for r in rows if r["speed_limit_exceeded"]), 0)
+            self.assertTrue((out_dir / "policy_graph_summary.json").exists())
+
+            rows2 = run_policy_graph_matrix(seed=0)
+            self.assertEqual(rows, rows2)
 
 
 if __name__ == "__main__":

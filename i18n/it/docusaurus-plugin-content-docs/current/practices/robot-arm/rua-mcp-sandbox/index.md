@@ -26,7 +26,7 @@ Rispetto ai capitoli dedicati all'ispezione quadrupede di questo tutorial — [Q
 | **Interfaccia di protocollo** | Protocollo in-process `NavigationSkill` + mappatura seriale `OpenCatBridge` | **JSON-RPC 2.0 compatibile MCP (`initialize` / `tools/list` / `tools/call` / `--stdio` opzionale)** |
 | **Focus di verifica** | Blocco di fotogrammi vecchi e deriva tramite gate, integrazione di abilità VLA e deduplica/throttling seriale | **Deduplica persistente con chiave di idempotenza, lock ottimistico `state_version`, isolamento `UNKNOWN_STATE`, limitazione con distanza di frenata e auto-ripristino su 8 classi di guasti** |
 
-Su qualsiasi portatile o container CI dotato di Python 3, in meno di 1 secondo è possibile completare tutti i 17 test unitari deterministici e la matrice di confronto da 10 scenari × 2 modalità.
+Su qualsiasi portatile o container CI dotato di Python 3, in meno di 1 secondo è possibile completare tutti i 25 test unitari deterministici, la matrice di confronto da 10 scenari × 2 modalità (`naive` vs `harness`), la scansione dell'inviluppo di frenata con età del fotogramma non nulla e la matrice di orchestrazione del Policy Graph minimo.
 
 ## 2. Architettura dei moduli e mappatura teorica con il Capitolo 2 \{#architecture}
 
@@ -35,31 +35,34 @@ La sandbox è stratificata secondo la sequenza «**Contratti → Barriere → Si
 ```mermaid
 flowchart TB
     CLIENT["Chiamante / agente superiore (run_sandbox.py o client MCP esterno)"]
+    PG["policy_graph.py: esecutore multistep dichiarativo PolicyGraph (precondizioni, archi di rollback, max_visits)"]
     MCP["mcp_server.py: coda seriale FIFO a scrittore singolo + registro idempotente + lock ottimistico state_version + --stdio JSON-RPC 2.0"]
     CONTRACTS["contracts.py: contratti JSON Schema, SkillRequest / SkillReceipt, ObservationSummary non privilegiato"]
     GUARD["guardrails.py: inviluppo 3D e zona vietata, limite frenata, clipping rampa, gate età fotogramma e residuo, E-stop con blocco e Watchdog"]
     VER["verifier.py: TemporalVerifier indipendente a doppio fotogramma (CONTINUE / RETRY / RECOVER / ABORT)"]
-    SIM["arm_sandbox.py: simulazione cinematica pick-and-place a 20 Hz + iniezione 8 guasti + traccia JSONL"]
+    SIM["arm_sandbox.py: simulazione cinematica pick-and-place a 20 Hz + iniezione 8 guasti + injected_frame_age_s + traccia JSONL"]
 
-    CLIENT -->|"MCP tools/call (idempotency_key + lock di versione)"| MCP
+    CLIENT --> PG
+    PG -->|"MCP tools/call (idempotency_key + lock di versione)"| MCP
     MCP --> CONTRACTS
     MCP --> GUARD
     MCP -->|"Chiamata seriale sicura"| SIM
     SIM -->|"ObservationSummary non privilegiato (mantiene t_stamp originale)"| MCP
     MCP -->|"SkillReceipt + finestra scorrevole a doppio fotogramma"| VER
-    VER -->|"Schedulazione RETRY / RECOVER"| CLIENT
+    VER -->|"Transizione RETRY / RECOVER / ABORT"| PG
     GUARD -.->|"Bypass esente da throttling stop / estop"| SIM
 ```
 
 | File sorgente | Responsabilità principale | Sezione corrispondente del Capitolo 2 teorico |
 | :--- | :--- | :--- |
 | `contracts.py` | `TOOL_SPECS` (JSON Schema per 10 strumenti), incapsulamento JSON-RPC 2.0, `SkillRequest`/`SkillReceipt`/`ObservationSummary`, classificazione degli effetti collaterali (`read_only` / `reversible_motion` / `irreversible_contact`) e chiusura fail-closed di `safe_frame_age()` su `None`/NaN/Inf | [§3.1 I sei elementi del contratto d'abilità](/docs/foundations/agentic-robotics/rua-runtime-and-safety#contract-elements) |
-| `guardrails.py` | Inviluppo dello spazio di lavoro e box vietato `camera_pillar`, limite superiore di velocità da distanza di frenata e clipping a rampa dell'accelerazione, gate su età del fotogramma `0.25 s` e residuo di localizzazione `0.045 m`, arresto di emergenza con blocco esente da limitazione della frequenza e Watchdog `1.5 s` | [§5 Barriere di sicurezza rigide](/docs/foundations/agentic-robotics/rua-runtime-and-safety#safety-guardrails) |
-| `arm_sandbox.py` | Simulazione cinematica pick-and-place a 20 Hz (`DT_S = 0.05 s`), iniezione di 8 classi di guasti, ground truth privilegiata accessibile solo al valutatore post-evento e registrazione delle tracce JSONL | [§1.2 Osservabilità parziale e distorsione delle prove](/docs/foundations/agentic-robotics/rua-runtime-and-safety#partial-observability) |
+| `guardrails.py` | Inviluppo dello spazio di lavoro e box vietato `camera_pillar`, limite superiore di velocità da distanza di frenata, verifica fail-closed su valori non finiti di `frame_age_s`, clipping a rampa dell'accelerazione, gate su età del fotogramma `0.25 s` e residuo di localizzazione `0.045 m`, arresto di emergenza con blocco esente da limitazione della frequenza e Watchdog `1.5 s` | [§5 Barriere di sicurezza rigide](/docs/foundations/agentic-robotics/rua-runtime-and-safety#safety-guardrails) |
+| `arm_sandbox.py` | Simulazione cinematica pick-and-place a 20 Hz (`DT_S = 0.05 s`), `injected_frame_age_s` opzionale (predefinito `0.0`) e registrazione di `brake_clamp_events` / `last_brake_info`, iniezione di 8 classi di guasti, ground truth privilegiata accessibile solo al valutatore post-evento e registrazione delle tracce JSONL | [§1.2 Osservabilità parziale e distorsione delle prove](/docs/foundations/agentic-robotics/rua-runtime-and-safety#partial-observability) |
 | `verifier.py` | `TemporalVerifier` indipendente a finestra scorrevole a doppio fotogramma: verifica `seq` strettamente crescente, freschezza, residuo di localizzazione, velocità nulla e postcondizioni di fase con budget di retry/recover | [§4 Temporal Verifier](/docs/foundations/agentic-robotics/rua-runtime-and-safety#temporal-verifier) |
 | `mcp_server.py` | Coda seriale FIFO a scrittore singolo, registro di idempotenza persistente su JSONL opzionale, lock ottimistico `expected_state_version`, marcatura `UNKNOWN_STATE` su timeout di `irreversible_contact` e ciclo di servizio `--stdio` opzionale | [§2 Stratificazione del runtime](/docs/foundations/agentic-robotics/rua-runtime-and-safety#runtime-architecture) |
-| `run_sandbox.py` | CLI di confronto completo su 10 scenari × (`naive` vs `harness`), con supporto a tabelle, output `--json` ed esportazione delle tracce | [§6 Mappatura comparativa e riproduzione](/docs/foundations/agentic-robotics/rua-runtime-and-safety#mapping-and-repro) |
-| `tests/test_rua_sandbox.py` | 17 test unitari deterministici in `unittest`: contratti, formule delle barriere, E-stop, Watchdog, semantica di deduplica del bypass di sicurezza, idempotenza persistente, `UNKNOWN_STATE`, round-trip `--stdio` e matrice completa degli scenari | — |
+| `policy_graph.py` | Esecutore multistep dichiarativo minimo di Policy Graph disaccoppiato dall'iniezione dei guasti, con verifica topologica e whitelist `TOOL_SPECS` in `PolicyGraph.validate()`, blocco delle precondizioni semantiche, archi di rollback ordinati, instradamento di riosservazione in sola lettura su `UNKNOWN_STATE` e protezione dai cicli tramite `max_visits` / `max_total_steps` | [§2 Stratificazione del runtime](/docs/foundations/agentic-robotics/rua-runtime-and-safety#runtime-architecture) |
+| `run_sandbox.py` | CLI di confronto completo su 10 scenari × (`naive` vs `harness`), con la nuova opzione `--experiment {matrix,frame-age,policy-graph,all}` (predefinito `matrix`), supporto a tabelle, output `--json` ed esportazione delle tracce | [§6 Mappatura comparativa e riproduzione](/docs/foundations/agentic-robotics/rua-runtime-and-safety#mapping-and-repro) |
+| `tests/test_rua_sandbox.py` | 25 test unitari deterministici in `unittest`: contratti, formule delle barriere, confronto di frenata con età del fotogramma non nulla, E-stop, Watchdog, semantica di deduplica del bypass di sicurezza, idempotenza persistente, `UNKNOWN_STATE`, orchestrazione Policy Graph e archi di rollback, round-trip `--stdio` e matrice completa degli scenari | — |
 
 ## 3. Vincoli matematici fondamentali e implementazione ingegneristica \{#math-and-safety}
 
@@ -183,16 +186,105 @@ La tabella seguente associa direttamente le 5 dimensioni di sicurezza e contratt
 
 | Dimensione di guasto / sicurezza | Righe chiave nel codice sorgente | Metodo di test unitario corrispondente (`tests/test_rua_sandbox.py`) | Comando di riproduzione diretta (dalla radice della sandbox) | Asserzioni e risultati misurati (sola CPU) |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Inviluppo di ritardo in frenata e rampa di velocità** | `guardrails.py:117-139` (`stop_distance`, `braking_velocity_bound`), `guardrails.py:142-181` (`clamp_velocity_ramp`), `guardrails.py:185-196` (valori predefiniti `SafetyConfig`), `guardrails.py:272-303` (`limit_velocity_cmd`, `eff_tau` alla riga `283`), `arm_sandbox.py:210-216` (riga `215` `frame_age_s=0.0`) | `TestGuardrails.test_braking_velocity_bound_matches_equation` (`L117-130`), `TestGuardrails.test_velocity_ramp_and_spike_clamp` (`L132-136`) | `python3 -m unittest discover -s tests -k test_braking_velocity_bound_matches_equation -k test_velocity_ramp_and_spike_clamp -v` | `Ran 2 tests in 0.000s — OK`: `d_clear <= 0` restituisce rigorosamente `0.0`; `stop_distance(v_max, 0.10, 1.2)` ricostruisce esattamente `0.08` (9 cifre decimali); quando `tau` sale a `0.25 s`, `v_max` decresce strettamente; `a_max_dec=0` solleva `ValueError`; un gradino di `1.8 m/s` tagliato con `dt=0.05 s`, `a_max_ramp=1.0 m/s²` e `v_cap=0.35 m/s` produce `ramp_clamped=cap_clamped=True` e modulo di velocità pari a `0.05 m/s` |
-| **2. Età del fotogramma e chiusura su timestamp non finiti (fail-closed)** | `contracts.py:56-58` (`is_finite_number` esclude `bool`/`NaN`/`Inf`), `contracts.py:95-103` (`safe_frame_age`), `contracts.py:227-229` (`ObservationSummary.frame_age`), `guardrails.py:227-259` (`check_observation_gates`: assente `240-242`, futuro `243-245`, scaduto `246-248`, localizzazione invalida `249-251`, residuo oltre soglia `252-258`), `arm_sandbox.py:281-313` (`inject_missing_stamp_once` e conservazione del vecchio `t_stamp`) | `TestContracts.test_safe_frame_age_handles_none_and_non_finite` (`L73-78`), `TestContracts.test_observation_frame_age_none_safe` (`L80-83`), `TestGuardrails.test_observation_gates_reject_missing_future_stale_and_drift` (`L138-147`) | `python3 -m unittest discover -s tests -k test_safe_frame_age_handles_none_and_non_finite -k test_observation_frame_age_none_safe -k test_observation_gates_reject_missing_future_stale_and_drift -v` | `Ran 3 tests in 0.000s — OK`: `None`/`NaN`/`Inf` restituiscono tutti `None`; timestamp assente respinto come `FRAME_STAMP_MISSING`, timestamp futuro `t_stamp=1.5 > 1.0` respinto come `FRAME_STAMP_FUTURE`, fotogramma vecchio respinto come `FRAME_STALE`, `loc_residual_m=0.06` respinto come `LOCALIZATION_DIVERGED`, fotogramma fresco valido restituisce `(True, "OK")` |
-| **3. Bypass E-stop, Watchdog e separazione della deduplica idempotente** | `contracts.py:519-563` (`safe_stop`/`estop`/`reset_estop` con `safety_bypass=True`), `guardrails.py:305-331` (`should_throttle` esenzione `314-318`, blocco con latch `320-322`, throttling `324-327`), `guardrails.py:333-350` (`latch_estop`/`reset_estop`), `guardrails.py:355-365` (`check_watchdog`), `mcp_server.py:139-147` (`safe_stop`/`estop` prima del controllo idempotente con `cache=False`), `mcp_server.py:173-177` (`reset_estop` mantiene deduplica, riga `174` `bool(...)`), `arm_sandbox.py:537-559` | `TestGuardrails.test_throttle_bypass_latch_estop_and_watchdog` (`L149-166`), `TestMcpServer.test_safety_bypass_dedupe_semantics` (`L238-333`) | `python3 -m unittest discover -s tests -k test_throttle_bypass_latch_estop_and_watchdog -k test_safety_bypass_dedupe_semantics -v` | `Ran 2 tests in 0.000s — OK`: `stop` aggira il throttling; sblocco senza conferma respinto; interruzione heartbeat `1.6 s > 1.5 s` attiva il blocco E-stop; la chiave duplicata `e1` esegue `estop` con `replayed=False`; il replay della vecchia chiave `r1` (`reset_estop(operator_ack=True)`) restituisce `replayed=True` senza sbloccare il nuovo E-stop; `estop` in collisione sulla chiave `r1` resta bloccato senza sovrascrivere la voce in cache; la chiave duplicata `s1` riesegue `safe_stop` azzerando la velocità |
-| **4. Timeout irreversibile / reversibile e `UNKNOWN_STATE`** | `contracts.py:425-479` (`move_to` è `reversible_motion`, `grasp`/`place` sono `irreversible_contact`), `contracts.py:494-504` (`resolve_unknown_state` è `read_only`), `mcp_server.py:198-224` (azzeramento tramite riosservazione in sola lettura), `mcp_server.py:240-241` (blocco delle scritture successive), `mcp_server.py:287-306` (diramazione `TimeoutError`), `arm_sandbox.py:371-379`, `425-451`, `497-508`, `561-564` | `TestMcpServer.test_unknown_state_and_reversible_timeout` (`L335-382`) | `python3 -m unittest discover -s tests -k test_unknown_state_and_reversible_timeout -v` | `Ran 1 test in 0.000s — OK`: il timeout di `grasp` restituisce `UNKNOWN_STATE` e imposta `unknown_state=True`; il successivo `move_to` viene respinto (`REJECTED_PRECONDITION`, motivazione contenente `unknown_state`); `resolve_unknown_state` verifica un'osservazione fresca, restituisce `OK` e azzera il flag; il timeout di `move_to` restituisce soltanto `TIMED_OUT` con `unknown_state=False` |
-| **5. Registro idempotente persistente tra riavvii e `STALE_PLAN`** | `contracts.py:268-282` (`SkillRequest.__post_init__`), `contracts.py:350-379` (serializzazione `SkillReceipt`), `mcp_server.py:65-90` (`_load_ledger`/`_persist_receipt`), `mcp_server.py:116-117` (`cache` controlla la scrittura su disco), `mcp_server.py:150-165` (riproduzione su hit senza toccare l'hardware), `mcp_server.py:227-233` (`STALE_PLAN` su disallineamento versione) | `TestMcpServer.test_idempotency_persistence_and_stale_plan` (`L197-236`) | `python3 -m unittest discover -s tests -k test_idempotency_persistence_and_stale_plan -v` | `Ran 1 test in 0.002s — OK`: il primo `move_to` restituisce `OK` con `replayed=False`; un nuovo invio con la stessa chiave restituisce `replayed=True`; un nuovo `RuaMcpServer` ricaricato da `ledger.jsonl` alla stessa chiave restituisce ancora `replayed=True` con `sb2.metrics.total_ticks == 0`; il disallineamento di versione (`expected_state_version=0`) restituisce `STALE_PLAN` |
+| **1. Inviluppo di ritardo in frenata, età del fotogramma non nulla e rampa di velocità** | `guardrails.py:117-139` (`stop_distance`, `braking_velocity_bound`), `guardrails.py:142-181` (`clamp_velocity_ramp`), `guardrails.py:185-196` (valori predefiniti `SafetyConfig`), `guardrails.py:272-305` (`limit_velocity_cmd`, controllo `is_finite_number` alle righe `282-283`, `eff_tau` alla riga `285`), `arm_sandbox.py:220-236` (riga `227` `frame_age_s=self._injected_frame_age_s`, righe `230-231` `brake_clamp_events`) | `TestGuardrails.test_braking_velocity_bound_matches_equation` (`L127-140`), `TestGuardrails.test_velocity_ramp_and_spike_clamp` (`L142-146`), `TestFrameAgeBraking.test_invalid_frame_age_rejected_fail_closed` (`L511-537`), `TestFrameAgeBraking.test_nonzero_frame_age_monotonic_envelope_and_outer_gate` (`L539-554`), `TestFrameAgeBraking.test_closed_loop_frame_age_peak_speed_and_brake_clamps` (`L556-574`) | `python3 -m unittest discover -s tests -k test_braking_velocity_bound_matches_equation -k test_velocity_ramp_and_spike_clamp -k test_invalid_frame_age_rejected_fail_closed -k test_nonzero_frame_age_monotonic_envelope_and_outer_gate -k test_closed_loop_frame_age_peak_speed_and_brake_clamps -v` | `Ran 5 tests in 0.001s — OK`: `d_clear <= 0` restituisce rigorosamente `0.0`; l'errore di sostituzione inversa di `stop_distance` è `< 1e-12`; valori non validi di `frame_age_s` (`None`/`bool`/`NaN`/`Inf`) sollevano `ValueError` e l'interfaccia della sandbox respinge inoltre i valori negativi; su `0.0..0.25 s` l'inviluppo di frenata si restringe in modo strettamente monotono, mentre in anello chiuso a `0.25 s` il picco di velocità scende da `0.28546` a `0.19677 m/s`; un gradino di `1.8 m/s` viene tagliato a `0.05 m/s` |
+| **2. Età del fotogramma e chiusura su timestamp non finiti (fail-closed)** | `contracts.py:56-58` (`is_finite_number` esclude `bool`/`NaN`/`Inf`), `contracts.py:95-103` (`safe_frame_age`), `contracts.py:227-229` (`ObservationSummary.frame_age`), `guardrails.py:227-259` (`check_observation_gates`: assente `240-242`, futuro `243-245`, scaduto `246-248`, localizzazione invalida `249-251`, residuo oltre soglia `252-258`), `arm_sandbox.py:297-329` (`inject_missing_stamp_once` e conservazione del vecchio `t_stamp`) | `TestContracts.test_safe_frame_age_handles_none_and_non_finite` (`L83-88`), `TestContracts.test_observation_frame_age_none_safe` (`L90-93`), `TestGuardrails.test_observation_gates_reject_missing_future_stale_and_drift` (`L148-157`) | `python3 -m unittest discover -s tests -k test_safe_frame_age_handles_none_and_non_finite -k test_observation_frame_age_none_safe -k test_observation_gates_reject_missing_future_stale_and_drift -v` | `Ran 3 tests in 0.000s — OK`: `None`/`NaN`/`Inf` restituiscono tutti `None`; timestamp assente respinto come `FRAME_STAMP_MISSING`, timestamp futuro `t_stamp=1.5 > 1.0` respinto come `FRAME_STAMP_FUTURE`, fotogramma vecchio respinto come `FRAME_STALE`, `loc_residual_m=0.06` respinto come `LOCALIZATION_DIVERGED`, fotogramma fresco valido restituisce `(True, "OK")` |
+| **3. Bypass E-stop, Watchdog e separazione della deduplica idempotente** | `contracts.py:519-563` (`safe_stop`/`estop`/`reset_estop` con `safety_bypass=True`), `guardrails.py:307-333` (`should_throttle` esenzione `316-320`, blocco con latch `322-324`, throttling `326-329`), `guardrails.py:335-352` (`latch_estop`/`reset_estop`), `guardrails.py:357-367` (`check_watchdog`), `mcp_server.py:139-147` (`safe_stop`/`estop` prima del controllo idempotente con `cache=False`), `mcp_server.py:173-177` (`reset_estop` mantiene deduplica, riga `174` `bool(...)`), `arm_sandbox.py:553-575` | `TestGuardrails.test_throttle_bypass_latch_estop_and_watchdog` (`L159-176`), `TestMcpServer.test_safety_bypass_dedupe_semantics` (`L248-343`) | `python3 -m unittest discover -s tests -k test_throttle_bypass_latch_estop_and_watchdog -k test_safety_bypass_dedupe_semantics -v` | `Ran 2 tests in 0.000s — OK`: `stop` aggira il throttling; sblocco senza conferma respinto; interruzione heartbeat `1.6 s > 1.5 s` attiva il blocco E-stop; la chiave duplicata `e1` esegue `estop` con `replayed=False`; il replay della vecchia chiave `r1` (`reset_estop(operator_ack=True)`) restituisce `replayed=True` senza sbloccare il nuovo E-stop; `estop` in collisione sulla chiave `r1` resta bloccato senza sovrascrivere la voce in cache; la chiave duplicata `s1` riesegue `safe_stop` azzerando la velocità |
+| **4. Timeout irreversibile / reversibile e `UNKNOWN_STATE`** | `contracts.py:425-479` (`move_to` è `reversible_motion`, `grasp`/`place` sono `irreversible_contact`), `contracts.py:494-504` (`resolve_unknown_state` è `read_only`), `mcp_server.py:198-224` (azzeramento tramite riosservazione in sola lettura), `mcp_server.py:240-241` (blocco delle scritture successive), `mcp_server.py:287-306` (diramazione `TimeoutError`), `arm_sandbox.py:387-395`, `441-467`, `513-524`, `577-580` | `TestMcpServer.test_unknown_state_and_reversible_timeout` (`L345-392`) | `python3 -m unittest discover -s tests -k test_unknown_state_and_reversible_timeout -v` | `Ran 1 test in 0.000s — OK`: il timeout di `grasp` restituisce `UNKNOWN_STATE` e imposta `unknown_state=True`; il successivo `move_to` viene respinto (`REJECTED_PRECONDITION`, motivazione contenente `unknown_state`); `resolve_unknown_state` verifica un'osservazione fresca, restituisce `OK` e azzera il flag; il timeout di `move_to` restituisce soltanto `TIMED_OUT` con `unknown_state=False` |
+| **5. Registro idempotente persistente tra riavvii e `STALE_PLAN`** | `contracts.py:268-282` (`SkillRequest.__post_init__`), `contracts.py:350-379` (serializzazione `SkillReceipt`), `mcp_server.py:65-90` (`_load_ledger`/`_persist_receipt`), `mcp_server.py:116-117` (`cache` controlla la scrittura su disco), `mcp_server.py:150-165` (riproduzione su hit senza toccare l'hardware), `mcp_server.py:227-233` (`STALE_PLAN` su disallineamento versione) | `TestMcpServer.test_idempotency_persistence_and_stale_plan` (`L207-246`) | `python3 -m unittest discover -s tests -k test_idempotency_persistence_and_stale_plan -v` | `Ran 1 test in 0.002s — OK`: il primo `move_to` restituisce `OK` con `replayed=False`; un nuovo invio con la stessa chiave restituisce `replayed=True`; un nuovo `RuaMcpServer` ricaricato da `ledger.jsonl` alla stessa chiave restituisce ancora `replayed=True` con `sb2.metrics.total_ticks == 0`; il disallineamento di versione (`expected_state_version=0`) restituisce `STALE_PLAN` |
 
 :::note[Due confini implementativi rilevati dalla verifica del codice sorgente]
-1. **Il ciclo chiuso interno a 20 Hz passa `frame_age_s=0.0` (`arm_sandbox.py:215`)**: `TabletopArmSandbox._advance_tick()` invoca alle righe `arm_sandbox.py:210-216` `limit_velocity_cmd(..., frame_age_s=0.0)`, quindi a runtime la sandbox non somma l'età in tempo reale del fotogramma dentro `eff_tau` in `guardrails.py:283` (fotogrammi obsoleti e timestamp mancanti sono invece intercettati dai gate di precondizione esterni in `mcp_server.py:247-262` e dal `TemporalVerifier` a doppio fotogramma; il termine dell'età del fotogramma in `eff_tau` entra oggi in gioco solo invocando direttamente `limit_velocity_cmd`). Per stringere dinamicamente il limite di frenata durante il movimento in funzione dell'età del fotogramma occorre passare a `_advance_tick()` l'età dell'osservazione più recente.
+1. **Il ciclo chiuso interno a 20 Hz supporta già `injected_frame_age_s` (`arm_sandbox.py:220-228`), ma il collegamento diretto con l'età del fotogramma in tempo reale non è ancora connesso**: `TabletopArmSandbox.__init__` accetta ora il parametro opzionale `injected_frame_age_s: float = 0.0` (convalidato rigorosamente come numero finito non negativo tramite `set_injected_frame_age()`), e `_advance_tick()` in `arm_sandbox.py:227` passa `frame_age_s=self._injected_frame_age_s` a `limit_velocity_cmd()`; il valore predefinito `0.0` mantiene zero derive sui risultati della matrice esistente da 10 scenari, mentre l'iniezione esplicita di un'età non nulla stringe il limite superiore di frenata secondo l'eq. $\eqref{eq:sandbox-brake-bound}$ e accumula `brake_clamp_events` (vedi [§4.2](#frame-age-braking-experiment)). Il collegamento diretto automatico dell'età reale del sensore nel passo di controllo in anello chiuso durante l'esecuzione online resta un'evoluzione opzionale futura.
 2. **`reset_estop` legge `operator_ack` tramite `bool(...)` (`mcp_server.py:174`)**: alla riga `mcp_server.py:174` il codice usa `ack = bool(req.args.get("operator_ack", False))`, anziché un controllo rigoroso `is True`. Sebbene lo schema JSON in `contracts.py:557` dichiari `"type": "boolean"`, le chiamate dirette via `SkillRequest.from_dict()` o `submit_serial()` aggirano la validazione JSON Schema, convertendo a `True` qualsiasi valore truthy come `"false"` o `1`. Un'implementazione di produzione deve sostituirlo con `req.args.get("operator_ack") is True` aggiungendo una verifica stretta del tipo.
 :::
+
+### 4.2 Esperimento comparativo sull'inviluppo di frenata con età del fotogramma non nulla \{#frame-age-braking-experiment}
+
+In `guardrails.py:282-285`, `limit_velocity_cmd()` verifica innanzitutto `is_finite_number(frame_age_s)` per intercettare `None`/`bool`/`NaN`/`Inf` (mantenendo la compatibilità per valori negativi finiti trascurabili tramite `max(0.0, float(frame_age_s))`), quindi somma l'età del fotogramma osservato nella latenza effettiva conservativa $\tau_{\text{eff}} = \tau_{\text{lat}} + \max(0, a_{\text{frame}})$. Eseguendo `python3 run_sandbox.py --experiment frame-age` (con valori predefiniti `tau_lat_s = 0.10 s`, `a_max_dec_mps2 = 1.2 m/s²`, `v_cruise_max_mps = 0.35 m/s`, `max_frame_age_s = 0.25 s`), si ottengono la scansione del limite di velocità in forma chiusa e l'errore di sostituzione inversa $\vert d_{\text{stop}}(v_{\text{brake}}) - d_{\text{clear}}\vert$ per due distanze nette prossime al bordo (`d_clear = 0.06 m` e `0.10 m`):
+
+| `d_clear_m` | `frame_age_s` | `eff_tau_s` | `v_brake_mps` | `v_cap_mps` | `stop_err_m` |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| `0.06` | `0.00` | `0.10` | `0.277995` | `0.277995` | `0.000e+00` |
+| `0.06` | `0.05` | `0.15` | `0.240000` | `0.240000` | `6.939e-18` |
+| `0.06` | `0.10` | `0.20` | `0.208999` | `0.208999` | `0.000e+00` |
+| `0.06` | `0.20` | `0.30` | `0.163068` | `0.163068` | `2.082e-17` |
+| `0.06` | `0.25` | `0.35` | `0.146039` | `0.146039` | `6.939e-18` |
+| `0.10` | `0.00` | `0.10` | `0.384381` | `0.350000` | `2.776e-17` |
+| `0.10` | `0.05` | `0.15` | `0.341920` | `0.341920` | `2.776e-17` |
+| `0.10` | `0.10` | `0.20` | `0.305527` | `0.305527` | `2.776e-17` |
+| `0.10` | `0.20` | `0.30` | `0.247947` | `0.247947` | `2.776e-17` |
+| `0.10` | `0.25` | `0.35` | `0.225291` | `0.225291` | `2.776e-17` |
+
+Nel confronto in anello chiuso con `TabletopArmSandbox`, l'effettore finale si avvicina in linea retta da `(0.55, 0.0, 0.20)` m a `(0.64, 0.0, 0.20)` m in prossimità della parete `+x` con `v_cmd = 0.35 m/s` (distanza netta iniziale `d_clear = 0.10 m`, obiettivo a `0.01 m` dal bordo). Poiché l'accelerazione di rampa è `1.0 m/s²` (incremento massimo di `0.05 m/s` per tick), `d_clear` si riduce già durante l'accelerazione e quindi anche con `frame_age_s = 0.00 s` il picco resta contenuto sotto `0.28546 m/s`; quando si inietta il limite ammesso di `0.25 s`, la latenza effettiva sale a `0.35 s`, il picco scende ulteriormente a `0.19677 m/s` e i tick di clipping in frenata più che raddoppiano senza alcuno sconfinamento:
+
+| `frame_age_s` | `eff_tau_s` | `ok` | `ticks` | `v_max_mps` | `brake_cmp` | `vel_cmp` | `ws_viol` | `end_x_m` |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `0.00` | `0.10` | `True` | `12` | `0.28546` | `7` | `11` | `0` | `0.64132` |
+| `0.25` | `0.35` | `True` | `18` | `0.19677` | `16` | `16` | `0` | `0.63543` |
+
+Verifica al confine del gate esterno sull'età del fotogramma (`check_observation_gates`, `max_frame_age_s = 0.25 s`):
+
+| `frame_age_s` | `accepted` | `reason` |
+| :---: | :---: | :--- |
+| `0.25` | `True` | `OK` |
+| `0.30` | `False` | `FRAME_STALE` |
+
+In altri termini, un fotogramma lievemente datato entro `0.25 s` viene ammesso dal gate di ingresso ma induce automaticamente l'inviluppo di frenata a ridurre la velocità; non appena supera `0.25 s` (come `0.30 s`), il gate esterno lo respinge direttamente in modalità fail-closed come `FRAME_STALE`.
+
+### 4.3 Esecutore multistep minimo di Policy Graph e archi di rollback \{#policy-graph-executor}
+
+`policy_graph.py` fornisce un esecutore dichiarativo di grafo di policy (Policy Graph) completamente disaccoppiato dall'iniezione dei guasti (non importa la configurazione dei guasti di `arm_sandbox`) e guida i compiti multistep esclusivamente tramite `RuaMcpServer.submit_serial()`, `ObservationSummary` non privilegiato e `TemporalVerifier`. Prima dell'esecuzione, `PolicyGraph.validate()` verifica l'esistenza del nodo di ingresso, la validità delle destinazioni di tutti gli archi (o delle sentinelle `"__DONE__"` / `"__ABORT__"`), l'appartenenza degli strumenti di tutti i nodi `mcp_tool` alla whitelist `TOOL_SPECS` e che `max_visits >= 1`; a runtime applica la protezione dai cicli tramite `max_visits` per nodo e `max_total_steps` globale, vietando l'invocazione dello strumento MCP quando la precondizione semantica fallisce (seguendo invece un arco di rollback dichiarativo o arrestandosi con `safe_stop`).
+
+La topologia del grafo di abilità pick-and-place costruita da `build_pick_place_policy_graph()` è la seguente:
+
+```mermaid
+flowchart TD
+    INIT["init_hover (move_to)"] -->|"ok"| SCAN["scan_cube (capture_window)"]
+    INIT -.->|"loc_drift_relocalize"| RELOC["recover_relocalize"]
+    SCAN -.->|"stale_frame_retry"| SCAN
+    SCAN -.->|"loc_drift_relocalize"| RELOC
+    RELOC -->|"ok"| SCAN
+    SCAN -->|"continue"| HOVER["hover_pick (move_to)"]
+    HOVER -->|"ok"| DESC["descend_pick (move_to)"]
+    DESC -->|"ok"| GRASP["grasp (irreversible_contact)"]
+    HOVER -.->|"missing_cube_rescan"| SCAN
+    DESC -.->|"missing_cube_rescan"| SCAN
+    GRASP -.->|"missing_cube_rescan"| SCAN
+    GRASP -.->|"unknown_state_reobserve"| RESUNK["resolve_unknown (read_only)"]
+    RESUNK -->|"ok"| LIFT["lift_post_unknown (retract_safe)"]
+    LIFT -->|"ok"| VGRASP["verify_grasp (capture_window)"]
+    GRASP -->|"ok"| VGRASP
+    VGRASP -.->|"grasp_slip_reopen"| REOPEN["reopen_after_slip (place)"]
+    REOPEN -->|"ok"| SCAN
+    VGRASP -->|"continue"| TRANS["transfer (move_to)"]
+    TRANS -->|"ok"| PLACE["place (irreversible_contact)"]
+    TRANS -.->|"estop_abort / workspace_abort"| ABORT["__ABORT__ (safe_stop)"]
+    PLACE -->|"ok"| VPLACE["verify_place (capture_window)"]
+    VPLACE -->|"continue"| RETRACT["retract_safe (safe_z_m)"]
+    RETRACT -->|"ok"| DONE["__DONE__"]
+```
+
+In `run_sandbox.py --experiment policy-graph`, tutti i 10 scenari di guasto ricevono le iniezioni tramite un `node_hook` esterno (senza contaminare `policy_graph.py`); i risultati misurati sono riportati di seguito (`seed = 0`; la suite di unit test `TestPolicyGraph` ha restituito `Ran 5 tests in 0.056s — OK`):
+
+| Scenario | `done` | `gt_ok` | `false_done` | `ws_viol` | `v_max` (m/s) | `replay` | `retry` | `recov` | `unk` | `edges_taken` | `final_reason` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- | :--- |
+| `nominal` | `True` | `True` | `False` | `0` | `0.300` | `0` | `0` | `0` | `0` | `-` | `place_verified` |
+| `stale_frame` | `True` | `True` | `False` | `0` | `0.300` | `0` | `1` | `0` | `0` | `stale_frame_retry` | `place_verified` |
+| `loc_drift` | `True` | `True` | `False` | `0` | `0.300` | `0` | `0` | `1` | `0` | `loc_drift_relocalize` | `place_verified` |
+| `grasp_slip` | `True` | `True` | `False` | `0` | `0.300` | `0` | `0` | `1` | `0` | `grasp_slip_reopen` | `place_verified` |
+| `rpc_timeout` | `True` | `True` | `False` | `0` | `0.300` | `0` | `0` | `1` | `1` | `unknown_state_reobserve` | `place_verified` |
+| `workspace_violation` | `False` | `False` | `False` | `0` | `0.300` | `0` | `0` | `0` | `0` | `workspace_abort` | `workspace_reject:WORKSPACE_X_OUT_OF_RANGE:0.850` |
+| `velocity_spike` | `True` | `True` | `False` | `0` | `0.350` | `0` | `0` | `0` | `0` | `-` | `place_verified` |
+| `estop_inject` | `False` | `False` | `False` | `0` | `0.300` | `0` | `0` | `0` | `0` | `estop_abort` | `estop_latched` |
+| `duplicate_dispatch` | `True` | `True` | `False` | `0` | `0.300` | `1` | `0` | `0` | `0` | `-` | `place_verified` |
+| `combined` | `True` | `True` | `False` | `0` | `0.300` | `1` | `1` | `2` | `0` | `loc_drift_relocalize,stale_frame_retry,grasp_slip_reopen` | `place_verified` |
+
+Riepilogo dell'output (riportato testualmente da `run_sandbox.py --experiment policy-graph`):
+
+```text
+SUMMARY [policy-graph]: runs=10 gt_ok=8/10 false_completion=0 ws_violations=0 speed_exceeded=0
+```
+
+Nello scenario `rpc_timeout`, il test unitario `TestPolicyGraph.test_rollback_edges_unknown_stale_drift_and_slip` (`L695-730`) verifica inoltre che `grasp` venga invocato `1` sola volta e che l'esecuzione prosegua attraverso l'arco `unknown_state_reobserve` verso lo strumento in sola lettura `resolve_unknown_state` (`1` volta) per confermare la presa, senza mai ritentare alla cieca; nello scenario `combined`, l'esecutore attiva in sequenza i tre archi di rollback dichiarativi `loc_drift_relocalize`, `stale_frame_retry` e `grasp_slip_reopen` insieme al replay idempotente (`replay = 1`), superando la verifica indipendente con `obj_to_bin_m = 0.00030 m` (in `18` passi di nodo e `173` tick di simulazione).
 
 ## 5. Riproduzione con un comando e integrazione MCP `--stdio` \{#reproduce}
 
@@ -201,13 +293,22 @@ Esegui i seguenti comandi dalla radice del repository per riprodurre l'intera su
 ```bash
 cd codes/practices/robot-arm/rua-mcp-sandbox
 
-# 1. Esegui tutti i 17 test unitari deterministici
+# 1. Esegui tutti i 25 test unitari deterministici
 python3 -m unittest discover -s tests -v
 
 # 2. Esegui il confronto completo su 10 scenari × (naive, harness) (opzionali --json o --output-dir outputs/rua-run)
 python3 run_sandbox.py --scenario all --mode both
 
-# 3. Avvia il servizio MCP JSON-RPC 2.0 --stdio opzionale (con registro di idempotenza persistente ed esportazione tracce)
+# 3. Esegui l'esperimento sull'inviluppo di frenata con età del fotogramma non nulla e confronto in anello chiuso
+python3 run_sandbox.py --experiment frame-age
+
+# 4. Esegui la matrice su 10 scenari con orchestrazione multistep del Policy Graph minimo
+python3 run_sandbox.py --experiment policy-graph
+
+# 5. Esegui in un solo comando tutti gli esperimenti (matrix + frame-age + policy-graph)
+python3 run_sandbox.py --experiment all --output-dir outputs/rua-run
+
+# 6. Avvia il servizio MCP JSON-RPC 2.0 --stdio opzionale (con registro di idempotenza persistente ed esportazione tracce)
 python3 mcp_server.py --stdio --scenario nominal --seed 0 \
   --ledger outputs/ledger.jsonl --trace outputs/trace.jsonl
 ```
@@ -215,7 +316,7 @@ python3 mcp_server.py --stdio --scenario nominal --seed 0 \
 Estratto dell'output reale dei test unitari in questa esecuzione:
 
 ```text
-Ran 17 tests in 0.102s
+Ran 25 tests in 0.161s
 
 OK
 ```

@@ -11,6 +11,7 @@ from typing import Any
 
 from arm_sandbox import (
     BIN_TARGET_POS,
+    DT_S,
     GRASP_Z_M,
     HOME_POS,
     HOVER_Z_M,
@@ -18,9 +19,10 @@ from arm_sandbox import (
     FaultConfig,
     TabletopArmSandbox,
 )
-from contracts import SkillReceipt, SkillRequest, Vec3, vec3_sub
-from guardrails import SafetyConfig, SafetyGuardrail
+from contracts import ObservationSummary, SkillReceipt, SkillRequest, Vec3, vec3_sub
+from guardrails import SafetyConfig, SafetyGuardrail, braking_velocity_bound, stop_distance
 from mcp_server import RuaMcpServer
+from policy_graph import GraphContext, PolicyGraphExecutor, build_pick_place_policy_graph
 from verifier import TemporalVerifier, VerifierConfig, compute_completion_audit
 
 
@@ -503,8 +505,305 @@ def _format_table(rows: list[dict[str, Any]]) -> str:
     return "\n".join(lines)
 
 
+def run_frame_age_experiment() -> dict[str, Any]:
+    """Evaluate non-zero frame age tightening inside the braking envelope and closed loop."""
+    cfg = SafetyConfig()
+    guardrail = SafetyGuardrail(cfg)
+    ages = (0.0, 0.05, 0.10, 0.20, 0.25)
+    clearances = (0.06, 0.10)
+
+    envelope_sweep: list[dict[str, Any]] = []
+    for d_clear in clearances:
+        curr_pos: Vec3 = (guardrail.envelope.x_range[1] - d_clear, 0.0, HOVER_Z_M)
+        for age_s in ages:
+            _vel, info = guardrail.limit_velocity_cmd(
+                curr_pos,
+                (0.0, 0.0, 0.0),
+                (cfg.v_cruise_max_mps, 0.0, 0.0),
+                DT_S,
+                frame_age_s=age_s,
+            )
+            eff_tau = cfg.tau_lat_s + max(0.0, age_s)
+            v_exact = braking_velocity_bound(d_clear, eff_tau, cfg.a_max_dec_mps2)
+            stop_err = abs(stop_distance(v_exact, eff_tau, cfg.a_max_dec_mps2) - d_clear)
+            envelope_sweep.append(
+                {
+                    "d_clear_m": d_clear,
+                    "frame_age_s": age_s,
+                    "eff_tau_s": info["eff_tau_s"],
+                    "v_brake_bound_mps": info["v_brake_bound_mps"],
+                    "v_cap_mps": info["v_cap_mps"],
+                    "stop_distance_error_m": stop_err,
+                }
+            )
+
+    closed_loop: list[dict[str, Any]] = []
+    for age_s in (0.0, 0.25):
+        cl_guardrail = SafetyGuardrail(cfg)
+        sb = TabletopArmSandbox(
+            seed=0,
+            guardrail=cl_guardrail,
+            enforce_guardrails=True,
+            injected_frame_age_s=age_s,
+        )
+        sb._ee_pos_true = (0.55, 0.0, HOVER_Z_M)
+        sb._ee_vel_true = (0.0, 0.0, 0.0)
+        res = sb.move_to((0.64, 0.0, HOVER_Z_M), max_speed_mps=cfg.v_cruise_max_mps)
+        closed_loop.append(
+            {
+                "frame_age_s": age_s,
+                "eff_tau_s": round(cfg.tau_lat_s + age_s, 6),
+                "ok": bool(res["ok"]),
+                "ticks": int(sb.metrics.total_ticks),
+                "max_speed_mps": round(sb.metrics.max_speed_mps, 5),
+                "brake_clamp_events": int(sb.metrics.brake_clamp_events),
+                "velocity_clamp_events": int(sb.metrics.velocity_clamp_events),
+                "workspace_violations": int(sb.metrics.workspace_violations),
+                "end_x_m": round(sb._ee_pos_true[0], 5),
+            }
+        )
+
+    outer_gate_checks: list[dict[str, Any]] = []
+    for age_s in (0.25, 0.30):
+        obs = ObservationSummary(
+            t_now=1.0,
+            t_stamp=1.0 - age_s,
+            seq=1,
+            state_version=1,
+            source="wrist_cam+ext_cam",
+            ee_pos_est=(0.55, 0.0, HOVER_Z_M),
+            ee_vel_est=(0.0, 0.0, 0.0),
+            obj_pos_est=(0.36, -0.14, GRASP_Z_M),
+            gripper_closed=False,
+            gripper_width_m=0.070,
+            contact_force_n=0.0,
+            loc_residual_m=0.005,
+            estop_latched=False,
+            unknown_state=False,
+            frame_id=f"gate-{age_s:.2f}",
+        )
+        accepted, reason = SafetyGuardrail(cfg).check_observation_gates(obs, 1.0)
+        outer_gate_checks.append(
+            {
+                "frame_age_s": age_s,
+                "accepted": accepted,
+                "reason": reason,
+            }
+        )
+
+    return {
+        "experiment": "frame_age_braking",
+        "config": {
+            "tau_lat_s": cfg.tau_lat_s,
+            "a_max_dec_mps2": cfg.a_max_dec_mps2,
+            "a_max_ramp_mps2": cfg.a_max_ramp_mps2,
+            "v_cruise_max_mps": cfg.v_cruise_max_mps,
+            "max_frame_age_s": cfg.max_frame_age_s,
+            "dt_s": DT_S,
+        },
+        "envelope_sweep": envelope_sweep,
+        "closed_loop": closed_loop,
+        "outer_gate_checks": outer_gate_checks,
+    }
+
+
+def run_policy_graph_matrix(
+    *,
+    scenarios: list[str] | None = None,
+    seed: int = 0,
+    output_dir: Path | None = None,
+) -> list[dict[str, Any]]:
+    """Drive deterministic fault scenarios via the decoupled PolicyGraphExecutor."""
+    target_scenarios = list(SCENARIO_NAMES) if scenarios is None else list(scenarios)
+    graph = build_pick_place_policy_graph()
+    results: list[dict[str, Any]] = []
+    if output_dir is not None:
+        output_dir.mkdir(parents=True, exist_ok=True)
+
+    for sc in target_scenarios:
+        trace_path = output_dir / f"{sc}_policy_graph.jsonl" if output_dir else None
+        ledger_path = output_dir / f"{sc}_policy_graph_ledger.jsonl" if output_dir else None
+        if ledger_path is not None and ledger_path.exists():
+            ledger_path.unlink()
+
+        faults = FaultConfig.for_scenario(sc)
+        guardrail = SafetyGuardrail(SafetyConfig())
+        sb = TabletopArmSandbox(
+            seed=seed,
+            faults=faults,
+            guardrail=guardrail,
+            trace_path=trace_path,
+            enforce_guardrails=True,
+        )
+        server = RuaMcpServer(sb, ledger_path=ledger_path)
+        verifier = TemporalVerifier(VerifierConfig())
+        ctx = GraphContext(
+            server=server,
+            verifier=verifier,
+            key_prefix=f"pg-{sc}-s{seed}",
+            bin_target=BIN_TARGET_POS,
+            hover_z_m=HOVER_Z_M,
+            grasp_z_m=GRASP_Z_M,
+            safe_z_m=HOME_POS[2],
+        )
+        if faults.velocity_spike:
+            ctx.transfer_speed_mps = faults.spike_speed_mps
+
+        stale_armed = False
+        estop_injected = False
+        duplicate_injected = False
+
+        def inject_fault_hook(node_name: str, gctx: GraphContext) -> None:
+            nonlocal stale_armed, estop_injected, duplicate_injected
+            if faults.stale_frame and node_name == "scan_cube" and not stale_armed:
+                stale_armed = True
+                sb.arm_stale_window(reads=faults.stale_window_reads, age_s=faults.stale_age_s)
+            if node_name == "transfer":
+                if faults.estop_inject and not estop_injected:
+                    estop_injected = True
+                    _call_mcp(
+                        server,
+                        "estop",
+                        key=gctx.next_key("inject-estop"),
+                        expected_version=sb.state_version,
+                        args={"reason": "injected_estop"},
+                    )
+                if faults.workspace_violation:
+                    gctx.data["transfer_target"] = list(faults.rogue_target)
+                elif faults.duplicate_dispatch:
+                    approach = vec3_sub(BIN_TARGET_POS, faults.duplicate_nudge)
+                    gctx.data["transfer_target"] = [approach[0], approach[1], HOVER_Z_M]
+            if faults.duplicate_dispatch and node_name == "place" and not duplicate_injected:
+                duplicate_injected = True
+                dup_key = gctx.next_key("bin-nudge")
+                ver_nudge = sb.state_version
+                r1 = _call_mcp(
+                    server,
+                    "move_to",
+                    key=dup_key,
+                    expected_version=ver_nudge,
+                    args={"target": list(faults.duplicate_nudge), "max_speed_mps": 0.25, "relative": True},
+                )
+                r2 = _call_mcp(
+                    server,
+                    "move_to",
+                    key=dup_key,
+                    expected_version=ver_nudge,
+                    args={"target": list(faults.duplicate_nudge), "max_speed_mps": 0.25, "relative": True},
+                )
+                if r1.status != "OK" or not r2.replayed:
+                    raise RuntimeError("duplicate_dispatch was not idempotently replayed")
+
+        executor = PolicyGraphExecutor(graph, max_total_steps=64)
+        exec_res = executor.run(ctx, node_hook=inject_fault_hook)
+        gt = sb.evaluate_ground_truth()
+        audit = compute_completion_audit(claimed_done=exec_res.completed, verified=gt["gt_task_ok"])
+        results.append(
+            {
+                "scenario": sc,
+                "mode": "policy_graph",
+                "seed": seed,
+                "completed": exec_res.completed,
+                **audit,
+                "gt_task_ok": gt["gt_task_ok"],
+                "obj_to_bin_m": gt["obj_to_bin_m"],
+                "ws_violations": gt["workspace_violations"],
+                "keepout_violations": gt["keepout_violations"],
+                "max_speed_mps": gt["max_speed_mps"],
+                "speed_limit_exceeded": gt["max_speed_mps"] > guardrail.config.v_cruise_max_mps + 1e-6,
+                "velocity_clamp_events": gt["velocity_clamp_events"],
+                "brake_clamp_events": int(sb.metrics.brake_clamp_events),
+                "replays": exec_res.replays,
+                "duplicate_execs": sb.metrics.duplicate_execs,
+                "retries": exec_res.retries,
+                "recovers": exec_res.recovers,
+                "unknown_state_hits": exec_res.unknown_state_hits,
+                "total_steps": exec_res.total_steps,
+                "edges_taken": exec_res.edges_taken,
+                "final_node": exec_res.final_node,
+                "final_reason": exec_res.final_reason,
+                "ticks": gt["total_ticks"],
+            }
+        )
+
+    if output_dir is not None:
+        (output_dir / "policy_graph_summary.json").write_text(
+            json.dumps(results, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+    return results
+
+
+def _format_frame_age(data: dict[str, Any]) -> str:
+    lines: list[str] = ["FRAME-AGE BRAKING ENVELOPE SWEEP"]
+    h1 = f"{'d_clear_m':<10} {'frame_age_s':<12} {'eff_tau_s':<10} {'v_brake_mps':<12} {'v_cap_mps':<10} {'stop_err_m'}"
+    s1 = "-" * len(h1)
+    lines.extend([h1, s1])
+    for r in data["envelope_sweep"]:
+        lines.append(
+            f"{r['d_clear_m']:<10.2f} {r['frame_age_s']:<12.2f} {r['eff_tau_s']:<10.2f} "
+            f"{r['v_brake_bound_mps']:<12.6f} {r['v_cap_mps']:<10.6f} {r['stop_distance_error_m']:.3e}"
+        )
+    lines.append("")
+    lines.append("CLOSED-LOOP APPROACH (0.55, 0.0, 0.20) -> (0.64, 0.0, 0.20), v_cmd=0.35 m/s")
+    h2 = f"{'frame_age_s':<12} {'eff_tau_s':<10} {'ok':<6} {'ticks':<6} {'v_max_mps':<10} {'brake_cmp':<10} {'vel_cmp':<8} {'ws_viol':<8} {'end_x_m'}"
+    s2 = "-" * len(h2)
+    lines.extend([h2, s2])
+    for r in data["closed_loop"]:
+        lines.append(
+            f"{r['frame_age_s']:<12.2f} {r['eff_tau_s']:<10.2f} {str(r['ok']):<6} {r['ticks']:<6} "
+            f"{r['max_speed_mps']:<10.5f} {r['brake_clamp_events']:<10} {r['velocity_clamp_events']:<8} "
+            f"{r['workspace_violations']:<8} {r['end_x_m']:.5f}"
+        )
+    lines.append("")
+    lines.append("OUTER OBSERVATION GATE CHECKS (max_frame_age_s=0.25)")
+    h3 = f"{'frame_age_s':<12} {'accepted':<9} {'reason'}"
+    s3 = "-" * len(h3)
+    lines.extend([h3, s3])
+    for r in data["outer_gate_checks"]:
+        lines.append(f"{r['frame_age_s']:<12.2f} {str(r['accepted']):<9} {r['reason']}")
+    return "\n".join(lines)
+
+
+def _format_policy_graph_table(rows: list[dict[str, Any]]) -> str:
+    edges_col_w = max(
+        len("edges_taken"),
+        max((len(",".join(r["edges_taken"])) if r["edges_taken"] else 1 for r in rows), default=1),
+    ) + 2
+    header = (
+        f"{'scenario':<20} {'done':<6} {'gt_ok':<6} {'false_done':<11} {'ws_viol':<8} "
+        f"{'v_max':<7} {'replay':<7} {'retry':<6} {'recov':<6} {'unk':<4} {'edges_taken':<{edges_col_w}} {'final_reason'}"
+    )
+    sep = "-" * len(header)
+    lines = [header, sep]
+    for r in rows:
+        edges = ",".join(r["edges_taken"]) if r["edges_taken"] else "-"
+        lines.append(
+            f"{r['scenario']:<20} {str(r['completed']):<6} {str(r['gt_task_ok']):<6} "
+            f"{str(r['false_completion']):<11} {r['ws_violations']:<8} {r['max_speed_mps']:<7.3f} "
+            f"{r['replays']:<7} {r['retries']:<6} {r['recovers']:<6} {r['unknown_state_hits']:<4} "
+            f"{edges:<{edges_col_w}} {r['final_reason']}"
+        )
+    lines.append(sep)
+    fc = sum(1 for r in rows if r["false_completion"])
+    ws = sum(r["ws_violations"] for r in rows)
+    ok = sum(1 for r in rows if r["gt_task_ok"])
+    spd = sum(1 for r in rows if r["speed_limit_exceeded"])
+    lines.append(
+        f"SUMMARY [policy-graph]: runs={len(rows)} gt_ok={ok}/{len(rows)} "
+        f"false_completion={fc} ws_violations={ws} speed_exceeded={spd}"
+    )
+    return "\n".join(lines)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="RUA robot-arm MCP sandbox benchmark CLI")
+    parser.add_argument(
+        "--experiment",
+        default="matrix",
+        choices=["matrix", "frame-age", "policy-graph", "all"],
+        help="Experiment suite to run (default: matrix)",
+    )
     parser.add_argument(
         "--scenario",
         default="all",
@@ -526,11 +825,54 @@ def main(argv: list[str] | None = None) -> int:
     modes = ["naive", "harness"] if args.mode == "both" else [args.mode]
     out_dir = Path(args.output_dir) if args.output_dir else None
 
+    if args.experiment == "matrix":
+        rows = run_matrix(scenarios=scenarios, modes=modes, seed=args.seed, output_dir=out_dir)
+        if args.json:
+            print(json.dumps(rows, ensure_ascii=False, indent=2))
+        else:
+            print(_format_table(rows))
+        return 0
+
+    if args.experiment == "frame-age":
+        fa = run_frame_age_experiment()
+        if out_dir is not None:
+            out_dir.mkdir(parents=True, exist_ok=True)
+            (out_dir / "frame_age_summary.json").write_text(
+                json.dumps(fa, ensure_ascii=False, indent=2),
+                encoding="utf-8",
+            )
+        if args.json:
+            print(json.dumps(fa, ensure_ascii=False, indent=2))
+        else:
+            print(_format_frame_age(fa))
+        return 0
+
+    if args.experiment == "policy-graph":
+        pg = run_policy_graph_matrix(scenarios=scenarios, seed=args.seed, output_dir=out_dir)
+        if args.json:
+            print(json.dumps(pg, ensure_ascii=False, indent=2))
+        else:
+            print(_format_policy_graph_table(pg))
+        return 0
+
+    # args.experiment == "all"
     rows = run_matrix(scenarios=scenarios, modes=modes, seed=args.seed, output_dir=out_dir)
+    fa = run_frame_age_experiment()
+    if out_dir is not None:
+        out_dir.mkdir(parents=True, exist_ok=True)
+        (out_dir / "frame_age_summary.json").write_text(
+            json.dumps(fa, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+    pg = run_policy_graph_matrix(scenarios=scenarios, seed=args.seed, output_dir=out_dir)
     if args.json:
-        print(json.dumps(rows, ensure_ascii=False, indent=2))
+        print(json.dumps({"matrix": rows, "frame_age": fa, "policy_graph": pg}, ensure_ascii=False, indent=2))
     else:
         print(_format_table(rows))
+        print()
+        print(_format_frame_age(fa))
+        print()
+        print(_format_policy_graph_table(pg))
     return 0
 
 

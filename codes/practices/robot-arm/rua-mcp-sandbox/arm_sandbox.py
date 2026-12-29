@@ -25,6 +25,7 @@ from contracts import (
     PLACE_TOLERANCE_M,
     ObservationSummary,
     Vec3,
+    is_finite_number,
     vec3_add,
     vec3_dist,
     vec3_norm,
@@ -106,6 +107,7 @@ class SandboxMetrics:
     keepout_violations: int = 0
     max_speed_mps: float = 0.0
     velocity_clamp_events: int = 0
+    brake_clamp_events: int = 0
     stale_frames_served: int = 0
     loc_drift_ticks: int = 0
     slips_triggered: int = 0
@@ -127,6 +129,7 @@ class TabletopArmSandbox:
         guardrail: SafetyGuardrail | None = None,
         trace_path: Path | str | None = None,
         enforce_guardrails: bool = True,
+        injected_frame_age_s: float = 0.0,
     ) -> None:
         self.seed = int(seed)
         self.rng = random.Random(self.seed)
@@ -134,6 +137,9 @@ class TabletopArmSandbox:
         self.guardrail = guardrail or SafetyGuardrail()
         self.enforce_guardrails = bool(enforce_guardrails)
         self.envelope: WorkspaceEnvelope = self.guardrail.envelope
+        self._injected_frame_age_s: float = 0.0
+        self.set_injected_frame_age(injected_frame_age_s)
+        self.last_brake_info: dict[str, Any] = {}
 
         self.t: float = 0.0
         self.tick: int = 0
@@ -188,6 +194,12 @@ class TabletopArmSandbox:
             with self.trace_path.open("a", encoding="utf-8") as fh:
                 fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
 
+    def set_injected_frame_age(self, age_s: float) -> None:
+        """Set a deterministic non-negative finite observation frame age for braking."""
+        if not is_finite_number(age_s) or float(age_s) < 0.0:
+            raise ValueError(f"injected_frame_age_s must be a non-negative finite number, got {age_s!r}")
+        self._injected_frame_age_s = float(age_s)
+
     def _bump_version(self) -> int:
         self.state_version += 1
         return self.state_version
@@ -212,11 +224,15 @@ class TabletopArmSandbox:
                 self._ee_vel_true,
                 desired_vel,
                 DT_S,
-                frame_age_s=0.0,
+                frame_age_s=self._injected_frame_age_s,
             )
+            self.last_brake_info = dict(clamp_info)
+            if clamp_info["brake_clamped"]:
+                self.metrics.brake_clamp_events += 1
             if clamp_info["brake_clamped"] or clamp_info["cap_clamped"] or clamp_info["ramp_clamped"]:
                 self.metrics.velocity_clamp_events += 1
         else:
+            self.last_brake_info = {}
             actual_vel = desired_vel
 
         next_pos = vec3_add(self._ee_pos_true, vec3_scale(actual_vel, DT_S))

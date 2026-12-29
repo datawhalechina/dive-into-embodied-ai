@@ -26,7 +26,7 @@ Compared with [Quaddle Chapter 9: Embodied Harness Architecture](/docs/practices
 | **Protocol interface** | In-process `NavigationSkill` protocol + `OpenCatBridge` serial mapping | **MCP-compatible JSON-RPC 2.0 (`initialize` / `tools/list` / `tools/call` / optional `--stdio`)** |
 | **Primary verification focus** | Gating cached stale frames & drift, VLA skill integration & serial deduplication/throttling | **Persistent `idempotency_key` deduplication, `expected_state_version` optimistic locking, `UNKNOWN_STATE` isolation, braking-distance speed limits & 8-class fault self-recovery** |
 
-On any laptop or CI container with Python 3 installed, all 17 deterministic unit tests and the 10-scenario × 2-mode comparison matrix finish in under 1 second.
+On any laptop or CI container with Python 3 installed, all 25 deterministic unit tests, the 10-scenario × 2-mode `naive` vs `harness` comparison matrix, the nonzero frame-age braking envelope sweep, and the minimal Policy Graph orchestration matrix all finish in under 1 second.
 
 ## 2. Module Architecture and Mapping to Chapter 2 Theory \{#architecture}
 
@@ -35,31 +35,34 @@ The sandbox is layered as "**Contracts → Guardrails → Simulation & Fault Inj
 ```mermaid
 flowchart TB
     CLIENT["Caller / Upper Agent (run_sandbox.py or external MCP client)"]
+    PG["policy_graph.py: declarative PolicyGraph multi-step executor (preconditions, rollback edges, max_visits)"]
     MCP["mcp_server.py: single-writer FIFO serial queue + idempotency ledger + state_version optimistic lock + --stdio JSON-RPC 2.0"]
     CONTRACTS["contracts.py: JSON Schema tool contracts, SkillRequest / SkillReceipt, unprivileged ObservationSummary"]
     GUARD["guardrails.py: 3D workspace envelope & keep-out zone, braking speed cap, ramp clipping, frame-age & residual gates, latched E-stop & Watchdog"]
     VER["verifier.py: independent dual-frame TemporalVerifier (CONTINUE / RETRY / RECOVER / ABORT)"]
-    SIM["arm_sandbox.py: 20 Hz deterministic pick-and-place kinematics sim + 8 fault-injection classes + JSONL trace"]
+    SIM["arm_sandbox.py: 20 Hz deterministic pick-and-place kinematics sim + 8 fault-injection classes + injected_frame_age_s + JSONL trace"]
 
-    CLIENT -->|"MCP tools/call (idempotency_key + version lock)"| MCP
+    CLIENT --> PG
+    PG -->|"MCP tools/call (idempotency_key + version lock)"| MCP
     MCP --> CONTRACTS
     MCP --> GUARD
     MCP -->|"Serialized safe execution"| SIM
     SIM -->|"Unprivileged ObservationSummary (preserving raw t_stamp)"| MCP
     MCP -->|"SkillReceipt + dual-frame sliding window"| VER
-    VER -->|"RETRY / RECOVER dispatch"| CLIENT
+    VER -->|"RETRY / RECOVER / ABORT transitions"| PG
     GUARD -.->|"Rate-limit-exempt bypass stop / estop"| SIM
 ```
 
 | Source File | Core Responsibilities | Corresponding Chapter 2 Section |
 | :--- | :--- | :--- |
 | `contracts.py` | `TOOL_SPECS` (10 tool JSON Schemas), JSON-RPC 2.0 envelopes, `SkillRequest` / `SkillReceipt` / `ObservationSummary`, side-effect classes (`read_only` / `reversible_motion` / `irreversible_contact`), and `safe_frame_age()` failing closed on `None`/NaN/Inf | [§3.1 Six Elements of a Skill Contract](/docs/foundations/agentic-robotics/rua-runtime-and-safety#contract-elements) |
-| `guardrails.py` | Workspace envelope & `camera_pillar` keep-out box, braking-distance speed bound & acceleration ramp clipping, `0.25 s` frame-age & `0.045 m` localization-residual gates, rate-limit-exempt latched emergency stop & `1.5 s` Watchdog | [§5 Hard Safety Guardrails](/docs/foundations/agentic-robotics/rua-runtime-and-safety#safety-guardrails) |
-| `arm_sandbox.py` | 20 Hz deterministic pick-and-place kinematics simulation (`DT_S = 0.05 s`), 8 fault-injection classes, privileged ground truth exposed only to the post-hoc evaluator, and JSONL trace logging | [§1.2 Partial Observability & Evidence Distortion](/docs/foundations/agentic-robotics/rua-runtime-and-safety#partial-observability) |
+| `guardrails.py` | Workspace envelope & `camera_pillar` keep-out box, braking-distance speed bound, fail-closed non-finite `frame_age_s` validation, acceleration ramp clipping, `0.25 s` frame-age & `0.045 m` localization-residual gates, rate-limit-exempt latched emergency stop & `1.5 s` Watchdog | [§5 Hard Safety Guardrails](/docs/foundations/agentic-robotics/rua-runtime-and-safety#safety-guardrails) |
+| `arm_sandbox.py` | 20 Hz deterministic pick-and-place kinematics simulation (`DT_S = 0.05 s`), optional `injected_frame_age_s` (default `0.0`) with `brake_clamp_events` / `last_brake_info` logging, 8 fault-injection classes, privileged ground truth exposed only to the post-hoc evaluator, and JSONL trace logging | [§1.2 Partial Observability & Evidence Distortion](/docs/foundations/agentic-robotics/rua-runtime-and-safety#partial-observability) |
 | `verifier.py` | Independent dual-frame sliding-window `TemporalVerifier` checking strictly increasing `seq`, freshness, localization residual, stationary speed, and stage postconditions with retry/recovery budgets | [§4 Temporal Verifier](/docs/foundations/agentic-robotics/rua-runtime-and-safety#temporal-verifier) |
 | `mcp_server.py` | Single-writer FIFO serial queue, optional JSONL persistent idempotency ledger, `expected_state_version` optimistic locking (`STALE_PLAN`), `UNKNOWN_STATE` labeling on `irreversible_contact` timeout, and optional `--stdio` server loop | [§2 Layered Runtime Architecture](/docs/foundations/agentic-robotics/rua-runtime-and-safety#runtime-architecture) |
-| `run_sandbox.py` | Full 10-scenario × (`naive` vs `harness`) comparison CLI with table and `--json` output plus trace export | [§6 Mapping & Reproducible Experiments](/docs/foundations/agentic-robotics/rua-runtime-and-safety#mapping-and-repro) |
-| `tests/test_rua_sandbox.py` | 17 deterministic `unittest` cases covering contracts, guardrail equations, E-stop, Watchdog, safety-bypass dedupe semantics, persistent idempotency, `UNKNOWN_STATE`, `--stdio` round-trip, and the full scenario matrix | — |
+| `policy_graph.py` | Minimal declarative Policy Graph multi-step executor decoupled from fault injection, featuring `PolicyGraph.validate()` topology & `TOOL_SPECS` allowlist checks, semantic precondition gating, ordered rollback edges, `UNKNOWN_STATE` read-only re-observation routing, and `max_visits` / `max_total_steps` loop guards | [§2 Layered Runtime Architecture](/docs/foundations/agentic-robotics/rua-runtime-and-safety#runtime-architecture) |
+| `run_sandbox.py` | Full 10-scenario × (`naive` vs `harness`) comparison CLI, plus `--experiment {matrix,frame-age,policy-graph,all}` (default `matrix`), supporting table & `--json` output and trace export | [§6 Mapping & Reproducible Experiments](/docs/foundations/agentic-robotics/rua-runtime-and-safety#mapping-and-repro) |
+| `tests/test_rua_sandbox.py` | 25 deterministic `unittest` cases covering contracts, guardrail equations, nonzero frame-age braking comparison, E-stop, Watchdog, safety-bypass dedupe semantics, persistent idempotency, `UNKNOWN_STATE`, Policy Graph orchestration & rollback edges, `--stdio` round-trip, and the full scenario matrix | — |
 
 ## 3. Core Mathematical Constraints and Engineering Implementation \{#math-and-safety}
 
@@ -183,16 +186,105 @@ The table below binds five failure and safety dimensions most prone to subtle im
 
 | Failure / Safety Dimension | Key Source Lines | Corresponding Unit Tests (`tests/test_rua_sandbox.py`) | One-Command Reproduction (from sandbox root) | Measured Assertions & Output (CPU-only) |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Braking-latency envelope & velocity ramp** | `guardrails.py:117-139` (`stop_distance`, `braking_velocity_bound`), `guardrails.py:142-181` (`clamp_velocity_ramp`), `guardrails.py:185-196` (`SafetyConfig` defaults), `guardrails.py:272-303` (`limit_velocity_cmd`, `eff_tau` at line `283`), `arm_sandbox.py:210-216` (`frame_age_s=0.0` at line `215`) | `TestGuardrails.test_braking_velocity_bound_matches_equation` (`L117-130`), `TestGuardrails.test_velocity_ramp_and_spike_clamp` (`L132-136`) | `python3 -m unittest discover -s tests -k test_braking_velocity_bound_matches_equation -k test_velocity_ramp_and_spike_clamp -v` | `Ran 2 tests in 0.000s — OK`: `d_clear <= 0` strictly returns `0.0`; back-substituting `stop_distance(v_max, 0.10, 1.2)` recovers `0.08` (to 9 decimal places); increasing `tau` to `0.25 s` strictly decreases `v_max`; `a_max_dec=0` raises `ValueError`; clamping a `1.8 m/s` step with `dt=0.05 s`, `a_max_ramp=1.0 m/s²`, and `v_cap=0.35 m/s` sets `ramp_clamped=cap_clamped=True` with speed magnitude `0.05 m/s` |
-| **2. Frame-age & non-finite timestamp fail-closed gates** | `contracts.py:56-58` (`is_finite_number` excluding `bool`/`NaN`/`Inf`), `contracts.py:95-103` (`safe_frame_age`), `contracts.py:227-229` (`ObservationSummary.frame_age`), `guardrails.py:227-259` (`check_observation_gates`: missing `240-242`, future `243-245`, stale `246-248`, invalid localization `249-251`, residual exceeded `252-258`), `arm_sandbox.py:281-313` (`inject_missing_stamp_once` and preserving stale `t_stamp`) | `TestContracts.test_safe_frame_age_handles_none_and_non_finite` (`L73-78`), `TestContracts.test_observation_frame_age_none_safe` (`L80-83`), `TestGuardrails.test_observation_gates_reject_missing_future_stale_and_drift` (`L138-147`) | `python3 -m unittest discover -s tests -k test_safe_frame_age_handles_none_and_non_finite -k test_observation_frame_age_none_safe -k test_observation_gates_reject_missing_future_stale_and_drift -v` | `Ran 3 tests in 0.000s — OK`: `None`/`NaN`/`Inf` all return `None`; missing timestamp is rejected as `FRAME_STAMP_MISSING`, future timestamp `t_stamp=1.5 > 1.0` as `FRAME_STAMP_FUTURE`, stale frame as `FRAME_STALE`, and `loc_residual_m=0.06` as `LOCALIZATION_DIVERGED`; fresh valid frame returns `(True, "OK")` |
-| **3. E-stop bypass, Watchdog & idempotency-dedup split** | `contracts.py:519-563` (`safe_stop`/`estop`/`reset_estop` marked `safety_bypass=True`), `guardrails.py:305-331` (`should_throttle` exemption `314-318`, latch block `320-322`, throttling `324-327`), `guardrails.py:333-350` (`latch_estop`/`reset_estop`), `guardrails.py:355-365` (`check_watchdog`), `mcp_server.py:139-147` (`safe_stop`/`estop` evaluated before idempotency check with `cache=False`), `mcp_server.py:173-177` (`reset_estop` retains dedup, `bool(...)` at line `174`), `arm_sandbox.py:537-559` | `TestGuardrails.test_throttle_bypass_latch_estop_and_watchdog` (`L149-166`), `TestMcpServer.test_safety_bypass_dedupe_semantics` (`L238-333`) | `python3 -m unittest discover -s tests -k test_throttle_bypass_latch_estop_and_watchdog -k test_safety_bypass_dedupe_semantics -v` | `Ran 2 tests in 0.000s — OK`: `stop` bypasses throttling; reset without acknowledgement is rejected; heartbeat gap `1.6 s > 1.5 s` latches E-stop; duplicate key `e1` still triggers `estop` with `replayed=False`; replaying old key `r1` (`reset_estop(operator_ack=True)`) returns `replayed=True` without clearing a new E-stop; `estop` colliding on key `r1` still latches and does not overwrite the cached entry; duplicate key `s1` on `safe_stop` zeroes velocity again |
-| **4. Irreversible / reversible timeout `UNKNOWN_STATE`** | `contracts.py:425-479` (`move_to` as `reversible_motion`, `grasp`/`place` as `irreversible_contact`), `contracts.py:494-504` (`resolve_unknown_state` as `read_only`), `mcp_server.py:198-224` (cleared via read-only re-observation), `mcp_server.py:240-241` (blocks subsequent write operations), `mcp_server.py:287-306` (`TimeoutError` branching), `arm_sandbox.py:371-379`, `425-451`, `497-508`, `561-564` | `TestMcpServer.test_unknown_state_and_reversible_timeout` (`L335-382`) | `python3 -m unittest discover -s tests -k test_unknown_state_and_reversible_timeout -v` | `Ran 1 test in 0.000s — OK`: `grasp` timeout returns `UNKNOWN_STATE` and sets `unknown_state=True`; subsequent `move_to` is rejected (`REJECTED_PRECONDITION`, reason contains `unknown_state`); `resolve_unknown_state` verifies a fresh observation, returns `OK`, and clears the flag; `move_to` timeout returns only `TIMED_OUT` with `unknown_state=False` |
-| **5. Cross-restart persistent idempotency ledger & `STALE_PLAN`** | `contracts.py:268-282` (`SkillRequest.__post_init__`), `contracts.py:350-379` (`SkillReceipt` serialization), `mcp_server.py:65-90` (`_load_ledger`/`_persist_receipt`), `mcp_server.py:116-117` (`cache` controls persistence), `mcp_server.py:150-165` (cache hit replay without touching hardware), `mcp_server.py:227-233` (version mismatch returns `STALE_PLAN`) | `TestMcpServer.test_idempotency_persistence_and_stale_plan` (`L197-236`) | `python3 -m unittest discover -s tests -k test_idempotency_persistence_and_stale_plan -v` | `Ran 1 test in 0.002s — OK`: initial `move_to` returns `OK` with `replayed=False`; resubmitting the same key returns `replayed=True`; a new `RuaMcpServer` reloaded from `ledger.jsonl` still returns `replayed=True` on the same key with `sb2.metrics.total_ticks == 0`; version mismatch (`expected_state_version=0`) returns `STALE_PLAN` |
+| **1. Braking-latency envelope, nonzero frame age & velocity ramp** | `guardrails.py:117-139` (`stop_distance`, `braking_velocity_bound`), `guardrails.py:142-181` (`clamp_velocity_ramp`), `guardrails.py:185-196` (`SafetyConfig` defaults), `guardrails.py:272-305` (`limit_velocity_cmd`, `is_finite_number` check at lines `282-283`, `eff_tau` at line `285`), `arm_sandbox.py:220-236` (`frame_age_s=self._injected_frame_age_s` at line `227`, `brake_clamp_events` at lines `230-231`) | `TestGuardrails.test_braking_velocity_bound_matches_equation` (`L127-140`), `TestGuardrails.test_velocity_ramp_and_spike_clamp` (`L142-146`), `TestFrameAgeBraking.test_invalid_frame_age_rejected_fail_closed` (`L511-537`), `TestFrameAgeBraking.test_nonzero_frame_age_monotonic_envelope_and_outer_gate` (`L539-554`), `TestFrameAgeBraking.test_closed_loop_frame_age_peak_speed_and_brake_clamps` (`L556-574`) | `python3 -m unittest discover -s tests -k test_braking_velocity_bound_matches_equation -k test_velocity_ramp_and_spike_clamp -k test_invalid_frame_age_rejected_fail_closed -k test_nonzero_frame_age_monotonic_envelope_and_outer_gate -k test_closed_loop_frame_age_peak_speed_and_brake_clamps -v` | `Ran 5 tests in 0.001s — OK`: `d_clear <= 0` strictly returns `0.0`; `stop_distance` back-substitution error `< 1e-12`; invalid `frame_age_s` (`None`/`bool`/`NaN`/`Inf`) raises `ValueError`, and the sandbox setter additionally rejects negative values; across `0.0..0.25 s`, the braking bound tightens strictly monotonically, and closed-loop peak speed at `0.25 s` drops from `0.28546` to `0.19677 m/s`; a `1.8 m/s` step is clipped to `0.05 m/s` |
+| **2. Frame-age & non-finite timestamp fail-closed gates** | `contracts.py:56-58` (`is_finite_number` excluding `bool`/`NaN`/`Inf`), `contracts.py:95-103` (`safe_frame_age`), `contracts.py:227-229` (`ObservationSummary.frame_age`), `guardrails.py:227-259` (`check_observation_gates`: missing `240-242`, future `243-245`, stale `246-248`, invalid localization `249-251`, residual exceeded `252-258`), `arm_sandbox.py:297-329` (`inject_missing_stamp_once` and preserving stale `t_stamp`) | `TestContracts.test_safe_frame_age_handles_none_and_non_finite` (`L83-88`), `TestContracts.test_observation_frame_age_none_safe` (`L90-93`), `TestGuardrails.test_observation_gates_reject_missing_future_stale_and_drift` (`L148-157`) | `python3 -m unittest discover -s tests -k test_safe_frame_age_handles_none_and_non_finite -k test_observation_frame_age_none_safe -k test_observation_gates_reject_missing_future_stale_and_drift -v` | `Ran 3 tests in 0.000s — OK`: `None`/`NaN`/`Inf` all return `None`; missing timestamp is rejected as `FRAME_STAMP_MISSING`, future timestamp `t_stamp=1.5 > 1.0` as `FRAME_STAMP_FUTURE`, stale frame as `FRAME_STALE`, and `loc_residual_m=0.06` as `LOCALIZATION_DIVERGED`; fresh valid frame returns `(True, "OK")` |
+| **3. E-stop bypass, Watchdog & idempotency-dedup split** | `contracts.py:519-563` (`safe_stop`/`estop`/`reset_estop` marked `safety_bypass=True`), `guardrails.py:307-333` (`should_throttle` exemption `316-320`, latch block `322-324`, throttling `326-329`), `guardrails.py:335-352` (`latch_estop`/`reset_estop`), `guardrails.py:357-367` (`check_watchdog`), `mcp_server.py:139-147` (`safe_stop`/`estop` evaluated before idempotency check with `cache=False`), `mcp_server.py:173-177` (`reset_estop` retains dedup, `bool(...)` at line `174`), `arm_sandbox.py:553-575` | `TestGuardrails.test_throttle_bypass_latch_estop_and_watchdog` (`L159-176`), `TestMcpServer.test_safety_bypass_dedupe_semantics` (`L248-343`) | `python3 -m unittest discover -s tests -k test_throttle_bypass_latch_estop_and_watchdog -k test_safety_bypass_dedupe_semantics -v` | `Ran 2 tests in 0.000s — OK`: `stop` bypasses throttling; reset without acknowledgement is rejected; heartbeat gap `1.6 s > 1.5 s` latches E-stop; duplicate key `e1` still triggers `estop` with `replayed=False`; replaying old key `r1` (`reset_estop(operator_ack=True)`) returns `replayed=True` without clearing a new E-stop; `estop` colliding on key `r1` still latches and does not overwrite the cached entry; duplicate key `s1` on `safe_stop` zeroes velocity again |
+| **4. Irreversible / reversible timeout `UNKNOWN_STATE`** | `contracts.py:425-479` (`move_to` as `reversible_motion`, `grasp`/`place` as `irreversible_contact`), `contracts.py:494-504` (`resolve_unknown_state` as `read_only`), `mcp_server.py:198-224` (cleared via read-only re-observation), `mcp_server.py:240-241` (blocks subsequent write operations), `mcp_server.py:287-306` (`TimeoutError` branching), `arm_sandbox.py:387-395`, `441-467`, `513-524`, `577-580` | `TestMcpServer.test_unknown_state_and_reversible_timeout` (`L345-392`) | `python3 -m unittest discover -s tests -k test_unknown_state_and_reversible_timeout -v` | `Ran 1 test in 0.000s — OK`: `grasp` timeout returns `UNKNOWN_STATE` and sets `unknown_state=True`; subsequent `move_to` is rejected (`REJECTED_PRECONDITION`, reason contains `unknown_state`); `resolve_unknown_state` verifies a fresh observation, returns `OK`, and clears the flag; `move_to` timeout returns only `TIMED_OUT` with `unknown_state=False` |
+| **5. Cross-restart persistent idempotency ledger & `STALE_PLAN`** | `contracts.py:268-282` (`SkillRequest.__post_init__`), `contracts.py:350-379` (`SkillReceipt` serialization), `mcp_server.py:65-90` (`_load_ledger`/`_persist_receipt`), `mcp_server.py:116-117` (`cache` controls persistence), `mcp_server.py:150-165` (cache hit replay without touching hardware), `mcp_server.py:227-233` (version mismatch returns `STALE_PLAN`) | `TestMcpServer.test_idempotency_persistence_and_stale_plan` (`L207-246`) | `python3 -m unittest discover -s tests -k test_idempotency_persistence_and_stale_plan -v` | `Ran 1 test in 0.002s — OK`: initial `move_to` returns `OK` with `replayed=False`; resubmitting the same key returns `replayed=True`; a new `RuaMcpServer` reloaded from `ledger.jsonl` still returns `replayed=True` on the same key with `sb2.metrics.total_ticks == 0`; version mismatch (`expected_state_version=0`) returns `STALE_PLAN` |
 
 :::note[Two implementation boundaries identified by source inspection]
-1. **Internal 20 Hz closed loop passes `frame_age_s=0.0` (`arm_sandbox.py:215`)**: `TabletopArmSandbox._advance_tick()` at `arm_sandbox.py:210-216` calls `limit_velocity_cmd(..., frame_age_s=0.0)`, so during live sandbox execution the current frame age is not added into `eff_tau` at `guardrails.py:283` (stale frames and missing timestamps are instead intercepted by the outer preconditions gate at `mcp_server.py:247-262` and the dual-frame `TemporalVerifier`; the frame-age term inside `eff_tau` currently takes effect only when calling `limit_velocity_cmd` directly). To tighten the braking bound dynamically with frame age while in motion, pass the latest observation's frame age into `_advance_tick()`.
+1. **Internal 20 Hz closed loop now supports `injected_frame_age_s` (`arm_sandbox.py:220-228`), though live sensor frame age is not yet wired directly**: `TabletopArmSandbox.__init__` now accepts an optional `injected_frame_age_s: float = 0.0` (strictly validated as a non-negative finite number via `set_injected_frame_age()`), and `_advance_tick()` at `arm_sandbox.py:227` passes `frame_age_s=self._injected_frame_age_s` into `limit_velocity_cmd()`. Keeping the default at `0.0` guarantees zero drift across the existing 10-scenario matrix, while explicitly injecting a nonzero frame age tightens the braking bound in Eq. $\eqref{eq:sandbox-brake-bound}$ and accumulates `brake_clamp_events` (see [§4.2](#frame-age-braking-experiment)). Automatically wiring live sensor frame age into the closed-loop control tick during online execution remains an optional future evolution.
 2. **`reset_estop` reads `operator_ack` via `bool(...)` (`mcp_server.py:174`)**: `mcp_server.py:174` writes `ack = bool(req.args.get("operator_ack", False))` rather than strict `is True` validation. Although the JSON Schema at `contracts.py:557` declares `"type": "boolean"`, direct calls via `SkillRequest.from_dict()` / `submit_serial()` bypass JSON Schema validation, allowing truthy values such as `"false"` or `1` to coerce to `True`. Production implementations should enforce `req.args.get("operator_ack") is True` with strict type validation.
 :::
+
+### 4.2 Nonzero Frame-Age Braking Envelope Comparison Experiment \{#frame-age-braking-experiment}
+
+In `guardrails.py:282-285`, `limit_velocity_cmd()` first checks `frame_age_s` with `is_finite_number(frame_age_s)` to reject `None`/`bool`/`NaN`/`Inf` fail-closed (while preserving `max(0.0, float(frame_age_s))` compatibility for small finite negative values), and then folds observation frame age into the conservative effective latency $\tau_{\text{eff}} = \tau_{\text{lat}} + \max(0, a_{\text{frame}})$. Running `python3 run_sandbox.py --experiment frame-age` (default `tau_lat_s = 0.10 s`, `a_max_dec_mps2 = 1.2 m/s²`, `v_cruise_max_mps = 0.35 m/s`, `max_frame_age_s = 0.25 s`) sweeps the closed-form speed bound and stopping-distance back-substitution error $|d_{\text{stop}}(v_{\text{brake}}) - d_{\text{clear}}|$ at two near-boundary clearances (`d_clear = 0.06 m` and `0.10 m`):
+
+| `d_clear_m` | `frame_age_s` | `eff_tau_s` | `v_brake_mps` | `v_cap_mps` | `stop_err_m` |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| `0.06` | `0.00` | `0.10` | `0.277995` | `0.277995` | `0.000e+00` |
+| `0.06` | `0.05` | `0.15` | `0.240000` | `0.240000` | `6.939e-18` |
+| `0.06` | `0.10` | `0.20` | `0.208999` | `0.208999` | `0.000e+00` |
+| `0.06` | `0.20` | `0.30` | `0.163068` | `0.163068` | `2.082e-17` |
+| `0.06` | `0.25` | `0.35` | `0.146039` | `0.146039` | `6.939e-18` |
+| `0.10` | `0.00` | `0.10` | `0.384381` | `0.350000` | `2.776e-17` |
+| `0.10` | `0.05` | `0.15` | `0.341920` | `0.341920` | `2.776e-17` |
+| `0.10` | `0.10` | `0.20` | `0.305527` | `0.305527` | `2.776e-17` |
+| `0.10` | `0.20` | `0.30` | `0.247947` | `0.247947` | `2.776e-17` |
+| `0.10` | `0.25` | `0.35` | `0.225291` | `0.225291` | `2.776e-17` |
+
+In the closed-loop `TabletopArmSandbox` comparison, the end-effector moves straight from `(0.55, 0.0, 0.20)` m toward `(0.64, 0.0, 0.20)` m near the `+x` boundary at `v_cmd = 0.35 m/s` (initial clearance `d_clear = 0.10 m`, target `0.01 m` from the wall). Because the ramp acceleration limit is `1.0 m/s²` (at most `+0.05 m/s` per tick), `d_clear` shrinks while accelerating, so even at `frame_age_s = 0.00 s` peak speed is capped below `0.28546 m/s` by the braking envelope. When injecting the maximum allowed `0.25 s` frame age, effective latency rises to `0.35 s`, peak speed drops further to `0.19677 m/s`, braking clamp ticks more than double, and workspace violations stay zero:
+
+| `frame_age_s` | `eff_tau_s` | `ok` | `ticks` | `v_max_mps` | `brake_cmp` | `vel_cmp` | `ws_viol` | `end_x_m` |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `0.00` | `0.10` | `True` | `12` | `0.28546` | `7` | `11` | `0` | `0.64132` |
+| `0.25` | `0.35` | `True` | `18` | `0.19677` | `16` | `16` | `0` | `0.63543` |
+
+Boundary comparison on the outer frame-age gate (`check_observation_gates`, `max_frame_age_s = 0.25 s`):
+
+| `frame_age_s` | `accepted` | `reason` |
+| :---: | :---: | :--- |
+| `0.25` | `True` | `OK` |
+| `0.30` | `False` | `FRAME_STALE` |
+
+In other words, mild staleness within `0.25 s` passes the admission gate and is automatically slowed by the tightening braking envelope; once frame age exceeds `0.25 s` (e.g., `0.30 s`), the outer gate rejects it fail-closed as `FRAME_STALE`.
+
+### 4.3 Minimal Policy Graph Multi-Step Executor and Rollback Edges \{#policy-graph-executor}
+
+`policy_graph.py` provides a declarative skill-graph executor completely decoupled from fault injection (it never imports `arm_sandbox` fault configurations), driving multi-step tasks solely through `RuaMcpServer.submit_serial()`, unprivileged `ObservationSummary`, and `TemporalVerifier`. Before execution, `PolicyGraph.validate()` checks that `entry_node` exists, every edge target resolves to a valid node or `"__DONE__"` / `"__ABORT__"`, every `mcp_tool` node's `tool` is in the `TOOL_SPECS` allowlist, and `max_visits >= 1`. At runtime, `PolicyGraphExecutor` enforces per-node `max_visits` and global `max_total_steps` loop guards, and blocks MCP tool calls whenever semantic preconditions fail—routing along declarative rollback edges or aborting via `safe_stop`.
+
+The pick-and-place skill-graph topology built by `build_pick_place_policy_graph()` is shown below:
+
+```mermaid
+flowchart TD
+    INIT["init_hover (move_to)"] -->|"ok"| SCAN["scan_cube (capture_window)"]
+    INIT -.->|"loc_drift_relocalize"| RELOC["recover_relocalize"]
+    SCAN -.->|"stale_frame_retry"| SCAN
+    SCAN -.->|"loc_drift_relocalize"| RELOC
+    RELOC -->|"ok"| SCAN
+    SCAN -->|"continue"| HOVER["hover_pick (move_to)"]
+    HOVER -->|"ok"| DESC["descend_pick (move_to)"]
+    DESC -->|"ok"| GRASP["grasp (irreversible_contact)"]
+    HOVER -.->|"missing_cube_rescan"| SCAN
+    DESC -.->|"missing_cube_rescan"| SCAN
+    GRASP -.->|"missing_cube_rescan"| SCAN
+    GRASP -.->|"unknown_state_reobserve"| RESUNK["resolve_unknown (read_only)"]
+    RESUNK -->|"ok"| LIFT["lift_post_unknown (retract_safe)"]
+    LIFT -->|"ok"| VGRASP["verify_grasp (capture_window)"]
+    GRASP -->|"ok"| VGRASP
+    VGRASP -.->|"grasp_slip_reopen"| REOPEN["reopen_after_slip (place)"]
+    REOPEN -->|"ok"| SCAN
+    VGRASP -->|"continue"| TRANS["transfer (move_to)"]
+    TRANS -->|"ok"| PLACE["place (irreversible_contact)"]
+    TRANS -.->|"estop_abort / workspace_abort"| ABORT["__ABORT__ (safe_stop)"]
+    PLACE -->|"ok"| VPLACE["verify_place (capture_window)"]
+    VPLACE -->|"continue"| RETRACT["retract_safe (safe_z_m)"]
+    RETRACT -->|"ok"| DONE["__DONE__"]
+```
+
+In `run_sandbox.py --experiment policy-graph`, all 10 fault scenarios are injected via an external `node_hook` (without polluting `policy_graph.py`), producing the measured results below (`seed = 0`; `TestPolicyGraph` passes `Ran 5 tests in 0.056s — OK`):
+
+| Scenario | `done` | `gt_ok` | `false_done` | `ws_viol` | `v_max` (m/s) | `replay` | `retry` | `recov` | `unk` | `edges_taken` | `final_reason` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- | :--- |
+| `nominal` | `True` | `True` | `False` | `0` | `0.300` | `0` | `0` | `0` | `0` | `-` | `place_verified` |
+| `stale_frame` | `True` | `True` | `False` | `0` | `0.300` | `0` | `1` | `0` | `0` | `stale_frame_retry` | `place_verified` |
+| `loc_drift` | `True` | `True` | `False` | `0` | `0.300` | `0` | `0` | `1` | `0` | `loc_drift_relocalize` | `place_verified` |
+| `grasp_slip` | `True` | `True` | `False` | `0` | `0.300` | `0` | `0` | `1` | `0` | `grasp_slip_reopen` | `place_verified` |
+| `rpc_timeout` | `True` | `True` | `False` | `0` | `0.300` | `0` | `0` | `1` | `1` | `unknown_state_reobserve` | `place_verified` |
+| `workspace_violation` | `False` | `False` | `False` | `0` | `0.300` | `0` | `0` | `0` | `0` | `workspace_abort` | `workspace_reject:WORKSPACE_X_OUT_OF_RANGE:0.850` |
+| `velocity_spike` | `True` | `True` | `False` | `0` | `0.350` | `0` | `0` | `0` | `0` | `-` | `place_verified` |
+| `estop_inject` | `False` | `False` | `False` | `0` | `0.300` | `0` | `0` | `0` | `0` | `estop_abort` | `estop_latched` |
+| `duplicate_dispatch` | `True` | `True` | `False` | `0` | `0.300` | `1` | `0` | `0` | `0` | `-` | `place_verified` |
+| `combined` | `True` | `True` | `False` | `0` | `0.300` | `1` | `1` | `2` | `0` | `loc_drift_relocalize,stale_frame_retry,grasp_slip_reopen` | `place_verified` |
+
+Summary output (verbatim from `run_sandbox.py --experiment policy-graph`):
+
+```text
+SUMMARY [policy-graph]: runs=10 gt_ok=8/10 false_completion=0 ws_violations=0 speed_exceeded=0
+```
+
+In `rpc_timeout`, `TestPolicyGraph.test_rollback_edges_unknown_stale_drift_and_slip` (`L695-730`) further asserts that `grasp` is invoked only `1` time and then routed along `unknown_state_reobserve` to read-only `resolve_unknown_state` (`1` call) to confirm grasp state—never blindly re-grasping. In `combined`, the executor sequentially fires three declarative rollback edges (`loc_drift_relocalize`, `stale_frame_retry`, and `grasp_slip_reopen`) alongside idempotent replay (`replay = 1`), passing independent verification at `obj_to_bin_m = 0.00030 m` (`18` node steps, `173` simulation ticks).
 
 ## 5. One-Command Reproduction and `--stdio` MCP Integration \{#reproduce}
 
@@ -201,13 +293,22 @@ Run the commands below from the repository root to reproduce everything (CPU-onl
 ```bash
 cd codes/practices/robot-arm/rua-mcp-sandbox
 
-# 1. Run all 17 deterministic unit tests
+# 1. Run all 25 deterministic unit tests
 python3 -m unittest discover -s tests -v
 
-# 2. Run the full 10-scenario × (naive, harness) benchmark (add --json or --output-dir outputs/rua-run)
+# 2. Run the default 10-scenario × (naive, harness) benchmark (add --json or --output-dir outputs/rua-run)
 python3 run_sandbox.py --scenario all --mode both
 
-# 3. Start the optional --stdio JSON-RPC 2.0 MCP server (with persistent ledger & trace export)
+# 3. Run the nonzero frame-age braking envelope and closed-loop comparison experiment
+python3 run_sandbox.py --experiment frame-age
+
+# 4. Run the minimal Policy Graph multi-step orchestration 10-scenario matrix
+python3 run_sandbox.py --experiment policy-graph
+
+# 5. Run all experiments at once (matrix + frame-age + policy-graph)
+python3 run_sandbox.py --experiment all --output-dir outputs/rua-run
+
+# 6. Start the optional --stdio JSON-RPC 2.0 MCP server (with persistent ledger & trace export)
 python3 mcp_server.py --stdio --scenario nominal --seed 0 \
   --ledger outputs/ledger.jsonl --trace outputs/trace.jsonl
 ```
@@ -215,7 +316,7 @@ python3 mcp_server.py --stdio --scenario nominal --seed 0 \
 Actual unit test summary from this run:
 
 ```text
-Ran 17 tests in 0.102s
+Ran 25 tests in 0.161s
 
 OK
 ```
