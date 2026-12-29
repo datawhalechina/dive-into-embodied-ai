@@ -139,6 +139,8 @@ const translatedPages = [
   'build/docs/foundations/agentic-robotics/from-vla-to-rua.html',
   'build/docs/foundations/agentic-robotics/rua-runtime-and-safety.html',
   'build/docs/foundations/agentic-robotics/building-and-evolving-agents.html',
+  'build/docs/foundations/perception/sensor-calibration-sim2real.html',
+  'build/docs/foundations/perception/odo-timestamps-state-estimation.html',
   'build/docs/foundations/perception/tactile-and-dexterous-manipulation.html',
   'build/docs/practices/robot-arm/rua-mcp-sandbox.html',
   'build/docs/practices/robot-arm/imitation-learning/placeholder.html',
