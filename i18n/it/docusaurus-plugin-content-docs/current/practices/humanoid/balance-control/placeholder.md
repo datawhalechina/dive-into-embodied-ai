@@ -91,6 +91,8 @@ flowchart TD
 | **Strategia di anca-momento angolare** | Disturbi medi | Flette o estende busto, anche o braccia per generare $\dot{L}_y$, portando il fulcro virtuale di coppia al di fuori del piede | Limitata da escursione articolare, velocità/coppia di picco e impossibilità di mantenere indefinitamente un'accelerazione angolare |
 | **Strategia di passo di recupero** | Forti disturbi | Esegue un passo rapido per portare il centro del successivo poligono di supporto vicino al Capture Point $\xi$ | Richiede elevata accelerazione di oscillazione della gamba, pianificazione del punto d'appoggio e coefficiente di attrito sufficiente $\mu$ |
 
+> **Verifica pratica su CPU**: per verificare in prima persona, senza avviare GPU o MuJoCo, l'evoluzione ZOH esatta delle equazioni $\eqref{eq:lipm-dynamics}$–$\eqref{eq:lipm-dcm}$, le soglie critiche con piede asimmetrico, l'instabilità di Hopf da latenza delle osservazioni e il passaggio tra i tre livelli di recupero, consulta la [Sandbox di simulazione di equilibrio anti-spinta LIPM + Capture Point](/docs/practices/humanoid/balance-control/lipm-sandbox) (libreria standard Python senza dipendenze esterne + 12 test deterministici).
+
 ---
 
 ## 2. Estensione con momento angolare centroidale e modello CMP \{#angular-momentum-cmp}
@@ -215,6 +217,7 @@ Valutare una politica di equilibrio non significa scegliere la clip video più r
 
 ## 5. Esperimenti pratici ed estensioni tra piattaforme \{#hands-on}
 
+- **Sandbox di simulazione LIPM + Capture Point su CPU senza dipendenze**: apri la [Sandbox di simulazione di equilibrio anti-spinta LIPM + Capture Point](/docs/practices/humanoid/balance-control/lipm-sandbox) ed esegui direttamente i test deterministici e la CLI sotto `codes/practices/humanoid/lipm-capture-point-sandbox/` per confrontare su `g1_scale` e `microduck_scale` le soglie critiche di caviglia, CMP a momento angolare limitato, cattura multi-passo e sensibilità a `80 ms` di latenza delle osservazioni.
 - **Test di spinta in tempo reale nel browser senza configurazione**: apri il [laboratorio di simulazione online](/simulation), seleziona dal menu a sinistra uno dei seguenti modelli bipedi o umanoidi e clicca su **Spinta esterna** (oppure premi **`P`** dopo aver attivato l'area grafica) per applicare impulsi orizzontali ciclici nelle quattro direzioni (valori verificati da `simulation/models.json` e `src/components/SimulationLab/index.tsx`):
   - **Unitree G1** (12-DoF LSTM, `pushSpeed = 0.55 m/s`)
   - **Unitree H1** (10-DoF LSTM, `pushSpeed = 0.55 m/s`)

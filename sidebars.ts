@@ -466,6 +466,7 @@ const sidebars: SidebarsConfig = {
       collapsed: false,
       items: [
         'practices/humanoid/balance-control/placeholder',
+        'practices/humanoid/balance-control/lipm-sandbox',
         'practices/humanoid/motion-tracking/placeholder',
         'practices/humanoid/task-planning-demo/placeholder',
       ],

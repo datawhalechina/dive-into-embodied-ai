@@ -178,6 +178,7 @@ const translatedPages = [
   'build/docs/foundations/world-model/video-world-models-and-real2sim.html',
   'build/docs/practices/humanoid/placeholder.html',
   'build/docs/practices/humanoid/balance-control/placeholder.html',
+  'build/docs/practices/humanoid/balance-control/lipm-sandbox.html',
   'build/docs/practices/humanoid/motion-tracking/placeholder.html',
   'build/docs/practices/quadruped/petoi-at-family.html',
   'build/docs/practices/quadruped/petoi-at-family/scout.html',

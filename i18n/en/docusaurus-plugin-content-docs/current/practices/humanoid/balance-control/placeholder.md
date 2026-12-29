@@ -91,6 +91,8 @@ flowchart TD
 | **Hip / angular-momentum strategy** | Moderate | Pitches the torso, bends the hips, or swings the arms to generate centroidal angular momentum rate $\dot{L}_y$, shifting the virtual moment pivot beyond the sole edge | Limited by joint range of motion and peak velocity/torque; angular acceleration cannot be sustained indefinitely |
 | **Stepping strategy** | Large | Actively lifts a foot and steps to relocate the next support polygon near the Capture Point $\xi$ | Requires high swing-leg acceleration, foothold planning, and sufficient ground friction coefficient $\mu$ |
 
+> **Pure-CPU Hands-On Verification**: To verify the exact ZOH evolution of $\eqref{eq:lipm-dynamics}$–$\eqref{eq:lipm-dcm}$, asymmetric sole critical bounds, observation-latency Hopf instability, and three-tier recovery switching without launching a GPU or MuJoCo, visit the [LIPM + Capture Point Push-Recovery Balance Sandbox](/docs/practices/humanoid/balance-control/lipm-sandbox) (zero-dependency Python stdlib + 12 deterministic unit tests).
+
 ---
 
 ## 2. Centroidal Angular Momentum Extension and the CMP Model \{#angular-momentum-cmp}
@@ -215,6 +217,7 @@ Evaluating a balance policy requires more than cherry-picking a smooth clip. Run
 
 ## 5. Hands-On Labs and Cross-Embodiment Extensions \{#hands-on}
 
+- **Pure-CPU zero-dependency LIPM + Capture Point simulation sandbox**: Visit the [LIPM + Capture Point Push-Recovery Balance Sandbox](/docs/practices/humanoid/balance-control/lipm-sandbox) to run the deterministic unit tests and CLI under `codes/practices/humanoid/lipm-capture-point-sandbox/` directly, comparing `g1_scale` vs. `microduck_scale` across ankle, bounded-CMP hip, multi-step capture critical bounds, and `80 ms` observation-latency sensitivity.
 - **Zero-setup browser real-time push lab**: Open the [online simulation lab](/simulation), pick any biped/humanoid model on the left, and click **Push** (or focus the canvas and press **`P`**) to apply cycling 4-way horizontal velocity impulses (verified against `simulation/models.json` and `src/components/SimulationLab/index.tsx`):
   - **Unitree G1** (12-DoF LSTM, `pushSpeed = 0.55 m/s`)
   - **Unitree H1** (10-DoF LSTM, `pushSpeed = 0.55 m/s`)

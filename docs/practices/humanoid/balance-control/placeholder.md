@@ -91,6 +91,8 @@ flowchart TD
 | **髋 / 质心角动量策略（Hip / CMP）** | 中等扰动 | 俯仰躯干、弯髋或摆动手臂产生角动量变化率 $\dot{L}_y$，将虚拟力矩支点移出鞋底 | 受限于关节行程、峰值转速/力矩，且无法无限持续施加角加速度 |
 | **迈步恢复策略（Stepping）** | 大扰动 | 主动抬脚跨步，将下一支撑多边形中心移至捕获点 $\xi$ 附近 | 需要足够高的摆腿加速度、落点规划与地面附着系数 $\mu$ |
 
+> **纯 CPU 动手验证**：想在不启动 GPU 或 MuJoCo 的前提下亲手验证式 $\eqref{eq:lipm-dynamics}$–$\eqref{eq:lipm-dcm}$ 的精确 ZOH 演化、非对称足底临界边界、观测延迟 Hopf 失稳与三级恢复切换，请前往 [LIPM + Capture Point 抗推平衡仿真沙盒](/docs/practices/humanoid/balance-control/lipm-sandbox)（零外部依赖 Python 标准库 + 12 项确定性单测）。
+
 ---
 
 ## 2. 质心角动量扩展与 CMP 模型 \{#angular-momentum-cmp}
@@ -215,6 +217,7 @@ $$
 
 ## 5. 动手实验与跨本体延伸 \{#hands-on}
 
+- **纯 CPU 零依赖 LIPM + Capture Point 仿真沙盒**：前往 [LIPM + Capture Point 抗推平衡仿真沙盒](/docs/practices/humanoid/balance-control/lipm-sandbox)，直接运行 `codes/practices/humanoid/lipm-capture-point-sandbox/` 下的确定性单测与 CLI，对比 `g1_scale` / `microduck_scale` 的踝、有界角动量 CMP、多步捕获临界边界与 `80 ms` 观测延迟敏感度。
 - **零配置浏览器实时推撞实验**：打开 [在线仿真实验室](/simulation)，左侧选择以下任意双足/人形模型并点击 **外力推撞**（或聚焦画布后按快捷键 **`P`**）施加四向循环水平速度冲量（数值核对自 `simulation/models.json` 与 `src/components/SimulationLab/index.tsx`）：
   - **Unitree G1**（12-DoF LSTM，`pushSpeed = 0.55 m/s`）
   - **Unitree H1**（10-DoF LSTM，`pushSpeed = 0.55 m/s`）
