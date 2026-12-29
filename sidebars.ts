@@ -293,6 +293,7 @@ const sidebars: SidebarsConfig = {
       items: [
         'practices/robot-arm/rua-mcp-sandbox/index',
         'practices/robot-arm/rekep-constraint-sandbox/index',
+        'practices/robot-arm/safety-envelope-sandbox/index',
       ],
     },
     {

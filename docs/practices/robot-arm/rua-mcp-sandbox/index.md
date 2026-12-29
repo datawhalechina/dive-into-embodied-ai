@@ -207,7 +207,7 @@ SUMMARY [harness]: runs=10 gt_ok=8/10 false_completion=0 ws_violations=0 speed_e
 
 :::note[源码核对发现的两处实现边界]
 1. **内部 20 Hz 闭环已支持 `injected_frame_age_s`（`arm_sandbox.py:220-228`），但实时帧龄尚未直连**：`TabletopArmSandbox.__init__` 现已接受可选参数 `injected_frame_age_s: float = 0.0`（并通过 `set_injected_frame_age()` 严格校验非负有限数），`_advance_tick()` 在 `arm_sandbox.py:227` 将 `frame_age_s=self._injected_frame_age_s` 传入 `limit_velocity_cmd()`，默认 `0.0` 保持既有 10 场景矩阵结果零漂移，显式注入非零帧龄即可驱动式 $\eqref{eq:sandbox-brake-bound}$ 收紧制动上限并累计 `brake_clamp_events`（见 [§4.2](#frame-age-braking-experiment)）。在线运行态下把真实传感器帧龄自动直连进闭环控制拍仍属于后续可选演进。
-2. **`reset_estop` 对 `operator_ack` 使用 `bool(...)`（`mcp_server.py:174`）**：`mcp_server.py:174` 写成 `ack = bool(req.args.get("operator_ack", False))`，而非严格的 `is True` 校验。虽然 `contracts.py:557` 的 JSON Schema 声明 `"type": "boolean"`，但直接经 `SkillRequest.from_dict()` / `submit_serial()` 调用时会绕过 JSON Schema，使 `"false"`、`1` 等真值被强转为 `True`。生产实现应改为 `req.args.get("operator_ack") is True` 并补充严格类型校验。
+2. **`reset_estop` 对 `operator_ack` 使用 `bool(...)`（`mcp_server.py:174`）**：`mcp_server.py:174` 写成 `ack = bool(req.args.get("operator_ack", False))`，而非严格的 `is True` 校验。虽然 `contracts.py:557` 的 JSON Schema 声明 `"type": "boolean"`，但直接经 `SkillRequest.from_dict()` / `submit_serial()` 调用时会绕过 JSON Schema，使 `"false"`、`1` 等真值被强转为 `True`。生产实现应改为 `req.args.get("operator_ack") is True` 并补充严格类型校验（参考兄弟实战 [协作机器人物理安全包络与碰撞能量沙盒](/docs/practices/robot-arm/safety-envelope-sandbox) 的严格复位实现）。
 :::
 
 ### 4.2 非零帧龄制动包络对照实验 \{#frame-age-braking-experiment}
@@ -358,4 +358,5 @@ OK
 - [双足与人形高层任务规划：Agentic 长程技能编排与异常恢复](/docs/practices/humanoid/task-planning-demo/placeholder)
 - [VLA 第 13 章：端侧低延迟部署与三频异步推理架构](/docs/foundations/vla/edge-deployment-and-tri-rate-architecture)
 - [在线仿真实验台（MuJoCo 浏览器物理仿真）](/simulation)：免安装体验 7 台腿足/人形机器人的实时 MuJoCo WASM 仿真、挑战场景与外力推撞恢复，直观对照本沙盒纯 CPU 运动学契约验证的边界
+- [协作机器人物理安全包络与碰撞能量沙盒](/docs/practices/robot-arm/safety-envelope-sandbox)：纯 Python 3 标准库 100 Hz 物理安全包络沙盒（16 项单测），补充 SSM 分离距离闭式反解、两体碰撞力/压强与夹挤对比、减速度违背检出及严格 `operator_ack is True` 复位语义
 - [机械臂系列总览](/docs/practices/robot-arm/placeholder)
