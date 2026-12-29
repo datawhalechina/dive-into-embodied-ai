@@ -148,6 +148,7 @@ const translatedPages = [
   'build/docs/foundations/perception/online-calibration-diagnosis.html',
   'build/docs/foundations/perception/tactile-and-dexterous-manipulation.html',
   'build/docs/practices/robot-arm/rua-mcp-sandbox.html',
+  'build/docs/practices/robot-arm/mujoco-arm-pick-place.html',
   'build/docs/practices/robot-arm/imitation-learning/placeholder.html',
   'build/docs/practices/robot-arm/ros2-arm-control/placeholder.html',
   'build/docs/practices/quadruped/sim2real-guide/placeholder.html',
