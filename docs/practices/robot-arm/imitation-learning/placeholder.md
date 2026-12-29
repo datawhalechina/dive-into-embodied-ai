@@ -461,6 +461,10 @@ failure_analysis:
 6. **绑定 Failure Bank 闭环**：把高频失效初始状态固化进 `failure_bank_ref`（呼应 [§8.2 防评测过拟合检查清单](#anti-overfitting-checklist)），每次重训回流后同时检验旧失败修复率与新回归问题。
 7. **视频仅作定性辅证**：演示 MP4/GIF 必须写明自动筛选规则（`video_selection_rule`），并随附全量 `summary_metrics` 与数据说明检查项（参见 [具身数据集](/docs/introduction/resources/datasets)）。
 
+:::note 若采用世界模型代理评测须附加防误判审计
+当评估环境不是刚体物理仿真或真机、而是生成式/离散扩散世界模型代理（如 RoboScape、WorldEval 或 dWorldEval 类框架）时，切勿把代理得分直接并入上方 `summary_metrics` 或用于取代 `safety_and_guardrails`。请在 YAML 清单中另行挂载 `world_model_proxy` 扩展字段，并严格执行零动作/反向动作负对照、失败种子必现回放与假阳性率分策略标定；完整规范与检查清单见[物理感知世界模型与策略自动评测](/docs/foundations/world-model/world-model-eval-and-physics#hybrid-eval-framework)。
+:::
+
 ---
 
 ## 8. 闭环评测、高频失败排查与防评测过拟合清单 \{#evaluation-debugging}
@@ -508,4 +512,4 @@ $$
 - **长时程后训练与轻量 VLA 闭环**：[π₀.₅ + RECAP（LIBERO 复现）](/docs/practices/vla/recap) · [Quaddle 第 6 章：VLA 数据工程](/docs/practices/quadruped/quaddle-mujoco/vla-data) · [Quaddle 第 7 章：SmolVLA 微调与 Temporal Ensembling](/docs/practices/quadruped/quaddle-mujoco/vla-training)
 - **执行安全与契约校验**：[RUA 机械臂 MCP 沙盒实战](/docs/practices/robot-arm/rua-mcp-sandbox) · [机械臂系列总览](/docs/practices/robot-arm/placeholder)
 - **数据资源与开源基准索引**：[具身数据集](/docs/introduction/resources/datasets)
-- **理论底座与论文精读**：[数据工程与模仿学习理论](/docs/foundations/rl-for-robotics/imitation-learning) · [ACT 原理精读](/docs/foundations/vla/act_action_chunking) · [Diffusion Policy 原理精读](/docs/foundations/vla/diffusion_policy) · [Open X-Embodiment 与数据扩展](/docs/foundations/vla/openx_data_scaling) · [π₀ 架构与训练配方](/docs/foundations/vla/pi0_foundation_model) · [π₀.₅ 开放世界与分层执行](/docs/foundations/vla/pi05_open_world) · [π₀.₆ 在线闭环与优势策略](/docs/foundations/vla/pi06_online_learning) · [人类第一视角视频迁移与超大规模真机数据（VLA 第 16 章）](/docs/foundations/vla/human-video-and-cross-embodiment-data)
+- **理论底座与论文精读**：[数据工程与模仿学习理论](/docs/foundations/rl-for-robotics/imitation-learning) · [ACT 原理精读](/docs/foundations/vla/act_action_chunking) · [Diffusion Policy 原理精读](/docs/foundations/vla/diffusion_policy) · [Open X-Embodiment 与数据扩展](/docs/foundations/vla/openx_data_scaling) · [π₀ 架构与训练配方](/docs/foundations/vla/pi0_foundation_model) · [π₀.₅ 开放世界与分层执行](/docs/foundations/vla/pi05_open_world) · [π₀.₆ 在线闭环与优势策略](/docs/foundations/vla/pi06_online_learning) · [人类第一视角视频迁移与超大规模真机数据（VLA 第 16 章）](/docs/foundations/vla/human-video-and-cross-embodiment-data) · [物理感知世界模型与策略自动评测（RoboScape / WorldEval / dWorldEval）](/docs/foundations/world-model/world-model-eval-and-physics)
