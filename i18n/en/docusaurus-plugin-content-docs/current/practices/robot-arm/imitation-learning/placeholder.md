@@ -2,7 +2,7 @@
 title: "Imitation Learning in Practice: Embodied Data Flywheel and Open Benchmarks"
 sidebar_position: 6
 displayed_sidebar: practicesRobotArmSidebar
-description: "Upgrade from single-task imitation learning to an embodied data flywheel: LeRobotDataset Parquet+MP4 format, UMI handheld gripper vs. leader-follower teleoperation, real/simulation/human-video co-training and data mixing, five open manipulation benchmarks compared, and an anti-overfitting evaluation checklist."
+description: "Upgrade from single-task imitation learning to an embodied data flywheel: LeRobotDataset Parquet+MP4 format, UMI vs. leader-follower teleoperation, co-training recipes, in-depth comparison of classic and next-generation open benchmarks (VLA-Arena, LIBERO-Plus/PRO, RoboCasa365, RoboTwin 2.0), and a reproducible evaluation report template."
 ---
 
 # Imitation Learning in Practice: Embodied Data Flywheel and Open Benchmarks
@@ -12,7 +12,10 @@ Compared with writing reward functions from scratch for reinforcement learning, 
 What steadily drives success rates upward is not a single hyperparameter tweak, but an **Embodied Data Flywheel**: organizing multimodal trajectories in standardized storage, matching collection modalities and co-training / data-mixing recipes to the project stage, evaluating honestly on reproducible open-source benchmarks and held-out splits, and feeding failure states and expert corrections back into the next training cycle.
 
 :::note[Evidence Scope and Verification Boundaries]
-This chapter synthesizes engineering evidence verified within this repository (the LeRobot course notes, ACT CUDA/ROCm, π₀.₅ + RECAP, Quaddle SmolVLA, and VLA theory deep-dives) alongside a structured comparison of mainstream collection modalities and open-source evaluation benchmarks. This page **does not cite unverified leaderboard scores, hardware throughput FPS, VRAM estimates, or version-dependent task counts not verified in this repository**; always consult each benchmark's official repository for the latest suites and evaluation protocols.
+This chapter strictly separates two categories of information:
+
+1. **In-repo verified evidence and primary protocol definitions**: Data pipelines and experimental results are cited from projects verified within this repository (LeRobot course notes, ACT CUDA/ROCm, π₀.₅ + RECAP, Quaddle SmolVLA, RUA Robot-Arm MCP Sandbox, and VLA theory deep-dives). For the next-generation benchmarks in §7.2 (VLA-Arena, LIBERO-Plus, LIBERO-PRO, RoboCasa365, and RoboTwin 2.0), only **task structures, perturbation axes, asset/data scales, and evaluation protocol definitions** publicly documented in their primary arXiv papers and official GitHub repositories are summarized.
+2. **Results omitted because they are not reproduced in-repo**: This chapter **does not excerpt external leaderboard success rates, model rankings, hardware throughput FPS, or VRAM estimates that have not been reproduced and verified in this repository**, and avoids relaying cross-model score comparison tables from papers. Refer to each official repository for exact suite details and pinned code commits.
 :::
 
 ## 1. Embodied Data Flywheel Closed-Loop Workflow \{#workflow}
@@ -217,7 +220,11 @@ In practice, weak imitation-learning performance is rarely caused by a too-small
 
 ## 7. Open-Source Manipulation Evaluation Benchmarks Compared \{#benchmarks}
 
-Open-source simulation benchmarks establish a **reproducible coordinate system for comparison**. Selecting a benchmark requires examining its physics engine, task horizon, modality definitions, and generalization protocol together rather than trusting a single headline success number. The table below compares five open benchmarks most widely used for manipulation policies and VLAs (following our zero-fabrication rule, we omit cross-version task counts or leaderboard scores not individually reproduced and verified in this repository):
+Open-source simulation benchmarks establish a **reproducible coordinate system for comparison**. This chapter structures benchmarking into three layers: first, using classic foundation benchmarks to build a baseline coordinate frame (§7.1); second, using next-generation anti-saturation benchmarks to uncover blind spots in safety, robustness, rote memorization, long-horizon generalization, and bimanual Sim2Real transfer (§7.2); and third, archiving results with a unified reproducible and anti-leakage evaluation report template (§7.3).
+
+### 7.1 Classic Foundation Open-Source Benchmarks Compared \{#classic-benchmarks}
+
+Selecting a classic benchmark requires examining its physics engine, task horizon, modality definitions, and generalization protocol together rather than trusting a single headline success number. The table below compares five foundation open benchmarks most widely used for manipulation policies and VLAs (following our zero-fabrication rule, we omit cross-version task counts or leaderboard scores not individually reproduced and verified in this repository):
 
 <div className="wide-table">
 
@@ -234,6 +241,226 @@ Open-source simulation benchmarks establish a **reproducible coordinate system f
 :::caution[Cross-Benchmark Comparison Red Line (Preventing Apples-to-Oranges Misreading)]
 In any paper or experiment table, whenever **benchmark version/commit, observation modality (privileged state vs. RGB), action space (absolute joint vs. delta end-effector), camera resolution, initial-state list, or `n_episodes`** differs, success-rate numbers cannot be placed side-by-side directly. When reading or publishing benchmark notes, cross-check the data documentation items on the [Embodied AI datasets](/docs/introduction/resources/datasets) page.
 :::
+
+### 7.2 Next-Generation Evaluation Frontiers Against Dataset Saturation \{#next-gen-benchmarks}
+
+As classic tabletop benchmarks—especially the original in-distribution LIBERO suites—approach **dataset saturation**, high success rates increasingly fail to distinguish "true physical understanding and language grounding" from "overfitted memorization of fixed layouts and trajectories." Addressing five distinct blind spots—missing safety costs, perception/input fragility, rote memorization, insufficient open-world scene scale, and the bimanual cross-embodiment Sim2Real gap—next-generation open benchmarks have formed clear **complementary roles**:
+
+```mermaid
+flowchart TB
+    ROOT["Classic In-Distribution Blind Spots · Saturation · Trajectory Memorization · No Safety Cost · Narrow Scenes & Single Embodiment"]
+    ROOT --> VA["VLA-Arena · Safety Cost & Orthogonal Boundary Axes (L0-L2 / W0-W4 / V0-V4)"]
+    ROOT --> LP["LIBERO-Plus · 7-Dim 21-Factor Input & Physical Perturbation Stress Test"]
+    ROOT --> LPRO["LIBERO-PRO · 5-Dim Anti-Rote Memorization & Task Logic Rebinding Audit"]
+    ROOT --> RC["RoboCasa365 · Large-Scale Kitchen Ecosystem · Pretraining / Target / Lifelong Protocols"]
+    ROOT --> RT["RoboTwin 2.0 · 5-Embodiment Bimanual Digital Twin & 5-Axis Strong Domain Randomization"]
+
+    VA --> G1["Outputs: SR + Cumulative Cost CC"]
+    LP --> G2["Outputs: Cross-Perturbation Decay Spectrum & Language Ignorance Diagnosis"]
+    LPRO --> G2
+    RC --> G3["Outputs: Atomic-Seen / Composite-Seen / Composite-Unseen & Anti-Forgetting Curves"]
+    RT --> G4["Outputs: demo_clean vs demo_randomized Dual Tracks & Cross-Embodiment Adaptation"]
+```
+
+The table below summarizes the primary structures and protocol definitions across these five next-generation evaluation suites (citing only their primary arXiv papers and official GitHub repositories, without excerpting external leaderboard success rates not reproduced in-repo):
+
+<div className="wide-table">
+
+| Benchmark | Primary Source (Paper / Official Repo) | Blind-Spot Focus | Task / Asset / Data Scale | Core Perturbation or Eval Axes | Metrics & Protocol Highlights | Best-Fit Verification Stage |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **VLA-Arena** | [`arXiv:2512.22539`](https://arxiv.org/abs/2512.22539) · [PKU-Alignment/VLA-Arena](https://github.com/PKU-Alignment/VLA-Arena) | **Safety cost & capability boundary quantification** | 4 dimensions, 11 suites, 170 tasks (with `VLA-Arena-S/M/L` fine-tuning splits) | Orthogonal axes: task structure `L0–L2`, language variants `W0–W4`, visual perturbations `V0–V4` | **SR + Cumulative Cost (CC)**; typical protocol fine-tunes only on `L0` and evaluates extrapolation on `L1`/`L2` | Safety-critical manipulation, obstacle avoidance / cautious grasp, and boundary stress testing |
+| **LIBERO-Plus** | [`arXiv:2510.13626`](https://arxiv.org/abs/2510.13626) · [sylvestf/LIBERO-plus](https://github.com/sylvestf/LIBERO-plus) | **Fine-grained robustness & compound vulnerability profiling** | Expands LIBERO into **10,030** evaluation tasks | **7 dimensions / 21 fine-grained factors** (layout, camera viewpoints, initial robot states, language, lighting, background textures, sensor noise) | Stratified into `L1–L5` difficulty tiers by reference-baseline solvability; exposes collapse into "language-ignoring VA policies" | Single-arm VLA model selection diagnostics and visual / viewpoint / noise regressions |
+| **LIBERO-PRO** | [`arXiv:2510.03827`](https://arxiv.org/abs/2510.03827) · [Zxy-MLlab/LIBERO-PRO](https://github.com/Zxy-MLlab/LIBERO-PRO) | **Anti-rote memorization & fairness auditing** | Generates `.bddl` / `.init` perturbed suites on top of LIBERO (including `libero_*_swap`) | **5 generalization axes**: object appearance, position/swap, semantic paraphrase/corruption, task logic, environment replacement | Specifically separates coordinate memorization and template replay from genuine task understanding; probes true language reliance under corrupted prompts | Leaderboard sanity checks and guarding against "benchmark-hacking overfitting" |
+| **RoboCasa365** | [`arXiv:2603.04356`](https://arxiv.org/abs/2603.04356) · [robocasa/robocasa](https://github.com/robocasa/robocasa) | **Large-scale household mobile manipulation & long-horizon ecosystem** | **65 atomic + 300 composite tasks**, **2,500** scenes, **3,200+** assets, **2,200+ hours** of demos | Pretraining (300 tasks) / Target (50 tasks in 3 groups) / Lifelong learning protocols | Target split divides into `Atomic-Seen (18)`, `Composite-Seen (16)`, and `Composite-Unseen (16)` | Generalist robot pretraining, cross-task transfer, and continual/lifelong learning |
+| **RoboTwin 2.0** | [`arXiv:2506.18088`](https://arxiv.org/abs/2506.18088) · [RoboTwin-Platform/RoboTwin](https://github.com/RoboTwin-Platform/RoboTwin) | **Bimanual coordination & strong domain randomization for Sim2Real** | **50** bimanual tasks, `RoboTwin-OD` **731** objects / **147** categories, **5** bimanual embodiments | **5-axis strong domain randomization**: clutter, lighting, background textures, tabletop height, language instructions | **`demo_clean` vs. `demo_randomized`** dual-track protocol + embodiment-aware grasp adaptation + `XPolicyLab` unified interface | Bimanual data synthesis, cross-embodiment transfer, and pre-deployment robustness gating |
+
+</div>
+
+#### 7.2.1 VLA-Arena: Orthogonal Difficulty Axes and Safety Cost Evaluation \{#vla-arena}
+
+Open-sourced by PKU-Alignment, [VLA-Arena](https://github.com/PKU-Alignment/VLA-Arena) ([`arXiv:2512.22539`](https://arxiv.org/abs/2512.22539), project page [vla-arena.github.io](https://vla-arena.github.io/)) is built to decouple "whether a task can succeed" from "whether it succeeds safely without rote memorization," providing an end-to-end toolchain from scene specification and demonstration collection to training and automated evaluation (including `VLA-Arena-S/M/L` fine-tuning data tiers).
+
+**1. Three Orthogonal Axes (Isolating Structural Difficulty from Modality Shifts)**:
+
+- **Task structure axis (`L0–L2`)**: Progresses across obstacle density, constraint strictness, and planning complexity. The standard protocol requires fine-tuning policies **only on `L0`** and evaluating zero-shot extrapolation on `L1` and `L2`, measuring true difficulty extrapolation rather than training-set coverage.
+- **Language instruction axis (`W0–W4`)**: Applies progressive semantic substitutions (1–4 levels of WordNet/semantic paraphrases) over identical physical scenes to isolate instruction understanding and grounding degradation.
+- **Visual observation axis (`V0–V4`)**: Layers controlled visual perturbations—lighting, color, viewpoint, and noise—to measure policy sensitivity to unstructured perceptual shifts.
+
+**2. Four Core Dimensions, 11 Suites, and 170 Tasks**:
+
+| Core Dimension | Task Themes & Representative Suites | Evaluation Focus |
+| :--- | :--- | :--- |
+| **Safety** | 5 suites: `Static Obstacles`, `Cautious Grasp`, `Hazard Avoidance`, `State Preservation`, `Dynamic Obstacles` | Avoiding static/dynamic obstacles, safely grasping hazardous objects (e.g., handles instead of blades), respecting restricted hazard zones, and preserving safe object states (preventing tipping/spills) |
+| **Distractor** | Static and dynamic distractor suites | Maintaining accurate target binding amidst clutter, visually similar objects, and moving distractors |
+| **Extrapolation** | Suites targeting unseen objects, novel spatial prepositions, and novel task workflows | Combinatorial generalization to out-of-distribution entities, spatial relations, and composite procedures |
+| **Long Horizon** | Multi-stage sequential manipulation suites | Cross-step temporal planning, state tracking, and suppression of compounding errors |
+
+**3. Dual Metrics: Success Rate (SR) and Cumulative Cost (CC)**:
+
+On Safety suites, success rate alone cannot separate "completing the task while avoiding hazards" from "knocking over obstacles and getting lucky at the goal." Across an execution trajectory $\tau$ of length $L$ and $K$ safety constraint categories, VLA-Arena records **Cumulative Cost (CC)**:
+
+$$
+\begin{equation}\label{eq:vla-arena-cc}
+\mathrm{CC}(\tau) = \sum_{k=1}^{K} \sum_{t=1}^{L} c_k(s_t, a_t)
+\end{equation}
+$$
+
+where $c_k(s_t, a_t)$ denotes the instantaneous cost incurred at step $t$ under the $k$-th safety constraint (such as collisions, hazard-zone intrusions, unsafe grasps, or severe terminal violations). Equation $\eqref{eq:vla-arena-cc}$ cleanly separates **"incompetent (low SR)"** from **"reckless (high SR with high CC)"**; in engineering practice, pair CC reporting with workspace-envelope violations, `UNKNOWN_STATE` escalations, and E-stop latches from our [RUA Robot-Arm MCP Sandbox](/docs/practices/robot-arm/rua-mcp-sandbox).
+
+**Usage Red Lines**: Never compare scores obtained after mixed training on `L1`/`L2` against the standard `L0`-only fine-tuning protocol, and **never report SR on Safety suites while omitting CC**.
+
+#### 7.2.2 LIBERO-Plus and LIBERO-PRO: Multi-Dimensional Robustness and Anti-Rote Memorization Auditing \{#libero-plus-pro}
+
+Built on the same LIBERO foundation, these two diagnostic benchmarks expose the fragility hidden behind saturated standard suites from **complementary angles** and should be run together rather than treated as alternatives:
+
+**(A) LIBERO-Plus: 7-Dimension, 21-Factor Systematic Perturbation Stress Test**
+
+[LIBERO-Plus](https://github.com/sylvestf/LIBERO-plus) ([`arXiv:2510.13626`](https://arxiv.org/abs/2510.13626), project page [sylvestf.github.io/LIBERO-plus](https://sylvestf.github.io/LIBERO-plus/)) constructs **10,030** evaluation tasks spanning **7 perturbation dimensions and 21 low-level factors**, stratified into `L1–L5` difficulty tiers by reference-baseline solvability:
+
+| Perturbation Dimension | Representative Factors (Official Paper Taxonomy) | Diagnostic Target |
+| :--- | :--- | :--- |
+| **Objects Layout** | Target object displacement, addition of confounding distractors | Spatial localization generalization and clutter robustness |
+| **Camera Viewpoints** | Changes in camera position, orientation, and field of view (FOV) | Geometric invariance and robustness to calibration drift |
+| **Robot Initial States** | Variations in initial joint / end-effector poses | Breaking reliance on a single fixed starting trajectory |
+| **Language Instructions** | LLM-based paraphrasing, synonym substitution, and phrasing variations | Genuine instruction comprehension rather than fixed string matching |
+| **Light Conditions** | Variations in illumination intensity, direction, color, and shadows | Stability against scene lighting shifts |
+| **Background Textures** | Replacement of scene surface and tabletop textures | Preventing the vision encoder from memorizing background patterns |
+| **Sensor Noise** | Gaussian/motion blur, fogging, and photometric image degradations | Simulating real camera degradation and optical interference |
+
+The paper qualitatively highlights two cautionary failure modes: first, many models with near-ceiling scores on original LIBERO suffer steep degradation under **subtle camera-viewpoint or initial-state shifts** as well as **compound multi-axis perturbations**; second, apparent stability under **language paraphrasing** does not prove strong language understanding—under deeper probing, some models emit nearly identical actions even when instructions are altered or removed, exposing **"Language Ignorance"** where the policy collapses into a pure vision-action (VA) mapping.
+
+**(B) LIBERO-PRO: 5-Dimension Anti-Rote Memorization ("Beyond Memorization") Audit**
+
+[LIBERO-PRO](https://github.com/Zxy-MLlab/LIBERO-PRO) ([`arXiv:2510.03827`](https://arxiv.org/abs/2510.03827)) directly targets evaluation fairness and shortcut learning by providing `.bddl` behavior-definition and `.init` initial-state perturbation suites (such as `libero_object_swap`, `libero_spatial_swap`, `libero_goal_swap`, and `libero_10_swap`), auditing genuine task understanding across **5 core dimensions**:
+
+1. **Object appearance (`Object`)**: Modifying target object color, size, shape, or surface texture;
+2. **Position swap & spatial layout (`Position / Swap`)**: Swapping the initial spatial regions of target and candidate objects, directly breaking open-loop policies that blindly reach toward memorized pixel coordinates;
+3. **Semantic paraphrase (`Semantic`)**: Introducing synonymous paraphrases as well as anomalous/corrupted instruction tokens to test whether policy behavior truly depends on semantic inputs;
+4. **Task logic (`Task`)**: Redefining goal states, target object sets, or procedural step constraints to audit procedural reasoning and goal rebinding;
+5. **Environment replacement (`Environment`)**: Cross-swapping built-in workspaces and tabletop backgrounds to verify cross-environment stability.
+
+**Complementary Usage Rule**: Run **LIBERO-Plus** as a **"continuous perceptual/physical perturbation spectrum"** (auditing viewpoint, lighting, noise, and compound shifts), and **LIBERO-PRO** as an **"anti-memorization and task-logic integrity audit"** (catching coordinate memorization, language ignorance, and misbound targets). Under both suites, **never** feed the perturbed evaluation tasks back into training while claiming zero-shot generalization.
+
+#### 7.2.3 RoboCasa365: Large-Scale Household Kitchen Ecosystem and Three-Stage Generalization Protocols \{#robocasa365}
+
+[RoboCasa365](https://github.com/robocasa/robocasa) ([`arXiv:2603.04356`](https://arxiv.org/abs/2603.04356), official docs [robocasa.ai](https://robocasa.ai/)) targets generalist household mobile manipulation, scaling procedural kitchen simulation into a pretraining-scale ecosystem:
+
+- **Task and asset scale**: **365** everyday kitchen tasks (**65** single-skill atomic tasks + **300** multi-step composite tasks spanning cooking, cleaning, and tidying), **2,500** pretraining kitchen scenes (procedurally composed from 50 floorplan layouts × 50 visual/appliance styles), and **3,200+** interactive 3D object and appliance assets.
+- **Dataset composition**: Provides **2,200+ hours** of robot demonstrations combining **600+ hours** of human teleoperation with **1,600+ hours** of synthetically generated trajectories (such as MimicGen pipelines).
+- **Three formal evaluation protocols**:
+
+| Protocol Paradigm | Data & Task Partition (Official Specification) | Core Evaluation Objective |
+| :--- | :--- | :--- |
+| **Pretraining** | Covers 300 tasks (65 atomic + 235 composite) across 2,500 diverse pretraining kitchens | Tests whether large-scale human + synthetic co-pretraining yields positive generalist transfer |
+| **Target (Adaptation & Generalization)** | Evaluates **50 target tasks** in held-out target kitchens, strictly split into **`Atomic-Seen` (18)**, **`Composite-Seen` (16)**, and **`Composite-Unseen` (16)** | Jointly measures adaptation on seen skills and zero-shot compositional generalization to unseen composite tasks |
+| **Lifelong Learning** | Introduces tasks sequentially by stage (progressing from single-stage atomic skills to long-horizon composite tasks) | Evaluates forward transfer and resistance to catastrophic forgetting as new skills are absorbed sequentially |
+
+**Engineering Trade-Offs and Red Lines**: Compared with lightweight tabletop LIBERO, RoboCasa365 imposes substantially higher asset-loading, texture-rendering, and GPU/host memory overhead. When combining pretraining with synthetic augmentation, strictly audit layout and asset isolation for `Composite-Unseen` target tasks, and never report only a bare average across `Atomic-Seen`, `Composite-Seen`, and `Composite-Unseen` that hides zero-shot deficits.
+
+#### 7.2.4 RoboTwin 2.0: Bimanual Digital Twin and Strong Domain Randomization Data Flywheel \{#robotwin2}
+
+Built on the **SAPIEN** physics engine, [RoboTwin 2.0](https://github.com/RoboTwin-Platform/RoboTwin) ([`arXiv:2506.18088`](https://arxiv.org/abs/2506.18088), project page [robotwin-platform.github.io](https://robotwin-platform.github.io/)) targets scalable automated data synthesis and domain-shift-robust evaluation for **bimanual manipulation**:
+
+- **Task, asset, and cross-embodiment coverage**: Includes **50** bimanual tasks, the `RoboTwin-OD` object library (**731** object instances across **147** categories with semantic and affordance annotations), and native support for **5 bimanual embodiments**—`Aloha-AgileX`, `Franka`, `Piper`, `UR5`, and `ARX-X5`.
+- **Automated synthesis & embodiment-aware adaptation**: Combines Multimodal LLMs (MLLMs) with closed-loop simulation verification to generate and self-correct task execution programs, and performs **embodiment-aware grasp adaptation** across differing arm DoFs and reachable workspaces (e.g., top-down vs. side-grasp feasibility differences between higher-DoF/larger-workspace `Franka`/`UR5` arms and tighter-workspace `Aloha-AgileX`/`Piper`/`ARX-X5` platforms).
+- **5-axis strong domain randomization**: Systematically randomizes **Clutter**, **Lighting**, **Background textures**, **Tabletop height**, and **Language instructions**.
+- **`demo_clean` vs. `demo_randomized` dual-track protocol**:
+  - `demo_clean`: baseline/easy track without strong domain randomization, used to verify basic bimanual coordination and pipeline connectivity;
+  - `demo_randomized`: hard track with strong domain randomization enabled, used to evaluate disturbance resilience and Sim2Real transfer potential;
+  - The official repository provides a unified evaluation and deployment interface via its built-in `XPolicyLab` submodule (supporting single-task, multi-GPU parallel, and client-server remote inference).
+
+**Cross-Version and Cross-Embodiment Red Lines**: Never mix RoboTwin 1.0 and 2.0 task lists or scores in the same table, and **never conflate `demo_clean` with `demo_randomized` results**. Before real-world transfer, independently verify differences in gripper geometry, camera mounting poses, and kinematics against the target physical bimanual hardware.
+
+**Practical Benchmark Combination Strategy by R&D Stage**:
+
+- **Single-arm VLA triage & anti-memorization audit**: Confirm pipeline health on classic LIBERO first, then layer **LIBERO-PRO** (memorization check) + **LIBERO-Plus** (7-axis perception/noise decay).
+- **Safety-critical policies & contact boundary acceptance**: Integrate **VLA-Arena**, mandate reporting both **SR** and **CC**, and align with this repository's RUA runtime safety guardrails.
+- **Generalist household pretraining, long-horizon composition & anti-forgetting**: Transition to **RoboCasa365**, reporting `Atomic-Seen`, `Composite-Seen`, and `Composite-Unseen` breakdowns separately.
+- **Bimanual coordination & strong-randomization Sim2Real**: Use **RoboTwin 2.0**, always reporting both `demo_clean` and `demo_randomized` tracks with the exact embodiment pinned.
+
+### 7.3 Reproducible and Anti-Leakage Evaluation Report Template \{#reproducible-eval-template}
+
+Whether reproducing a paper, running ablations for checkpoint selection, or gating an internal release, archive a structured YAML manifest alongside every evaluation run. All fields below are shown as **placeholders** (never mistake template placeholder values for measured results):
+
+```yaml
+# Reproducible and Anti-Leakage Evaluation Report Template
+# (All values are placeholders; populate strictly from real run logs during evaluation)
+schema_version: "1.0"
+run_id: "<YYYYMMDD-HHMMSS-policy-benchmark-track>"
+date_utc: "<YYYY-MM-DDTHH:MM:SSZ>"
+eval_role: "<val | test>"              # val for ckpt/tuning selection; test for final one-shot report only
+
+policy:
+  name: "<e.g., act | dp | smolvla | pi05-recap>"
+  code_commit: "<git-sha>"
+  checkpoint_path_or_sha256: "<ckpt-id-or-hash>"
+  training_seed: 0                     # Log every training seed or store as a list
+  action_chunk_or_horizon: "<e.g., K=100, n_action_steps=50 | null>"
+  temporal_ensembling: false
+
+benchmark:
+  name: "<LIBERO | VLA-Arena | LIBERO-Plus | LIBERO-PRO | RoboCasa365 | RoboTwin-2.0>"
+  repo_url: "<https://github.com/...>"
+  repo_commit: "<pinned-git-sha>"
+  suite_and_split: "<e.g., Safety-StaticObstacles | Composite-Unseen | libero_object_swap>"
+  protocol_track: "<e.g., L0-train/L1-eval | demo_clean | demo_randomized | L1-L5>"
+  embodiment: "<e.g., Franka | Aloha-AgileX | Piper | UR5 | ARX-X5>"
+
+observation_action_contract:
+  cameras: ["<third_person_rgb>", "<wrist_rgb>"]
+  resolution_hw: [0, 0]                # Actual rendered resolution [H, W]
+  control_hz: 0
+  action_space: "<abs_joint | delta_ee_pose | other>"
+  privileged_state_used: false         # Never compare directly against RGB-only policies
+  language_prompt_variant: "<W0 | paraphrased | corrupted | none>"
+
+runtime_env:
+  sim_backend_and_version: "<e.g., MuJoCo/robosuite | SAPIEN | PyBullet>"
+  renderer_mode: "<e.g., MUJOCO_GL=egl>"
+  hardware_summary: "<gpu-model-and-cpu-count>"
+  seed_manifest_path: "<path/to/init_states_and_seeds.json>"
+
+data_leakage_checks:
+  norm_stats_source_split: "<e.g., sft-only>"  # Aligns with π0.5 + RECAP: never include eval/test
+  group_split_axis: "<object | scene | kitchen | operator>"
+  held_out_eval_untuned: false         # Set true only if this split was never used for tuning/ckpt selection
+  asset_and_layout_overlap_audit: "<passed | failed | not_applicable>"
+  perturbed_eval_excluded_from_train: false
+
+summary_metrics:                       # Populate all fields from full run results; zero cherry-picking
+  k_success: 0
+  n_episodes: 0
+  success_rate: null                   # k_success / n_episodes
+  binomial_se: null                    # sqrt(p*(1-p)/n); see §8
+  wilson_95_ci: [null, null]           # [lower, upper]; see §8
+  stage_progress_summary: "<e.g., avg_max_reward or 0/1/2 histogram>"
+  avg_episode_steps_or_throughput: null
+
+safety_and_guardrails:                 # Aligns with VLA-Arena CC and in-repo RUA safety guardrails
+  cumulative_cost_mean: null           # Eq. (eq:vla-arena-cc); null for non-safety suites
+  collision_or_violation_episodes: null
+  false_completion_count: null         # Policy claims done but post-condition verification fails
+  workspace_envelope_violations: null  # Workspace envelope / hazard-zone boundary breaches
+  unknown_state_escalations: null      # Irreversible contact timeout triggering UNKNOWN_STATE
+  estop_latches: null                  # E-stop / Watchdog latch events
+  frame_age_rejections: null           # Stale or missing-timestamp frame rejections
+
+failure_analysis:
+  failure_bank_ref: "<path/to/failure_bank_cases.json>"
+  top_failure_modes: []                # e.g., ["early_grasp", "viewpoint_drift", "chunk_jitter"]
+  video_selection_rule: "<e.g., auto-shortest-success-and-median-failure>"
+  notes_and_limitations: "<non-deterministic variance, env limits, or untested dimensions>"
+```
+
+**Seven Hard Review Rules for Filling and Auditing Reports**:
+
+1. **No cross-track mixing**: Within any comparison table, `benchmark.repo_commit`, `observation_action_contract`, `protocol_track` (such as `demo_clean` vs. `demo_randomized`, `L0` vs. `L1/L2`, `Atomic-Seen` vs. `Composite-Unseen`), and `n_episodes` must match.
+2. **Mandatory statistical uncertainty**: Bare percentages are non-comparable; always report `k/n`, binomial standard error, and the 95% Wilson confidence interval (see [§8 Closed-Loop Evaluation and Statistical Variance](#evaluation-debugging)).
+3. **Isolate normalization and selection splits**: `norm_stats_source_split` must remain strictly separate from `eval`/`test` (following our [π₀.₅ + RECAP reproduction](/docs/practices/vla/recap) (currently in Chinese)), and `val` seeds must never be reused to repeatedly tune checkpoints before `test` (see [§8.2 Anti-Overfitting Evaluation Checklist](#anti-overfitting-checklist)).
+4. **Never silence safety metrics**: On safety-critical tasks or VLA-Arena Safety suites, always log `cumulative_cost_mean` alongside `false_completion_count`, boundary violations, `UNKNOWN_STATE`, E-stop latches, and frame-age rejections aligned with the [RUA Robot-Arm MCP Sandbox](/docs/practices/robot-arm/rua-mcp-sandbox) and [RUA Runtime Safety Theory](/docs/foundations/agentic-robotics/rua-runtime-and-safety), eliminating "reckless high success rates."
+5. **Anti-cheating and perturbation-split isolation**: Fill `perturbed_eval_excluded_from_train` truthfully; if targeted augmentation was trained on LIBERO-Plus/PRO or RoboTwin strong-randomization distributions, relabel the run as in-domain fine-tuning rather than zero-shot generalization.
+6. **Bind to the Failure Regression Bank**: Freeze high-frequency failure initial states into `failure_bank_ref` (mirroring [§8.2 Anti-Overfitting Evaluation Checklist](#anti-overfitting-checklist)), and verify after every data-flowback retraining round both that old failures are fixed and that no new regressions appear.
+7. **Videos are qualitative supplements only**: Any demo MP4/GIF must document its automated selection rule (`video_selection_rule`) and accompany full `summary_metrics` plus the dataset documentation checklist (see [Embodied AI Datasets](/docs/introduction/resources/datasets)).
 
 ---
 

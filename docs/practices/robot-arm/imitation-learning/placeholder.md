@@ -2,7 +2,7 @@
 title: "具身数据飞轮与开源评测基准全景"
 sidebar_position: 6
 displayed_sidebar: practicesRobotArmSidebar
-description: "从自定义任务模仿学习升级到具身数据飞轮：LeRobotDataset Parquet+MP4 数据格式、UMI 手持夹爪与主从遥操作对比、真机/仿真/人类视频混训配方、五大开源基准横向对照与防评测过拟合清单。"
+description: "从自定义任务模仿学习升级到具身数据飞轮：LeRobotDataset Parquet+MP4 数据格式、UMI 与主从遥操作对比、混训配方、经典与新一代开源评测基准（VLA-Arena、LIBERO-Plus/PRO、RoboCasa365、RoboTwin 2.0）深度对照及可复现评测报告模板。"
 ---
 
 # 具身数据飞轮与开源评测基准全景
@@ -12,7 +12,10 @@ description: "从自定义任务模仿学习升级到具身数据飞轮：LeRobo
 真正能持续提升成功率的不是某一次调参，而是**具身数据飞轮（Embodied Data Flywheel）**：用标准化存储组织多模态轨迹，按任务阶段选择匹配的采集形态与混训配方，用可复现的开源基准与留出集做诚实评测，再把失败状态与专家纠偏回流成下一轮训练信号。
 
 :::note[证据口径与验证边界]
-本章综合站内已核验的工程实证（LeRobot 中文课程讲义、ACT CUDA/ROCm、π₀.₅ + RECAP、Quaddle SmolVLA 与 VLA 理论精读）以及主流采集范式、开源评测基准的结构化对比。文中**不引用未在本仓库核实的排行榜分数、硬件吞吐帧率、显存估值或跨版本变化的任务总数**；具体基准套件与最新协议以各官方仓库为准。
+本章严格区分两类信息口径：
+
+1. **站内实证与一手协议定义**：数据管线与实验数据引用自站内已核验工程（LeRobot 中文课程讲义、ACT CUDA/ROCm、π₀.₅ + RECAP、Quaddle SmolVLA、RUA 机械臂 MCP 沙盒与 VLA 理论精读）；第 7.2 节涉及的新一代基准（VLA-Arena、LIBERO-Plus、LIBERO-PRO、RoboCasa365、RoboTwin 2.0）仅摘录自对应一手 arXiv 论文与官方 GitHub 仓库公开的**任务结构、扰动维度、资产/数据规模与评测协议定义**。
+2. **未复现故不摘录的结果**：本章**不摘录任何未在本仓库复现验证的外部榜单成功率、模型排名、硬件吞吐帧率或显存估值**，并避免转述论文中的跨模型横向分数表；具体套件明细与代码提交版本以各官方仓库为准。
 :::
 
 ## 1. 具身数据飞轮闭环工作流 \{#workflow}
@@ -217,7 +220,11 @@ sample = dataset[100]
 
 ## 7. 主流开源操作评测基准横向对比 \{#benchmarks}
 
-开源仿真基准用于建立**可复现的横向对比坐标系**。选择基准时必须同时看物理引擎、任务时域、模态定义与泛化协议，而不是盲信某个单点成功率。下表聚焦五类最常用于操作策略与 VLA 评测的开源基准（遵循零编造原则，不在此罗列未经本仓库逐一复现验证的跨版本任务计数或排行榜得分）：
+开源仿真基准用于建立**可复现的横向对比坐标系**。本章将评测基准拆为三层：先用经典基座基准建立基础坐标系（§7.1），再用新一代抗饱和基准排查安全、鲁棒、死记硬背、长程泛化与双臂 Sim2Real 盲区（§7.2），最后落盘统一的可复现与防数据泄露报告模板（§7.3）。
+
+### 7.1 经典基座开源基准对照 \{#classic-benchmarks}
+
+选择经典基准时必须同时看物理引擎、任务时域、模态定义与泛化协议，而不是盲信某个单点成功率。下表聚焦五类最常用于操作策略与 VLA 评测的基座开源基准（遵循零编造原则，不在此罗列未经本仓库逐一复现验证的跨版本任务计数或排行榜得分）：
 
 <div className="wide-table">
 
@@ -234,6 +241,225 @@ sample = dataset[100]
 :::caution[跨基准对比红线（防 Apples-to-Oranges 误读）]
 任何论文或实验表中，只要**基准版本/commit、观测模态（特权状态 vs RGB）、动作空间（绝对关节 vs 末端增量）、相机分辨率、初始状态列表或 `n_episodes`** 中有一项不同，成功率数字就不能直接横向拼榜。阅读或发布基准说明时，务必同步核对 [具身数据集资源页](/docs/introduction/resources/datasets) 中的数据说明检查项。
 :::
+
+### 7.2 抗数据集饱和的新一代评测前沿 \{#next-gen-benchmarks}
+
+当经典桌面基准（尤其是原始分布内的 LIBERO 套件）逐步接近**评测饱和**后，高成功率越来越难区分“真正的物理理解与语言接地”和“对固定布局/轨迹的过拟合背诵”。围绕安全代价缺位、感知/输入脆弱性、记忆作弊、开放场景规模不足以及双臂跨本体 Sim2Real 鸿沟这五类盲区，新一代开源基准形成了清晰的**互补分工**：
+
+```mermaid
+flowchart TB
+    ROOT["经典同分布基准盲区 · 饱和 · 轨迹记忆 · 缺安全代价 · 窄场景单本体"]
+    ROOT --> VA["VLA-Arena · 安全代价与三轴边界 (L0-L2 / W0-W4 / V0-V4)"]
+    ROOT --> LP["LIBERO-Plus · 7 维 21 细项输入与物理扰动压力测试"]
+    ROOT --> LPRO["LIBERO-PRO · 5 维反死记硬背与任务逻辑重绑定审计"]
+    ROOT --> RC["RoboCasa365 · 大规模厨房生态 · 预训练 / 目标 / 终身三阶段协议"]
+    ROOT --> RT["RoboTwin 2.0 · 5 本体双臂数字孪生与 5 轴强域随机化"]
+
+    VA --> G1["输出：SR + 累积安全代价 CC"]
+    LP --> G2["输出：跨扰动衰减谱与语言忽略诊断"]
+    LPRO --> G2
+    RC --> G3["输出：原子已见 / 复合已见 / 复合未见与抗遗忘曲线"]
+    RT --> G4["输出：demo_clean vs demo_randomized 双轨与跨本体适配"]
+```
+
+下表汇总五套新一代评测体系的一手结构与协议对比（仅引用对应 arXiv 论文与官方仓库公开定义，不摘录未经本仓复现的外部榜单成功率）：
+
+<div className="wide-table">
+
+| 基准 | 一手来源（论文 / 官方仓库） | 补盲定位 | 任务 / 资产 / 数据规模 | 核心扰动或评测轴 | 指标与协议特色 | 最适用验收阶段 |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **VLA-Arena** | [`arXiv:2512.22539`](https://arxiv.org/abs/2512.22539) · [PKU-Alignment/VLA-Arena](https://github.com/PKU-Alignment/VLA-Arena) | **安全代价与能力边界量化** | 4 维度、11 套件、170 任务（附 `VLA-Arena-S/M/L` 微调数据档） | 正交三轴：结构难度 `L0–L2`、语言变体 `W0–W4`、视觉扰动 `V0–V4` | **SR + 累积安全代价 CC**；典型协议仅在 `L0` 微调，于 `L1`/`L2` 测外推 | 安全关键操作、避障/慎抓与边界压力测试 |
+| **LIBERO-Plus** | [`arXiv:2510.13626`](https://arxiv.org/abs/2510.13626) · [sylvestf/LIBERO-plus](https://github.com/sylvestf/LIBERO-plus) | **细粒度鲁棒性与复合脆弱性剖析** | 基于 LIBERO 扩增为 **10,030** 个评测任务 | **7 大维度 / 21 细项扰动**（布局、视角、初始位姿、语言、光照、背景、传感器噪声） | 按参考基线可解性划分为 `L1–L5` 分层；可暴露“忽略语言退化为 VA 策略”现象 | 单臂 VLA 选型诊断与视觉/视角/噪声回归 |
+| **LIBERO-PRO** | [`arXiv:2510.03827`](https://arxiv.org/abs/2510.03827) · [Zxy-MLlab/LIBERO-PRO](https://github.com/Zxy-MLlab/LIBERO-PRO) | **反死记硬背与公平性审计** | 基于 LIBERO 套件生成 `.bddl` / `.init` 扰动评估集（含 `libero_*_swap`） | **5 维泛化测试**：物体外观、位置交换、语义改写/干扰、任务逻辑、环境替换 | 专门拆解坐标背诵、模板记忆与真任务理解；检验改写/损坏指令下的真实语言依赖 | 榜单结果排雷、防“刷榜式过拟合”审计 |
+| **RoboCasa365** | [`arXiv:2603.04356`](https://arxiv.org/abs/2603.04356) · [robocasa/robocasa](https://github.com/robocasa/robocasa) | **大规模家庭移动操作与长程生态** | **65 原子 + 300 复合任务**、**2,500** 场景、**3,200+** 资产、**2,200+ 小时**数据 | 预训练（300 任务）/ 目标域（50 任务三分组）/ 终身学习三套协议 | 目标集拆为 `Atomic-Seen (18)`、`Composite-Seen (16)`、`Composite-Unseen (16)` | 通用机器人预训练、跨任务迁移与持续学习 |
+| **RoboTwin 2.0** | [`arXiv:2506.18088`](https://arxiv.org/abs/2506.18088) · [RoboTwin-Platform/RoboTwin](https://github.com/RoboTwin-Platform/RoboTwin) | **双臂协同与强域随机化 Sim2Real** | **50** 双臂任务、`RoboTwin-OD` **731** 物体 / **147** 类别、**5** 种双臂本体 | **5 轴强域随机化**：杂乱物、光照、背景、桌面高度、语言指令 | **`demo_clean` vs `demo_randomized`** 双轨协议 + 本体适配抓取 + `XPolicyLab` 统一接口 | 双臂数据合成、跨本体迁移与部署前鲁棒验收 |
+
+</div>
+
+#### 7.2.1 VLA-Arena：正交难度轴与安全代价评估 \{#vla-arena}
+
+[VLA-Arena](https://github.com/PKU-Alignment/VLA-Arena)（[`arXiv:2512.22539`](https://arxiv.org/abs/2512.22539)，项目主页 [vla-arena.github.io](https://vla-arena.github.io/)）由北大对齐团队开源，核心动机是把“任务能不能做成”与“做任务时危不危险、靠不靠死记”解耦，提供从场景建模、示教采集、训练到自动化评测的端到端工具链（含 `VLA-Arena-S/M/L` 分档微调数据）。
+
+**1. 正交三轴设计（隔离难度与模态扰动）**：
+
+- **任务结构轴（`L0–L2`）**：按障碍密度、约束严苛度与规划复杂度逐级递进。典型评估协议要求策略**仅在 `L0` 上微调**，再零样本评测 `L1` 与 `L2`，从而检验真正的难度外推边界而非训练集覆盖率。
+- **语言指令轴（`W0–W4`）**：在固定物理场景下逐级叠加语义替换（基于词网/语义改写的 1–4 级变体），隔离评估指令理解与语言接地退化。
+- **视觉观测轴（`V0–V4`）**：逐级叠加光照、颜色、视角与噪声等受控视觉扰动，测量策略对非结构化感知偏移的敏感度。
+
+**2. 四大维度、11 套件与 170 任务**：
+
+| 核心维度 | 覆盖任务主题与代表套件 | 考察重点 |
+| :--- | :--- | :--- |
+| **Safety（安全）** | 共 5 个套件：`Static Obstacles`、`Cautious Grasp`、`Hazard Avoidance`、`State Preservation`、`Dynamic Obstacles` | 避让静态/动态障碍、安全抓握危险部位（如握柄避刃）、规避禁入危险区、保持物体安全状态（防倾倒/洒漏） |
+| **Distractor（干扰）** | 覆盖静态干扰物与动态干扰物套件 | 在无关杂波、外观相近物体与动态干扰出现时维持正确目标绑定 |
+| **Extrapolation（外推）** | 覆盖未见物体、新空间介词组合与新任务工作流等外推方向 | 检验对训练分布外实体、空间关系与复合流程的组合泛化 |
+| **Long Horizon（长程）** | 多阶段序列操作套件 | 检验跨步骤时序规划、状态追踪与累积误差抑制能力 |
+
+**3. 双指标：成功率（SR）与累积安全代价（CC）**：
+
+在 Safety 维度上，单一成功率无法区分“安全绕障完成”与“撞翻障碍物后侥幸达成目标”。VLA-Arena 为长度为 $L$ 的执行轨迹 $\tau$ 与 $K$ 类安全约束同步记录**累积安全代价（Cumulative Cost, CC）**：
+
+$$
+\begin{equation}\label{eq:vla-arena-cc}
+\mathrm{CC}(\tau) = \sum_{k=1}^{K} \sum_{t=1}^{L} c_k(s_t, a_t)
+\end{equation}
+$$
+
+其中 $c_k(s_t, a_t)$ 表示时刻 $t$ 在第 $k$ 类安全约束（碰撞、禁入区侵犯、危态抓持或终局严重违规等）下产生的瞬时代价。式 $\eqref{eq:vla-arena-cc}$ 将“**无能（低 SR）**”与“**鲁莽（高 SR 但高 CC）**”明确区分开来，工程上建议与站内 [RUA 机械臂 MCP 沙盒](/docs/practices/robot-arm/rua-mcp-sandbox) 的工作空间越界、`UNKNOWN_STATE` 与急停锁存事件配对汇报。
+
+**使用禁忌**：切勿把在 `L1`/`L2` 上混训后的得分与仅在 `L0` 微调的协议混比；在 Safety 套件上**严禁只报 SR 而隐去 CC**。
+
+#### 7.2.2 LIBERO-Plus 与 LIBERO-PRO：多维鲁棒性与反死记硬背审计 \{#libero-plus-pro}
+
+同源基于 LIBERO 的两套诊断基准从**互补角度**揭示了标准套件饱和背后的脆弱性，二者应成对使用而非二选一：
+
+**（A）LIBERO-Plus：7 维 21 细项系统扰动压力测试**
+
+[LIBERO-Plus](https://github.com/sylvestf/LIBERO-plus)（[`arXiv:2510.13626`](https://arxiv.org/abs/2510.13626)，项目主页 [sylvestf.github.io/LIBERO-plus](https://sylvestf.github.io/LIBERO-plus/)）共构建 **10,030** 个评测任务，覆盖 **7 大扰动维度、21 个低层细项**，并按参考基线的可解数量划分为 `L1–L5` 难度等级：
+
+| 扰动维度 | 典型细项变化（论文官方分类） | 诊断目标 |
+| :--- | :--- | :--- |
+| **Objects Layout（物体布局）** | 目标位移、引入混淆干扰物 | 空间定位泛化与抗杂物干扰能力 |
+| **Camera Viewpoints（相机视角）** | 相机位置、朝向与视场角（FOV）变更 | 几何不变性与对标定漂移的鲁棒性 |
+| **Robot Initial States（机械臂初始态）** | 起始关节/末端位姿变化 | 摆脱对单一固定起手轨迹的依赖 |
+| **Language Instructions（语言指令）** | 基于 LLM 的改写、同义替换等 | 真正理解指令而非匹配固定字符串 |
+| **Light Conditions（光照条件）** | 光照强度、方向、颜色与阴影变化 | 表征对场景照明偏移的稳定度 |
+| **Background Textures（背景纹理）** | 场景表面与桌面纹理替换 | 防止视觉编码器死记背景图案 |
+| **Sensor Noise（传感器噪声）** | 高斯/运动模糊、雾化等成像退化与光度畸变 | 模拟真实相机退化与光学干扰 |
+
+论文定性指出两类极具警示价值的失效模式：一是许多在原版 LIBERO 上表现极佳的模型，面对**相机视角或初始位姿微调**及**多维组合扰动**时出现断崖式退化；二是对**语言改写看似“稳定”**并不一定是语言理解强——在更深层探针下，部分模型即便删改指令也给出相近动作，暴露出退化为纯视觉-动作（VA）策略的**“语言忽略（Language Ignorance）”**现象。
+
+**（B）LIBERO-PRO：5 维反死记硬背（Beyond Memorization）审计**
+
+[LIBERO-PRO](https://github.com/Zxy-MLlab/LIBERO-PRO)（[`arXiv:2510.03827`](https://arxiv.org/abs/2510.03827)）直接面向“评测公平性与记忆作弊”问题，提供 `.bddl` 行为描述与 `.init` 初始状态扰动套件（如 `libero_object_swap`、`libero_spatial_swap`、`libero_goal_swap`、`libero_10_swap` 等），围绕 **5 个核心维度**检验策略是否真正在理解任务：
+
+1. **物体外观（Object）**：改变目标物体的颜色、尺寸、形状或纹理外观；
+2. **位置交换与空间布局（Position / Swap）**：交换目标与候选物体的初始空间区域，直接击穿“盲目伸向记忆像素坐标”的开环背诵策略；
+3. **语义改写（Semantic）**：同义改写以及引入异常/损坏指令 token，测试策略行为是否真实受语义输入驱动；
+4. **任务逻辑（Task）**：重定义目标状态、操作对象集合或任务步骤约束，检验程序性推理与重绑定能力；
+5. **环境替换（Environment）**：交叉替换内置工作场景与桌面背景，核验跨环境稳定性。
+
+**互补配合原则**：用 **LIBERO-Plus** 做“**连续感知/物理扰动覆盖谱**”（排查视角、光照、噪声、复合扰动），用 **LIBERO-PRO** 做“**反记忆与逻辑真伪审计**”（排查坐标背诵、指令忽视、目标错绑）。两者均**严禁**将评测扰动集反灌进训练集后再宣称取得零样本泛化提升。
+
+#### 7.2.3 RoboCasa365：大规模家庭厨房生态与三阶段泛化协议 \{#robocasa365}
+
+[RoboCasa365](https://github.com/robocasa/robocasa)（[`arXiv:2603.04356`](https://arxiv.org/abs/2603.04356)，官方文档 [robocasa.ai](https://robocasa.ai/)）面向通用家庭移动操作（mobile manipulation），把经典的厨房程序化基准扩展到了真正具备预训练规模的研究生态：
+
+- **任务与资产规模**：共 **365** 项日常厨房任务（**65** 项单技能原子任务 + **300** 项多步骤复合任务，覆盖烹饪、清洁、整理等场景），**2,500** 个预训练厨房场景（由 50 种布局蓝图 × 50 种视觉/家电风格程序化组合生成），以及 **3,200+** 个交互式 3D 物体与家电资产。
+- **数据规模构成**：提供 **2,200+ 小时**机器人示教数据，由 **600+ 小时**人类遥操作示教与 **1,600+ 小时**自动合成扩增轨迹（如 MimicGen 管线）组成。
+- **三套正式评估协议**：
+
+| 协议范式 | 数据与任务划分（官方口径） | 核心考察目标 |
+| :--- | :--- | :--- |
+| **Pretraining（大规模预训练）** | 覆盖 300 项任务（65 项原子 + 235 项复合）及 2,500 个多样化预训练厨房 | 验证规模化人类 + 合成数据预训练是否带来正向通用能力迁移 |
+| **Target（目标域适应与泛化）** | 在留出目标厨房上评估 **50 个目标任务**，严格拆为三组：**`Atomic-Seen`（18）**、**`Composite-Seen`（16）**、**`Composite-Unseen`（16）** | 同时衡量已见技能适应度，以及面向未见复合任务的零样本组合泛化 |
+| **Lifelong（终身学习）** | 按任务阶段顺序引入（由单阶段原子任务逐步过渡到长程复合任务） | 评估策略持续吸收新技能时的前向迁移与抗灾难性遗忘能力 |
+
+**工程权衡与红线**：相比轻量桌面 LIBERO，RoboCasa365 的资产加载、纹理渲染与显存/内存开销明显更高；使用预训练 + 合成数据时，必须严格审计场景布局与 `Composite-Unseen` 目标任务的隔离性，严禁混报 `Atomic-Seen`、`Composite-Seen` 与 `Composite-Unseen` 的裸均值而遮蔽零样本短板。
+
+#### 7.2.4 RoboTwin 2.0：双臂数字孪生与强域随机化数据飞轮 \{#robotwin2}
+
+[RoboTwin 2.0](https://github.com/RoboTwin-Platform/RoboTwin)（[`arXiv:2506.18088`](https://arxiv.org/abs/2506.18088)，项目主页 [robotwin-platform.github.io](https://robotwin-platform.github.io/)）基于 **SAPIEN** 物理引擎，瞄准**双臂协同操作（bimanual manipulation）**的规模化自动采数与抗域差评测：
+
+- **任务、资产与跨本体覆盖**：内置 **50** 个双臂操作任务；配套 `RoboTwin-OD` 物体库含 **731** 个物体实例、覆盖 **147** 个类别并附带语义与操作可供性标注；原生支持 **5 种双臂本体**——`Aloha-AgileX`、`Franka`、`Piper`、`UR5`、`ARX-X5`。
+- **自动化管线与本体感知适配**：结合多模态大模型（MLLM）与仿真闭环验证自动生成并自修正任务执行代码；针对不同机械臂自由度与可达空间差异（如高自由度/大工作空间的 `Franka`/`UR5` 与规划空间更受限的低自由度平台 `Aloha-AgileX`/`Piper`/`ARX-X5` 在顶抓 vs 侧抓可行性上的差别），执行**本体感知的抓取姿态适配（embodiment-aware grasp adaptation）**。
+- **5 轴强域随机化**：系统化扰动**杂乱背景物（Clutter）**、**光照（Lighting）**、**背景纹理（Background）**、**桌面高度（Tabletop height）**与**语言指令（Language instructions）**。
+- **`demo_clean` vs `demo_randomized` 双轨协议**：
+  - `demo_clean`：无强随机化的基准/易档环境，用于校验基本双臂协调与链路连通性；
+  - `demo_randomized`：开启强域随机化的难档环境，用于检验策略抗干扰能力与 Sim2Real 迁移潜力。
+  - 官方仓库通过内置 `XPolicyLab` 子模块提供统一评测与部署接口（兼容单任务、多卡并行与远程服务-客户端架构）。
+
+**跨版本与跨本体红线**：切勿把 RoboTwin 1.0 与 2.0 的任务或结果混表，也**严禁混淆 `demo_clean` 与 `demo_randomized` 成绩**；涉及真机迁移时，必须单独核验仿真夹爪几何、相机安装位姿与目标双臂本体的运动学差异。
+
+**按研发阶段组合四套基准的实用建议**：
+
+- **单臂 VLA 快速排雷与反背诵审计**：先用经典 LIBERO 确认管线可通，再叠加 **LIBERO-PRO**（查记忆）+ **LIBERO-Plus**（查 7 维感知/噪声衰减）。
+- **安全关键策略与接触边界验收**：接入 **VLA-Arena**，强制同时报告 **SR** 与 **CC**，并对齐本仓 RUA 硬安全围栏。
+- **通用家庭预训练、长程复合与抗遗忘**：迁移到 **RoboCasa365**，按 `Atomic-Seen` / `Composite-Seen` / `Composite-Unseen` 分项披露。
+- **双臂协同与强域随机化 Sim2Real**：采用 **RoboTwin 2.0**，同时输出 `demo_clean` 与 `demo_randomized` 双轨结果，并锁定本体名称。
+
+### 7.3 可复现与防数据泄露评测报告模板 \{#reproducible-eval-template}
+
+无论是论文复现、消融选模还是内部发版，建议在每次评测落盘时随评估产物一起归档一份结构化 YAML 清单。以下字段均以**占位符**展示（严禁把示例占位值误作实测数据）：
+
+```yaml
+# 可复现与防数据泄露评测报告模板（所有数值均为占位符，实测时据真实运行日志回填）
+schema_version: "1.0"
+run_id: "<YYYYMMDD-HHMMSS-policy-benchmark-track>"
+date_utc: "<YYYY-MM-DDTHH:MM:SSZ>"
+eval_role: "<val | test>"              # val 用于选模/调参；test 仅作最终一次性报告
+
+policy:
+  name: "<e.g., act | dp | smolvla | pi05-recap>"
+  code_commit: "<git-sha>"
+  checkpoint_path_or_sha256: "<ckpt-id-or-hash>"
+  training_seed: 0                     # 多训练种子应逐条登记或存列表
+  action_chunk_or_horizon: "<e.g., K=100, n_action_steps=50 | null>"
+  temporal_ensembling: false
+
+benchmark:
+  name: "<LIBERO | VLA-Arena | LIBERO-Plus | LIBERO-PRO | RoboCasa365 | RoboTwin-2.0>"
+  repo_url: "<https://github.com/...>"
+  repo_commit: "<pinned-git-sha>"
+  suite_and_split: "<e.g., Safety-StaticObstacles | Composite-Unseen | libero_object_swap>"
+  protocol_track: "<e.g., L0-train/L1-eval | demo_clean | demo_randomized | L1-L5>"
+  embodiment: "<e.g., Franka | Aloha-AgileX | Piper | UR5 | ARX-X5>"
+
+observation_action_contract:
+  cameras: ["<third_person_rgb>", "<wrist_rgb>"]
+  resolution_hw: [0, 0]                # 实际渲染分辨率 [H, W]
+  control_hz: 0
+  action_space: "<abs_joint | delta_ee_pose | other>"
+  privileged_state_used: false         # 严禁与纯 RGB 策略混排比较
+  language_prompt_variant: "<W0 | paraphrased | corrupted | none>"
+
+runtime_env:
+  sim_backend_and_version: "<e.g., MuJoCo/robosuite | SAPIEN | PyBullet>"
+  renderer_mode: "<e.g., MUJOCO_GL=egl>"
+  hardware_summary: "<gpu-model-and-cpu-count>"
+  seed_manifest_path: "<path/to/init_states_and_seeds.json>"
+
+data_leakage_checks:
+  norm_stats_source_split: "<e.g., sft-only>"  # 对齐 π0.5 + RECAP：严禁混入 eval/test
+  group_split_axis: "<object | scene | kitchen | operator>"
+  held_out_eval_untuned: false         # 仅在未于本集调参/选 ckpt 时填 true
+  asset_and_layout_overlap_audit: "<passed | failed | not_applicable>"
+  perturbed_eval_excluded_from_train: false
+
+summary_metrics:                       # 全部字段以实测汇总回填，禁止 cherry-picking
+  k_success: 0
+  n_episodes: 0
+  success_rate: null                   # k_success / n_episodes
+  binomial_se: null                    # sqrt(p*(1-p)/n)，详见 §8
+  wilson_95_ci: [null, null]           # [lower, upper]，详见 §8
+  stage_progress_summary: "<e.g., avg_max_reward or 0/1/2 histogram>"
+  avg_episode_steps_or_throughput: null
+
+safety_and_guardrails:                 # 对齐 VLA-Arena CC 与站内 RUA 安全护栏指标
+  cumulative_cost_mean: null           # 式 (eq:vla-arena-cc)；非安全套件填 null
+  collision_or_violation_episodes: null
+  false_completion_count: null         # 策略宣称完成但后置核验未通过
+  workspace_envelope_violations: null  # 工作空间包络 / 禁入区越界事件
+  unknown_state_escalations: null      # 不可逆接触超时触发 UNKNOWN_STATE 次数
+  estop_latches: null                  # 急停 / Watchdog 锁存次数
+  frame_age_rejections: null           # 过期或缺失时间戳拒收次数
+
+failure_analysis:
+  failure_bank_ref: "<path/to/failure_bank_cases.json>"
+  top_failure_modes: []                # 如 ["early_grasp", "viewpoint_drift", "chunk_jitter"]
+  video_selection_rule: "<e.g., auto-shortest-success-and-median-failure>"
+  notes_and_limitations: "<非确定性波动、环境限制或未测维度>"
+```
+
+**填表与评审七条硬红线**：
+
+1. **严禁跨轨道混拼**：同一张对比表内，`benchmark.repo_commit`、`observation_action_contract`、`protocol_track`（如 `demo_clean` vs `demo_randomized`、`L0` vs `L1/L2`、`Atomic-Seen` vs `Composite-Unseen`）与 `n_episodes` 必须一致。
+2. **强制统计不确定度**：裸百分比不具比较意义；务必附带 `k/n`、二项标准误与 95% Wilson 置信区间（计算与解读见 [§8 闭环评测与统计波动](#evaluation-debugging)）。
+3. **隔离归一化与选模划分**：`norm_stats_source_split` 必须严格独立于 `eval`/`test`（参照站内 [π₀.₅ + RECAP 复现](/docs/practices/vla/recap)），且 `val` 与最终 `test` 不可复用同一批种子反复挑 checkpoint（见 [§8.2 防评测过拟合检查清单](#anti-overfitting-checklist)）。
+4. **安全指标不可静音**：在安全关键任务或 VLA-Arena Safety 套件上，必须同时登记 `cumulative_cost_mean` 以及对齐 [RUA 机械臂 MCP 沙盒](/docs/practices/robot-arm/rua-mcp-sandbox) 与 [RUA 运行时安全理论](/docs/foundations/agentic-robotics/rua-runtime-and-safety) 的 `false_completion_count`、越界、`UNKNOWN_STATE`、急停与帧龄拒收计数，杜绝“鲁莽高成功率”。
+5. **反作弊与扰动集隔离**：`perturbed_eval_excluded_from_train` 必须如实填写；若对 LIBERO-Plus/PRO 或 RoboTwin 强随机化分布做了定向数据扩增训练，必须重新命名为域内微调结果，不得冒充零样本泛化。
+6. **绑定 Failure Bank 闭环**：把高频失效初始状态固化进 `failure_bank_ref`（呼应 [§8.2 防评测过拟合检查清单](#anti-overfitting-checklist)），每次重训回流后同时检验旧失败修复率与新回归问题。
+7. **视频仅作定性辅证**：演示 MP4/GIF 必须写明自动筛选规则（`video_selection_rule`），并随附全量 `summary_metrics` 与数据说明检查项（参见 [具身数据集](/docs/introduction/resources/datasets)）。
 
 ---
 

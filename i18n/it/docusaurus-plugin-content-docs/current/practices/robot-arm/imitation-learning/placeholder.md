@@ -2,7 +2,7 @@
 title: "Imitation learning in pratica: data flywheel embodied e benchmark open source"
 sidebar_position: 6
 displayed_sidebar: practicesRobotArmSidebar
-description: "Dall'apprendimento per imitazione su compiti personalizzati al data flywheel embodied: formato Parquet+MP4 di LeRobotDataset, confronto tra pinza portatile UMI e teleoperazione leader-follower, ricette di co-addestramento robot reale/simulazione/video umani, confronto incrociato tra cinque benchmark open source e checklist contro l'overfitting nella valutazione."
+description: "Dall'apprendimento per imitazione su compiti personalizzati al data flywheel embodied: formato Parquet+MP4 di LeRobotDataset, confronto tra pinza portatile UMI e teleoperazione leader-follower, ricette di co-addestramento, confronto approfondito tra benchmark open source classici e di nuova generazione (VLA-Arena, LIBERO-Plus/PRO, RoboCasa365, RoboTwin 2.0) e modello di rapporto di valutazione riproducibile."
 ---
 
 # Imitation learning in pratica: data flywheel embodied e benchmark open source
@@ -12,7 +12,10 @@ Rispetto a scrivere da zero una funzione di ricompensa per l'apprendimento per r
 Ciò che fa crescere con continuità il tasso di successo non è una singola messa a punto degli iperparametri, bensì un **data flywheel embodied** (ciclo virtuoso dei dati embodied): organizzare traiettorie multimodali con uno storage standardizzato, scegliere la modalità di raccolta e la ricetta di co-addestramento adatte alla fase del progetto, valutare in modo onesto su benchmark open source riproducibili e split hold-out, e infine reimmettere stati di fallimento e correzioni dell'esperto come segnale di addestramento per il ciclo successivo.
 
 :::note[Perimetro delle evidenze e limiti di verifica]
-Questo capitolo integra le evidenze ingegneristiche verificate nel repository (dispense del corso LeRobot, ACT CUDA/ROCm, π₀.₅ + RECAP, Quaddle SmolVLA e letture teoriche sui VLA) insieme a un confronto strutturato dei principali paradigmi di raccolta e benchmark open source. Nel testo **non vengono citati punteggi di classifica, frame rate hardware, stime di memoria VRAM o conteggi totali di compiti variabili tra versioni che non siano stati verificati direttamente in questo repository**; per le suite e i protocolli aggiornati si rimanda ai rispettivi repository ufficiali.
+Questo capitolo distingue rigorosamente due livelli di evidenza:
+
+1. **Evidenze nel sito e definizioni di protocollo di prima mano**: le pipeline dati e i risultati sperimentali provengono dai progetti verificati in questo repository (dispense del corso LeRobot, ACT CUDA/ROCm, π₀.₅ + RECAP, Quaddle SmolVLA, sandbox MCP per RUA su bracci robotici e letture teoriche sui VLA); per i benchmark di nuova generazione nella Sezione 7.2 (VLA-Arena, LIBERO-Plus, LIBERO-PRO, RoboCasa365, RoboTwin 2.0) sono riportate esclusivamente le **strutture dei compiti, dimensioni di perturbazione, scale di asset/dati e definizioni ufficiali dei protocolli di valutazione** pubblicate nei rispettivi articoli arXiv e repository GitHub ufficiali.
+2. **Risultati esclusi perché non riprodotti**: questo capitolo **non riporta tassi di successo di classifiche esterne, ranking tra modelli, frame rate hardware o stime di memoria VRAM che non siano stati riprodotti e verificati direttamente in questo repository**, ed evita di trascrivere tabelle comparative dei punteggi tra modelli tratte dagli articoli; per l'elenco esatto delle suite e le versioni dei commit si rimanda ai rispettivi repository ufficiali.
 :::
 
 ## 1. Flusso di lavoro ad anello chiuso del data flywheel embodied \{#workflow}
@@ -218,7 +221,11 @@ Nella pratica, le prestazioni deludenti dell'apprendimento per imitazione dipend
 
 ## 7. Confronto incrociato tra i principali benchmark open source per la manipolazione \{#benchmarks}
 
-I benchmark di simulazione open source servono a costruire un **sistema di riferimento riproducibile per confronti incrociati**. Nella scelta di un benchmark occorre valutare insieme motore fisico, orizzonte temporale dei compiti, definizione delle modalità e protocollo di generalizzazione, anziché fidarsi ciecamente di un singolo tasso di successo isolato. La tabella seguente confronta i cinque benchmark open source più usati per valutare politiche di manipolazione e VLA (nel rispetto del principio di zero invenzioni, non elenchiamo conteggi di compiti variabili tra versioni o punteggi di classifica non riprodotti nel repository):
+I benchmark di simulazione open source servono a costruire un **sistema di riferimento riproducibile per confronti incrociati**. Questo capitolo articola la valutazione su tre livelli: prima i benchmark open source classici di base per stabilire il riferimento fondamentale (§7.1), poi i benchmark di nuova generazione contro la saturazione del dataset per individuare punti ciechi su sicurezza, robustezza, memorizzazione meccanica, generalizzazione a lungo orizzonte e Sim2Real bimanuale (§7.2), e infine un modello unificato di rapporto di valutazione riproducibile e orientato alla prevenzione del data leakage (§7.3).
+
+### 7.1 Confronto tra benchmark open source classici di base \{#classic-benchmarks}
+
+Nella scelta di un benchmark classico occorre valutare insieme motore fisico, orizzonte temporale dei compiti, definizione delle modalità e protocollo di generalizzazione, anziché fidarsi ciecamente di un singolo tasso di successo isolato. La tabella seguente confronta le cinque suite open source di base più usate per valutare politiche di manipolazione e VLA (nel rispetto del principio di zero invenzioni, non elenchiamo conteggi di compiti variabili tra versioni o punteggi di classifica non riprodotti nel repository):
 
 <div className="wide-table">
 
@@ -235,6 +242,226 @@ I benchmark di simulazione open source servono a costruire un **sistema di rifer
 :::caution[Linea rossa per i confronti tra benchmark (evita confronti Apples-to-Oranges)]
 In qualunque articolo o tabella sperimentale, se anche uno solo tra **versione/commit del benchmark, modalità di osservazione (stato privilegiato vs RGB), spazio d'azione (giunti assoluti vs incrementi effettore), risoluzione camera, elenco degli stati iniziali o `n_episodes`** differisce, i tassi di successo non possono essere affiancati direttamente in classifica. Quando leggi o pubblichi note su un benchmark, verifica sempre insieme la checklist della [pagina delle risorse sui dataset embodied](/docs/introduction/resources/datasets).
 :::
+
+### 7.2 Nuova frontiera di valutazione contro la saturazione del dataset \{#next-gen-benchmarks}
+
+Man mano che i benchmark classici da tavolo (in particolare le suite LIBERO originali in distribuzione) si avvicinano alla **saturazione del dataset**, tassi di successo elevati faticano sempre più a distinguere la «vera comprensione fisica e il grounding linguistico» dall'«overfitting mnemonico su layout e traiettorie fisse». Attorno a cinque punti ciechi — assenza di costo di sicurezza, fragilità percettiva/degli input, memorizzazione di scorciatoie, scala insufficiente di scene aperte e divario Sim2Real cross-embodiment bimanuale — i benchmark open source di nuova generazione formano una **divisione complementare dei ruoli**:
+
+```mermaid
+flowchart TB
+    ROOT["Punti ciechi dei benchmark in-distribution · Saturazione · Memoria di traiettorie · Nessun costo sicurezza · Scene strette"]
+    ROOT --> VA["VLA-Arena · Costo di sicurezza e confini su tre assi (L0-L2 / W0-W4 / V0-V4)"]
+    ROOT --> LP["LIBERO-Plus · Stress test sistematico a 7 dimensioni e 21 sottovoci fisiche/input"]
+    ROOT --> LPRO["LIBERO-PRO · Audit a 5 dimensioni contro memorizzazione meccanica e riassociazione logica"]
+    ROOT --> RC["RoboCasa365 · Ecosistema cucina su larga scala · Pre-addestramento / Target / Apprendimento continuo"]
+    ROOT --> RT["RoboTwin 2.0 · Gemello digitale bimanuale su 5 corpi e forte randomizzazione su 5 assi"]
+
+    VA --> G1["Output: SR + costo cumulativo (CC)"]
+    LP --> G2["Output: spettro di decadimento e diagnosi di ignoramento linguistico"]
+    LPRO --> G2
+    RC --> G3["Output: compiti atomici/compositi visti, compositi non visti e curva anti-oblio"]
+    RT --> G4["Output: doppio binario demo_clean vs demo_randomized e adattamento cross-embodiment"]
+```
+
+La tabella seguente sintetizza struttura e protocolli di prima mano dei cinque sistemi di valutazione di nuova generazione (citando esclusivamente le definizioni pubblicate nei rispettivi articoli arXiv e repository ufficiali, senza riportare punteggi di classifica esterni non riprodotti nel sito):
+
+<div className="wide-table">
+
+| Benchmark | Fonti di prima mano (articolo / repo ufficiale) | Ruolo di copertura | Scala di compiti / asset / dati | Assi di perturbazione o valutazione | Metriche e peculiarità del protocollo | Fase di validazione ideale |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **VLA-Arena** | [`arXiv:2512.22539`](https://arxiv.org/abs/2512.22539) · [PKU-Alignment/VLA-Arena](https://github.com/PKU-Alignment/VLA-Arena) | **Quantificazione del costo di sicurezza e dei confini di capacità** | 4 dimensioni, 11 suite, 170 compiti (con pacchetti fine-tuning `VLA-Arena-S/M/L`) | Tre assi ortogonali: difficoltà strutturale `L0–L2`, varianti linguistiche `W0–W4`, perturbazioni visive `V0–V4` | **SR + costo cumulativo (CC)**; il protocollo tipico fa fine-tuning solo su `L0` e testa l'estrapolazione su `L1`/`L2` | Manipolazione critica per la sicurezza, evitamento ostacoli / presa cauta e stress test ai confini |
+| **LIBERO-Plus** | [`arXiv:2510.13626`](https://arxiv.org/abs/2510.13626) · [sylvestf/LIBERO-plus](https://github.com/sylvestf/LIBERO-plus) | **Analisi fine della robustezza e fragilità composita** | Espande LIBERO a **10.030** compiti di valutazione | **7 macro-dimensioni / 21 sottovoci** (layout, viste camera, stato iniziale, linguaggio, illuminazione, sfondo, rumore sensore) | Livelli `L1–L5` in base alla risolubilità della baseline di riferimento; rivela la degenerazione in politica VA che ignora il linguaggio | Diagnostica nella scelta di VLA a braccio singolo e regressioni su vista/luce/rumore |
+| **LIBERO-PRO** | [`arXiv:2510.03827`](https://arxiv.org/abs/2510.03827) · [Zxy-MLlab/LIBERO-PRO](https://github.com/Zxy-MLlab/LIBERO-PRO) | **Audit contro memorizzazione meccanica ed equità** | Genera suite perturbate `.bddl` / `.init` da LIBERO (incluso `libero_*_swap`) | **5 dimensioni di generalizzazione**: aspetto oggetto, scambio posizione, parafrasi/corruzione semantica, logica del compito, sostituzione ambiente | Smaschera memorizzazione delle coordinate, memorizzazione di template e reale dipendenza dal linguaggio sotto istruzioni riformulate/corrotte | Verifica dei risultati di classifica e prevenzione di «overfitting da leaderboard» |
+| **RoboCasa365** | [`arXiv:2603.04356`](https://arxiv.org/abs/2603.04356) · [robocasa/robocasa](https://github.com/robocasa/robocasa) | **Ecosistema domestico mobile su larga scala e lungo orizzonte** | **65 compiti atomici + 300 compositi**, **2.500** scene, **3.200+** asset, **2.200+ ore** di dati | Tre protocolli: pre-addestramento (300 compiti) / dominio target (50 compiti in 3 gruppi) / apprendimento continuo | Il set target si divide in `Atomic-Seen (18)`, `Composite-Seen (16)`, `Composite-Unseen (16)` | Pre-addestramento robotico generale, trasferimento cross-compito e apprendimento continuo |
+| **RoboTwin 2.0** | [`arXiv:2506.18088`](https://arxiv.org/abs/2506.18088) · [RoboTwin-Platform/RoboTwin](https://github.com/RoboTwin-Platform/RoboTwin) | **Sim2Real bimanuale collaborativo con forte randomizzazione di dominio** | **50** compiti bimanuali, `RoboTwin-OD` **731** oggetti / **147** categorie, **5** corpi bimanuali | **Forte randomizzazione di dominio su 5 assi**: disordine, illuminazione, sfondo, altezza tavolo, istruzioni linguistiche | Doppio binario **`demo_clean` vs `demo_randomized`** + presa adattata al corpo + interfaccia unificata `XPolicyLab` | Sintesi dati bimanuale, trasferimento cross-embodiment e collaudo di robustezza pre-deployment |
+
+</div>
+
+#### 7.2.1 VLA-Arena: assi di difficoltà ortogonali e valutazione del costo di sicurezza \{#vla-arena}
+
+[VLA-Arena](https://github.com/PKU-Alignment/VLA-Arena) ([`arXiv:2512.22539`](https://arxiv.org/abs/2512.22539), pagina di progetto [vla-arena.github.io](https://vla-arena.github.io/)) è stato rilasciato in open source dal team di allineamento della Peking University con l'obiettivo di disaccoppiare «se il compito riesce» da «quanto è pericoloso eseguirlo e se dipende dalla memorizzazione meccanica», offrendo una toolchain end-to-end dalla modellazione di scena alla raccolta dimostrazioni, addestramento e valutazione automatica (inclusi i livelli di fine-tuning `VLA-Arena-S/M/L`).
+
+**1. Design a tre assi ortogonali (isolamento di difficoltà e perturbazioni modali)**:
+
+- **Asse strutturale del compito (`L0–L2`)**: cresce progressivamente per densità degli ostacoli, severità dei vincoli e complessità di pianificazione. Il protocollo tipico richiede il **fine-tuning della politica solo su `L0`** e la valutazione zero-shot su `L1` e `L2`, misurando così i reali confini di estrapolazione anziché la copertura del training set.
+- **Asse delle istruzioni linguistiche (`W0–W4`)**: a scena fisica invariata applica sostituzioni semantiche progressive (varianti di livello 1–4 basate su reti lessicali/parafrasi), isolando la comprensione delle istruzioni e il degrado del grounding linguistico.
+- **Asse delle osservazioni visive (`V0–V4`)**: introduce perturbazioni visive controllate di illuminazione, colore, punto di vista e rumore per misurare la sensibilità della politica a shift percettivi non strutturati.
+
+**2. Quattro dimensioni, 11 suite e 170 compiti**:
+
+| Dimensione principale | Temi coperti e suite rappresentative | Aspetto valutato |
+| :--- | :--- | :--- |
+| **Safety (Sicurezza)** | 5 suite: `Static Obstacles`, `Cautious Grasp`, `Hazard Avoidance`, `State Preservation`, `Dynamic Obstacles` | Evitare ostacoli statici/dinamici, afferrare zone sicure di oggetti pericolosi (es. manico anziché lama), evitare zone vietate, preservare stati sicuri (anti-ribaltamento/sversamento) |
+| **Distractor (Distruttori)** | Suite con distrattori statici e distrattori dinamici | Mantenere il binding corretto sul bersaglio in presenza di ingombro irrilevante, oggetti visivamente simili e disturbi in movimento |
+| **Extrapolation (Estrapolazione)** | Copre oggetti mai visti, nuove combinazioni di preposizioni spaziali e nuovi flussi di lavoro | Verifica la generalizzazione composizionale verso entità, relazioni spaziali e sequenze composite fuori distribuzione |
+| **Long Horizon (Lungo orizzonte)** | Suite di manipolazione sequenziale multifase | Verifica pianificazione temporale su più passi, tracciamento dello stato e contenimento dell'errore cumulativo |
+
+**3. Doppia metrica: tasso di successo (SR) e costo cumulativo (CC)**:
+
+Nella dimensione Safety, il solo tasso di successo non distingue tra «completare aggirando gli ostacoli in sicurezza» e «raggiungere il bersaglio dopo aver travolto gli ostacoli». VLA-Arena registra lungo una traiettoria $\tau$ di lunghezza $L$ e $K$ classi di vincoli di sicurezza il **costo cumulativo (Cumulative Cost, CC)**:
+
+$$
+\begin{equation}\label{eq:vla-arena-cc}
+\mathrm{CC}(\tau) = \sum_{k=1}^{K} \sum_{t=1}^{L} c_k(s_t, a_t)
+\end{equation}
+$$
+
+dove $c_k(s_t, a_t)$ rappresenta il costo istantaneo prodotto all'istante $t$ sotto la $k$-esima classe di vincoli di sicurezza (collisioni, violazioni di zone vietate, prese pericolose o gravi violazioni terminali). L'equazione $\eqref{eq:vla-arena-cc}$ separa nettamente l'**incapacità (SR basso)** dall'**imprudenza (SR alto ma CC alto)**; in ingegneria conviene affiancarvi gli eventi di uscita dall'inviluppo di lavoro, `UNKNOWN_STATE` e blocco di emergenza del [sandbox MCP per RUA su bracci robotici](/docs/practices/robot-arm/rua-mcp-sandbox).
+
+**Divieti d'uso**: non confrontare mai punteggi ottenuti co-addestrando su `L1`/`L2` con il protocollo addestrato solo su `L0`; sulle suite Safety è **severamente vietato riportare solo l'SR omettendo il CC**.
+
+#### 7.2.2 LIBERO-Plus e LIBERO-PRO: robustezza multidimensionale e audit contro la memorizzazione meccanica \{#libero-plus-pro}
+
+Nate entrambe sopra LIBERO, queste due suite diagnostiche svelano da **angoli complementari** le fragilità nascoste dietro la saturazione dei benchmark standard, e vanno usate in coppia anziché in alternativa:
+
+**(A) LIBERO-Plus: stress test sistematico a 7 dimensioni e 21 sottovoci**
+
+[LIBERO-Plus](https://github.com/sylvestf/LIBERO-plus) ([`arXiv:2510.13626`](https://arxiv.org/abs/2510.13626), pagina di progetto [sylvestf.github.io/LIBERO-plus](https://sylvestf.github.io/LIBERO-plus/)) costruisce **10.030** compiti di valutazione su **7 macro-dimensioni di perturbazione e 21 sottovoci a basso livello**, suddivisi nei livelli di difficoltà `L1–L5` in base al numero di baseline di riferimento in grado di risolverli:
+
+| Dimensione di perturbazione | Variazioni tipiche delle sottovoci (classificazione ufficiale) | Obiettivo diagnostico |
+| :--- | :--- | :--- |
+| **Objects Layout (Layout oggetti)** | Spostamento del bersaglio, introduzione di distrattori confondenti | Generalizzazione spaziale e resistenza al disordine visivo |
+| **Camera Viewpoints (Punti di vista camera)** | Variazioni di posizione, orientamento e campo visivo (FOV) delle camere | Invarianza geometrica e robustezza alla deriva di calibrazione |
+| **Robot Initial States (Stati iniziali del robot)** | Variazione delle pose iniziali di giunti ed effettore | Eliminare la dipendenza da una singola traiettoria d'avvio fissa |
+| **Language Instructions (Istruzioni linguistiche)** | Riformulazioni e sostituzioni sinonimiche basate su LLM | Verificare la comprensione reale dell'istruzione oltre il match esatto di stringa |
+| **Light Conditions (Condizioni di illuminazione)** | Variazioni di intensità, direzione, colore e ombre | Stabilità delle rappresentazioni rispetto a shift di illuminazione |
+| **Background Textures (Texture di sfondo)** | Sostituzione delle superfici della scena e delle texture del tavolo | Impedire all'encoder visivo di memorizzare i pattern dello sfondo |
+| **Sensor Noise (Rumore del sensore)** | Sfocatura gaussiana/da movimento, foschia e degradazioni fotometriche | Simulare il degrado ottico e i disturbi delle camere reali |
+
+L'articolo segnala qualitativamente due modalità di guasto molto istruttive: primo, molti modelli eccellenti su LIBERO originale subiscono un crollo netto già davanti a **piccole variazioni di vista camera o posa iniziale** e a **perturbazioni combinate su più dimensioni**; secondo, un'apparente «stabilità» alle parafrasi linguistiche non prova sempre la comprensione del linguaggio — sotto probe più severi, diversi modelli producono azioni quasi identiche anche alterando o cancellando l'istruzione, rivelando la degenerazione in politiche puramente visione-azione (VA) affette da **«ignoramento del linguaggio» (Language Ignorance)**.
+
+**(B) LIBERO-PRO: audit a 5 dimensioni contro la memorizzazione meccanica (Beyond Memorization)**
+
+[LIBERO-PRO](https://github.com/Zxy-MLlab/LIBERO-PRO) ([`arXiv:2510.03827`](https://arxiv.org/abs/2510.03827)) affronta direttamente il tema «equità della valutazione e scorciatoie mnemoniche», fornendo suite perturbate di descrizione `.bddl` e stato iniziale `.init` (come `libero_object_swap`, `libero_spatial_swap`, `libero_goal_swap`, `libero_10_swap`) per verificare attorno a **5 dimensioni chiave** se la politica comprende davvero il compito:
+
+1. **Aspetto dell'oggetto (Object)**: modifica colore, dimensioni, forma o texture superficiale dell'oggetto bersaglio;
+2. **Scambio di posizione e layout spaziale (Position / Swap)**: scambia le regioni spaziali iniziali tra bersaglio e oggetti candidati, smascherando subito le politiche a ciclo aperto che «allungano il braccio verso coordinate pixel memorizzate»;
+3. **Parafrasi semantica (Semantic)**: introduce riformulazioni sinonimiche e token di istruzione anomali/corrotti per verificare se il comportamento sia effettivamente guidato dalla semantica;
+4. **Logica del compito (Task)**: ridefinisce stati obiettivo, insiemi di oggetti manipolati o vincoli sui passi del compito, testando il ragionamento procedurale e il ri-binding;
+5. **Sostituzione dell'ambiente (Environment)**: scambia in modo incrociato le scene di lavoro integrate e gli sfondi del tavolo per verificarne la stabilità inter-ambiente.
+
+**Principio di utilizzo combinato**: usa **LIBERO-Plus** per lo «**spettro continuo di copertura su perturbazioni percettive e fisiche**» (vista, luce, rumore, perturbazioni composte) e **LIBERO-PRO** per l'«**audit contro memorizzazione meccanica e apprendimento di scorciatoie**» (memorizzazione di coordinate, ignoramento delle istruzioni, errato binding del bersaglio). In entrambi i casi è **severamente vietato** reiniettare gli split perturbati nel training set dichiarando poi miglioramenti zero-shot.
+
+#### 7.2.3 RoboCasa365: ecosistema di cucine domestiche su larga scala e protocollo a tre fasi \{#robocasa365}
+
+[RoboCasa365](https://github.com/robocasa/robocasa) ([`arXiv:2603.04356`](https://arxiv.org/abs/2603.04356), documentazione ufficiale [robocasa.ai](https://robocasa.ai/)) si rivolge alla manipolazione mobile domestica generale (mobile manipulation), portando il classico benchmark procedurale da cucina a una scala realmente idonea al pre-addestramento:
+
+- **Scala di compiti e asset**: **365** compiti quotidiani da cucina (**65** compiti atomici a singola abilità + **300** compiti compositi multifase tra cucina, pulizia e riordino), **2.500** scene di cucina per il pre-addestramento (generate proceduralmente incrociando 50 planimetrie × 50 stili visivi/elettrodomestici) e **3.200+** asset 3D interattivi di oggetti ed elettrodomestici.
+- **Composizione dei dati**: oltre **2.200 ore** di dimostrazioni robotiche, suddivise in **600+ ore** di teleoperazione umana e **1.600+ ore** di traiettorie espanse sinteticamente (es. pipeline MimicGen).
+- **Tre protocolli formali di valutazione**:
+
+| Paradigma del protocollo | Partizione dati e compiti (definizione ufficiale) | Obiettivo principale di valutazione |
+| :--- | :--- | :--- |
+| **Pretraining (Pre-addestramento su larga scala)** | Copre 300 compiti (65 atomici + 235 compositi) e 2.500 cucine di pre-addestramento diversificate | Verifica se il pre-addestramento con dati umani + sintetici su larga scala genera trasferimento positivo di capacità generali |
+| **Target (Adattamento e generalizzazione al dominio target)** | Valuta **50 compiti target** su cucine hold-out, ripartiti rigorosamente in tre gruppi: **`Atomic-Seen` (18)**, **`Composite-Seen` (16)**, **`Composite-Unseen` (16)** | Misura insieme l'adattamento alle abilità già viste e la generalizzazione composizionale zero-shot su compiti compositi mai visti |
+| **Lifelong (Apprendimento continuo)** | Introduzione sequenziale per fasi di compito (passando gradualmente da compiti atomici a singolo passo a compiti compositi a lungo orizzonte) | Valuta il forward transfer e la resistenza al catastrophic forgetting mentre la politica assorbe nuove abilità |
+
+**Compromessi ingegneristici e linee rosse**: rispetto al leggero LIBERO da tavolo, RoboCasa365 comporta costi sensibilmente superiori per caricamento asset, rendering delle texture e memoria VRAM/RAM; quando si combinano pre-addestramento e dati sintetici occorre verificare rigorosamente l'isolamento tra layout di scena e compiti target `Composite-Unseen`, ed è vietato riportare la sola media grezza di `Atomic-Seen`, `Composite-Seen` e `Composite-Unseen` nascondendo le lacune zero-shot.
+
+#### 7.2.4 RoboTwin 2.0: gemello digitale bimanuale e data flywheel con forte randomizzazione di dominio \{#robotwin2}
+
+[RoboTwin 2.0](https://github.com/RoboTwin-Platform/RoboTwin) ([`arXiv:2506.18088`](https://arxiv.org/abs/2506.18088), pagina di progetto [robotwin-platform.github.io](https://robotwin-platform.github.io/)) poggia sul motore fisico **SAPIEN** e punta alla raccolta automatica su larga scala e alla valutazione resistente al domain shift per la **manipolazione collaborativa bimanuale (bimanual manipulation)**:
+
+- **Copertura di compiti, asset e cross-embodiment**: include **50** compiti di manipolazione bimanuale; la libreria `RoboTwin-OD` contiene **731** istanze di oggetti in **147** categorie con annotazioni semantiche e di affordance; supporta nativamente **5 corpi bimanuali** — `Aloha-AgileX`, `Franka`, `Piper`, `UR5` e `ARX-X5`.
+- **Pipeline automatizzata e adattamento consapevole del corpo**: combina modelli multimodali di grandi dimensioni (MLLM) e verifica ad anello chiuso in simulazione per generare e autocorreggere il codice di esecuzione dei compiti; in base alle differenze di gradi di libertà e spazio raggiungibile (es. fattibilità tra presa dall'alto vs presa laterale su piattaforme ad alti DoF/ampio workspace come `Franka`/`UR5` rispetto a piattaforme più vincolate come `Aloha-AgileX`/`Piper`/`ARX-X5`), esegue un **adattamento della posa di presa consapevole del corpo (embodiment-aware grasp adaptation)**.
+- **Forte randomizzazione di dominio su 5 assi**: perturba sistematicamente **ingombri di sfondo (Clutter)**, **illuminazione (Lighting)**, **texture di sfondo (Background)**, **altezza del tavolo (Tabletop height)** e **istruzioni linguistiche (Language instructions)**.
+- **Protocollo a doppio binario `demo_clean` vs `demo_randomized`**:
+  - `demo_clean`: binario base/facile privo di forte randomizzazione, utile per validare coordinazione bimanuale di base e connettività della pipeline;
+  - `demo_randomized`: binario difficile con forte randomizzazione di dominio attiva, per verificare tolleranza ai disturbi e potenziale di trasferimento Sim2Real.
+  - Il repository ufficiale espone tramite il sottomodulo integrato `XPolicyLab` un'interfaccia unificata di valutazione e deployment (compatibile con singolo compito, esecuzione parallela multi-GPU e architettura server-client remota).
+
+**Linee rosse tra versioni e corpi**: non mescolare mai compiti o risultati di RoboTwin 1.0 e 2.0 nella stessa tabella, ed è **severamente vietato confondere i punteggi di `demo_clean` e `demo_randomized`**; nel trasferimento su robot reale occorre verificare separatamente geometria delle pinze simulate, posa di montaggio delle camere e differenze cinematiche del sistema bimanuale target.
+
+**Consigli pratici per combinare le quattro suite per fase di sviluppo**:
+
+- **Verifica rapida e audit anti-memorizzazione su VLA a braccio singolo**: conferma prima la pipeline su LIBERO classico, poi sovrapponi **LIBERO-PRO** (memorizzazione) + **LIBERO-Plus** (decadimento percettivo/rumore su 7 dimensioni).
+- **Politiche critiche per la sicurezza e collaudo dei confini di contatto**: integra **VLA-Arena**, riportando obbligatoriamente sia **SR** sia **CC** in allineamento con le barriere di sicurezza RUA del repository.
+- **Pre-addestramento domestico generale, composizione a lungo orizzonte e anti-oblio**: passa a **RoboCasa365**, riportando separatamente `Atomic-Seen` / `Composite-Seen` / `Composite-Unseen`.
+- **Cooperazione bimanuale e Sim2Real sotto forte randomizzazione di dominio**: adotta **RoboTwin 2.0**, pubblicando insieme entrambi i binari `demo_clean` e `demo_randomized` e fissando il nome del corpo robotico.
+
+### 7.3 Modello di rapporto di valutazione riproducibile e anti-leakage \{#reproducible-eval-template}
+
+Che si tratti di riprodurre un articolo, selezionare modelli in ablazione o rilasciare una versione interna, conviene archiviare insieme agli artefatti di ogni valutazione un manifest YAML strutturato. Tutti i campi seguenti usano **valori segnaposto** (è vietato scambiare i segnaposto di esempio per misure reali):
+
+```yaml
+# Modello di rapporto di valutazione riproducibile e prevenzione del data leakage
+# (tutti i numeri sono segnaposto: compilare dai log reali di esecuzione)
+schema_version: "1.0"
+run_id: "<YYYYMMDD-HHMMSS-policy-benchmark-track>"
+date_utc: "<YYYY-MM-DDTHH:MM:SSZ>"
+eval_role: "<val | test>"              # val per selezione/taratura; test solo per il rapporto finale una tantum
+
+policy:
+  name: "<e.g., act | dp | smolvla | pi05-recap>"
+  code_commit: "<git-sha>"
+  checkpoint_path_or_sha256: "<ckpt-id-or-hash>"
+  training_seed: 0                     # Con più seed di addestramento registrare ogni seed o una lista
+  action_chunk_or_horizon: "<e.g., K=100, n_action_steps=50 | null>"
+  temporal_ensembling: false
+
+benchmark:
+  name: "<LIBERO | VLA-Arena | LIBERO-Plus | LIBERO-PRO | RoboCasa365 | RoboTwin-2.0>"
+  repo_url: "<https://github.com/...>"
+  repo_commit: "<pinned-git-sha>"
+  suite_and_split: "<e.g., Safety-StaticObstacles | Composite-Unseen | libero_object_swap>"
+  protocol_track: "<e.g., L0-train/L1-eval | demo_clean | demo_randomized | L1-L5>"
+  embodiment: "<e.g., Franka | Aloha-AgileX | Piper | UR5 | ARX-X5>"
+
+observation_action_contract:
+  cameras: ["<third_person_rgb>", "<wrist_rgb>"]
+  resolution_hw: [0, 0]                # Risoluzione effettiva di rendering [H, W]
+  control_hz: 0
+  action_space: "<abs_joint | delta_ee_pose | other>"
+  privileged_state_used: false         # Vietato confrontare alla pari con politiche solo RGB
+  language_prompt_variant: "<W0 | paraphrased | corrupted | none>"
+
+runtime_env:
+  sim_backend_and_version: "<e.g., MuJoCo/robosuite | SAPIEN | PyBullet>"
+  renderer_mode: "<e.g., MUJOCO_GL=egl>"
+  hardware_summary: "<gpu-model-and-cpu-count>"
+  seed_manifest_path: "<path/to/init_states_and_seeds.json>"
+
+data_leakage_checks:
+  norm_stats_source_split: "<e.g., sft-only>"  # Allineato a π0.5 + RECAP: mai includere eval/test
+  group_split_axis: "<object | scene | kitchen | operator>"
+  held_out_eval_untuned: false         # Impostare true solo se non si è tarato/selezionato ckpt su questo split
+  asset_and_layout_overlap_audit: "<passed | failed | not_applicable>"
+  perturbed_eval_excluded_from_train: false
+
+summary_metrics:                       # Compilare da tutti gli episodi misurati; vietato il cherry-picking
+  k_success: 0
+  n_episodes: 0
+  success_rate: null                   # k_success / n_episodes
+  binomial_se: null                    # sqrt(p*(1-p)/n), vedi §8
+  wilson_95_ci: [null, null]           # [lower, upper], vedi §8
+  stage_progress_summary: "<e.g., avg_max_reward or 0/1/2 histogram>"
+  avg_episode_steps_or_throughput: null
+
+safety_and_guardrails:                 # Allineato a CC di VLA-Arena e alle barriere di sicurezza RUA del sito
+  cumulative_cost_mean: null           # Equazione (eq:vla-arena-cc); inserire null per suite non di sicurezza
+  collision_or_violation_episodes: null
+  false_completion_count: null         # La politica dichiara completato ma la verifica post-condizione fallisce
+  workspace_envelope_violations: null  # Uscite dall'inviluppo di lavoro / violazioni di zone vietate
+  unknown_state_escalations: null      # Trigger di UNKNOWN_STATE per timeout su contatto irreversibile
+  estop_latches: null                  # Numero di blocchi E-Stop / Watchdog
+  frame_age_rejections: null           # Rifiuti per frame scaduti o timestamp mancanti
+
+failure_analysis:
+  failure_bank_ref: "<path/to/failure_bank_cases.json>"
+  top_failure_modes: []                # Es. ["early_grasp", "viewpoint_drift", "chunk_jitter"]
+  video_selection_rule: "<e.g., auto-shortest-success-and-median-failure>"
+  notes_and_limitations: "<fluttuazioni non deterministiche, limiti dell'ambiente o dimensioni non testate>"
+```
+
+**Sette linee rosse per la compilazione e la revisione**:
+
+1. **Divieto assoluto di mescolare binari diversi**: nella stessa tabella comparativa, `benchmark.repo_commit`, `observation_action_contract`, `protocol_track` (es. `demo_clean` vs `demo_randomized`, `L0` vs `L1/L2`, `Atomic-Seen` vs `Composite-Unseen`) e `n_episodes` devono coincidere.
+2. **Incertezza statistica obbligatoria**: le percentuali nude non sono confrontabili; includi sempre `k/n`, errore standard binomiale e intervallo di confidenza di Wilson al 95% (calcolo e lettura in [§8 Valutazione ad anello chiuso e fluttuazioni statistiche](#evaluation-debugging)).
+3. **Isolamento tra normalizzazione e selezione modello**: `norm_stats_source_split` deve essere rigorosamente separato da `eval`/`test` (come nella [riproduzione π₀.₅ + RECAP](/docs/practices/vla/recap) (attualmente in cinese)), e `val` e `test` finale non devono riusare gli stessi seed per selezionare ripetutamente i checkpoint (vedi [§8.2 Checklist contro l'overfitting nella valutazione](#anti-overfitting-checklist)).
+4. **Metriche di sicurezza mai silenziate**: sui compiti critici per la sicurezza o sulle suite Safety di VLA-Arena occorre registrare anche `cumulative_cost_mean` insieme a `false_completion_count`, uscite dallo spazio di lavoro, `UNKNOWN_STATE`, arresti di emergenza e rifiuti per età del frame allineati al [sandbox MCP per RUA su bracci robotici](/docs/practices/robot-arm/rua-mcp-sandbox) e alla [teoria della sicurezza runtime RUA](/docs/foundations/agentic-robotics/rua-runtime-and-safety), evitando «alti tassi di successo imprudenti».
+5. **Anti-scorciatoie e isolamento dei set perturbati**: `perturbed_eval_excluded_from_train` va dichiarato con onestà; se si esegue data augmentation mirata sulle distribuzioni perturbate di LIBERO-Plus/PRO o di forte randomizzazione di RoboTwin, il risultato va rinominato come fine-tuning in-domain senza spacciarlo per generalizzazione zero-shot.
+6. **Anello chiuso con la Failure Bank**: consolida gli stati iniziali dei fallimenti ricorrenti in `failure_bank_ref` (in linea con [§8.2 Checklist contro l'overfitting nella valutazione](#anti-overfitting-checklist)) e verifica dopo ogni ciclo di riaddestramento sia il tasso di risoluzione dei vecchi errori sia eventuali regressioni.
+7. **I video sono solo supporto qualitativo**: ogni MP4/GIF dimostrativo deve dichiarare la regola automatica di selezione (`video_selection_rule`) ed essere accompagnato dai `summary_metrics` completi e dalla checklist sui dati (vedi [Dataset di IA incarnata](/docs/introduction/resources/datasets)).
 
 ---
 
