@@ -716,6 +716,21 @@ a {text-underline-offset: .2em;}
     overflow: visible !important;
     margin: 1rem 0 !important;
   }
+  .theme-doc-markdown.markdown table,
+  .theme-doc-markdown.markdown .wide-table table {
+    display: table !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+    margin: 1rem 0 !important;
+  }
+  .theme-doc-markdown.markdown .doc-table-scroll table {
+    display: table !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+    margin: 0 !important;
+  }
   .doc-table-scroll,
   .wide-table {
     overflow: visible !important;

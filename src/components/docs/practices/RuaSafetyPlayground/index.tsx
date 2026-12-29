@@ -997,7 +997,11 @@ export default function RuaSafetyPlayground(): React.JSX.Element {
           {sim.receipts.length === 0 ? (
             <p className={styles.logEmpty}>{t.logEmpty}</p>
           ) : (
-            <div className={styles.logScroll}>
+            <div
+              className={styles.logScroll}
+              tabIndex={0}
+              role="region"
+              aria-label={t.logHeading}>
               <table className={styles.logTable}>
                 <thead>
                   <tr>

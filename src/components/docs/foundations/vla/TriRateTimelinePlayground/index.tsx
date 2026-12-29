@@ -1247,7 +1247,11 @@ export default function TriRateTimelinePlayground(): React.JSX.Element {
           {result.transitions.length === 0 ? (
             <p className={styles.logEmpty}>{t.transitionsEmpty}</p>
           ) : (
-            <div className={styles.logScroll}>
+            <div
+              className={styles.logScroll}
+              tabIndex={0}
+              role="region"
+              aria-label={t.transitionsHeading}>
               <table className={styles.logTable}>
                 <thead>
                   <tr>
@@ -1301,7 +1305,11 @@ export default function TriRateTimelinePlayground(): React.JSX.Element {
           {result.resetReceipts.length === 0 ? (
             <p className={styles.logEmpty}>{t.resetLogEmpty}</p>
           ) : (
-            <div className={styles.logScroll}>
+            <div
+              className={styles.logScroll}
+              tabIndex={0}
+              role="region"
+              aria-label={t.resetLogHeading}>
               <table className={styles.logTable}>
                 <thead>
                   <tr>

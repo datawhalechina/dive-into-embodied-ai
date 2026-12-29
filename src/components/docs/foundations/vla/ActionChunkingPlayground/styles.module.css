@@ -29,7 +29,7 @@
 .shell .header .title {
   margin: 0;
   color: var(--site-ink);
-  font-size: 1.26rem;
+  font-size: 1.28rem;
   line-height: 1.35;
   letter-spacing: -0.02em;
 }
@@ -72,8 +72,8 @@
 .interactiveBody {
   display: flex;
   flex-direction: column;
-  gap: 1.1rem;
-  padding: 1.2rem 1.5rem 1.45rem;
+  gap: 1.15rem;
+  padding: 1.25rem 1.5rem 1.45rem;
 }
 
 .presetSection {
@@ -252,7 +252,7 @@
 }
 
 .segBtn {
-  min-height: 32px;
+  min-height: 34px;
   padding: 0.25rem 0.45rem;
   border-radius: 7px;
   border: 1px solid var(--site-border);
@@ -308,7 +308,7 @@
   font-size: 0.76rem;
   font-weight: 650;
   font-variant-numeric: tabular-nums;
-  color: var(--site-blue);
+  color: var(--site-alert-info-fg);
   white-space: nowrap;
 }
 
@@ -683,6 +683,7 @@
   font-weight: 650;
   color: var(--site-ink);
   font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
 }
 
 .logScroll {
@@ -746,6 +747,7 @@
 .actionBtn:focus-visible,
 .presetBtn:focus-visible,
 .segBtn:focus-visible,
+.logScroll:focus-visible,
 .sliderRow input[type='range']:focus-visible,
 .scrubberRow input[type='range']:focus-visible {
   outline: 3px solid var(--site-blue);

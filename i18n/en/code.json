@@ -3364,7 +3364,7 @@
     "message": "Interactive Labs & Deep-Dive Tutorials"
   },
   "simulation.labsDesc": {
-    "message": "Bridge live 3D physics with interactive control and kinematics playgrounds, extrinsic calibration diagnostics, a pure Python CLI MCP safety sandbox, and modern simulation engine guides."
+    "message": "Bridge live 3D physics with interactive control and kinematics playgrounds, extrinsic calibration diagnostics, embedded safety, timing, and balance interactive labs (with pure Python sandboxes), and modern simulation engine guides."
   },
   "simulation.labsOpenCta": {
     "message": "Open Lab"
@@ -3409,7 +3409,25 @@
     "message": "RUA Robot-Arm MCP Sandbox"
   },
   "simulation.labRuaDesc": {
-    "message": "Pure Python 3 stdlib CLI & safety sandbox (no browser interactive widget): practice MCP JSON-RPC 2.0 contracts, braking-distance speed caps, rate-limit-exempt E-stop, UNKNOWN_STATE isolation, and dual-frame verification."
+    "message": "Embedded RuaSafetyPlayground (browser interactive proxy + pure Python 3 stdlib CLI sandbox): practice MCP JSON-RPC 2.0 contracts, braking-distance speed caps, rate-limit-exempt E-stop, UNKNOWN_STATE isolation, and dual-frame verification."
+  },
+  "simulation.labRtcTitle": {
+    "message": "Action Chunking & RTC Trajectory Smoothing Lab"
+  },
+  "simulation.labRtcDesc": {
+    "message": "Embedded browser interactive widget (1D flow-matching teaching surrogate): compare Naive Async hard switching, ACT Temporal Ensembling, and 5-step RTC guided inpainting on a shared timeline, inspecting Soft/Hard mask weights, bimodal obstacle piercing, and deadline-miss ZOH hold."
+  },
+  "simulation.labTriRateTitle": {
+    "message": "Tri-Rate Async Timeline & Safety Degradation Simulator"
+  },
+  "simulation.labTriRateDesc": {
+    "message": "Embedded browser interactive widget (6.0 s fixed-seed simulation): inspect 1 Hz Agent / 50 Hz VLA / 500 Hz PD timelines, wait-free triple-buffered SPSC slots, L0–L3 state transitions, rate-limit-exempt E-stop bypass, and idempotent reset receipts in sync."
+  },
+  "simulation.labLipmTitle": {
+    "message": "LIPM + Capture Point Push-Recovery Balance Lab"
+  },
+  "simulation.labLipmDesc": {
+    "message": "Embedded browser interactive widget (CPU-only 2D constant-height inverted pendulum + pure Python stdlib sandbox): explore linked top-down 2D plane, sagittal pendulum, and diagnostic curves for Ankle / CMP Hip / Multi-step capture, observation-delay Hopf boundaries, and friction cones."
   },
   "simulation.labSimIntroTitle": {
     "message": "Simulation Foundations Ch. 1: Introduction"
@@ -4135,10 +4153,10 @@
     "message": "NaN / Hard E-Stop Bypass & Idempotent Reset"
   },
   "triRatePlayground.presetHint.nominal": {
-    "message": "Default 97 ms VLA latency (reflecting Chapter 10 π₀.₅ RTC background magnitude), 20 ms jitter, and H = 25; wait-free triple-buffered SPSC handoffs keep the loop in L0_NOMINAL throughout."
+    "message": "Default 97 ms VLA latency (reflecting Chapter 10 π₀.₅ RTC background magnitude), 20 ms asymmetric tail jitter amplitude (offset −4 to +20 ms, i.e., [−0.2, +1.0] × amplitude, including ~10% [+0.55, +1.0] positive heavy-tail spikes), 0.15 ms 500 Hz scheduling jitter (range [0, +0.15] ms), and H = 25; wait-free triple-buffered SPSC handoffs keep the loop in L0_NOMINAL throughout."
   },
   "triRatePlayground.presetHint.rtc_low_margin": {
-    "message": "With H = 14 and s = 7 (margin H−s = 7), 140 ms baseline plus −13 to +65 ms asymmetric tail jitter (~10% positive heavy-tail spikes) pushes d up to and past the margin, triggering recoverable L2 velocity decay and 1.5× damping."
+    "message": "With H = 14 and s = 7 (margin H−s = 7), 140 ms baseline plus 65 ms asymmetric tail jitter amplitude (−13 to +65 ms, i.e., [−0.2, +1.0] × amplitude, with ~10% [+0.55, +1.0] positive heavy-tail spikes) and [0, +0.35] ms non-negative scheduling jitter pushes d up to and past the margin, triggering recoverable L2 velocity decay and 1.5× damping."
   },
   "triRatePlayground.presetHint.agent_stale_l1": {
     "message": "Agent heartbeat disconnects from 0 s to 4.8 s; after the 2.5 s timeout it degrades to L1_AGENT_STALE, clamping joint velocity to ±1.0 rad/s (0.5× limit), and automatically returns to L0 upon recovery."

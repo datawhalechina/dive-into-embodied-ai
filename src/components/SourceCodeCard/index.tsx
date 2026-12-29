@@ -74,13 +74,13 @@ export default function SourceCodeCard({
       </button>
 
       {/* Collapsible code block */}
-      {open && (
-        <div id={contentId} className="source-code-card-body">
+      <div id={contentId} className="source-code-card-body" hidden={!open}>
+        {open && (
           <CodeBlock language={language} showLineNumbers title={filename}>
             {children.trim()}
           </CodeBlock>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 }

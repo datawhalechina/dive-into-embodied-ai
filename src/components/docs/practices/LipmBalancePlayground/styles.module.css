@@ -254,7 +254,7 @@
 }
 
 .segBtn {
-  min-height: 32px;
+  min-height: 34px;
   padding: 0.22rem 0.4rem;
   border-radius: 7px;
   border: 1px solid var(--site-border);
@@ -431,6 +431,7 @@
   color: var(--site-ink);
   font-variant-numeric: tabular-nums;
   line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 
 .kpiSub {
@@ -957,6 +958,7 @@
   font-weight: 650;
   color: var(--site-ink);
   font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
 }
 
 .actionBtn:focus-visible,

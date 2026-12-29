@@ -984,7 +984,11 @@ export default function ActionChunkingPlayground(): React.JSX.Element {
           <h4 className={styles.panelTitle} id={`${baseId}-table-title`}>
             {t.tableHeading}
           </h4>
-          <div className={styles.logScroll}>
+          <div
+            className={styles.logScroll}
+            tabIndex={0}
+            role="region"
+            aria-label={t.tableHeading}>
             <table className={styles.logTable}>
               <thead>
                 <tr>

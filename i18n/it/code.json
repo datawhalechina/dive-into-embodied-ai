@@ -1794,7 +1794,7 @@
     "message": "Esperimenti interattivi e tutorial approfonditi"
   },
   "simulation.labsDesc": {
-    "message": "Parti dalla simulazione fisica 3D in tempo reale per esplorare laboratori interattivi di controllo e cinematica, esercizi di calibrazione degli estrinseci, la sandbox MCP di sicurezza in solo Python CLI e le guide alla scelta dei motori di simulazione moderni."
+    "message": "Parti dalla simulazione fisica 3D in tempo reale per esplorare laboratori interattivi di controllo e cinematica, esercizi di calibrazione degli estrinseci, banchi dimostrativi interattivi incorporati su sicurezza, temporizzazione e bilanciamento (con sandbox in solo Python) e le guide alla scelta dei motori di simulazione moderni."
   },
   "simulation.labsOpenCta": {
     "message": "Apri esperimento"
@@ -1839,7 +1839,25 @@
     "message": "Sandbox MCP del braccio RUA"
   },
   "simulation.labRuaDesc": {
-    "message": "CLI e sandbox architetturale nella sola libreria standard Python 3 (senza componente interattivo nel browser): sperimenta contratti MCP JSON-RPC 2.0, limite di velocità da distanza di frenata, arresto di emergenza senza throttling, isolamento UNKNOWN_STATE e verifica a doppio fotogramma."
+    "message": "Banco dimostrativo interattivo incorporato RuaSafetyPlayground (proxy interattivo nel browser + sandbox CLI nella sola libreria standard Python 3): sperimenta contratti MCP JSON-RPC 2.0, limite di velocità da distanza di frenata, arresto di emergenza senza throttling, isolamento UNKNOWN_STATE e verifica a doppio fotogramma."
+  },
+  "simulation.labRtcTitle": {
+    "message": "Banco dimostrativo Action Chunking e smoothing di traiettoria RTC"
+  },
+  "simulation.labRtcDesc": {
+    "message": "Componente interattivo nel browser (modello surrogato didattico di flow matching 1D): confronta sullo stesso asse il taglio netto asincrono ingenuo, ACT Temporal Ensembling e il completamento guidato RTC a 5 passi, ispezionando i pesi Soft/Hard Mask, l'attraversamento dell'ostacolo bimodale e il mantenimento ZOH oltre la scadenza."
+  },
+  "simulation.labTriRateTitle": {
+    "message": "Simulatore di temporizzazione asincrona a tre frequenze e degradazione sicura"
+  },
+  "simulation.labTriRateDesc": {
+    "message": "Componente interattivo nel browser (simulazione deterministica a seme fisso da 6.0 s): ispeziona in sincronia le tracce temporali Agent 1 Hz / VLA 50 Hz / PD 500 Hz, gli slot SPSC wait-free a triplo buffer, le transizioni di stato L0–L3, il bypass di arresto di emergenza senza throttling e le ricevute di reset idempotente."
+  },
+  "simulation.labLipmTitle": {
+    "message": "Laboratorio di equilibrio anti-spinta LIPM + Capture Point"
+  },
+  "simulation.labLipmDesc": {
+    "message": "Componente interattivo nel browser (pendolo inverso 2D ad altezza costante su sola CPU, con sandbox nella sola libreria standard Python): collega pianta 2D, pendolo sul piano sagittale e curve diagnostiche sincronizzate per sperimentare caviglia / anca CMP / cattura multi-passo, soglia di Hopf da latenza e disco del cono di attrito statico."
   },
   "simulation.labSimIntroTitle": {
     "message": "Basi della simulazione · Capitolo 1: Introduzione"
@@ -4272,10 +4290,10 @@
     "message": "Bypass NaN/E-stop rigido e reset idempotente"
   },
   "triRatePlayground.presetHint.nominal": {
-    "message": "Latenza VLA predefinita 97 ms (ordine di grandezza di riferimento da π₀.₅ RTC nel Capitolo 10), jitter 20 ms, H = 25: il triplo buffer SPSC scambia fluidamente mantenendo L0_NOMINAL per tutta la durata."
+    "message": "Latenza VLA predefinita 97 ms (ordine di grandezza di riferimento da π₀.₅ RTC nel Capitolo 10), ampiezza del jitter di coda asimmetrico 20 ms (scostamento da −4 a +20 ms, ossia [−0.2, +1.0] × ampiezza, con ~10% di coda pesante positiva [+0.55, +1.0]), jitter di scheduling a 500 Hz pari a 0.15 ms (intervallo [0, +0.15] ms), H = 25: il triplo buffer SPSC scambia fluidamente mantenendo L0_NOMINAL per tutta la durata."
   },
   "triRatePlayground.presetHint.rtc_low_margin": {
-    "message": "Con H = 14 e s = 7 (margine H−s = 7), la baseline di 140 ms più un jitter di coda asimmetrico da −13 a +65 ms (~10% di picchi positivi a coda pesante) porta d a superare il margine, attivando la decelerazione recuperabile L2 e il potenziamento di smorzamento 1.5×."
+    "message": "Con H = 14 e s = 7 (margine H−s = 7), la baseline di 140 ms più un jitter di coda asimmetrico di ampiezza 65 ms (da −13 a +65 ms, ossia [−0.2, +1.0] × ampiezza, con ~10% di picchi positivi a coda pesante [+0.55, +1.0]) e un jitter di scheduling non negativo in [0, +0.35] ms porta d a superare il margine, attivando la decelerazione recuperabile L2 e il potenziamento di smorzamento 1.5×."
   },
   "triRatePlayground.presetHint.agent_stale_l1": {
     "message": "L'heartbeat dell'Agent si interrompe da 0 s a 4.8 s; superato il timeout di 2.5 s degrada a L1_AGENT_STALE, limitando la velocità di giunto a ±1.0 rad/s (limite 0.5×), per poi tornare automaticamente a L0 al ripristino."

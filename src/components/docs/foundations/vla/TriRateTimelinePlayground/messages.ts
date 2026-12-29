@@ -385,12 +385,12 @@ export function triRatePlaygroundText() {
       nominal: translate({
         id: 'triRatePlayground.presetHint.nominal',
         message:
-          '默认 VLA 延迟 97 ms（参考第 10 章 π₀.₅ RTC 背景量级）、抖动 20 ms、H = 25，SPSC 三缓冲平稳交接，全程保持 L0_NOMINAL。',
+          '默认 VLA 延迟 97 ms（参考第 10 章 π₀.₅ RTC 背景量级）、非对称尾抖动幅值 20 ms（偏移 −4 至 +20 ms，即 [−0.2, +1.0] × 幅值，含约 10% [+0.55, +1.0] 正向重尾）、500 Hz 调度抖动 0.15 ms（范围 [0, +0.15] ms）、H = 25，SPSC 三缓冲平稳交接，全程保持 L0_NOMINAL。',
       }),
       rtc_low_margin: translate({
         id: 'triRatePlayground.presetHint.rtc_low_margin',
         message:
-          'H = 14、s = 7（余量 H−s = 7），基线 140 ms 加 −13 至 +65 ms 的非对称尾抖动（约 10% 正向重尾尖峰）使 d 逼近并突破余量，触发可恢复的 L2 减速与 1.5× 阻尼增强。',
+          'H = 14、s = 7（余量 H−s = 7），基线 140 ms 加幅值 65 ms 的非对称尾抖动（−13 至 +65 ms，即 [−0.2, +1.0] × 幅值，约 10% [+0.55, +1.0] 正向重尾尖峰）与 [0, +0.35] ms 非负调度抖动，使 d 逼近并突破余量，触发可恢复的 L2 减速与 1.5× 阻尼增强。',
       }),
       agent_stale_l1: translate({
         id: 'triRatePlayground.presetHint.agent_stale_l1',

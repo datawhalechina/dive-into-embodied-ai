@@ -159,14 +159,14 @@
 }
 
 .actionDanger {
-  border-color: color-mix(in srgb, var(--site-alert-danger-border) 60%, var(--site-border));
+  border-color: var(--site-alert-danger-border);
   color: var(--site-alert-danger-fg);
   background: var(--site-alert-danger-bg);
 }
 
 .actionDanger:hover {
-  border-color: var(--site-alert-danger-border);
-  background: color-mix(in srgb, var(--site-alert-danger-border) 14%, var(--site-alert-danger-bg));
+  border-color: var(--site-alert-danger-fg);
+  background: var(--site-panel);
   color: var(--site-alert-danger-fg);
 }
 
@@ -193,10 +193,11 @@
   border-color: var(--site-blue);
 }
 
+/* Solid semantic tokens guarantee WCAG AA contrast without color-mix dilution. */
 .presetBtn[aria-pressed='true'] {
   border-color: var(--site-blue);
-  background: color-mix(in srgb, var(--site-blue) 12%, var(--site-panel));
-  color: var(--site-blue);
+  background: var(--site-alert-info-bg);
+  color: var(--site-alert-info-fg);
   font-weight: 650;
 }
 
@@ -206,7 +207,7 @@
   border-radius: 8px;
   border-left: 3px solid var(--site-blue);
   background: var(--site-canvas);
-  color: var(--site-muted);
+  color: var(--site-ink);
   font-size: 0.8125rem;
   line-height: 1.55;
 }
@@ -271,12 +272,12 @@
   font-size: 0.76rem;
   font-weight: 650;
   font-variant-numeric: tabular-nums;
-  color: var(--site-blue);
+  color: var(--site-alert-info-fg);
   white-space: nowrap;
 }
 
 .valWarn {
-  color: var(--site-accent-amber);
+  color: var(--site-alert-warning-fg);
 }
 
 .valDanger {
@@ -331,8 +332,8 @@
 }
 
 .segBtn {
-  min-height: 30px;
-  padding: 0.2rem 0.35rem;
+  min-height: 34px;
+  padding: 0.22rem 0.35rem;
   border-radius: 7px;
   border: 1px solid var(--site-border);
   background: var(--site-panel);
@@ -352,8 +353,8 @@
 
 .segBtnSafe[aria-pressed='true'] {
   border-color: var(--site-blue);
-  background: color-mix(in srgb, var(--site-blue) 12%, var(--site-panel));
-  color: var(--site-blue);
+  background: var(--site-alert-info-bg);
+  color: var(--site-alert-info-fg);
 }
 
 .bypassBtnStack {
@@ -428,6 +429,7 @@
   font-weight: 650;
   color: var(--site-ink);
   font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
 }
 
 .ratioBarWrap {
@@ -589,13 +591,13 @@
 }
 
 .agentBar {
-  fill: color-mix(in srgb, var(--site-blue) 32%, var(--site-panel));
+  fill: var(--site-alert-info-bg);
   stroke: var(--site-blue);
   stroke-width: 1.2;
 }
 
 .agentBarSlow {
-  fill: color-mix(in srgb, var(--site-accent-amber) 32%, var(--site-panel));
+  fill: var(--site-alert-warning-bg);
   stroke: var(--site-accent-amber);
   stroke-width: 1.4;
 }
@@ -613,7 +615,7 @@
 }
 
 .vlaBarOk {
-  fill: color-mix(in srgb, var(--site-accent-green) 24%, var(--site-panel));
+  fill: var(--site-alert-success-bg);
   stroke: var(--site-accent-green);
   stroke-width: 1.2;
 }
@@ -624,7 +626,7 @@
 }
 
 .vlaBarFault {
-  fill: color-mix(in srgb, var(--site-alert-danger-border) 24%, var(--site-panel));
+  fill: var(--site-alert-danger-bg);
   stroke: var(--site-alert-danger-border);
   stroke-width: 1.5;
   stroke-dasharray: 4 2;
@@ -677,10 +679,14 @@
 }
 
 .slotTickText {
-  fill: var(--site-muted);
+  fill: var(--site-ink);
   font-family: var(--ifm-font-family-monospace);
   font-size: 7.5px;
-  font-weight: 600;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: var(--site-panel);
+  stroke-width: 2.4px;
+  stroke-linejoin: round;
 }
 
 .cursorLine {
@@ -860,7 +866,7 @@
 
 .swatchVlaOk {
   border: 1.5px solid var(--site-accent-green);
-  background: color-mix(in srgb, var(--site-accent-green) 26%, transparent);
+  background: var(--site-alert-success-bg);
 }
 
 .swatchVlaLate {
@@ -876,7 +882,7 @@
 
 .swatchVlaFault {
   border: 1.5px dashed var(--site-alert-danger-border);
-  background: color-mix(in srgb, var(--site-alert-danger-border) 28%, transparent);
+  background: var(--site-alert-danger-bg);
 }
 
 .scrubberRow {
@@ -912,6 +918,7 @@
   font-weight: 650;
   color: var(--site-ink);
   font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
 }
 
 .svgHint {
@@ -986,6 +993,7 @@
 .presetBtn:focus-visible,
 .segBtn:focus-visible,
 .textInput:focus-visible,
+.logScroll:focus-visible,
 .sliderRow input[type='range']:focus-visible,
 .scrubberRow input[type='range']:focus-visible,
 .toggleRow input[type='checkbox']:focus-visible {
