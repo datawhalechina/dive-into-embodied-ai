@@ -291,6 +291,14 @@ const sidebars: SidebarsConfig = {
         'practices/robot-arm/rua-mcp-sandbox/index',
       ],
     },
+    {
+      type: 'category',
+      label: '双臂协同与柔顺力控',
+      collapsed: false,
+      items: [
+        'practices/robot-arm/bimanual-impedance-sandbox/index',
+      ],
+    },
   ],
 
   practicesQuadrupedSidebar: [

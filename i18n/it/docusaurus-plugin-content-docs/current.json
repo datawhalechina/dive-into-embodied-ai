@@ -146,6 +146,9 @@
   "sidebar.practicesRobotArmSidebar.category.RUA 与安全执行": {
     "message": "RUA ed esecuzione sicura"
   },
+  "sidebar.practicesRobotArmSidebar.category.双臂协同与柔顺力控": {
+    "message": "Controllo bimanuale e cedevole"
+  },
   "sidebar.practicesRobotArmSidebar.link.LeRobot 中文课程讲义": {
     "message": "Dispense del corso LeRobot in cinese"
   },

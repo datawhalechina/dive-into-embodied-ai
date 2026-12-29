@@ -1,6 +1,6 @@
 ---
 title: "机械臂系列"
-description: "机械臂与桌面操作项目总览：MuJoCo 连续控制与 DDPG、ACT 双臂模仿学习、π₀.₅ + RECAP 长时程 VLA、LeRobot + SO-101 真机部署，以及纯 CPU RUA MCP 沙盒实战。"
+description: "机械臂与桌面操作项目总览：MuJoCo 连续控制与 DDPG、ACT 双臂模仿学习、π₀.₅ + RECAP 长时程 VLA、LeRobot + SO-101 真机部署、纯 CPU RUA MCP 沙盒，以及双臂协同阻抗控制与内力分配沙盒。"
 sidebar_position: 1
 displayed_sidebar: practicesRobotArmSidebar
 ---
@@ -21,6 +21,7 @@ displayed_sidebar: practicesRobotArmSidebar
 | 数据与算法讲义 | [LeRobot 中文课程讲义](./data-collection/lerobot-course) | 系统梳理经典机器人学瓶颈、`LeRobotDataset` 数据结构与端到端机器人学习工具链 |
 | 真机部署 | [SO-101 + LeRobot 真机教程](./data-collection/so101-lerobot-real) | 完成 SO-101 机械臂串口连通、低风险回零安全检查与首次真机动作回放 |
 | RUA 与安全执行 | [RUA 机械臂 MCP 沙盒实战](./rua-mcp-sandbox) | 纯 Python 3 标准库实现 20 Hz 桌面抓放沙盒、MCP JSON-RPC 2.0 契约、硬安全围栏、8 类故障注入与双帧时序自恢复 |
+| 双臂协同与柔顺力控 | [双臂协同阻抗控制与内力分配沙盒](./bimanual-impedance-sandbox) | 纯 Python 3 标准库实现 `500 Hz` 6-DoF 双臂搬运沙盒、加权伪逆与 `m/mm` 不变性、零空间钳位与摩擦锥防滑救援 |
 | 工程扩展 | [ROS 2 机械臂控制](./ros2-arm-control/placeholder) / [具身数据飞轮与评测基准](./imitation-learning/placeholder) | `ros2_control` + MoveIt 2 真机控制链路与 LeRobot 数据格式、采集形态、混训配方及五大开源基准全景 |
 
 ## 🎬 典型演示 \{#demos}
@@ -81,3 +82,11 @@ displayed_sidebar: practicesRobotArmSidebar
 | 篇章 | 内容 |
 | :--- | :--- |
 | [RUA 机械臂 MCP 沙盒实战](./rua-mcp-sandbox) | MCP JSON-RPC 2.0 工具契约、单写者串行队列与幂等去重、制动距离限速、免节流锁存急停、`UNKNOWN_STATE` 隔离与 10 场景 `naive` vs `harness` 对照 |
+
+### 5. 双臂协同与柔顺力控 \{#bimanual-impedance}
+
+将 [VLA 第 15 章闭链力学](/docs/foundations/vla/bimanual-and-loco-manipulation#closed-chain-and-grasp-matrix) 与 [6. 阻抗与力控](/docs/foundations/controllers/impedance-force-control#bimanual-sandbox) 落地为零外部依赖的 6-DoF 双臂搬运仿真沙盒。
+
+| 篇章 | 内容 |
+| :--- | :--- |
+| [双臂协同阻抗控制与内力分配仿真沙盒](./bimanual-impedance-sandbox) | 抓取矩阵对偶与功率守恒、特征长度加权伪逆与 `m/mm` 单位缩放不变性、零空间内力安全钳位、单侧接触与库伦静摩擦锥滑移、自适应增压防滑救援及 11 项确定性单测 |

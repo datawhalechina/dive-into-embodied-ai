@@ -1,6 +1,6 @@
 ---
 title: "Robot arm series"
-description: "Robot arm and tabletop manipulation overview: MuJoCo continuous control with DDPG, ACT bimanual imitation learning, π₀.₅ + RECAP long-horizon VLA, LeRobot + SO-101 real-robot deployment, and a CPU-only RUA MCP sandbox lab."
+description: "Robot arm and tabletop manipulation overview: MuJoCo continuous control with DDPG, ACT bimanual imitation learning, π₀.₅ + RECAP long-horizon VLA, LeRobot + SO-101 real-robot deployment, CPU-only RUA MCP sandbox, and bimanual cooperative impedance control & internal-force allocation sandbox."
 sidebar_position: 1
 displayed_sidebar: practicesRobotArmSidebar
 ---
@@ -21,6 +21,7 @@ Centered on robot arms and bimanual tabletop manipulation, this track connects t
 | Data & algorithm notes | [LeRobot course notes in Chinese](/docs/practices/robot-arm/data-collection/lerobot-course) | Systematically review classical robotics bottlenecks, the `LeRobotDataset` data structure, and the end-to-end robot learning toolchain |
 | Real-robot deployment | [SO-101 + LeRobot hardware tutorial](/docs/practices/robot-arm/data-collection/so101-lerobot-real) (currently in Chinese) | Complete SO-101 serial port verification, low-risk safe homing checks, and first real-arm trajectory playback |
 | RUA & safe execution | [RUA robot-arm MCP sandbox](/docs/practices/robot-arm/rua-mcp-sandbox) | Pure Python 3 standard-library 20 Hz tabletop pick-and-place sandbox, MCP JSON-RPC 2.0 contracts, hard safety guardrails, 8 fault-injection scenarios & dual-frame temporal self-recovery |
+| Bimanual & compliant control | [Bimanual impedance & internal-force sandbox](/docs/practices/robot-arm/bimanual-impedance-sandbox) | Pure Python 3 standard-library `500 Hz` 6-DoF bimanual transport sandbox, weighted pseudoinverse with `m/mm` invariance, null-space clamping & friction-cone anti-slip rescue |
 | Engineering extensions | [ROS 2 arm control](/docs/practices/robot-arm/ros2-arm-control/placeholder) / [Embodied data flywheel & benchmarks](/docs/practices/robot-arm/imitation-learning/placeholder) | `ros2_control` + MoveIt 2 real-arm control stack, plus LeRobot dataset structure, collection modalities, data-mixing recipes, and five open manipulation benchmarks |
 
 ## 🎬 Demos \{#demos}
@@ -81,3 +82,11 @@ Turn the execution-harness blueprint from [RUA Theory Chapter 2](/docs/foundatio
 | Guide | Topics |
 | :--- | :--- |
 | [RUA robot-arm MCP sandbox](/docs/practices/robot-arm/rua-mcp-sandbox) | MCP JSON-RPC 2.0 tool contracts, single-writer serial queue & idempotent deduplication, braking-distance speed bounding, rate-limit-exempt latched E-stop, `UNKNOWN_STATE` isolation, and 10-scenario `naive` vs `harness` comparison |
+
+### 5. Bimanual & compliant control \{#bimanual-impedance}
+
+Turn [VLA Chapter 15 closed-chain mechanics](/docs/foundations/vla/bimanual-and-loco-manipulation#closed-chain-and-grasp-matrix) and [6. Impedance and Force Control](/docs/foundations/controllers/impedance-force-control#bimanual-sandbox) into a zero-dependency 6-DoF bimanual transport simulation sandbox.
+
+| Guide | Topics |
+| :--- | :--- |
+| [Bimanual cooperative impedance control and internal-force allocation sandbox](/docs/practices/robot-arm/bimanual-impedance-sandbox) | Grasp-matrix duality and power conservation, characteristic-length weighted pseudoinverse with `m/mm` unit-scaling invariance, null-space internal-force safety clamping, unilateral contact & Coulomb static friction-cone slip, adaptive squeeze rescue, and 11 deterministic unit tests |

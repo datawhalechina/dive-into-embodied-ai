@@ -1,6 +1,6 @@
 ---
 title: "Serie bracci robotici"
-description: "Panoramica dei progetti su bracci robotici e manipolazione da tavolo: controllo continuo in MuJoCo e DDPG, apprendimento per imitazione bimanuale con ACT, VLA a lungo orizzonte con π₀.₅ + RECAP, deployment su hardware reale con LeRobot + SO-101 e laboratorio sandbox MCP per RUA su sola CPU."
+description: "Panoramica dei progetti su bracci robotici e manipolazione da tavolo: controllo continuo in MuJoCo e DDPG, apprendimento per imitazione bimanuale con ACT, VLA a lungo orizzonte con π₀.₅ + RECAP, deployment su hardware reale con LeRobot + SO-101, laboratorio sandbox MCP per RUA su sola CPU e sandbox di controllo d'impedenza bimanuale e ripartizione delle forze interne."
 sidebar_position: 1
 displayed_sidebar: practicesRobotArmSidebar
 ---
@@ -21,6 +21,7 @@ Incentrata su bracci robotici e manipolazione bimanuale da tavolo, questa sezion
 | Dispense su dati e algoritmi | [Dispense del corso LeRobot in cinese](/docs/practices/robot-arm/data-collection/lerobot-course) | Sintesi sistematica dei colli di bottiglia della robotica classica, della struttura dati `LeRobotDataset` e della toolchain end-to-end di apprendimento robotico |
 | Deployment su hardware reale | [Tutorial hardware SO-101 + LeRobot](/docs/practices/robot-arm/data-collection/so101-lerobot-real) | Connettività seriale del braccio robotico SO-101, verifiche di sicurezza per il ritorno a basso rischio alla posizione di home e prima riproduzione di azioni su robot reale |
 | RUA ed esecuzione sicura | [Laboratorio sandbox MCP per RUA su bracci robotici](/docs/practices/robot-arm/rua-mcp-sandbox) | Sandbox da tavolo pick-and-place a 20 Hz nella sola libreria standard di Python 3, contratti JSON-RPC 2.0 MCP, barriere di sicurezza rigide, iniezione di 8 classi di guasti e auto-ripristino temporale a doppio fotogramma |
+| Controllo bimanuale e cedevole | [Sandbox per controllo d'impedenza bimanuale e ripartizione delle forze interne](/docs/practices/robot-arm/bimanual-impedance-sandbox) | Sandbox di trasporto bimanuale a 6-DoF a `500 Hz` nella sola libreria standard Python 3, pseudo-inversa pesata e invarianza `m/mm`, clamping nello spazio nullo e recupero anti-slittamento su cono d'attrito |
 | Estensioni ingegneristiche | [Controllo bracci con ROS 2](/docs/practices/robot-arm/ros2-arm-control/placeholder) / [Data flywheel embodied e benchmark di valutazione](/docs/practices/robot-arm/imitation-learning/placeholder) | Catena di controllo su robot reale con `ros2_control` + MoveIt 2 e panoramica su formato dati LeRobot, modalità di raccolta, ricette di co-addestramento e cinque principali benchmark open source |
 
 ## 🎬 Dimostrazioni principali \{#demos}
@@ -81,3 +82,11 @@ Trasforma il blueprint dell'infrastruttura di esecuzione del [Capitolo 2 della t
 | Parte | Contenuto |
 | :--- | :--- |
 | [Laboratorio sandbox MCP per RUA su bracci robotici](/docs/practices/robot-arm/rua-mcp-sandbox) | Contratti di strumenti MCP JSON-RPC 2.0, coda seriale a scrittore singolo e deduplica idempotente, limitazione di velocità con distanza di frenata, arresto di emergenza con blocco esente da limitazione della frequenza, isolamento `UNKNOWN_STATE` e confronto `naive` vs `harness` su 10 scenari |
+
+### 5. Controllo bimanuale e cedevole \{#bimanual-impedance}
+
+Trasforma la [meccanica a catena chiusa del Capitolo 15 VLA](/docs/foundations/vla/bimanual-and-loco-manipulation#closed-chain-and-grasp-matrix) e il [6. Controllo d'impedenza e controllo di forza](/docs/foundations/controllers/impedance-force-control#bimanual-sandbox) in una sandbox di simulazione per il trasporto bimanuale a 6-DoF priva di dipendenze esterne.
+
+| Parte | Contenuto |
+| :--- | :--- |
+| [Sandbox di simulazione per controllo d'impedenza bimanuale e ripartizione delle forze interne](/docs/practices/robot-arm/bimanual-impedance-sandbox) | Dualità della matrice di presa e conservazione della potenza, pseudo-inversa destra pesata con lunghezza caratteristica e invarianza di scala `m/mm`, clamping di sicurezza della forza interna nello spazio nullo, contatto unilaterale e slittamento sul cono d'attrito statico di Coulomb, recupero anti-slittamento con aumento adattivo della pressione e 11 unit test deterministici |

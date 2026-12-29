@@ -153,6 +153,9 @@
   "sidebar.practicesRobotArmSidebar.category.RUA 与安全执行": {
     "message": "RUA & safe execution"
   },
+  "sidebar.practicesRobotArmSidebar.category.双臂协同与柔顺力控": {
+    "message": "Bimanual & compliant control"
+  },
   "sidebar.practicesHumanoidSidebar.link.← 项目实战": {
     "message": "← Projects"
   },
