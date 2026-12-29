@@ -64,17 +64,18 @@ Osservazioni visive + Istruzioni linguistiche
 | 10 | Esecuzione in tempo reale RTC | Come inserire un'inferenza lenta in un controllo hard real-time |
 | 11 | Apprendimento online pi0.6 | Come l'esperienza sul campo migliora retroattivamente la politica |
 | 12 | Guidabilità in pi0.7 | Come si realizzano la guida linguistica e la generalizzazione composizionale |
+| 13 | Deployment edge e inferenza asincrona a tre frequenze | Come disaccoppiare a bassa latenza Agent 1Hz / VLA 50Hz / PD 500Hz con degradazione sicura |
 
 ## 5. Consigli di lettura \{#5-阅读建议}
 
-- Ordine consigliato: `1 -> 2 -> 3 -> ... -> 12`
-- Se sei orientato al deployment ingegneristico: leggi prima `5 -> 10 -> 11`
+- Ordine consigliato: `1 -> 2 -> 3 -> ... -> 13`
+- Se sei orientato al deployment ingegneristico: leggi prima `5 -> 10 -> 13 -> 11`
 - Se sei orientato alla modellazione dell'azione: leggi prima `6 -> 7 -> 8 -> 9`
 - Se sei orientato alle tendenze di frontiera: leggi prima `1 -> 9 -> 11 -> 12`
 
 ## 6. Indice dei capitoli \{#6-章节目录}
 
-Questa guida introduttiva è in italiano; i capitoli dettagliati da 1 a 12 sono attualmente disponibili in cinese e mostrano un avviso di traduzione all'apertura.
+Questa guida introduttiva e il capitolo 13 sono tradotti in italiano; i capitoli da 1 a 12 sono attualmente disponibili in cinese e mostrano un avviso di traduzione all'apertura.
 
 - [1. Una linea dal linguaggio all'azione](/docs/foundations/vla/vla_landscape)
 - [2. RT-1: perché 3 Hz e perché 256 bin](/docs/foundations/vla/rt1_architecture)
@@ -88,3 +89,4 @@ Questa guida introduttiva è in italiano; i capitoli dettagliati da 1 a 12 sono 
 - [10. RTC: esecuzione in tempo reale e consegna di sistema](/docs/foundations/vla/rtc_realtime_execution)
 - [11. pi0.6: ciclo chiuso online e politiche condizionate al vantaggio](/docs/foundations/vla/pi06_online_learning)
 - [12. pi0.7: guidabilità e generalizzazione composizionale (capitolo finale)](/docs/foundations/vla/pi07_steerable_emergence)
+- [13. Deployment edge a bassa latenza e architettura di inferenza asincrona a tre frequenze (Agent 1Hz + VLA 50Hz + PD 500Hz)](/docs/foundations/vla/edge-deployment-and-tri-rate-architecture)

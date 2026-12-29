@@ -116,6 +116,7 @@ const translatedPages = [
   'build/docs/foundations/simulation/intro.html',
   'build/docs/foundations/vlm/intro.html',
   'build/docs/foundations/vla/vla-intro.html',
+  'build/docs/foundations/vla/edge-deployment-and-tri-rate-architecture.html',
   'build/docs/foundations/world-model/intro.html',
   'build/docs/foundations/rl-for-robotics/intro.html',
   'build/docs/foundations/agentic-robotics/intro.html',

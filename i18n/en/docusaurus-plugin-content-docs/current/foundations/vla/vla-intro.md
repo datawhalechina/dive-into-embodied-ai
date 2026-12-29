@@ -64,17 +64,18 @@ Image observations + language instructions
 | 10 | RTC real-time execution | How slow inference fits inside hard real-time control |
 | 11 | pi0.6 online learning | How deployment experience feeds back into policy improvement |
 | 12 | pi0.7 steerability | How language steering and compositional generalization work in practice |
+| 13 | Edge deployment & tri-rate async inference | How Agent 1Hz / VLA 50Hz / PD 500Hz decouple with low latency and degrade safely |
 
 ## 5. Reading guide \{#5-阅读建议}
 
-- Recommended sequence: `1 -> 2 -> 3 -> ... -> 12`
-- Engineering & deployment focus: prioritize `5 -> 10 -> 11`
+- Recommended sequence: `1 -> 2 -> 3 -> ... -> 13`
+- Engineering & deployment focus: prioritize `5 -> 10 -> 13 -> 11`
 - Action modeling focus: prioritize `6 -> 7 -> 8 -> 9`
 - Frontier trends focus: prioritize `1 -> 9 -> 11 -> 12`
 
 ## 6. Chapter directory \{#6-章节目录}
 
-This series guide is translated; Chapters 1–12 linked below are currently available in Chinese and display a translation notice when opened.
+Series guide and Chapter 13 are translated; Chapters 1–12 are currently in Chinese and display a translation notice when opened.
 
 - [1. A line from language to action](/docs/foundations/vla/vla_landscape)
 - [2. RT-1: why 3 Hz, why 256 bins](/docs/foundations/vla/rt1_architecture)
@@ -88,3 +89,4 @@ This series guide is translated; Chapters 1–12 linked below are currently avai
 - [10. RTC: real-time execution and system delivery](/docs/foundations/vla/rtc_realtime_execution)
 - [11. pi0.6: online closed loop and advantage-conditioned policies](/docs/foundations/vla/pi06_online_learning)
 - [12. pi0.7: steerability and compositional generalization (finale)](/docs/foundations/vla/pi07_steerable_emergence)
+- [13. Edge Low-Latency Deployment and Tri-Rate Asynchronous Inference Architecture (Agent 1Hz + VLA 50Hz + PD 500Hz)](/docs/foundations/vla/edge-deployment-and-tri-rate-architecture)

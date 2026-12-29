@@ -64,11 +64,12 @@ displayed_sidebar: foundationsVlaSidebar
 | 10 | RTC 实时执行 | 慢推理如何嵌入硬实时控制 |
 | 11 | pi0.6 在线学习 | 部署经验如何反向驱动策略提升 |
 | 12 | pi0.7 可引导性 | 语言引导与组合泛化如何落地 |
+| 13 | 端侧部署与三频异步推理 | Agent 1Hz / VLA 50Hz / PD 500Hz 如何低延迟解耦与安全降级 |
 
 ## 5. 阅读建议
 
-- 推荐顺序:`1 -> 2 -> 3 -> ... -> 12`
-- 若偏工程部署:优先读 `5 -> 10 -> 11`
+- 推荐顺序:`1 -> 2 -> 3 -> ... -> 13`
+- 若偏工程部署:优先读 `5 -> 10 -> 13 -> 11`
 - 若偏动作建模:优先读 `6 -> 7 -> 8 -> 9`
 - 若偏前沿趋势:优先读 `1 -> 9 -> 11 -> 12`
 
@@ -86,3 +87,4 @@ displayed_sidebar: foundationsVlaSidebar
 - [10. RTC:实时执行与系统交付](10.rtc_realtime_execution.md)
 - [11. pi0.6:在线闭环与优势策略](11.pi06_online_learning.md)
 - [12. pi0.7:可引导与组合泛化(终篇)](12.pi07_steerable_emergence.md)
+- [13. 端侧低延迟部署与三频异步推理架构（Agent 1Hz + VLA 50Hz + PD 500Hz）](13.edge-deployment-and-tri-rate-architecture.md)
