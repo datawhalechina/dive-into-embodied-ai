@@ -147,32 +147,41 @@ def _site_id(model: mujoco.MjModel, name: str = FOOT_SITE_NAME) -> int:
 
 
 def check_scene_mounted(model: mujoco.MjModel) -> None:
-    """任务 A：确认 scene.xml 只有一条 hip-world weld，且三关节 / 三 motor 都还在。"""
+    """任务 A：确认 scene.xml 只有一条 base-world weld，且三关节 / 三 motor 都还在。"""
 
     if model.neq != 1:
         raise AssertionError(f"scene.xml 应只有 1 条 equality，实际 model.neq={model.neq}")
     if int(model.eq_type[0]) != int(mujoco.mjtEq.mjEQ_WELD):
         raise AssertionError("唯一的 equality 必须是 weld")
 
-    hip_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "hip")
+    base_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "base")
     world_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "world")
     body_pair = {int(model.eq_obj1id[0]), int(model.eq_obj2id[0])}
-    if body_pair != {hip_id, world_id}:
-        raise AssertionError("weld 必须连接 body1='hip' 和 body2='world'")
+    if body_pair != {base_id, world_id}:
+        raise AssertionError("weld 必须连接 body1='base' 和 body2='world'")
 
     _joint_qpos_qvel_ids(model)
     _actuator_ids(model)
 
 
-def make_ik_context(model: mujoco.MjModel | None = None, data: mujoco.MjData | None = None) -> IkContext:
-    """把 `mj_jacSite` 需要的 MuJoCo 句柄收成一个小 context。"""
+def make_ik_context(
+    model: mujoco.MjModel | None = None,
+    data: mujoco.MjData | None = None,
+) -> IkContext:
+    """把 `mj_jacSite` 需要的 MuJoCo 句柄收成一个小 context。
 
-    if model is None or data is None:
-        model, data = load_model()
+    默认只传 `model`，由本函数为 IK 分配一份独立的 `MjData`，避免 `dls_ik_step`
+    写入试探 `qpos` 并调用 `mj_forward` 时覆写仿真主循环的 `data`。
+    """
+
+    if model is None:
+        model, ik_data = load_model()
+    else:
+        ik_data = mujoco.MjData(model) if data is None else data
     qpos_ids, qvel_ids = _joint_qpos_qvel_ids(model)
     return IkContext(
         model=model,
-        data=data,
+        data=ik_data,
         qpos_ids=qpos_ids,
         qvel_ids=qvel_ids,
         foot_id=_site_id(model),
@@ -301,7 +310,8 @@ def simulate_stepping(
     check_scene_mounted(model)
     qpos_ids, qvel_ids = _joint_qpos_qvel_ids(model)
     actuator_ids = _actuator_ids(model)
-    ctx = make_ik_context(model, data)
+    # IK 必须使用独立的 MjData，不能与仿真主循环的 data 共用
+    ctx = make_ik_context(model)
     base_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "base")
 
     q_target = DEFAULT_Q.copy()
@@ -408,7 +418,8 @@ def launch_viewer() -> None:
     check_scene_mounted(model)
     qpos_ids, qvel_ids = _joint_qpos_qvel_ids(model)
     actuator_ids = _actuator_ids(model)
-    ctx = make_ik_context(model, data)
+    # IK 必须使用独立的 MjData，不能与仿真主循环的 data 共用
+    ctx = make_ik_context(model)
     q_target = DEFAULT_Q.copy()
     data.qpos[qpos_ids] = q_target
 

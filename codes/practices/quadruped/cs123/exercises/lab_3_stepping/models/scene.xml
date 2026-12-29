@@ -5,7 +5,7 @@
   <include file="../../shared/models/leg.xml"/>
 
   <equality>
-    <weld body1="hip" body2="world" relpose="-0.075 -0.0835 0.5 0 0 0.70710828 -0.70710528"/>
+    <weld body1="base" body2="world"/>
   </equality>
 
   <asset>

@@ -15,21 +15,21 @@ def make_model_data():
     return model, data, end_id
 
 
-def fk_mj(model, data, end_id, theta):
-    data.qpos[:3] = theta
-    data.qvel[:3] = 0.0
-    mujoco.mj_forward(model, data)
-    return data.site_xpos[end_id, :2].copy()
+def fk_mj(model, ik_data, end_id, theta):
+    ik_data.qpos[:3] = theta
+    ik_data.qvel[:3] = 0.0
+    mujoco.mj_forward(model, ik_data)
+    return ik_data.site_xpos[end_id, :2].copy()
 
 
-def jac_mj(model, data, end_id, theta):
-    data.qpos[:3] = theta
-    data.qvel[:3] = 0.0
-    mujoco.mj_forward(model, data)
+def jac_mj(model, ik_data, end_id, theta):
+    ik_data.qpos[:3] = theta
+    ik_data.qvel[:3] = 0.0
+    mujoco.mj_forward(model, ik_data)
 
     jacp = np.zeros((3, model.nv))
     jacr = np.zeros((3, model.nv))
-    mujoco.mj_jacSite(model, data, jacp, jacr, end_id)
+    mujoco.mj_jacSite(model, ik_data, jacp, jacr, end_id)
     return jacp[:2, :3].copy()
 
 
@@ -72,6 +72,8 @@ def set_marker(data, mocap_id_, xy, z):
 
 def run_tracking(duration=6.0):
     model, data, end_id = make_model_data()
+    # IK 使用独立的 MjData，避免 mj_forward 覆写仿真主循环的 data.qpos / data.qvel
+    ik_data = mujoco.MjData(model)
     target_mocap = mocap_id(model, "target_marker")
     end_mocap = mocap_id(model, "end_marker")
 
@@ -87,8 +89,8 @@ def run_tracking(duration=6.0):
     while data.time < duration:
         p_target = interpolate_triangle(data.time, vertices, period=3.0)
         theta, iters = ik_dls(
-            lambda q: fk_mj(model, data, end_id, q),
-            lambda q: jac_mj(model, data, end_id, q),
+            lambda q: fk_mj(model, ik_data, end_id, q),
+            lambda q: jac_mj(model, ik_data, end_id, q),
             theta,
             p_target,
             lam=0.05,

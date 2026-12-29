@@ -16,6 +16,8 @@ from ik_dls_triangle import (
 
 
 model, data, end_id = make_model_data()
+# IK 使用独立的 MjData，避免 mj_forward 覆写仿真主循环的 data
+ik_data = mujoco.MjData(model)
 target_mocap = mocap_id(model, "target_marker")
 end_mocap = mocap_id(model, "end_marker")
 
@@ -34,8 +36,8 @@ with mujoco.viewer.launch_passive(model, data) as viewer:
 
         p_target = interpolate_triangle(data.time, vertices, period=3.0)
         theta, _ = ik_dls(
-            lambda q: fk_mj(model, data, end_id, q),
-            lambda q: jac_mj(model, data, end_id, q),
+            lambda q: fk_mj(model, ik_data, end_id, q),
+            lambda q: jac_mj(model, ik_data, end_id, q),
             theta,
             p_target,
             lam=0.05,

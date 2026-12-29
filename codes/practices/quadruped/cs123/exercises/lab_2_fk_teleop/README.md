@@ -57,7 +57,7 @@
 </worldbody>
 ```
 
-和 Lab 1 相比，这里就是删掉 `<equality>` 整块；`HAA/HFE/KFE` 的 motor 已经在 `shared/models/leg.xml` 里。Lab 3 会在这份 XML 上**再加一行 `<weld>` 把 hip 锁到世界**变成踏步支架，Lab 4 会把它 `<include>` 四次组成整机。
+和 Lab 1 相比，这里就是删掉 `<equality>` 整块；`HAA/HFE/KFE` 的 motor 已经在 `shared/models/leg.xml` 里。Lab 3 会在这份 XML 上**再加一行 `<weld>` 把 base 锁到世界**变成踏步支架，Lab 4 会把它 `<include>` 四次组成整机。
 
 ## 评分点
 
