@@ -113,6 +113,7 @@ const translatedPages = [
   'build/docs/practices/intro.html',
   'build/docs/practices/amd/intro.html',
   'build/docs/overview/embodied-ai-roadmap.html',
+  'build/docs/overview/embodied-debugging-playbook.html',
   'build/docs/foundations/rl-for-robotics/quick-reference.html',
   'build/docs/foundations/robotics-and-ros2/intro.html',
   'build/docs/practices/quadruped/quaddle-mujoco/controller-skills.html',

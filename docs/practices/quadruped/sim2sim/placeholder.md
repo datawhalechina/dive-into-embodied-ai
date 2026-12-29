@@ -437,3 +437,4 @@ npm run check:simulation
 - **端到端跨引擎实战教程**：[Unitree Go2 MJX → 官方栈 Sim2Sim](/docs/practices/amd/unitree-rl-mjx/sim2sim) · [Flamingo Isaac Lab → MuJoCo Sim2Sim](/docs/practices/humanoid/flamingo-isaaclab/onnx-and-sim2sim) · [Unitree G1 Sim2Sim 与浏览器 LSTM 部署](/docs/practices/humanoid/unitree-g1/sim2sim-and-web)。
 - **闭链与真机系统辨识专题**：[Petoi Quaddle 数字孪生建模](/docs/practices/quadruped/quaddle-mujoco/modeling) · [Quaddle 物理硬边界与版本差异](/docs/practices/quadruped/quaddle-mujoco/physical-limits) · [Quaddle 系统辨识与四级验收](/docs/practices/quadruped/quaddle-mujoco/sim2real-acceptance)。
 - **兄弟专题与交互验证**：[人形动作跟踪与全身控制](/docs/practices/humanoid/motion-tracking/placeholder) · [在线仿真实验室](/simulation)（零配置浏览器体验 Go2 / Pupper v3 / G1 / Quaddle）。
+- **跨层排障总览**：[具身策略调试与失效诊断实战手册（Sim2Real 突然失稳、契约错位与供电热边界）](/docs/overview/embodied-debugging-playbook#sim2real-instability)。

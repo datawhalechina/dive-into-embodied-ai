@@ -16,6 +16,7 @@ sidebar_position: 3
 
 - [按模块学习：机器人学和 ROS2 怎么学？](/docs/overview/robotics-and-ros2-roadmap)
 - [按背景选择：哪些人适合转具身算法？](/docs/overview/algorithm-engineer-transition)
+- [遇障速查：具身策略调试与失效诊断实战手册](/docs/overview/embodied-debugging-playbook)
 - [零基础入门：具身导论](/docs/introduction/intro)
 - [理论技能树](/docs/foundations/intro)
 - [项目实战](/docs/practices/intro)
@@ -264,3 +265,5 @@ OpenVLA 是目前有代表性的开源通用 VLA 模型，这个项目接近一�
 **等"完全学会"再投递。** 具身智能发展很快，更现实的节奏是：学完基础 → 做出 1-2 个项目 → 开始投递 → 在面试和项目迭代中继续成长。
 
 **忽视仿真平台。** 真实机器人贵、训练慢、调试难，仿真平台是积累项目经验的最佳场景，Isaac Sim、MuJoCo、Gazebo 越早接触越好。
+
+**遇到策略抽搐、空抓或失稳就盲目重训。** 做项目和联调时先查 [具身策略调试与失效诊断实战手册](/docs/overview/embodied-debugging-playbook)，按“症状分诊 → 假设检验 → 最小隔离实验 → 修复方案”排查数据偏移、时间延迟、动作抖动、Sim2Real 契约错位与奖励作弊，能省下大量无效算力和真机损耗。

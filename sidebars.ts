@@ -28,6 +28,7 @@ const sidebars: SidebarsConfig = {
     { type: 'link', label: '零基础入门', href: '/docs/introduction/intro' },
     'overview/embodied-ai-roadmap',
     'overview/learning-path',
+    'overview/embodied-debugging-playbook',
     'overview/robotics-and-ros2-roadmap',
     'overview/algorithm-engineer-transition',
     {
