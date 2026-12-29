@@ -1,6 +1,6 @@
 ---
 title: "Robot arm series"
-description: "Robot arm and tabletop manipulation overview: MuJoCo continuous control with DDPG, ACT bimanual imitation learning, π₀.₅ + RECAP long-horizon VLA, and LeRobot + SO-101 real-robot deployment."
+description: "Robot arm and tabletop manipulation overview: MuJoCo continuous control with DDPG, ACT bimanual imitation learning, π₀.₅ + RECAP long-horizon VLA, LeRobot + SO-101 real-robot deployment, and a CPU-only RUA MCP sandbox lab."
 sidebar_position: 1
 displayed_sidebar: practicesRobotArmSidebar
 ---
@@ -19,8 +19,9 @@ Centered on robot arms and bimanual tabletop manipulation, this track connects t
 | AMD benchmark | [ACT bimanual training · AMD ROCm](/docs/practices/amd/vla-act) | Run fast BF16 ACT training, checkpoint resumption, closed-loop evaluation, and video replay export on Radeon GPUs |
 | Long-horizon VLA reproduction | [π₀.₅ + RECAP: LIBERO reproduction](/docs/practices/vla/recap) | Build on OpenPI and 4,096 LIBERO rollouts to run distributed value-head training, advantage annotation, and ACP (advantage-conditioned policy) fine-tuning |
 | Data & algorithm notes | [LeRobot course notes in Chinese](/docs/practices/robot-arm/data-collection/lerobot-course) | Systematically review classical robotics bottlenecks, the `LeRobotDataset` data structure, and the end-to-end robot learning toolchain |
-| Real-robot deployment | [SO-101 + LeRobot hardware tutorial](/docs/practices/robot-arm/data-collection/so101-lerobot-real) | Complete SO-101 serial port verification, low-risk safe homing checks, and first real-arm trajectory playback |
-| Engineering extensions | [ROS 2 arm control](/docs/practices/robot-arm/ros2-arm-control/placeholder) / [Custom imitation learning](/docs/practices/robot-arm/imitation-learning/placeholder) | `ros2_control` + MoveIt 2 real-arm control stack and custom-task teleoperation data collection & training closed loop |
+| Real-robot deployment | [SO-101 + LeRobot hardware tutorial](/docs/practices/robot-arm/data-collection/so101-lerobot-real) (currently in Chinese) | Complete SO-101 serial port verification, low-risk safe homing checks, and first real-arm trajectory playback |
+| RUA & safe execution | [RUA robot-arm MCP sandbox](/docs/practices/robot-arm/rua-mcp-sandbox) | Pure Python 3 standard-library 20 Hz tabletop pick-and-place sandbox, MCP JSON-RPC 2.0 contracts, hard safety guardrails, 8 fault-injection scenarios & dual-frame temporal self-recovery |
+| Engineering extensions | [ROS 2 arm control](/docs/practices/robot-arm/ros2-arm-control/placeholder) (currently in Chinese) / [Custom imitation learning](/docs/practices/robot-arm/imitation-learning/placeholder) (currently in Chinese) | `ros2_control` + MoveIt 2 real-arm control stack and custom-task teleoperation data collection & training closed loop |
 
 ## 🎬 Demos \{#demos}
 
@@ -36,7 +37,7 @@ Centered on robot arms and bimanual tabletop manipulation, this track connects t
 
 ### LeRobot toolchain & real-robot quickstart preview \{#lerobot-demos}
 
-| [![LeRobot course notes cover](@site/docs/practices/robot-arm/data-collection/lerobot-course/figs/banner.webp)](/docs/practices/robot-arm/data-collection/lerobot-course)<br/>**[LeRobot course notes in Chinese](/docs/practices/robot-arm/data-collection/lerobot-course)**<br/>Units 0–2 complete curation: kinematics, dataset design & robot learning paradigms | [![Classical robotics vs. robot learning comparison](@site/docs/practices/robot-arm/data-collection/lerobot-course/figs/classical-vs-robot-learning.webp)](/docs/practices/robot-arm/data-collection/so101-lerobot-real)<br/>**[SO-101 + LeRobot hardware tutorial](/docs/practices/robot-arm/data-collection/so101-lerobot-real)**<br/>From serial-port verification and safe homing to real-arm trajectory playback |
+| [![LeRobot course notes cover](@site/docs/practices/robot-arm/data-collection/lerobot-course/figs/banner.webp)](/docs/practices/robot-arm/data-collection/lerobot-course)<br/>**[LeRobot course notes in Chinese](/docs/practices/robot-arm/data-collection/lerobot-course)**<br/>Units 0–2 complete curation: kinematics, dataset design & robot learning paradigms | [![Classical robotics vs. robot learning comparison](@site/docs/practices/robot-arm/data-collection/lerobot-course/figs/classical-vs-robot-learning.webp)](/docs/practices/robot-arm/data-collection/so101-lerobot-real)<br/>**[SO-101 + LeRobot hardware tutorial](/docs/practices/robot-arm/data-collection/so101-lerobot-real)** (currently in Chinese)<br/>From serial-port verification and safe homing to real-arm trajectory playback |
 | :---: | :---: |
 
 ## 🧭 Course outline \{#outline}
@@ -69,6 +70,14 @@ Bridge the final mile from understanding datasets and mastering toolchains to sa
 | Guide | Topics |
 | :--- | :--- |
 | [LeRobot course notes in Chinese](/docs/practices/robot-arm/data-collection/lerobot-course) | Curated notes for Hugging Face Robotics Course Units 0–2: planar arm kinematics, `LeRobotDataset` temporal structure, and the evolution of data-driven methods |
-| [SO-101 + LeRobot hardware tutorial](/docs/practices/robot-arm/data-collection/so101-lerobot-real) | Ubuntu setup, USB serial & power troubleshooting, safe homing tests, and real-arm motion playback checklist |
-| [ROS 2 arm control guide](/docs/practices/robot-arm/ros2-arm-control/placeholder) | `ros2_control` hardware interfaces, MoveIt 2 trajectory planning, and safe arm execution pipelines |
-| [Custom imitation learning workflow](/docs/practices/robot-arm/imitation-learning/placeholder) | Custom-task teleoperation data collection, dataset curation, and end-to-end ACT / Diffusion Policy closed loops |
+| [SO-101 + LeRobot hardware tutorial](/docs/practices/robot-arm/data-collection/so101-lerobot-real) (currently in Chinese) | Ubuntu setup, USB serial & power troubleshooting, safe homing tests, and real-arm motion playback checklist |
+| [ROS 2 arm control guide](/docs/practices/robot-arm/ros2-arm-control/placeholder) (currently in Chinese) | `ros2_control` hardware interfaces, MoveIt 2 trajectory planning, and safe arm execution pipelines |
+| [Custom imitation learning workflow](/docs/practices/robot-arm/imitation-learning/placeholder) (currently in Chinese) | Custom-task teleoperation data collection, dataset curation, and end-to-end ACT / Diffusion Policy closed loops |
+
+### 4. RUA runtime & safe execution \{#rua-safety}
+
+Turn the execution-harness blueprint from [RUA Theory Chapter 2](/docs/foundations/agentic-robotics/rua-runtime-and-safety) into a zero-dependency minimal closed loop for a tabletop robot arm.
+
+| Guide | Topics |
+| :--- | :--- |
+| [RUA robot-arm MCP sandbox](/docs/practices/robot-arm/rua-mcp-sandbox) | MCP JSON-RPC 2.0 tool contracts, single-writer serial queue & idempotent deduplication, braking-distance speed bounding, rate-limit-exempt latched E-stop, `UNKNOWN_STATE` isolation, and 10-scenario `naive` vs `harness` comparison |

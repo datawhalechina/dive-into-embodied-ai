@@ -150,6 +150,9 @@
   "sidebar.practicesRobotArmSidebar.link.SO-101 + LeRobot 真机教程": {
     "message": "SO-101 + LeRobot hardware tutorial"
   },
+  "sidebar.practicesRobotArmSidebar.category.RUA 与安全执行": {
+    "message": "RUA & safe execution"
+  },
   "sidebar.practicesHumanoidSidebar.link.← 项目实战": {
     "message": "← Projects"
   },

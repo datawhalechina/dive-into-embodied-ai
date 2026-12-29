@@ -281,6 +281,14 @@ const sidebars: SidebarsConfig = {
         'practices/robot-arm/ros2-arm-control/placeholder',
       ],
     },
+    {
+      type: 'category',
+      label: 'RUA 与安全执行',
+      collapsed: false,
+      items: [
+        'practices/robot-arm/rua-mcp-sandbox/index',
+      ],
+    },
   ],
 
   practicesQuadrupedSidebar: [

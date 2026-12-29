@@ -1,6 +1,6 @@
 ---
 title: "机械臂系列"
-description: "机械臂与桌面操作项目总览：MuJoCo 连续控制与 DDPG、ACT 双臂模仿学习、π₀.₅ + RECAP 长时程 VLA，以及 LeRobot + SO-101 真机部署。"
+description: "机械臂与桌面操作项目总览：MuJoCo 连续控制与 DDPG、ACT 双臂模仿学习、π₀.₅ + RECAP 长时程 VLA、LeRobot + SO-101 真机部署，以及纯 CPU RUA MCP 沙盒实战。"
 sidebar_position: 1
 displayed_sidebar: practicesRobotArmSidebar
 ---
@@ -20,6 +20,7 @@ displayed_sidebar: practicesRobotArmSidebar
 | 长时程 VLA 复现 | [π₀.₅ + RECAP：LIBERO 复现](/docs/practices/vla/recap) | 基于 OpenPI 与 4,096 条 LIBERO rollout，跑通分布式价值头、优势标注与 ACP 策略微调 |
 | 数据与算法讲义 | [LeRobot 中文课程讲义](./data-collection/lerobot-course) | 系统梳理经典机器人学瓶颈、`LeRobotDataset` 数据结构与端到端机器人学习工具链 |
 | 真机部署 | [SO-101 + LeRobot 真机教程](./data-collection/so101-lerobot-real) | 完成 SO-101 机械臂串口连通、低风险回零安全检查与首次真机动作回放 |
+| RUA 与安全执行 | [RUA 机械臂 MCP 沙盒实战](./rua-mcp-sandbox) | 纯 Python 3 标准库实现 20 Hz 桌面抓放沙盒、MCP JSON-RPC 2.0 契约、硬安全围栏、8 类故障注入与双帧时序自恢复 |
 | 工程扩展 | [ROS 2 机械臂控制](./ros2-arm-control/placeholder) / [自定义模仿学习训练](./imitation-learning/placeholder) | `ros2_control` + MoveIt 2 真机控制链路与自定义任务遥操作数据采集、训练闭环 |
 
 ## 🎬 典型演示 \{#demos}
@@ -72,3 +73,11 @@ displayed_sidebar: practicesRobotArmSidebar
 | [SO-101 + LeRobot 真机教程](./data-collection/so101-lerobot-real) | Ubuntu 环境配置、USB 串口与供电排查、Home 回零安全测试与真机动作回放清单 |
 | [ROS 2 机械臂控制实战](./ros2-arm-control/placeholder) | `ros2_control` 硬件接口、MoveIt 2 轨迹规划与机械臂安全执行链路 |
 | [自定义任务模仿学习训练](./imitation-learning/placeholder) | 自定义任务遥操作数据采集、数据清洗与 ACT / Diffusion Policy 端到端闭环 |
+
+### 4. RUA 运行时与安全执行 \{#rua-safety}
+
+将 [RUA 理论第 2 章](/docs/foundations/agentic-robotics/rua-runtime-and-safety) 的执行外壳蓝图落地为零外部依赖的桌面机械臂最小闭环。
+
+| 篇章 | 内容 |
+| :--- | :--- |
+| [RUA 机械臂 MCP 沙盒实战](./rua-mcp-sandbox) | MCP JSON-RPC 2.0 工具契约、单写者串行队列与幂等去重、制动距离限速、免节流锁存急停、`UNKNOWN_STATE` 隔离与 10 场景 `naive` vs `harness` 对照 |

@@ -1,6 +1,6 @@
 ---
 title: "Serie bracci robotici"
-description: "Panoramica dei progetti su bracci robotici e manipolazione da tavolo: controllo continuo in MuJoCo e DDPG, apprendimento per imitazione bimanuale con ACT, VLA a lungo orizzonte con π₀.₅ + RECAP e deployment su hardware reale con LeRobot + SO-101."
+description: "Panoramica dei progetti su bracci robotici e manipolazione da tavolo: controllo continuo in MuJoCo e DDPG, apprendimento per imitazione bimanuale con ACT, VLA a lungo orizzonte con π₀.₅ + RECAP, deployment su hardware reale con LeRobot + SO-101 e laboratorio sandbox MCP per RUA su sola CPU."
 sidebar_position: 1
 displayed_sidebar: practicesRobotArmSidebar
 ---
@@ -20,6 +20,7 @@ Incentrata su bracci robotici e manipolazione bimanuale da tavolo, questa sezion
 | Riproduzione VLA a lungo orizzonte | [π₀.₅ + RECAP: riproduzione in LIBERO](/docs/practices/vla/recap) | Basato su OpenPI e 4.096 rollout di LIBERO: addestramento della testa di valore distribuita, annotazione dei vantaggi e fine-tuning della politica ACP (advantage-conditioned policy) |
 | Dispense su dati e algoritmi | [Dispense del corso LeRobot in cinese](/docs/practices/robot-arm/data-collection/lerobot-course) | Sintesi sistematica dei colli di bottiglia della robotica classica, della struttura dati `LeRobotDataset` e della toolchain end-to-end di apprendimento robotico |
 | Deployment su hardware reale | [Tutorial hardware SO-101 + LeRobot](/docs/practices/robot-arm/data-collection/so101-lerobot-real) | Connettività seriale del braccio robotico SO-101, verifiche di sicurezza per il ritorno a basso rischio alla posizione di home e prima riproduzione di azioni su robot reale |
+| RUA ed esecuzione sicura | [Laboratorio sandbox MCP per RUA su bracci robotici](/docs/practices/robot-arm/rua-mcp-sandbox) | Sandbox da tavolo pick-and-place a 20 Hz nella sola libreria standard di Python 3, contratti JSON-RPC 2.0 MCP, barriere di sicurezza rigide, iniezione di 8 classi di guasti e auto-ripristino temporale a doppio fotogramma |
 | Estensioni ingegneristiche | [Controllo bracci con ROS 2](/docs/practices/robot-arm/ros2-arm-control/placeholder) / [Addestramento di apprendimento per imitazione personalizzato](/docs/practices/robot-arm/imitation-learning/placeholder) | Catena di controllo su robot reale con `ros2_control` + MoveIt 2 e ciclo chiuso di raccolta dati teleoperata e addestramento per compiti personalizzati |
 
 ## 🎬 Dimostrazioni principali \{#demos}
@@ -72,3 +73,11 @@ Colma l'ultimo miglio tra «comprensione del dataset → padronanza della toolch
 | [Tutorial hardware SO-101 + LeRobot](/docs/practices/robot-arm/data-collection/so101-lerobot-real) | Configurazione dell'ambiente Ubuntu, diagnostica di porta seriale USB e alimentazione, test di sicurezza di ritorno alla posizione di home e checklist di riproduzione delle azioni su robot reale |
 | [Controllo di bracci robotici con ROS 2](/docs/practices/robot-arm/ros2-arm-control/placeholder) | Interfaccia hardware `ros2_control`, pianificazione di traiettorie con MoveIt 2 e catena di esecuzione sicura per bracci robotici |
 | [Addestramento di apprendimento per imitazione per compiti personalizzati](/docs/practices/robot-arm/imitation-learning/placeholder) | Raccolta dati teleoperata per compiti personalizzati, pulizia dei dati e ciclo chiuso end-to-end con ACT / Diffusion Policy |
+
+### 4. Runtime RUA ed esecuzione sicura \{#rua-safety}
+
+Trasforma il blueprint dell'infrastruttura di esecuzione del [Capitolo 2 della teoria RUA](/docs/foundations/agentic-robotics/rua-runtime-and-safety) in un anello chiuso minimo da tavolo su braccio robotico privo di dipendenze esterne.
+
+| Parte | Contenuto |
+| :--- | :--- |
+| [Laboratorio sandbox MCP per RUA su bracci robotici](/docs/practices/robot-arm/rua-mcp-sandbox) | Contratti di strumenti MCP JSON-RPC 2.0, coda seriale a scrittore singolo e deduplica idempotente, limitazione di velocità con distanza di frenata, arresto di emergenza con blocco esente da limitazione della frequenza, isolamento `UNKNOWN_STATE` e confronto `naive` vs `harness` su 10 scenari |

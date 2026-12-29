@@ -143,6 +143,9 @@
   "sidebar.practicesRobotArmSidebar.category.数据工程与真机部署": {
     "message": "Ingegneria dei dati e robot reali"
   },
+  "sidebar.practicesRobotArmSidebar.category.RUA 与安全执行": {
+    "message": "RUA ed esecuzione sicura"
+  },
   "sidebar.practicesRobotArmSidebar.link.LeRobot 中文课程讲义": {
     "message": "Dispense del corso LeRobot in cinese"
   },

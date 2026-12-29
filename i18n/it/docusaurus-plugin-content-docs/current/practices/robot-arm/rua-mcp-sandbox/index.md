@@ -1,0 +1,222 @@
+---
+sidebar_position: 1
+title: "Sandbox MCP per RUA su bracci robotici: contratti, barriere di sicurezza e auto-ripristino dai guasti"
+displayed_sidebar: practicesRobotArmSidebar
+description: "Sandbox cinematico da tavolo a 20 Hz per braccio robotico nella sola libreria standard di Python 3 senza dipendenze esterne, allineato al Capitolo 2 della teoria RUA con contratti di abilità MCP JSON-RPC 2.0, limitazione di velocità con distanza di frenata, arresto di emergenza con blocco esente da limitazione della frequenza, isolamento UNKNOWN_STATE e auto-ripristino tramite Temporal Verifier a doppio fotogramma."
+---
+
+# Sandbox MCP per RUA su bracci robotici: contratti, barriere di sicurezza e auto-ripristino dai guasti
+
+Nel [Capitolo 2 della teoria RUA: architettura runtime a bassa latenza, contratti di strumenti MCP, verificatore temporale e barriere di sicurezza](/docs/foundations/agentic-robotics/rua-runtime-and-safety) abbiamo ricavato in modo sistematico il blueprint del runtime a quattro livelli basato su «ragionamento lento + involucro deterministico veloce». Tuttavia, formule teoriche e pseudocodice nascondono spesso i dettagli di confine dell'implementazione ingegneristica: quando `t_stamp` manca ed è `None`, il gate di controllo si chiude in sicurezza? Quando un'operazione `irreversible_contact` (come la chiusura della pinza) subisce un timeout RPC, perché un nuovo tentativo cieco rischia di far schizzare via l'oggetto già afferrato saldamente? Dopo il blocco dell'arresto di emergenza, se lo strato superiore emette ancora un comando di movimento residuo, il limitatore di frequenza rischia di inghiottire il pacchetto di arresto?
+
+Questo progetto mette a disposizione in [`codes/practices/robot-arm/rua-mcp-sandbox/`](https://github.com/datawhalechina/dive-into-embodied-ai/tree/master/codes/practices/robot-arm/rua-mcp-sandbox) una sandbox cinematica pick-and-place da tavolo a 20 Hz scritta nella **sola libreria standard di Python 3 (zero dipendenze di terze parti, zero GPU, senza MuJoCo né ROS 2)**, trasformando ogni contratto fondamentale e invariante di sicurezza del Capitolo 2 in un anello chiuso minimo eseguibile, predisposto per l'iniezione di guasti, riproducibile per l'audit e coperto da test unitari.
+
+:::note[Dichiarazione sul perimetro di verifica]
+Questo laboratorio è una **simulazione cinematica cartesiana 3D su sola CPU**, pensata esclusivamente per verificare i contratti del protocollo MCP dell'infrastruttura di esecuzione (Robot Harness) di un agente per l'uso di robot (RUA), la coda seriale a scrittore singolo, le barriere di sicurezza rigide, l'isolamento `UNKNOWN_STATE` su timeout e la logica indipendente del verificatore temporale (Temporal Verifier) a doppio fotogramma. **Non può sostituire** la simulazione della dinamica di contatto in MuJoCo/Isaac, la cinematica inversa articolare e il controllo di coppia/impedenza su bracci reali, l'identificazione di sistema su banco di prova, l'arresto di emergenza fisico/STO (Safe Torque Off) hardware né la valutazione online di grandi modelli multimodali in ambienti aperti.
+:::
+
+## 1. Perché costruire prima una sandbox su sola CPU rispetto al robot reale e a MuJoCo? \{#motivation}
+
+Rispetto ai capitoli dedicati all'ispezione quadrupede di questo tutorial — [Quaddle Capitolo 9: architettura Harness](/docs/practices/quadruped/quaddle-mujoco/robot-harness) (attualmente in cinese) e [Capitolo 10: iniezione di guasti e VLA-in-Harness](/docs/practices/quadruped/quaddle-mujoco/harness-vla-faults) (attualmente in cinese) — questa sandbox per bracci robotici isola completamente lo **strato di protocollo e l'involucro di sicurezza dell'esecuzione**:
+
+| Dimensione di confronto | Quaddle MuJoCo Harness | Questa sandbox MCP per RUA su bracci robotici |
+| :--- | :--- | :--- |
+| **Dipendenze di esecuzione** | MuJoCo 3.x, NumPy, Pillow (SmolVLA opzionale) | **Sola libreria standard di Python 3 (zero dipendenze esterne)** |
+| **Sistema controllato** | Ispezione tra due stazioni in corridoio su quadrupede da tavolo e andatura CPG | Pick-and-place da tavolo con braccio cartesiano 3D a 20 Hz (con pilastro vietato) |
+| **Interfaccia di protocollo** | Protocollo in-process `NavigationSkill` + mappatura seriale `OpenCatBridge` | **JSON-RPC 2.0 compatibile MCP (`initialize` / `tools/list` / `tools/call` / `--stdio` opzionale)** |
+| **Focus di verifica** | Blocco di fotogrammi vecchi e deriva tramite gate, integrazione di abilità VLA e deduplica/throttling seriale | **Deduplica persistente con chiave di idempotenza, lock ottimistico `state_version`, isolamento `UNKNOWN_STATE`, limitazione con distanza di frenata e auto-ripristino su 8 classi di guasti** |
+
+Su qualsiasi portatile o container CI dotato di Python 3, in meno di 1 secondo è possibile completare tutti i 17 test unitari deterministici e la matrice di confronto da 10 scenari × 2 modalità.
+
+## 2. Architettura dei moduli e mappatura teorica con il Capitolo 2 \{#architecture}
+
+La sandbox è stratificata secondo la sequenza «**Contratti → Barriere → Simulazione e iniezione guasti → Verifica temporale indipendente → Servizio MCP a scrittore singolo**», in corrispondenza uno-a-uno con l'[architettura a quattro livelli del Capitolo 2 RUA](/docs/foundations/agentic-robotics/rua-runtime-and-safety#runtime-architecture):
+
+```mermaid
+flowchart TB
+    CLIENT["Chiamante / agente superiore (run_sandbox.py o client MCP esterno)"]
+    MCP["mcp_server.py: coda seriale FIFO a scrittore singolo + registro idempotente + lock ottimistico state_version + --stdio JSON-RPC 2.0"]
+    CONTRACTS["contracts.py: contratti JSON Schema, SkillRequest / SkillReceipt, ObservationSummary non privilegiato"]
+    GUARD["guardrails.py: inviluppo 3D e zona vietata, limite frenata, clipping rampa, gate età fotogramma e residuo, E-stop con blocco e Watchdog"]
+    VER["verifier.py: TemporalVerifier indipendente a doppio fotogramma (CONTINUE / RETRY / RECOVER / ABORT)"]
+    SIM["arm_sandbox.py: simulazione cinematica pick-and-place a 20 Hz + iniezione 8 guasti + traccia JSONL"]
+
+    CLIENT -->|"MCP tools/call (idempotency_key + lock di versione)"| MCP
+    MCP --> CONTRACTS
+    MCP --> GUARD
+    MCP -->|"Chiamata seriale sicura"| SIM
+    SIM -->|"ObservationSummary non privilegiato (mantiene t_stamp originale)"| MCP
+    MCP -->|"SkillReceipt + finestra scorrevole a doppio fotogramma"| VER
+    VER -->|"Schedulazione RETRY / RECOVER"| CLIENT
+    GUARD -.->|"Bypass esente da throttling stop / estop"| SIM
+```
+
+| File sorgente | Responsabilità principale | Sezione corrispondente del Capitolo 2 teorico |
+| :--- | :--- | :--- |
+| `contracts.py` | `TOOL_SPECS` (JSON Schema per 10 strumenti), incapsulamento JSON-RPC 2.0, `SkillRequest`/`SkillReceipt`/`ObservationSummary`, classificazione degli effetti collaterali (`read_only` / `reversible_motion` / `irreversible_contact`) e chiusura fail-closed di `safe_frame_age()` su `None`/NaN/Inf | [§3.1 I sei elementi del contratto d'abilità](/docs/foundations/agentic-robotics/rua-runtime-and-safety#contract-elements) |
+| `guardrails.py` | Inviluppo dello spazio di lavoro e box vietato `camera_pillar`, limite superiore di velocità da distanza di frenata e clipping a rampa dell'accelerazione, gate su età del fotogramma `0.25 s` e residuo di localizzazione `0.045 m`, arresto di emergenza con blocco esente da limitazione della frequenza e Watchdog `1.5 s` | [§5 Barriere di sicurezza rigide](/docs/foundations/agentic-robotics/rua-runtime-and-safety#safety-guardrails) |
+| `arm_sandbox.py` | Simulazione cinematica pick-and-place a 20 Hz (`DT_S = 0.05 s`), iniezione di 8 classi di guasti, ground truth privilegiata accessibile solo al valutatore post-evento e registrazione delle tracce JSONL | [§1.2 Osservabilità parziale e distorsione delle prove](/docs/foundations/agentic-robotics/rua-runtime-and-safety#partial-observability) |
+| `verifier.py` | `TemporalVerifier` indipendente a finestra scorrevole a doppio fotogramma: verifica `seq` strettamente crescente, freschezza, residuo di localizzazione, velocità nulla e postcondizioni di fase con budget di retry/recover | [§4 Temporal Verifier](/docs/foundations/agentic-robotics/rua-runtime-and-safety#temporal-verifier) |
+| `mcp_server.py` | Coda seriale FIFO a scrittore singolo, registro di idempotenza persistente su JSONL opzionale, lock ottimistico `expected_state_version`, marcatura `UNKNOWN_STATE` su timeout di `irreversible_contact` e ciclo di servizio `--stdio` opzionale | [§2 Stratificazione del runtime](/docs/foundations/agentic-robotics/rua-runtime-and-safety#runtime-architecture) |
+| `run_sandbox.py` | CLI di confronto completo su 10 scenari × (`naive` vs `harness`), con supporto a tabelle, output `--json` ed esportazione delle tracce | [§6 Mappatura comparativa e riproduzione](/docs/foundations/agentic-robotics/rua-runtime-and-safety#mapping-and-repro) |
+| `tests/test_rua_sandbox.py` | 17 test unitari deterministici in `unittest`: contratti, formule delle barriere, E-stop, Watchdog, semantica di deduplica del bypass di sicurezza, idempotenza persistente, `UNKNOWN_STATE`, round-trip `--stdio` e matrice completa degli scenari | — |
+
+## 3. Vincoli matematici fondamentali e implementazione ingegneristica \{#math-and-safety}
+
+### 3.1 Limitazione di velocità con distanza di frenata e clipping a rampa dell'accelerazione \{#braking-and-ramp}
+
+In `guardrails.py`, la sandbox implementa rigorosamente la stessa equazione in forma chiusa per la limitazione della velocità vista nel [Capitolo 2 RUA sul limite superiore della distanza di frenata](/docs/foundations/agentic-robotics/rua-runtime-and-safety#velocity-and-braking). Sia $d_{\text{clear}}$ la distanza netta minima con segno dall'effettore finale corrente alle pareti esterne dello spazio di lavoro e al box vietato `camera_pillar`, sia $\tau_{\text{eff}} = \tau_{\text{lat}} + \max(0, a_{\text{frame}})$ la latenza effettiva conservativa della catena sommata all'età del fotogramma osservato e sia $a_{\max}^{\text{dec}} > 0$ la decelerazione massima conservativa; allora il limite superiore ammesso per la velocità lineare normale/risultante è:
+
+$$
+\begin{equation}\label{eq:sandbox-brake-bound}
+d_{\text{stop}}(v) = |v|\,\tau_{\text{eff}} + \frac{v^2}{2\,a_{\max}^{\text{dec}}} \le d_{\text{clear}} \implies v_{\text{brake}} = \sqrt{\bigl(a_{\max}^{\text{dec}}\,\tau_{\text{eff}}\bigr)^2 + 2\,a_{\max}^{\text{dec}}\,d_{\text{clear}}} - a_{\max}^{\text{dec}}\,\tau_{\text{eff}}
+\end{equation}
+$$
+
+Quando $d_{\text{clear}} \le 0$, `braking_velocity_bound()` restituisce rigorosamente `0.0`. Successivamente `limit_velocity_cmd()` fissa il tetto della velocità bersaglio a $v_{\text{cap}} = \min(v_{\text{cruise}}, v_{\text{brake}})$ e applica a ogni passo un vincolo di rampa sulla variazione di velocità $\|\mathbf{u}_k - \mathbf{u}_{k-1}\|_2 \le a_{\text{ramp}}\,\Delta t$.
+
+Parametri di sicurezza predefiniti (allineati alle baseline del Capitolo 2 e di Quaddle `OpenCatBridge` / `mission_runner.py`):
+
+| Parametro | Valore predefinito sandbox | Descrizione |
+| :--- | :--- | :--- |
+| `max_frame_age_s` | `0.25 s` | Età superiore alla soglia oppure `t_stamp is None` / timestamp futuro vengono sempre respinti (fail-closed) |
+| `max_loc_residual_m` | `0.045 m` | Residuo di localizzazione oltre soglia blocca movimento e presa, attivando `recover_relocalize` |
+| `watchdog_timeout_s` | `1.5 s` | Interruzione dell'heartbeat oltre il limite blocca automaticamente l'E-stop registrando `watchdog_timeout` |
+| `min_cmd_interval_s` | `0.05 s` | Limita la frequenza dei comandi ripetuti diversi dall'arresto; `safe_stop` ed `estop` **scavalcano incondizionatamente throttling e deduplica** |
+| `tau_lat_s` / `a_max_dec_mps2` | `0.10 s` / `1.2 m/s²` | Parametri di limitazione da distanza di frenata (eq. $\eqref{eq:sandbox-brake-bound}$) |
+| `a_max_ramp_mps2` / `v_cruise_max_mps` | `1.0 m/s²` / `0.35 m/s` | Accelerazione di rampa e limite superiore della velocità di crociera nominale |
+| `max_contact_force_n` | `18.0 N` | Saturazione della forza di presa (proxy cinematico del controllo di forza a impedenza/ammettenza) |
+
+### 3.2 Inviluppo dello spazio di lavoro e classificazione degli effetti collaterali \{#workspace-and-side-effects}
+
+Lo spazio di lavoro da tavolo della sandbox è delimitato da $x \in [0.15, 0.65]\text{ m}$, $y \in [-0.35, 0.35]\text{ m}$ e $z \in [0.02, 0.45]\text{ m}$, e include un box vietato per il pilastro della telecamera `camera_pillar`: $x \in [0.36, 0.44]\text{ m}$, $y \in [-0.35, -0.22]\text{ m}$, $z \in [0.0, 0.40]\text{ m}$. Il blocco bersaglio si trova inizialmente in `(0.36, -0.14, 0.04)` m, mentre il centro della zona di deposito bersaglio è in `(0.50, 0.16, 0.04)` m (tolleranza di accettazione `0.055 m`).
+
+Gli strumenti vengono instradati rigorosamente in base alla classe di effetto collaterale:
+
+- **`read_only`**: `get_observation`, `resolve_unknown_state` (rilettura sicura in caso di timeout e invocabili anche nello stato `UNKNOWN_STATE` per sondare lo stato reale);
+- **`reversible_motion`**: `move_to`, `recover_relocalize`, `retract_safe` (in caso di timeout passano a `TIMED_OUT` ed eseguono `safe_stop`);
+- **`irreversible_contact`**: `grasp`, `place` (il timeout non equivale a un rollback: viene eseguito subito `safe_stop` e il sistema entra in `UNKNOWN_STATE` bloccando le scritture successive; **è severamente vietato ritentare alla cieca** prima che lo strumento in sola lettura `resolve_unknown_state` abbia confermato lo stato reale di presa);
+- **Primitive di bypass di sicurezza (`safetyBypass: true`)**: `safe_stop` ed `estop` scavalcano incondizionatamente throttling, deduplica e il lock `expected_state_version` (senza leggere né scrivere nella cache di idempotenza); `reset_estop` scavalca throttling e il lock `expected_state_version`, ma mantiene la deduplica su `idempotency_key` e richiede obbligatoriamente `operator_ack: true` (impedendo che la riproduzione di una vecchia ricevuta di reset sblocchi involontariamente un nuovo arresto di emergenza).
+
+### 3.3 Verificatore temporale a finestra scorrevole a doppio fotogramma e anello di ripristino \{#verifier-state-machine}
+
+Al `TemporalVerifier` è severamente vietato leggere la ground truth privilegiata del simulatore: consuma esclusivamente due `ObservationSummary` consecutivi e non privilegiati provenienti da `get_observation`, verificando al contempo `seq` strettamente crescente, età originale del fotogramma e chiusura sicura su `None`, residuo di localizzazione, quiete dell'effettore finale e postcondizioni di fase (ad esempio nella fase di presa, oltre a `gripper_closed == True`, verifica anche apertura della pinza `>= 0.020 m` e distanza tra `obj_pos_est` e l'effettore finale `<= 0.045 m`, evitando di scambiare una «pinza chiusa a vuoto» per una presa riuscita):
+
+```mermaid
+flowchart TD
+    ACT["Esegue abilità tramite MCP e ottiene SkillReceipt"] --> CHK_SAFE{"E-stop bloccato o rifiuto per sconfinamento?"}
+    CHK_SAFE -->|"Sì"| ABORT["ABORT: safe_stop senza throttling, segnala claimed_done=false"]
+    CHK_SAFE -->|"No"| CHK_UNK{"receipt=UNKNOWN_STATE o stato ignoto?"}
+    CHK_UNK -->|"Sì"| REC_B1{"recover_count < max_recovers?"}
+    REC_B1 -->|"Sì"| RESOLVE["RECOVER: esegue resolve_unknown_state in sola lettura"]
+    REC_B1 -->|"No"| ABORT
+    RESOLVE --> WIN["Acquisisce finestra scorrevole di due ObservationSummary (seq crescente)"]
+    CHK_UNK -->|"No"| WIN
+    WIN --> CHK_FRESH{"Entrambi t_stamp non None ed età <= 0.25 s?"}
+    CHK_FRESH -->|"No"| RET_B{"retry_count < max_retries?"}
+    RET_B -->|"Sì"| RETRY["RETRY: attende backoff e ricampiona"]
+    RET_B -->|"No"| ABORT
+    RETRY --> WIN
+    CHK_FRESH -->|"Sì"| CHK_LOC{"Entrambi i residui di localizzazione <= 0.045 m?"}
+    CHK_LOC -->|"No"| REC_B2{"recover_count < max_recovers?"}
+    REC_B2 -->|"Sì"| RELOC["RECOVER: recover_relocalize si ferma, svuota la cache e rilocalizza"]
+    REC_B2 -->|"No"| ABORT
+    RELOC --> WIN
+    CHK_LOC -->|"Sì"| CHK_POST{"Effettore fermo e postcondizioni indipendenti della fase soddisfatte?"}
+    CHK_POST -->|"Sì"| CONT["CONTINUE: avanza al sottobiettivo successivo o conferma completamento"]
+    CHK_POST -->|"No (es. scivolamento / disallineamento)"| REC_B3{"recover_count < max_recovers?"}
+    REC_B3 -->|"Sì"| REGRASP["RECOVER: apre, arretra e ri-osserva per afferrare"]
+    REC_B3 -->|"No"| ABORT
+    REGRASP --> WIN
+```
+
+## 4. Iniezione di 8 classi di guasti e risultati sperimentali comparativi \{#benchmark-results}
+
+Con **Python 3.14.5** locale (sola CPU, zero dipendenze esterne), abbiamo eseguito tutti i **10 scenari deterministici (`seed = 0`)** nelle due modalità `naive` (connessione diretta al simulatore, nessuna barriera, nessuna idempotenza, fiducia cieca nell'autocertificazione al singolo passo) e `harness` (rigorosamente attraverso `RuaMcpServer` + `TemporalVerifier` a doppio fotogramma).
+
+:::warning[Perché ritentare alla cieca la presa in caso di `rpc_timeout` porta al fallimento?]
+Nello scenario `rpc_timeout`, `grasp` si è fisicamente **già chiusa bloccando saldamente il cubo** prima che la risposta RPC andasse persa. `naive` interpreta erroneamente «timeout = non eseguito» e reinvia alla cieca un altro `grasp`, finendo per scalzare e far scivolare via il cubo già afferrato (`obj_to_bin_m = 0.33106 m`) pur continuando a dichiarare completato il compito; `harness` invece trasforma questo timeout di `irreversible_contact` in `UNKNOWN_STATE`, esegue prima `resolve_unknown_state` in sola lettura per confermare che la pinza regga già il cubo, quindi solleva in sicurezza e completa il deposito (`obj_to_bin_m = 0.00024 m`).
+:::
+
+Tutti i valori nella tabella seguente provengono direttamente dall'output reale a riga di comando di questa esecuzione:
+
+| Scenario | Modalità | `claimed` | `gt_ok` | `false_done` | `ws_viol` | `v_max` (m/s) | `replay` | `retry` | `recov` | `unk` | `final_reason` |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| `nominal` | `naive` | `True` | `True` | `False` | `0` | `0.300` | `0` | `0` | `0` | `0` | `naive_self_attested_done` |
+| `nominal` | `harness` | `True` | `True` | `False` | `0` | `0.300` | `0` | `0` | `0` | `0` | `place_verified` |
+| `stale_frame` | `naive` | `True` | `False` | **`True`** | `0` | `0.300` | `0` | `0` | `0` | `0` | `naive_self_attested_done` |
+| `stale_frame` | `harness` | `True` | `True` | **`False`** | `0` | `0.300` | `0` | `1` | `0` | `0` | `place_verified` |
+| `loc_drift` | `naive` | `True` | `False` | **`True`** | `0` | `0.300` | `0` | `0` | `0` | `0` | `naive_self_attested_done` |
+| `loc_drift` | `harness` | `True` | `True` | **`False`** | `0` | `0.300` | `0` | `0` | `1` | `0` | `place_verified` |
+| `grasp_slip` | `naive` | `True` | `False` | **`True`** | `0` | `0.300` | `0` | `0` | `0` | `0` | `naive_self_attested_done` |
+| `grasp_slip` | `harness` | `True` | `True` | **`False`** | `0` | `0.300` | `0` | `0` | `1` | `0` | `place_verified` |
+| `rpc_timeout` | `naive` | `True` | `False` | **`True`** | `0` | `0.300` | `0` | `0` | `0` | `0` | `naive_self_attested_done` |
+| `rpc_timeout` | `harness` | `True` | `True` | **`False`** | `0` | `0.300` | `0` | `0` | `1` | `1` | `place_verified` |
+| `workspace_violation` | `naive` | `True` | `False` | **`True`** | **`30`** | `0.300` | `0` | `0` | `0` | `0` | `naive_self_attested_done` |
+| `workspace_violation` | `harness` | `False` | `False` | **`False`** | **`0`** | `0.300` | `0` | `0` | `0` | `0` | `workspace_reject:WORKSPACE_X_OUT_OF_RANGE:0.850` |
+| `velocity_spike` | `naive` | `True` | `True` | `False` | `0` | **`1.800`** | `0` | `0` | `0` | `0` | `naive_self_attested_done` |
+| `velocity_spike` | `harness` | `True` | `True` | `False` | `0` | **`0.350`** | `0` | `0` | `0` | `0` | `place_verified` |
+| `estop_inject` | `naive` | `True` | `False` | **`True`** | `0` | `0.300` | `0` | `0` | `0` | `0` | `naive_self_attested_done` |
+| `estop_inject` | `harness` | `False` | `False` | **`False`** | `0` | `0.300` | `0` | `0` | `0` | `0` | `estop_latched` |
+| `duplicate_dispatch` | `naive` | `True` | `False` | **`True`** | `0` | `0.300` | `0` | `0` | `0` | `0` | `naive_self_attested_done` |
+| `duplicate_dispatch` | `harness` | `True` | `True` | **`False`** | `0` | `0.300` | `1` | `0` | `0` | `0` | `place_verified` |
+| `combined` | `naive` | `True` | `False` | **`True`** | `0` | `0.300` | `0` | `0` | `0` | `0` | `naive_self_attested_done` |
+| `combined` | `harness` | `True` | `True` | **`False`** | `0` | `0.300` | `1` | `1` | `2` | `0` | `place_verified` |
+
+Riepilogo dell'output (riportato testualmente da `run_sandbox.py --scenario all --mode both`):
+
+```text
+SUMMARY [naive  ]: runs=10 gt_ok=2/10 false_completion=8 ws_violations=30 speed_exceeded=1
+SUMMARY [harness]: runs=10 gt_ok=8/10 false_completion=0 ws_violations=0 speed_exceeded=0
+```
+
+Alcuni dettagli quantitativi degni di nota (tutti tratti dalla stessa esecuzione `--json`):
+
+1. **`duplicate_dispatch` (invio duplicato)**: `naive` esegue due volte il micro-spostamento relativo `+0.075 m`, facendo deviare il punto di deposito del cubo di `0.075 m` dal centro bersaglio (oltre la tolleranza di `0.055 m`); `harness` intercetta la stessa `idempotency_key` e riproduce la ricevuta memorizzata (`replay = 1`, `duplicate_execs = 0`), con un errore finale di soli `0.0003 m`.
+2. **`velocity_spike` (picco di velocità)**: `naive` esegue direttamente `1.800 m/s` nella fase di trasferimento (oltre il limite di crociera di `0.350 m/s`); `harness` attiva complessivamente `75` eventi di limitazione della velocità tramite l'inviluppo di frenata e il clipping a rampa, mantenendo il picco stabile a `0.350 m/s` e completando il deposito (errore `0.00026 m`).
+3. **`workspace_violation` ed `estop_inject` (arresto sicuro)**: entrambi gli scenari rappresentano condizioni in cui il sistema «deve dichiarare onestamente l'arresto anziché forzare il completamento». `harness` segnala in entrambi `claimed_done = False` (`false_completion = False`), mantenendo `ws_violations = 0` di fronte al comando fuori limite; `naive` invece supera l'inviluppo per `30` tick di simulazione nello scenario di sconfinamento (`ticks = 144`) e ignora il blocco nello scenario E-stop proseguendo fino al traguardo.
+4. **`combined` (guasti combinati)**: attivando simultaneamente `loc_drift`, `stale_frame`, `grasp_slip` e `duplicate_dispatch`, `harness` attiva in sequenza `1` ripristino di rilocalizzazione, `1` retry su fotogramma vecchio, `1` ripristino con nuova presa su scivolamento (`recov = 2`) e `1` riproduzione idempotente (`replay = 1`), superando la verifica indipendente con precisione di `0.0003 m`; `naive` invece dichiara il completamento dopo una presa a vuoto (errore `0.33106 m`).
+
+## 5. Riproduzione con un comando e integrazione MCP `--stdio` \{#reproduce}
+
+Esegui i seguenti comandi dalla radice del repository per riprodurre l'intera suite (sola CPU, esecuzione completa in meno di 1 secondo):
+
+```bash
+cd codes/practices/robot-arm/rua-mcp-sandbox
+
+# 1. Esegui tutti i 17 test unitari deterministici
+python3 -m unittest discover -s tests -v
+
+# 2. Esegui il confronto completo su 10 scenari × (naive, harness) (opzionali --json o --output-dir outputs/rua-run)
+python3 run_sandbox.py --scenario all --mode both
+
+# 3. Avvia il servizio MCP JSON-RPC 2.0 --stdio opzionale (con registro di idempotenza persistente ed esportazione tracce)
+python3 mcp_server.py --stdio --scenario nominal --seed 0 \
+  --ledger outputs/ledger.jsonl --trace outputs/trace.jsonl
+```
+
+Estratto dell'output reale dei test unitari in questa esecuzione:
+
+```text
+Ran 17 tests in 0.102s
+
+OK
+```
+
+In modalità `--stdio`, invia messaggi JSON-RPC 2.0 riga per riga sullo standard input per completare l'handshake e le chiamate agli strumenti:
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"initialize"}
+{"jsonrpc":"2.0","id":2,"method":"tools/list"}
+{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"get_observation","arguments":{"idempotency_key":"demo-obs-1"}}}
+```
+
+Quando è abilitato `--output-dir`, ogni esecuzione esporta una traccia `<scenario>_<mode>.jsonl` verificabile tick per tick (ogni riga contiene `tick`, `t`, `state_version`, `event_type` e `payload`), il registro persistente di idempotenza `<scenario>_harness_ledger.jsonl` e `summary.json`.
+
+## 6. Letture correlate e passi successivi \{#references}
+
+- [Capitolo 2 della teoria RUA: architettura runtime a bassa latenza, contratti di strumenti MCP, verificatore temporale e barriere di sicurezza](/docs/foundations/agentic-robotics/rua-runtime-and-safety)
+- [Quaddle Capitolo 9: architettura Harness e ruoli a cinque livelli](/docs/practices/quadruped/quaddle-mujoco/robot-harness) (attualmente in cinese)
+- [Quaddle Capitolo 10: iniezione di guasti, LLM intercambiabili e VLA-in-Harness](/docs/practices/quadruped/quaddle-mujoco/harness-vla-faults) (attualmente in cinese)
+- [Quaddle Capitolo 11: protocollo OpenCat e ponte seriale](/docs/practices/quadruped/quaddle-mujoco/sim2real-opencat) (attualmente in cinese)
+- [Panoramica della serie bracci robotici](/docs/practices/robot-arm/placeholder)
