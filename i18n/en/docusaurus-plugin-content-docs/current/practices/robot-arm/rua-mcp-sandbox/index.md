@@ -343,4 +343,5 @@ When `--output-dir` is enabled, each run exports per-tick auditable `<scenario>_
 - [Quaddle Chapter 12: Sim2Real (Part 2): System ID, Vision Localization & Staged Acceptance](/docs/practices/quadruped/quaddle-mujoco/sim2real-acceptance)
 - [Bipedal and Humanoid High-Level Task Planning: Agentic Long-Horizon Skill Orchestration and Fault Recovery](/docs/practices/humanoid/task-planning-demo/placeholder)
 - [VLA Chapter 13: Edge Low-Latency Deployment and Tri-Rate Asynchronous Inference Architecture](/docs/foundations/vla/edge-deployment-and-tri-rate-architecture)
+- [Online Simulation Lab (Browser MuJoCo Physics)](/simulation): try zero-setup live MuJoCo WASM simulation with 7 legged and humanoid robots, challenge arenas, and push recovery to contrast with this sandbox's CPU-only kinematic contract verification
 - [Robot Arm Series Overview](/docs/practices/robot-arm/placeholder)

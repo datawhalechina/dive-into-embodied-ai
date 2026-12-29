@@ -1182,10 +1182,10 @@
     "message": "Run mode"
   },
   "simulation.manual": {
-    "message": "Free control"
+    "message": "Manual Drive"
   },
   "simulation.showcase": {
-    "message": "Policy showcase"
+    "message": "Policy Showcase"
   },
   "simulation.canvas": {
     "message": "Live robot simulation. Drag to orbit and scroll to zoom."
@@ -1299,10 +1299,10 @@
     "message": "Strafe"
   },
   "simulation.keys": {
-    "message": "WASD / arrow keys move, Q / E strafe, 1 / 2 / 3 switch Slow / Standard / Fast. When focused, Space pauses, R resets, and P applies a push."
+    "message": "WASD / arrow keys move, Q / E strafe, 1 / 2 / 3 switch Slow / Standard / Fast. When focused, Space pauses, R resets, P applies a push, C switches camera, and ? opens shortcuts."
   },
   "simulation.quaddleKeys": {
-    "message": "WASD / arrows steer smoothly with zero switching pauses, Q / E strafe, 1 / 2 / 3 Slow/Standard/Fast; H wave, X rest, G recover, V toggle PPO, P push, Space pause, R reset."
+    "message": "WASD / arrows steer smoothly with zero switching pauses, Q / E strafe, 1 / 2 / 3 Slow / Standard / Fast; H wave, X rest, G recover, V toggle PPO, O toggle gyro, C switch camera, P push, Space pause, R reset, ? shortcuts."
   },
   "simulation.speed": {
     "message": "Target forward speed"
@@ -1482,10 +1482,10 @@
     "message": "All"
   },
   "simulation.hangarQuadruped": {
-    "message": "Quadrupeds"
+    "message": "Quadruped Robots"
   },
   "simulation.hangarBiped": {
-    "message": "Humanoids & Bipeds"
+    "message": "Biped & Humanoid"
   },
   "simulation.hangarDeploy": {
     "message": "Deploy & Play"
@@ -3113,5 +3113,251 @@
   "quaddle.skill.kjumpSlide": { "message": "Jump Slide" },
   "quaddle.skill.kbf": { "message": "Backflip Burst" },
   "quaddle.skill.kff": { "message": "Frontflip Burst" },
-  "quaddle.skill.kflipRoll": { "message": "Flip Roll" }
+  "quaddle.skill.kflipRoll": { "message": "Flip Roll" },
+  "simulation.specGo2": {
+    "message": "12-DoF PPO"
+  },
+  "simulation.specG1": {
+    "message": "12-DoF LSTM"
+  },
+  "simulation.specH1": {
+    "message": "10-DoF LSTM"
+  },
+  "simulation.specH12": {
+    "message": "12-DoF LSTM"
+  },
+  "simulation.specPupper": {
+    "message": "12-DoF PPO"
+  },
+  "simulation.specMicroduck": {
+    "message": "14-DoF PPO"
+  },
+  "simulation.specQuaddle": {
+    "message": "46 Skills"
+  },
+  "simulation.localeZhOnly": {
+    "message": "Chinese tutorial (EN/IT fallback)"
+  },
+  "simulation.localeEnReady": {
+    "message": "ZH / EN (IT fallback)"
+  },
+  "simulation.localeTri": {
+    "message": "ZH / EN / IT"
+  },
+  "simulation.localeZhUiOnly": {
+    "message": "Chinese UI only"
+  },
+  "simulation.localeCliSandbox": {
+    "message": "Pure Python CLI sandbox"
+  },
+  "simulation.hudModeShort": {
+    "message": "Mode"
+  },
+  "simulation.hudArenaShort": {
+    "message": "Arena"
+  },
+  "simulation.hudBackdropShort": {
+    "message": "Backdrop"
+  },
+  "simulation.rosterFilterLabel": {
+    "message": "Filter robots by morphology"
+  },
+  "simulation.guideNavLabel": {
+    "message": "Simulation lab guide"
+  },
+  "simulation.shortcutsOpen": {
+    "message": "Shortcuts"
+  },
+  "simulation.shortcutsTitle": {
+    "message": "Keyboard Shortcuts"
+  },
+  "simulation.shortcutsSubtitle": {
+    "message": "Active when the simulation viewport is focused; press ? or Esc to toggle this dialog."
+  },
+  "simulation.shortcutsClose": {
+    "message": "Close shortcuts dialog"
+  },
+  "simulation.shortcutsGroupMotion": {
+    "message": "Motion & Gears"
+  },
+  "simulation.shortcutsGroupSim": {
+    "message": "Simulation & Camera"
+  },
+  "simulation.shortcutsGroupQuaddle": {
+    "message": "Quaddle Only"
+  },
+  "simulation.shortcutMove": {
+    "message": "Move forward/back and turn left/right (head pitch & yaw in MicroDuck manual mode)"
+  },
+  "simulation.shortcutStrafe": {
+    "message": "Strafe left/right (head roll in MicroDuck manual mode)"
+  },
+  "simulation.shortcutGears": {
+    "message": "Switch between Slow / Standard / Fast speed gears"
+  },
+  "simulation.shortcutPause": {
+    "message": "Pause or resume live physics simulation"
+  },
+  "simulation.shortcutReset": {
+    "message": "Reset robot pose, camera view, and challenge progress"
+  },
+  "simulation.shortcutPush": {
+    "message": "Apply a horizontal impulse to test push recovery"
+  },
+  "simulation.shortcutCamera": {
+    "message": "Toggle third-person Chase Cam / Free Orbit"
+  },
+  "simulation.shortcutHelp": {
+    "message": "Open or close this keyboard shortcuts dialog"
+  },
+  "simulation.shortcutEsc": {
+    "message": "Close the active dialog or Lab Inspector drawer"
+  },
+  "simulation.shortcutQuaddleWave": {
+    "message": "Wave hello (khi)"
+  },
+  "simulation.shortcutQuaddleRest": {
+    "message": "Lie down to rest (krest)"
+  },
+  "simulation.shortcutQuaddleRecover": {
+    "message": "Closed-loop stand recovery (krc)"
+  },
+  "simulation.shortcutQuaddleResidual": {
+    "message": "Toggle PPO closed-loop feedback"
+  },
+  "simulation.shortcutQuaddleGyro": {
+    "message": "Toggle onboard gyro stabilization (Manual Drive & unpaused)"
+  },
+  "simulation.categoriesEyebrow": {
+    "message": "Categories"
+  },
+  "simulation.categoriesTitle": {
+    "message": "Choose a Platform by Learning Track"
+  },
+  "simulation.categoriesDesc": {
+    "message": "Four tracks spanning a tabletop trick quadruped, RL quadruped velocity tracking, full-size humanoids, and a micro biped motor model. Click to load a 3D robot above and jump straight to its tutorial."
+  },
+  "simulation.categoriesLaunchCta": {
+    "message": "Load in Lab"
+  },
+  "simulation.categoriesActiveCta": {
+    "message": "Currently Selected"
+  },
+  "simulation.categoriesTutorialCta": {
+    "message": "Read Tutorial"
+  },
+  "simulation.catQuaddleTitle": {
+    "message": "Tabletop Trick Quadruped"
+  },
+  "simulation.catQuaddleDesc": {
+    "message": "Petoi Quaddle (0.15 m): four-servo passive linkages running a 36D continuous-velocity PMTG-PPO policy and 46 Petoi skills, with 52D residual PPO and OLED eyes."
+  },
+  "simulation.catQuaddleFocus": {
+    "message": "PMTG-PPO · 46 Skills · Residual Closed-Loop"
+  },
+  "simulation.catRlQuadTitle": {
+    "message": "RL Quadruped Velocity Tracking"
+  },
+  "simulation.catRlQuadDesc": {
+    "message": "Unitree Go2 (0.40 m) & Pupper v3 (0.25 m): 12-DoF PPO velocity-tracking policies—compare how different body scales handle slalom pylons, ring sprints, and lateral pushes."
+  },
+  "simulation.catRlQuadFocus": {
+    "message": "12-DoF PPO · Velocity Tracking · Push Recovery"
+  },
+  "simulation.catHumanoidTitle": {
+    "message": "Humanoid Bipedal Locomotion"
+  },
+  "simulation.catHumanoidDesc": {
+    "message": "Unitree G1 (1.30 m) / H1 (1.80 m, 10-DoF) / H1-2 (1.80 m, 12-DoF): 50 Hz pretrained LSTM walking policies to compare how 2-axis ankle roll improves lateral stability."
+  },
+  "simulation.catHumanoidFocus": {
+    "message": "LSTM Walking · 10/12-DoF · Lateral Disturbance"
+  },
+  "simulation.catMicroBipedTitle": {
+    "message": "Micro Biped Motor Simulation"
+  },
+  "simulation.catMicroBipedDesc": {
+    "message": "MicroDuck (0.35 m, 14-DoF): reproduces the XL330 BAM M6 voltage/current-limited DC-motor model and 20 ms command lag in the browser to study non-ideal actuator effects."
+  },
+  "simulation.catMicroBipedFocus": {
+    "message": "14-DoF PPO · Motor Model · 20 ms Lag"
+  },
+  "simulation.shortcutsSectionEyebrow": {
+    "message": "Keymap"
+  },
+  "simulation.shortcutsSectionTitle": {
+    "message": "Keyboard Shortcuts"
+  },
+  "simulation.shortcutsSectionDesc": {
+    "message": "Key bindings match the workspace listener exactly. Typing inside sliders, inputs, or dropdowns never triggers robot motion; press ? inside the stage anytime to open the quick-reference modal."
+  },
+  "simulation.shortcutsScopeNote": {
+    "message": "Note: H / X / G / O apply only when Petoi Quaddle is selected in Manual Drive and unpaused; V toggles PPO feedback anytime Quaddle is ready; 1 / 2 / 3 switch speed gears in Manual Drive for speed-ranged models."
+  },
+  "simulation.labsEyebrow": {
+    "message": "Cross-Site Labs"
+  },
+  "simulation.labsTitle": {
+    "message": "Interactive Labs & Deep-Dive Tutorials"
+  },
+  "simulation.labsDesc": {
+    "message": "Bridge live 3D physics with interactive control and kinematics playgrounds, extrinsic calibration diagnostics, a pure Python CLI MCP safety sandbox, and modern simulation engine guides."
+  },
+  "simulation.labsOpenCta": {
+    "message": "Open Lab"
+  },
+  "simulation.labsReadCta": {
+    "message": "Read Chapter"
+  },
+  "simulation.labsKindInteractive": {
+    "message": "Browser Lab"
+  },
+  "simulation.labsKindPython": {
+    "message": "Python CLI Sandbox"
+  },
+  "simulation.labsKindTheory": {
+    "message": "Theory Chapter"
+  },
+  "simulation.labPdTitle": {
+    "message": "PD Playground · PID Control"
+  },
+  "simulation.labPdDesc": {
+    "message": "Tune Kp / Ki / Kd live to observe hover step response, a single-joint arm, Bang-Bang control, and integrator windup."
+  },
+  "simulation.labFkTitle": {
+    "message": "FK Playground · Forward Kinematics"
+  },
+  "simulation.labFkDesc": {
+    "message": "Drag the joint angles of a 3-DoF planar arm and watch the end-effector trace through joint space in real time."
+  },
+  "simulation.labIkTitle": {
+    "message": "IK Playground · Inverse Kinematics"
+  },
+  "simulation.labIkDesc": {
+    "message": "Drag the target point to probe IK solver behavior, reachable workspace boundaries, multiple solutions, and singular configurations."
+  },
+  "simulation.labCalibTitle": {
+    "message": "Online Sensor Extrinsic Calibration Playground"
+  },
+  "simulation.labCalibDesc": {
+    "message": "Map extrinsic yaw misalignment to task error across robot arms, mobile bases, and quadrupeds, and verify online updates against acceptance thresholds."
+  },
+  "simulation.labRuaTitle": {
+    "message": "RUA Robot-Arm MCP Sandbox"
+  },
+  "simulation.labRuaDesc": {
+    "message": "Pure Python 3 stdlib CLI & safety sandbox (no browser interactive widget): practice MCP JSON-RPC 2.0 contracts, braking-distance speed caps, rate-limit-exempt E-stop, UNKNOWN_STATE isolation, and dual-frame verification."
+  },
+  "simulation.labSimIntroTitle": {
+    "message": "Simulation Foundations Ch. 1: Introduction"
+  },
+  "simulation.labSimIntroDesc": {
+    "message": "Categorize general physics backends, system simulators, parallel training engines, and task benchmarks by use case to build tool-selection intuition."
+  },
+  "simulation.labSimGpuTitle": {
+    "message": "Simulation Foundations Ch. 6: GPU Simulators & World Models"
+  },
+  "simulation.labSimGpuDesc": {
+    "message": "Compare solver mechanics and hardware requirements across MuJoCo / MJX / Playground, Isaac Lab (PhysX / Newton), Genesis, and NVIDIA Cosmos."
+  }
 }

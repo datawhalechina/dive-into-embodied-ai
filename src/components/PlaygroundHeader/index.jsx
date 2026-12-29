@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Link from '@docusaurus/Link';
 import PageMarkdown from '@site/src/components/PageMarkdown';
-import { ArrowLeft, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowLeft, ChevronDown, ChevronLeft, ChevronRight, Gamepad2 } from 'lucide-react';
 
 /**
  * 所有 playground 的登记表。新增交互页时只需在此加一条。
@@ -205,10 +205,14 @@ export default function PlaygroundHeader({ currentKey }) {
 
   return (
     <div style={barStyle} data-markdown-exclude>
-      <div style={{ ...sideSlotStyle, justifyContent: 'flex-start' }}>
+      <div style={{ ...sideSlotStyle, justifyContent: 'flex-start', flexWrap: 'wrap', gap: 8 }}>
         <Link to={current.readingHref} style={returnBtnStyle}>
           <ArrowLeft size={14} />
           返回阅读版
+        </Link>
+        <Link to="/simulation" style={returnBtnStyle} title="前往在线 MuJoCo 仿真实验台">
+          <Gamepad2 size={14} />
+          在线仿真实验台
         </Link>
       </div>
 

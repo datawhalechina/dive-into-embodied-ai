@@ -1,12 +1,14 @@
 import React, {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import Link from '@docusaurus/Link';
+import useBrokenLinks from '@docusaurus/useBrokenLinks';
 import {useColorMode} from '@docusaurus/theme-common';
 import {
-  ArrowUp, ArrowDown, ArrowLeft, ArrowRight, Play, Pause, RotateCcw, Crosshair,
+  ArrowUp, ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Play, Pause, RotateCcw, Crosshair,
   Gamepad2, Clapperboard, Maximize2, Square, Wind, Loader2,
   Flag, Mountain, Trophy, Sparkles, Compass, Zap,
   Building2, Trees, Sunset, MoonStar,
   LayoutGrid, SlidersHorizontal, X, Volume2, VolumeX, Video, Orbit, Hand, Moon, RefreshCw,
+  Keyboard, BookOpen, Terminal, Sliders, Activity, Cpu,
 } from 'lucide-react';
 import catalog from '@site/simulation/models.json';
 import {arenaProfile, buildArena, type ArenaId} from '@site/simulation/runtime/arenas.mjs';
@@ -15,7 +17,13 @@ import type {QuaddleComboId} from '../../../codes/practices/quadruped/quaddle-mu
 import OledEyes from '../QuaddleSimulator/OledEyes';
 import QuaddleSkillDeck from './QuaddleSkillDeck';
 import {BACKDROP_THEMES, type BackdropId} from './backdrops';
-import {ROBOT_META, type RobotCategory} from './robotMeta';
+import {
+  ROBOT_META,
+  type RobotCategory,
+  type RobotGroupId,
+  type RobotLocaleNoteKey,
+  type RobotSpecKey,
+} from './robotMeta';
 import type {CameraMode} from './scene';
 import {playCourseClear, playGateChime, playPushWhoosh, playUiTick} from './sfx';
 import {useSimulation, type Mode, type Joint} from './useSimulation';
@@ -80,7 +88,14 @@ function JointControl({joint, label, value, disabled, onChange}: {joint: Joint; 
 }
 
 export default function SimulationLab() {
+  const brokenLinks = useBrokenLinks();
+  brokenLinks.collectAnchor('simulation-categories');
+  brokenLinks.collectAnchor('simulation-shortcuts');
+  brokenLinks.collectAnchor('interactive-labs');
+
   const text = messages();
+  const specLabel = (key: RobotSpecKey) => text[key];
+  const localeLabel = (key: RobotLocaleNoteKey) => text[key];
   const [modelId, setModelId] = useState(() => catalog.find(item => item.id === 'quaddle')?.id ?? catalog[0].id);
   const model = catalog.find(item => item.id === modelId)!;
   const meta = ROBOT_META[model.id] ?? ROBOT_META.go2;
@@ -94,9 +109,12 @@ export default function SimulationLab() {
   const [soundEnabled, setSoundEnabled] = useState(true);
 
   const [hangarOpen, setHangarOpen] = useState(false);
+  const [shortcutsOpen, setShortcutsOpen] = useState(false);
   const [hangarFilter, setHangarFilter] = useState<HangarFilter>('all');
   const [labOpen, setLabOpen] = useState(false);
   const [labTab, setLabTab] = useState<LabTab>('skills');
+  const shortcutsBtnRef = useRef<HTMLButtonElement>(null);
+  const shortcutsCloseRef = useRef<HTMLButtonElement>(null);
 
   const {colorMode} = useColorMode();
   const [backdrop, setBackdrop] = useState<BackdropId>(() => (colorMode === 'dark' ? 'night-observatory' : 'alpine-park'));
@@ -342,6 +360,46 @@ export default function SimulationLab() {
     keys.current.clear(); pointers.current.clear(); setPressed([]); commandRef.current([], clearSkill);
   }, []);
 
+  const closeShortcuts = useCallback(() => {
+    setShortcutsOpen(false);
+    window.requestAnimationFrame(() => shortcutsBtnRef.current?.focus({preventScroll: true}));
+  }, []);
+
+  const toggleShortcuts = useCallback(() => {
+    setShortcutsOpen(prev => {
+      if (prev) {
+        window.requestAnimationFrame(() => shortcutsBtnRef.current?.focus({preventScroll: true}));
+        return false;
+      }
+      return true;
+    });
+    playUiTick(soundEnabled, 700);
+  }, [soundEnabled]);
+
+  useEffect(() => {
+    if (shortcutsOpen) shortcutsCloseRef.current?.focus({preventScroll: true});
+  }, [shortcutsOpen]);
+
+  useEffect(() => {
+    const onGlobalKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && shortcutsOpen) {
+        event.preventDefault();
+        closeShortcuts();
+        return;
+      }
+      if (event.altKey || event.ctrlKey || event.metaKey || hangarOpen) return;
+      const target = event.target as HTMLElement | null;
+      const tag = target?.tagName;
+      if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' || target?.isContentEditable) return;
+      if (event.key === '?' && !event.repeat) {
+        event.preventDefault();
+        toggleShortcuts();
+      }
+    };
+    window.addEventListener('keydown', onGlobalKey);
+    return () => window.removeEventListener('keydown', onGlobalKey);
+  }, [shortcutsOpen, hangarOpen, closeShortcuts, toggleShortcuts]);
+
   useEffect(() => {
     const hidden = () => { if (document.hidden) stopInput(); };
     const onBlur = () => stopInput();
@@ -351,9 +409,9 @@ export default function SimulationLab() {
   }, [stopInput]);
   useEffect(() => { stopInput(true); }, [modelId, arena, mode, paused, sim.suspended, ready, stopInput]);
   useEffect(() => {
-    if (ready && manual && !hangarOpen) arenaRef.current?.focus({preventScroll: true});
+    if (ready && manual && !hangarOpen && !shortcutsOpen) arenaRef.current?.focus({preventScroll: true});
     else if (!ready) setKeyboardFocused(false);
-  }, [ready, manual, modelId, arena, hangarOpen]);
+  }, [ready, manual, modelId, arena, hangarOpen, shortcutsOpen]);
   useEffect(() => { commandRef.current(pressed); }, [speed]);
   useEffect(() => { if (ready) { sim.send({type: 'rate', value: rate}); sim.scene.current?.setFollow(follow); } }, [ready, rate, follow]);
 
@@ -473,12 +531,24 @@ export default function SimulationLab() {
     </button>
   );
 
+  const selectRobotAndFocusStage = useCallback((nextId: string) => {
+    const nextCat = ROBOT_META[nextId]?.category;
+    if (hangarFilter !== 'all' && nextCat && hangarFilter !== nextCat) {
+      setHangarFilter('all');
+    }
+    selectRobot(nextId, false);
+    const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    workspace.current?.scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block: 'start'});
+  }, [hangarFilter, selectRobot]);
+
   const handleWorkspaceKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     if (event.code === 'Escape') {
+      if (shortcutsOpen) { event.preventDefault(); closeShortcuts(); return; }
       if (hangarOpen) { event.preventDefault(); setHangarOpen(false); return; }
       if (labOpen) { event.preventDefault(); setLabOpen(false); return; }
     }
-    if (hangarOpen) return;
+    if (hangarOpen || shortcutsOpen) return;
+    if (event.key === '?') return;
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     const tag = (event.target as HTMLElement)?.tagName;
     if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
@@ -524,6 +594,172 @@ export default function SimulationLab() {
     return catalog.filter(item => (ROBOT_META[item.id]?.category ?? 'quadruped') === hangarFilter);
   }, [hangarFilter]);
 
+  const quadrupedCount = catalog.filter(item => ROBOT_META[item.id]?.category === 'quadruped').length;
+  const bipedCount = catalog.filter(item => ROBOT_META[item.id]?.category === 'biped').length;
+
+  const categoryRoutes: {
+    id: RobotGroupId;
+    title: string;
+    desc: string;
+    focus: string;
+    accent: string;
+    modelIds: string[];
+  }[] = [
+    {
+      id: 'desktop-quaddle',
+      title: text.catQuaddleTitle,
+      desc: text.catQuaddleDesc,
+      focus: text.catQuaddleFocus,
+      accent: '#ea580c',
+      modelIds: ['quaddle'],
+    },
+    {
+      id: 'rl-quadruped',
+      title: text.catRlQuadTitle,
+      desc: text.catRlQuadDesc,
+      focus: text.catRlQuadFocus,
+      accent: '#0284c7',
+      modelIds: ['go2', 'pupper-v3'],
+    },
+    {
+      id: 'humanoid-biped',
+      title: text.catHumanoidTitle,
+      desc: text.catHumanoidDesc,
+      focus: text.catHumanoidFocus,
+      accent: '#2563eb',
+      modelIds: ['g1', 'h1', 'h1-2'],
+    },
+    {
+      id: 'micro-biped',
+      title: text.catMicroBipedTitle,
+      desc: text.catMicroBipedDesc,
+      focus: text.catMicroBipedFocus,
+      accent: '#d97706',
+      modelIds: ['microduck'],
+    },
+  ];
+
+  const shortcutGroups: {
+    id: string;
+    title: string;
+    items: {keys: string[]; desc: string}[];
+  }[] = [
+    {
+      id: 'motion',
+      title: text.shortcutsGroupMotion,
+      items: [
+        {keys: ['WASD', '↑↓←→'], desc: text.shortcutMove},
+        {keys: ['Q', 'E'], desc: text.shortcutStrafe},
+        {keys: ['1', '2', '3'], desc: text.shortcutGears},
+      ],
+    },
+    {
+      id: 'sim',
+      title: text.shortcutsGroupSim,
+      items: [
+        {keys: ['Space'], desc: text.shortcutPause},
+        {keys: ['R'], desc: text.shortcutReset},
+        {keys: ['P'], desc: text.shortcutPush},
+        {keys: ['C'], desc: text.shortcutCamera},
+        {keys: ['?'], desc: text.shortcutHelp},
+        {keys: ['Esc'], desc: text.shortcutEsc},
+      ],
+    },
+    {
+      id: 'quaddle',
+      title: text.shortcutsGroupQuaddle,
+      items: [
+        {keys: ['H'], desc: text.shortcutQuaddleWave},
+        {keys: ['X'], desc: text.shortcutQuaddleRest},
+        {keys: ['G'], desc: text.shortcutQuaddleRecover},
+        {keys: ['V'], desc: text.shortcutQuaddleResidual},
+        {keys: ['O'], desc: text.shortcutQuaddleGyro},
+      ],
+    },
+  ];
+
+  const interactiveLabs: {
+    to: string;
+    title: string;
+    desc: string;
+    kind: string;
+    kindTone: 'interactive' | 'python' | 'theory';
+    localeBadge: string;
+    cta: string;
+    icon: React.ReactNode;
+  }[] = [
+    {
+      to: '/cs123/pd-playground',
+      title: text.labPdTitle,
+      desc: text.labPdDesc,
+      kind: text.labsKindInteractive,
+      kindTone: 'interactive',
+      localeBadge: text.localeZhUiOnly,
+      cta: text.labsOpenCta,
+      icon: <Sliders size={18} aria-hidden="true" />,
+    },
+    {
+      to: '/cs123/fk-playground',
+      title: text.labFkTitle,
+      desc: text.labFkDesc,
+      kind: text.labsKindInteractive,
+      kindTone: 'interactive',
+      localeBadge: text.localeZhUiOnly,
+      cta: text.labsOpenCta,
+      icon: <Compass size={18} aria-hidden="true" />,
+    },
+    {
+      to: '/cs123/ik-playground',
+      title: text.labIkTitle,
+      desc: text.labIkDesc,
+      kind: text.labsKindInteractive,
+      kindTone: 'interactive',
+      localeBadge: text.localeZhUiOnly,
+      cta: text.labsOpenCta,
+      icon: <Crosshair size={18} aria-hidden="true" />,
+    },
+    {
+      to: '/perception/sensor-calibration-playground',
+      title: text.labCalibTitle,
+      desc: text.labCalibDesc,
+      kind: text.labsKindInteractive,
+      kindTone: 'interactive',
+      localeBadge: text.localeZhUiOnly,
+      cta: text.labsOpenCta,
+      icon: <Activity size={18} aria-hidden="true" />,
+    },
+    {
+      to: '/docs/practices/robot-arm/rua-mcp-sandbox',
+      title: text.labRuaTitle,
+      desc: text.labRuaDesc,
+      kind: text.labsKindPython,
+      kindTone: 'python',
+      localeBadge: `${text.localeCliSandbox} · ${text.localeTri}`,
+      cta: text.labsReadCta,
+      icon: <Terminal size={18} aria-hidden="true" />,
+    },
+    {
+      to: '/docs/foundations/simulation/intro',
+      title: text.labSimIntroTitle,
+      desc: text.labSimIntroDesc,
+      kind: text.labsKindTheory,
+      kindTone: 'theory',
+      localeBadge: text.localeTri,
+      cta: text.labsReadCta,
+      icon: <BookOpen size={18} aria-hidden="true" />,
+    },
+    {
+      to: '/docs/foundations/simulation/gpu-simulators-and-world-models',
+      title: text.labSimGpuTitle,
+      desc: text.labSimGpuDesc,
+      kind: text.labsKindTheory,
+      kindTone: 'theory',
+      localeBadge: text.localeTri,
+      cta: text.labsReadCta,
+      icon: <Cpu size={18} aria-hidden="true" />,
+    },
+  ];
+
   const openLabDrawer = (preferredTab?: LabTab) => {
     if (preferredTab) setLabTab(preferredTab);
     else if (isQuaddle) setLabTab('skills');
@@ -566,6 +802,7 @@ export default function SimulationLab() {
             <div className={styles.hudTopBar}>
               <div className={styles.hudTopLeft}>
                 <div className={styles.hudPillGroup} role="group" aria-label={text.mode}>
+                  <span className={styles.hudGroupLabel} aria-hidden="true">{text.hudModeShort}</span>
                   <button
                     type="button"
                     aria-pressed={manual}
@@ -588,7 +825,10 @@ export default function SimulationLab() {
                   </button>
                 </div>
 
+                <span className={styles.hudGroupDivider} aria-hidden="true" />
+
                 <div className={styles.hudPillGroup} role="group" aria-label={text.arenaLabel}>
+                  <span className={styles.hudGroupLabel} aria-hidden="true">{text.hudArenaShort}</span>
                   {arenaOptions.map(opt => (
                     <button
                       key={opt.id}
@@ -611,6 +851,7 @@ export default function SimulationLab() {
 
               <div className={styles.hudTopRight}>
                 <div className={styles.hudPillGroup} role="group" aria-label={text.backdropLabel}>
+                  <span className={styles.hudGroupLabel} aria-hidden="true">{text.hudBackdropShort}</span>
                   {backdropOptions.map(opt => (
                     <button
                       key={opt.id}
@@ -630,7 +871,22 @@ export default function SimulationLab() {
                   ))}
                 </div>
 
+                <span className={styles.hudGroupDivider} aria-hidden="true" />
+
                 <div className={styles.hudIconRow}>
+                  <button
+                    ref={shortcutsBtnRef}
+                    type="button"
+                    className={styles.hudIconBtn}
+                    aria-label={text.shortcutsOpen}
+                    aria-haspopup="dialog"
+                    aria-expanded={shortcutsOpen}
+                    title={`${text.shortcutsOpen} (?)`}
+                    onMouseDown={e => e.preventDefault()}
+                    onClick={toggleShortcuts}
+                  >
+                    <Keyboard size={15} aria-hidden="true" />
+                  </button>
                   {ready && (
                     <>
                       <button
@@ -940,7 +1196,8 @@ export default function SimulationLab() {
                       <span className={styles.coverCategory}>
                         {meta.category === 'quadruped' ? text.catQuadrupedShort : text.catBipedShort}
                       </span>
-                      <span className={styles.coverSpec}>{meta.specBadge}</span>
+                      <span className={styles.coverSpec}>{specLabel(meta.specKey)}</span>
+                      <span className={styles.localePill}>{localeLabel(meta.localeNote)}</span>
                     </div>
                     <h2>
                       {sim.status === 'loading'
@@ -981,7 +1238,13 @@ export default function SimulationLab() {
                         <span>{text.hangarOpen} ({catalog.length})</span>
                       </button>
                     </div>
-                    <small>{text.download}</small>
+                    <div className={styles.coverFooterRow}>
+                      <Link to={model.tutorial} className={styles.coverTutorialLink}>
+                        <span>{text.tutorial}</span>
+                        <ArrowUpRight size={14} aria-hidden="true" />
+                      </Link>
+                      <small>{text.download}</small>
+                    </div>
                     {sim.status === 'error' && (
                       <details>
                         <summary>{text.errorDetails}</summary>
@@ -1004,7 +1267,7 @@ export default function SimulationLab() {
                   <div className={styles.drawerHead}>
                     <div>
                       <strong>{text.labDrawerTitle}</strong>
-                      <small>{model.name} · {meta.height} · {meta.specBadge}</small>
+                      <small>{model.name} · {meta.height} · {specLabel(meta.specKey)}</small>
                     </div>
                     <button
                       type="button"
@@ -1234,7 +1497,7 @@ export default function SimulationLab() {
                           </>
                         )}
 
-                        <p id="simulation-controls-help" className={styles.drawerKeysHint}>
+                        <p className={styles.drawerKeysHint}>
                           {duck ? text.duckKeys : isQuaddle ? text.quaddleKeys : text.keys}
                         </p>
                       </div>
@@ -1276,17 +1539,48 @@ export default function SimulationLab() {
 
           {/* BOTTOM VISUAL 7-ROBOT CHARACTER ROSTER DOCK */}
           <nav className={styles.rosterDock} aria-label={text.library}>
-            <button
-              type="button"
-              className={styles.hangarTrigger}
-              onClick={() => { setHangarOpen(true); playUiTick(soundEnabled, 640); }}
+            <div className={styles.rosterDockControls}>
+              <button
+                type="button"
+                className={styles.hangarTrigger}
+                onClick={() => { setHangarOpen(true); playUiTick(soundEnabled, 640); }}
+              >
+                <LayoutGrid size={18} aria-hidden="true" />
+                <strong>{text.hangarOpen}</strong>
+                <span>{catalog.length}</span>
+              </button>
+              <div className={styles.rosterFilterBar} role="group" aria-label={text.rosterFilterLabel}>
+                <button
+                  type="button"
+                  className={styles.rosterFilterBtn}
+                  aria-pressed={hangarFilter === 'all'}
+                  onClick={() => setHangarFilter('all')}
+                >
+                  {text.hangarAll} ({catalog.length})
+                </button>
+                <button
+                  type="button"
+                  className={styles.rosterFilterBtn}
+                  aria-pressed={hangarFilter === 'quadruped'}
+                  onClick={() => setHangarFilter('quadruped')}
+                >
+                  {text.catQuadrupedShort} ({quadrupedCount})
+                </button>
+                <button
+                  type="button"
+                  className={styles.rosterFilterBtn}
+                  aria-pressed={hangarFilter === 'biped'}
+                  onClick={() => setHangarFilter('biped')}
+                >
+                  {text.catBipedShort} ({bipedCount})
+                </button>
+              </div>
+            </div>
+            <div
+              className={styles.rosterStrip}
+              style={{'--roster-cols': Math.max(1, filteredRoster.length)} as React.CSSProperties}
             >
-              <LayoutGrid size={18} aria-hidden="true" />
-              <strong>{text.hangarOpen}</strong>
-              <span>{catalog.length}</span>
-            </button>
-            <div className={styles.rosterStrip}>
-              {catalog.map(item => {
+              {filteredRoster.map(item => {
                 const rm = ROBOT_META[item.id] ?? ROBOT_META.go2;
                 const active = modelId === item.id;
                 return (
@@ -1294,6 +1588,7 @@ export default function SimulationLab() {
                     key={item.id}
                     type="button"
                     className={styles.rosterCard}
+                    style={{'--robot-accent': rm.accent} as React.CSSProperties}
                     aria-pressed={active}
                     onClick={() => selectRobot(item.id, false)}
                   >
@@ -1307,8 +1602,11 @@ export default function SimulationLab() {
                       <span className={styles.rosterHeight}>{rm.height}</span>
                     </div>
                     <div className={styles.rosterText}>
-                      <strong>{item.name}</strong>
-                      <small>{rm.specBadge}</small>
+                      <strong>
+                        <span className={styles.rosterAccentDot} aria-hidden="true" />
+                        {item.name}
+                      </strong>
+                      <small>{specLabel(rm.specKey)}</small>
                     </div>
                   </button>
                 );
@@ -1316,6 +1614,57 @@ export default function SimulationLab() {
             </div>
           </nav>
         </section>
+
+        {/* KEYBOARD SHORTCUTS MODAL */}
+        {shortcutsOpen && (
+          <div
+            className={styles.shortcutBackdrop}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="simulation-shortcuts-dialog-title"
+            onClick={closeShortcuts}
+          >
+            <div className={styles.shortcutModal} onClick={e => e.stopPropagation()}>
+              <div className={styles.hangarHead}>
+                <div>
+                  <h2 id="simulation-shortcuts-dialog-title">{text.shortcutsTitle}</h2>
+                  <p>{text.shortcutsSubtitle}</p>
+                </div>
+                <button
+                  ref={shortcutsCloseRef}
+                  type="button"
+                  className={styles.drawerClose}
+                  onClick={closeShortcuts}
+                  aria-label={text.shortcutsClose}
+                >
+                  <X size={18} />
+                </button>
+              </div>
+              <div className={styles.shortcutModalBody}>
+                <div className={styles.shortcutMatrix}>
+                  {shortcutGroups.map(group => (
+                    <section key={group.id} className={styles.shortcutGroupCard}>
+                      <h3>{group.title}</h3>
+                      <dl className={styles.shortcutList}>
+                        {group.items.map(item => (
+                          <div key={item.keys.join('-')} className={styles.shortcutRow}>
+                            <dt className={styles.shortcutKeys}>
+                              {item.keys.map(k => (
+                                <kbd key={k} className={styles.kbdChip}>{k}</kbd>
+                              ))}
+                            </dt>
+                            <dd>{item.desc}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                    </section>
+                  ))}
+                </div>
+                <p className={styles.shortcutScopeNote}>{text.shortcutsScopeNote}</p>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* FULL ROBOT HANGAR / GARAGE SHOWCASE MODAL */}
         {hangarOpen && (
@@ -1332,10 +1681,10 @@ export default function SimulationLab() {
                       {text.hangarAll} ({catalog.length})
                     </button>
                     <button type="button" aria-pressed={hangarFilter === 'quadruped'} onClick={() => setHangarFilter('quadruped')}>
-                      {text.hangarQuadruped} ({catalog.filter(i => ROBOT_META[i.id]?.category === 'quadruped').length})
+                      {text.hangarQuadruped} ({quadrupedCount})
                     </button>
                     <button type="button" aria-pressed={hangarFilter === 'biped'} onClick={() => setHangarFilter('biped')}>
-                      {text.hangarBiped} ({catalog.filter(i => ROBOT_META[i.id]?.category === 'biped').length})
+                      {text.hangarBiped} ({bipedCount})
                     </button>
                   </div>
                   <button type="button" className={styles.drawerClose} onClick={() => setHangarOpen(false)} aria-label={text.labDrawerClose}>
@@ -1364,7 +1713,7 @@ export default function SimulationLab() {
                       <div className={styles.hangarBody}>
                         <div className={styles.hangarTitleRow}>
                           <h3>{item.name}</h3>
-                          <span>{rm.specBadge}</span>
+                          <span>{specLabel(rm.specKey)}</span>
                         </div>
                         <p>{infoFor(item).brief}</p>
                         <div className={styles.statList}>
@@ -1402,12 +1751,143 @@ export default function SimulationLab() {
         )}
       </div>
 
-      {/* Keep sr-only fallback description when drawer is closed so aria-describedby resolves */}
-      {!labOpen && (
-        <p id="simulation-controls-help" className={styles.srOnly}>
-          {duck ? text.duckKeys : isQuaddle ? text.quaddleKeys : text.keys}
-        </p>
-      )}
+      {/* Permanent sr-only description so aria-describedby never dangles across drawer tabs */}
+      <p id="simulation-controls-help" className={styles.srOnly}>
+        {duck ? text.duckKeys : isQuaddle ? text.quaddleKeys : text.keys}
+      </p>
+
+      <div className={styles.guideShell}>
+        <nav className={styles.guideNav} aria-label={text.guideNavLabel}>
+          <a href="#simulation-categories">{text.categoriesEyebrow}</a>
+          <a href="#simulation-shortcuts">{text.shortcutsSectionEyebrow}</a>
+          <a href="#interactive-labs">{text.labsEyebrow}</a>
+        </nav>
+
+        <section id="simulation-categories" className={styles.guideSection} aria-labelledby="simulation-categories-title">
+          <div className={styles.guideHeader}>
+            <p className={styles.guideEyebrow}>{text.categoriesEyebrow}</p>
+            <h2 id="simulation-categories-title">{text.categoriesTitle}</h2>
+            <p className={styles.guideLead}>{text.categoriesDesc}</p>
+          </div>
+          <div className={styles.categoryGrid}>
+            {categoryRoutes.map(group => {
+              const items = group.modelIds
+                .map(id => catalog.find(entry => entry.id === id))
+                .filter((entry): entry is (typeof catalog)[number] => Boolean(entry));
+              const activeItem = items.find(entry => entry.id === modelId) ?? items[0];
+              if (!activeItem) return null;
+              const activeMeta = ROBOT_META[activeItem.id] ?? ROBOT_META.go2;
+              const isGroupActive = items.some(entry => entry.id === modelId);
+              return (
+                <article
+                  key={group.id}
+                  className={styles.categoryCard}
+                  style={{'--group-accent': group.accent} as React.CSSProperties}
+                  data-active={isGroupActive ? 'true' : undefined}
+                >
+                  <div className={styles.categoryCardTop}>
+                    <span className={styles.categoryDot} aria-hidden="true" />
+                    <span className={styles.localePill}>{localeLabel(activeMeta.localeNote)}</span>
+                  </div>
+                  <h3>{group.title}</h3>
+                  <p className={styles.categoryFocus}>{group.focus}</p>
+                  <p className={styles.categoryDesc}>{group.desc}</p>
+                  <div className={styles.modelChipRow} role="group" aria-label={group.title}>
+                    {items.map(entry => {
+                      const rm = ROBOT_META[entry.id] ?? ROBOT_META.go2;
+                      const selected = modelId === entry.id;
+                      return (
+                        <button
+                          key={entry.id}
+                          type="button"
+                          className={styles.modelChip}
+                          aria-pressed={selected}
+                          onClick={() => selectRobotAndFocusStage(entry.id)}
+                        >
+                          <strong>{entry.name}</strong>
+                          <span>{rm.height} · {specLabel(rm.specKey)}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <div className={styles.categoryActions}>
+                    <button
+                      type="button"
+                      className={isGroupActive ? styles.categoryBtnActive : styles.categoryBtn}
+                      onClick={() => selectRobotAndFocusStage(activeItem.id)}
+                    >
+                      <Play size={14} aria-hidden="true" />
+                      <span>{isGroupActive ? text.categoriesActiveCta : text.categoriesLaunchCta}</span>
+                    </button>
+                    <Link to={activeItem.tutorial} className={styles.categoryLink}>
+                      <span>{text.categoriesTutorialCta}</span>
+                      <ArrowUpRight size={14} aria-hidden="true" />
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+
+        <section id="simulation-shortcuts" className={styles.guideSection} aria-labelledby="simulation-shortcuts-title">
+          <div className={styles.guideHeader}>
+            <p className={styles.guideEyebrow}>{text.shortcutsSectionEyebrow}</p>
+            <h2 id="simulation-shortcuts-title">{text.shortcutsSectionTitle}</h2>
+            <p className={styles.guideLead}>{text.shortcutsSectionDesc}</p>
+          </div>
+          <div className={styles.shortcutMatrix}>
+            {shortcutGroups.map(group => (
+              <div key={group.id} className={styles.shortcutGroupCard}>
+                <h3>{group.title}</h3>
+                <dl className={styles.shortcutList}>
+                  {group.items.map(item => (
+                    <div key={item.keys.join('-')} className={styles.shortcutRow}>
+                      <dt className={styles.shortcutKeys}>
+                        {item.keys.map(k => (
+                          <kbd key={k} className={styles.kbdChip}>{k}</kbd>
+                        ))}
+                      </dt>
+                      <dd>{item.desc}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            ))}
+          </div>
+          <p className={styles.shortcutScopeNote}>{text.shortcutsScopeNote}</p>
+        </section>
+
+        <section id="interactive-labs" className={styles.guideSection} aria-labelledby="interactive-labs-title">
+          <div className={styles.guideHeader}>
+            <p className={styles.guideEyebrow}>{text.labsEyebrow}</p>
+            <h2 id="interactive-labs-title">{text.labsTitle}</h2>
+            <p className={styles.guideLead}>{text.labsDesc}</p>
+          </div>
+          <div className={styles.labGrid}>
+            {interactiveLabs.map(lab => (
+              <Link key={lab.to} to={lab.to} className={styles.labCard}>
+                <div className={styles.labCardHead}>
+                  <span className={styles.labIconWrap} data-tone={lab.kindTone}>
+                    {lab.icon}
+                  </span>
+                  <div className={styles.labBadges}>
+                    <span className={styles.kindBadge} data-tone={lab.kindTone}>{lab.kind}</span>
+                    <span className={styles.localePill}>{lab.localeBadge}</span>
+                  </div>
+                </div>
+                <h3>{lab.title}</h3>
+                <p>{lab.desc}</p>
+                <span className={styles.labCardCta}>
+                  <span>{lab.cta}</span>
+                  <ArrowUpRight size={15} aria-hidden="true" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      </div>
+
       <p className={styles.footnote}>{text.physicsNote}</p>
     </main>
   );

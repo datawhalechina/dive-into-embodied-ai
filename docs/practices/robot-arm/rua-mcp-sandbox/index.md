@@ -343,4 +343,5 @@ OK
 - [Quaddle 第 12 章：系统辨识、定位与分级验收](/docs/practices/quadruped/quaddle-mujoco/sim2real-acceptance)
 - [双足与人形高层任务规划：Agentic 长程技能编排与异常恢复](/docs/practices/humanoid/task-planning-demo/placeholder)
 - [VLA 第 13 章：端侧低延迟部署与三频异步推理架构](/docs/foundations/vla/edge-deployment-and-tri-rate-architecture)
+- [在线仿真实验台（MuJoCo 浏览器物理仿真）](/simulation)：免安装体验 7 台腿足/人形机器人的实时 MuJoCo WASM 仿真、挑战场景与外力推撞恢复，直观对照本沙盒纯 CPU 运动学契约验证的边界
 - [机械臂系列总览](/docs/practices/robot-arm/placeholder)

@@ -343,4 +343,5 @@ Quando è abilitato `--output-dir`, ogni esecuzione esporta una traccia `<scenar
 - [Quaddle Capitolo 12: identificazione di sistema, localizzazione e accettazione a stadi](/docs/practices/quadruped/quaddle-mujoco/sim2real-acceptance) (attualmente in cinese)
 - [Pianificazione dei compiti ad alto livello per bipedi e umanoidi: orchestrazione agentica a lungo orizzonte e ripristino delle anomalie](/docs/practices/humanoid/task-planning-demo/placeholder)
 - [VLA Capitolo 13: deployment edge a bassa latenza e architettura di inferenza asincrona a tre frequenze](/docs/foundations/vla/edge-deployment-and-tri-rate-architecture)
+- [Laboratorio di simulazione online (simulazione fisica MuJoCo nel browser)](/simulation): prova senza installazioni la simulazione MuJoCo WASM in tempo reale su 7 robot quadrupedi e umanoidi, le arene sfida e il recupero da spinte esterne, per confrontare in modo diretto i confini rispetto alla verifica cinematica dei contratti su sola CPU di questa sandbox
 - [Panoramica della serie bracci robotici](/docs/practices/robot-arm/placeholder)

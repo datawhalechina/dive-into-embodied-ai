@@ -1227,10 +1227,10 @@
     "message": "Modalità"
   },
   "simulation.manual": {
-    "message": "Controllo libero"
+    "message": "Guida manuale"
   },
   "simulation.showcase": {
-    "message": "Dimostrazione"
+    "message": "Dimostrazione policy"
   },
   "simulation.canvas": {
     "message": "Simulazione del robot. Trascina per ruotare, scorri per ingrandire."
@@ -1344,10 +1344,10 @@
     "message": "Spostamento laterale"
   },
   "simulation.keys": {
-    "message": "WASD / frecce per muovere, Q / E laterale, 1 / 2 / 3 per Lento / Standard / Veloce. Con la scena attiva, Spazio pausa, R ripristina, P spinta."
+    "message": "WASD / frecce per muovere, Q / E laterale, 1 / 2 / 3 per Lento / Standard / Veloce. Con la scena attiva: Spazio pausa, R ripristina, P spinta, C cambia vista, ? scorciatoie."
   },
   "simulation.quaddleKeys": {
-    "message": "WASD / frecce con sterzata continua senza pause, Q / E laterale, 1 / 2 / 3 Lento/Standard/Veloce; H saluta, X riposo, G recupero, V PPO, P spinta, Spazio pausa, R ripristina."
+    "message": "WASD / frecce con sterzata continua senza pause, Q / E laterale, 1 / 2 / 3 Lento/Standard/Veloce; H saluta, X riposo, G recupero, V PPO, O giroscopio, C cambia vista, P spinta, Spazio pausa, R ripristina, ? scorciatoie."
   },
   "simulation.speed": {
     "message": "Velocità di avanzamento"
@@ -1371,7 +1371,7 @@
     "message": "Quaddle · Combo continuo PMTG-PPO"
   },
   "simulation.policyInfo": {
-    "message": "Inferenza PPO in tempo reale con obiettivo di 0,6 m/s. Passa al controllo libero per guidarlo."
+    "message": "Inferenza PPO in tempo reale con obiettivo di 0,6 m/s. Passa a Guida manuale per guidarlo."
   },
   "simulation.gaitInfo": {
     "message": "Esegue la politica PMTG-PPO continua 36D a 4 tempi da 4M passi (50 Hz, ±0,24 rad di stabilizzazione dell'assetto), concatenando camminata fluida, curve a S, rotazioni, retromarcia, saluto e danza. Disattiva PPO in basso per il confronto."
@@ -1518,7 +1518,7 @@
     "message": "Hangar"
   },
   "simulation.hangarTitle": {
-    "message": "Hangar robot"
+    "message": "Hangar dei robot"
   },
   "simulation.hangarSubtitle": {
     "message": "Scegli un robot da schierare: dal quadrupede tascabile da 15 cm all'umanoide da 1,8 m."
@@ -1527,10 +1527,10 @@
     "message": "Tutti"
   },
   "simulation.hangarQuadruped": {
-    "message": "Quadrupedi"
+    "message": "Robot quadrupedi"
   },
   "simulation.hangarBiped": {
-    "message": "Umanoidi e bipedi"
+    "message": "Bipede e umanoide"
   },
   "simulation.hangarDeploy": {
     "message": "Schiera e gioca"
@@ -1607,6 +1607,252 @@
   "simulation.rosterToggle": {
     "message": "Mostra barra robot"
   },
+  "simulation.specGo2": {
+    "message": "12-DoF PPO"
+  },
+  "simulation.specG1": {
+    "message": "12-DoF LSTM"
+  },
+  "simulation.specH1": {
+    "message": "10-DoF LSTM"
+  },
+  "simulation.specH12": {
+    "message": "12-DoF LSTM"
+  },
+  "simulation.specPupper": {
+    "message": "12-DoF PPO"
+  },
+  "simulation.specMicroduck": {
+    "message": "14-DoF PPO"
+  },
+  "simulation.specQuaddle": {
+    "message": "46 abilità"
+  },
+  "simulation.localeZhOnly": {
+    "message": "Tutorial in cinese (fallback EN/IT)"
+  },
+  "simulation.localeEnReady": {
+    "message": "ZH / EN (fallback IT)"
+  },
+  "simulation.localeTri": {
+    "message": "Trilingue ZH / EN / IT"
+  },
+  "simulation.localeZhUiOnly": {
+    "message": "Solo interfaccia in cinese"
+  },
+  "simulation.localeCliSandbox": {
+    "message": "Sandbox CLI solo Python"
+  },
+  "simulation.hudModeShort": {
+    "message": "Modalità"
+  },
+  "simulation.hudArenaShort": {
+    "message": "Arena"
+  },
+  "simulation.hudBackdropShort": {
+    "message": "Sfondo"
+  },
+  "simulation.rosterFilterLabel": {
+    "message": "Filtra i robot per configurazione"
+  },
+  "simulation.guideNavLabel": {
+    "message": "Guida al laboratorio"
+  },
+  "simulation.shortcutsOpen": {
+    "message": "Scorciatoie"
+  },
+  "simulation.shortcutsTitle": {
+    "message": "Scorciatoie da tastiera"
+  },
+  "simulation.shortcutsSubtitle": {
+    "message": "Attive quando la scena è selezionata; premi ? o Esc per aprire o chiudere questo pannello."
+  },
+  "simulation.shortcutsClose": {
+    "message": "Chiudi il pannello scorciatoie"
+  },
+  "simulation.shortcutsGroupMotion": {
+    "message": "Movimento e marce"
+  },
+  "simulation.shortcutsGroupSim": {
+    "message": "Simulazione e vista"
+  },
+  "simulation.shortcutsGroupQuaddle": {
+    "message": "Esclusive Quaddle"
+  },
+  "simulation.shortcutMove": {
+    "message": "Avanza, arretra e sterza a sinistra/destra (in Guida manuale su MicroDuck regola beccheggio e imbardata della testa)"
+  },
+  "simulation.shortcutStrafe": {
+    "message": "Spostamento laterale a sinistra/destra (in Guida manuale su MicroDuck inclina la testa)"
+  },
+  "simulation.shortcutGears": {
+    "message": "Alterna i tre livelli di velocità: Lento / Standard / Veloce"
+  },
+  "simulation.shortcutPause": {
+    "message": "Metti in pausa o riprendi la simulazione fisica in tempo reale"
+  },
+  "simulation.shortcutReset": {
+    "message": "Ripristina posa del robot, telecamera e avanzamento della sfida"
+  },
+  "simulation.shortcutPush": {
+    "message": "Applica una spinta orizzontale esterna per testare il recupero dai disturbi"
+  },
+  "simulation.shortcutCamera": {
+    "message": "Alterna vista inseguimento in terza persona e orbita libera"
+  },
+  "simulation.shortcutHelp": {
+    "message": "Apri o chiudi questo pannello di scorciatoie da tastiera"
+  },
+  "simulation.shortcutEsc": {
+    "message": "Chiudi la finestra modale corrente o il pannello laboratorio"
+  },
+  "simulation.shortcutQuaddleWave": {
+    "message": "Saluta con la zampa (khi)"
+  },
+  "simulation.shortcutQuaddleRest": {
+    "message": "Sdraiati a riposo (krest)"
+  },
+  "simulation.shortcutQuaddleRecover": {
+    "message": "Ripristino in piedi ad anello chiuso (krc)"
+  },
+  "simulation.shortcutQuaddleResidual": {
+    "message": "Attiva o disattiva il feedback ad anello chiuso PPO"
+  },
+  "simulation.shortcutQuaddleGyro": {
+    "message": "Attiva o disattiva l'autostabilizzazione con giroscopio di bordo (in Guida manuale e non in pausa)"
+  },
+  "simulation.categoriesEyebrow": {
+    "message": "Categorie di esperimenti"
+  },
+  "simulation.categoriesTitle": {
+    "message": "Scegli la configurazione per percorso di studio"
+  },
+  "simulation.categoriesDesc": {
+    "message": "Quattro percorsi coprono il quadrupede acrobatico da tavolo, il tracciamento della velocità su quadrupedi RL, gli umanoidi a taglia reale e il modello di motore per micro-bipedi. Clicca per cambiare il modello 3D sopra e aprire il relativo tutorial."
+  },
+  "simulation.categoriesLaunchCta": {
+    "message": "Carica nel laboratorio"
+  },
+  "simulation.categoriesActiveCta": {
+    "message": "Attualmente selezionato"
+  },
+  "simulation.categoriesTutorialCta": {
+    "message": "Vedi tutorial"
+  },
+  "simulation.catQuaddleTitle": {
+    "message": "Quadrupede acrobatico da tavolo"
+  },
+  "simulation.catQuaddleDesc": {
+    "message": "Petoi Quaddle (0,15 m): quattro servi azionano leveraggi passivi eseguendo PMTG-PPO continuo 36D e il repertorio da 46 abilità Petoi, con supporto a PPO residuo 52D ed espressioni OLED."
+  },
+  "simulation.catQuaddleFocus": {
+    "message": "PMTG-PPO · 46 abilità · Anello chiuso residuo"
+  },
+  "simulation.catRlQuadTitle": {
+    "message": "Quadrupedi RL con tracciamento velocità"
+  },
+  "simulation.catRlQuadDesc": {
+    "message": "Unitree Go2 (0,40 m) e Pupper v3 (0,25 m): policy PPO di tracciamento velocità a 12 DoF per confrontare la stabilità di taglie diverse tra slalom, gara a porte e spinte laterali."
+  },
+  "simulation.catRlQuadFocus": {
+    "message": "PPO 12-DoF · Tracciamento velocità · Recupero da spinte"
+  },
+  "simulation.catHumanoidTitle": {
+    "message": "Camminata bipede umanoide"
+  },
+  "simulation.catHumanoidDesc": {
+    "message": "Unitree G1 (1,30 m) / H1 (1,80 m, 10-DoF) / H1-2 (1,80 m, 12-DoF): inferenza in tempo reale a 50 Hz di policy LSTM pre-addestrate per confrontare la resistenza ai disturbi laterali delle caviglie biassiali."
+  },
+  "simulation.catHumanoidFocus": {
+    "message": "Camminata LSTM · 10/12-DoF · Resistenza laterale"
+  },
+  "simulation.catMicroBipedTitle": {
+    "message": "Simulazione motore per micro-bipede"
+  },
+  "simulation.catMicroBipedDesc": {
+    "message": "MicroDuck (0,35 m, 14-DoF): riproduce nel browser il modello di motore DC XL330 BAM M6 con limiti di tensione/corrente e ritardo di comando di 20 ms per osservare gli effetti non ideali degli attuatori sull'andatura."
+  },
+  "simulation.catMicroBipedFocus": {
+    "message": "PPO 14-DoF · Modello motore · Ritardo 20 ms"
+  },
+  "simulation.shortcutsSectionEyebrow": {
+    "message": "Mappa dei tasti"
+  },
+  "simulation.shortcutsSectionTitle": {
+    "message": "Scorciatoie da tastiera raggruppate"
+  },
+  "simulation.shortcutsSectionDesc": {
+    "message": "La mappatura corrisponde esattamente ai listener attivi nell'area di lavoro. I comandi non interferiscono mentre usi cursori, campi di testo o menu; premi ? nella scena per aprire il pannello rapido."
+  },
+  "simulation.shortcutsScopeNote": {
+    "message": "Nota: H / X / G / O sono attivi solo quando è selezionato Petoi Quaddle in Guida manuale e la simulazione non è in pausa; V può attivare o disattivare il feedback PPO in qualsiasi momento quando Quaddle è pronto; 1 / 2 / 3 cambiano marcia nelle modalità in Guida manuale con regolazione della velocità."
+  },
+  "simulation.labsEyebrow": {
+    "message": "Collegamenti del sito"
+  },
+  "simulation.labsTitle": {
+    "message": "Esperimenti interattivi e tutorial approfonditi"
+  },
+  "simulation.labsDesc": {
+    "message": "Parti dalla simulazione fisica 3D in tempo reale per esplorare laboratori interattivi di controllo e cinematica, esercizi di calibrazione degli estrinseci, la sandbox MCP di sicurezza in solo Python CLI e le guide alla scelta dei motori di simulazione moderni."
+  },
+  "simulation.labsOpenCta": {
+    "message": "Apri esperimento"
+  },
+  "simulation.labsReadCta": {
+    "message": "Leggi capitolo"
+  },
+  "simulation.labsKindInteractive": {
+    "message": "Interattivo nel browser"
+  },
+  "simulation.labsKindPython": {
+    "message": "Sandbox CLI Python"
+  },
+  "simulation.labsKindTheory": {
+    "message": "Capitolo teorico"
+  },
+  "simulation.labPdTitle": {
+    "message": "PD Playground · Controllo PID"
+  },
+  "simulation.labPdDesc": {
+    "message": "Regola interattivamente Kp / Ki / Kd osservando risposta in hovering, braccio a giunto singolo, Bang-Bang e saturazione integrale (Windup)."
+  },
+  "simulation.labFkTitle": {
+    "message": "FK Playground · Cinematica diretta"
+  },
+  "simulation.labFkDesc": {
+    "message": "Trascina gli angoli di giunto di un braccio planare 3-DoF e osserva in tempo reale la traiettoria dell'effettore finale nello spazio dei giunti."
+  },
+  "simulation.labIkTitle": {
+    "message": "IK Playground · Cinematica inversa"
+  },
+  "simulation.labIkDesc": {
+    "message": "Trascina il punto bersaglio per verificare il risolutore inverso e intuire i confini dello spazio di lavoro, soluzioni multiple e configurazioni singolari."
+  },
+  "simulation.labCalibTitle": {
+    "message": "Playground di calibrazione online degli estrinseci dei sensori"
+  },
+  "simulation.labCalibDesc": {
+    "message": "Mappa l'errore di imbardata degli estrinseci nell'errore di compito per bracci robotici, robot mobili e quadrupedi, verificando aggiornamento online e soglie di accettazione."
+  },
+  "simulation.labRuaTitle": {
+    "message": "Sandbox MCP del braccio RUA"
+  },
+  "simulation.labRuaDesc": {
+    "message": "CLI e sandbox architetturale nella sola libreria standard Python 3 (senza componente interattivo nel browser): sperimenta contratti MCP JSON-RPC 2.0, limite di velocità da distanza di frenata, arresto di emergenza senza throttling, isolamento UNKNOWN_STATE e verifica a doppio fotogramma."
+  },
+  "simulation.labSimIntroTitle": {
+    "message": "Basi della simulazione · Capitolo 1: Introduzione"
+  },
+  "simulation.labSimIntroDesc": {
+    "message": "Distingui motori fisici generali, simulazione di sistema, addestramento parallelo e benchmark per costruire l'intuizione nella scelta degli strumenti."
+  },
+  "simulation.labSimGpuTitle": {
+    "message": "Basi della simulazione · Capitolo 6: Simulatori GPU e modelli del mondo"
+  },
+  "simulation.labSimGpuDesc": {
+    "message": "Confronto trasversale su risolutori e requisiti hardware di MuJoCo / MJX / Playground, Isaac Lab (PhysX / Newton), Genesis e NVIDIA Cosmos."
+  },
   "simulation.manualOnly": {
     "message": "Controllo articolazioni"
   },
@@ -1635,7 +1881,7 @@
     "message": "W / S alza/abbassa la testa, A / D guarda a sinistra/destra, Q / E inclina. Nella scena: Spazio pausa, R ripristina."
   },
   "simulation.duckNoPolicy": {
-    "message": "Pesi addestrati non ancora collegati; il controllo libero è disponibile."
+    "message": "Pesi addestrati non ancora collegati; la Guida manuale è disponibile."
   },
   "simulation.headUp": {
     "message": "Guarda in alto"

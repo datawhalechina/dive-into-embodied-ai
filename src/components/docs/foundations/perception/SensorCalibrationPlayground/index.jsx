@@ -4,6 +4,7 @@ import {
   Armchair,
   Bot,
   CheckCircle2,
+  Gamepad2,
   Gauge,
   Home,
   MapPinned,
@@ -234,11 +235,17 @@ export default function SensorCalibrationPlayground() {
 
   return (
     <div className="tw-min-h-screen tw-bg-slate-950 tw-text-slate-100">
-      <div className="tw-flex tw-items-center tw-justify-between tw-gap-3 tw-border-b tw-border-slate-800 tw-bg-slate-950/95 tw-px-4 tw-py-3">
-        <Link to="/docs/foundations/perception/sensor-calibration-sim2real" className="tw-inline-flex tw-items-center tw-gap-2 tw-rounded-md tw-bg-slate-800 tw-px-3 tw-py-2 tw-text-sm tw-font-medium tw-text-slate-100 hover:tw-text-sky-200">
-          <Home size={16} />
-          返回章节
-        </Link>
+      <div className="tw-flex tw-flex-wrap tw-items-center tw-justify-between tw-gap-3 tw-border-b tw-border-slate-800 tw-bg-slate-950/95 tw-px-4 tw-py-3">
+        <div className="tw-flex tw-flex-wrap tw-items-center tw-gap-2">
+          <Link to="/docs/foundations/perception/sensor-calibration-sim2real" className="tw-inline-flex tw-items-center tw-gap-2 tw-rounded-md tw-bg-slate-800 tw-px-3 tw-py-2 tw-text-sm tw-font-medium tw-text-slate-100 hover:tw-text-sky-200">
+            <Home size={16} />
+            返回章节
+          </Link>
+          <Link to="/simulation" className="tw-inline-flex tw-items-center tw-gap-2 tw-rounded-md tw-border tw-border-slate-700 tw-bg-slate-900 tw-px-3 tw-py-2 tw-text-sm tw-font-medium tw-text-slate-200 hover:tw-border-sky-500 hover:tw-text-sky-200">
+            <Gamepad2 size={16} />
+            在线仿真实验台
+          </Link>
+        </div>
         <div className="tw-text-sm tw-font-semibold tw-text-slate-200">Sensor Calibration Playground</div>
         <button type="button" onClick={reset} className="tw-inline-flex tw-items-center tw-gap-2 tw-rounded-md tw-border tw-border-slate-700 tw-bg-slate-900 tw-px-3 tw-py-2 tw-text-sm tw-text-slate-100 hover:tw-border-sky-500">
           <RefreshCw size={16} />
