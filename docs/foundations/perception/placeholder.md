@@ -34,14 +34,14 @@ description: "具身智能感知系统全景：本体感知、视觉/深度/LiDA
 
 ## 4. 站内感知专题学习路线 \{#learning-path}
 
-本板块已上线 5 篇工程深度专题 + 1 篇多模态视觉专题，建议按问题驱动顺序阅读（其中本总览、第 1–2 章、第 5 章“视触觉感知与灵巧手操作”与 VLM 导览提供中 / 英 / 意三语版本；第 3–4 章目前仅提供中文原稿，外语站访问时将显示中文回退提示）：
+本板块已上线 5 篇工程深度专题 + 1 篇多模态视觉专题，建议按问题驱动顺序阅读（本总览、第 1–5 章与 VLM 导览均提供中 / 英 / 意三语版本；文末关联实战中的 CS123 第 8 章仅提供中文原稿，Petoi Quaddle VLA 与视觉定位提供中 / 英版本，外语站访问未译页面时将显示中文回退提示）：
 
 | 专题 | 解决的核心问题 | 翻译状态 | 交互/延伸 |
 | :--- | :--- | :--- | :--- |
 | [1. 传感器标定与 sim2real](./sensor-calibration-sim2real) | 坐标系变换、时间同步与外参误差如何破坏真机闭环 | 中 / 英 / 意 | [传感器标定交互实验](/perception/sensor-calibration-playground) |
 | [2. ODO、时间戳与状态估计](./odo-timestamps-state-estimation) | 里程计漂移、异频传感器对齐与融合状态估计工程实现 | 中 / 英 / 意 | — |
-| [3. 相机、LiDAR 与 IMU 外参与投影](./sensor-projection) | 针孔模型、畸变校正、点云投影到图像与外参手眼标定 | 仅中文 | — |
-| [4. 在线标定、评测与故障诊断](./online-calibration-diagnosis) | 运行期漂移检测、在线外参微调与常见感知故障定位清单 | 仅中文 | — |
+| [3. 相机、LiDAR 与 IMU 外参与投影](./sensor-projection) | 针孔模型、畸变校正、点云投影到图像与外参手眼标定 | 中 / 英 / 意 | — |
+| [4. 在线标定、评测与故障诊断](./online-calibration-diagnosis) | 运行期漂移检测、在线外参微调与常见感知故障定位清单 | 中 / 英 / 意 | — |
 | [5. 视触觉感知与灵巧手操作](./tactile-and-dexterous-manipulation) | GelSight/DIGIT 光度立体与滑移检测、力位混合/导纳控制、灵巧手重定向与触觉仿真权衡 | 中 / 英 / 意 | [阻抗与力控](/docs/foundations/controllers/impedance-force-control) |
 | [视觉语言大模型（VLM）](/docs/foundations/vlm/intro) | ViT 视觉表征、图文对齐与多模态理解如何衔接到 VLA | 中 / 英 / 意 | [VLA 大模型专题](/docs/foundations/vla/vla-intro) |
 
