@@ -620,6 +620,7 @@ Lightweight quasi-direct-drive quadrupeds or ultra-light desktop arms often fall
 - Cutting power via E-Stop or tripping **STO (Safe Torque Off)** removes all motor bridge torque—**software pure damping completely ceases to function under power loss or STO**;
 - Without **spring-applied power-off electromagnetic holding brakes (fail-safe mechanical brakes)**, the arm, gripper, and payload will free-fall under gravity, risking severe injury or mechanical destruction;
 - Before testing E-Stop, clear the entire reach and drop envelope beneath the arm, and verify that the drive's **STO–brake interlock timing** matches the manufacturer's manual.
+- For collaborative force/speed/power envelopes, IEC 61800-5-2 **STO / SS1** dual-channel principles, and representative Fault Tree Analysis (FTA), see [Physical safety engineering & fault-tree analysis](/docs/foundations/hardware/physical-safety-and-fault-trees#brake-drop-warning).
 :::
 
 ### 7.3 Four-Stage Power-On Acceptance Checklist \{#staged-power-on}
@@ -655,7 +656,7 @@ Print and sign off every stage after any hardware modification (gripper swap, ca
 ## 9. Related Courses, References, and Verification Scope \{#hands-on}
 
 - **Full ROS 2 & MoveIt 2 Course**: [ROS 2 Engineering Foundations & MoveIt 2 Course Overview](/docs/foundations/robotics-and-ros2/intro), [Lecture 9: URDF Modeling](/docs/foundations/robotics-and-ros2/urdf_and_rsp) (currently in Chinese), [Lecture 10: MoveIt 2 Basics](/docs/foundations/robotics-and-ros2/moveit2_basics) (currently in Chinese), and [Lecture 11: MoveIt 2 Simulation Project](/docs/foundations/robotics-and-ros2/moveit2_project) (currently in Chinese).
-- **Low-Level Bus & Real-Time Communication**: [CAN & MCU Communication](/docs/foundations/communication/can-mcu) (currently in Chinese) (bandwidth budgeting, SocketCAN capture, MIT protocol packing, and hardware troubleshooting).
+- **Low-Level Bus & Real-Time Communication**: [Physical safety engineering & fault-tree analysis](/docs/foundations/hardware/physical-safety-and-fault-trees) (collaborative safety envelopes, STO/SS1, fault-tree analysis, and cross-platform sign-off sheets) · [CAN & MCU Communication](/docs/foundations/communication/can-mcu) (currently in Chinese) (bandwidth budgeting, SocketCAN capture, MIT protocol packing, and hardware troubleshooting).
 - **Low-Cost Real-Arm Bring-Up**: [SO-101 + LeRobot Real-Robot Tutorial](/docs/practices/robot-arm/data-collection/so101-lerobot-real) (currently in Chinese) (serial-port detection, low-risk jogging, and trajectory playback).
 - **Control Theory & Cross-Platform Safety Transfer**: [Trajectory Tracking](/docs/foundations/controllers/trajectory-tracking), [Impedance & Force Control](/docs/foundations/controllers/impedance-force-control), and [Sim2Real Engineering Deployment Guide](/docs/practices/quadruped/sim2real-guide/placeholder).
 

@@ -620,6 +620,7 @@ sudo cyclictest -t -p99 -m -i200
 - 急停切断供电或触发 **STO** 时，电机驱动桥失去输出转矩，**纯软件阻尼在断电/STO 状态下完全失效**；
 - 若未配备**断电弹簧压紧型电磁抱闸（Fail-safe Mechanical Brake）**，机械臂与末端夹具/负载会在重力下自由坠落，造成人员砸伤或机构毁损；
 - 执行急停测试前，必须清空臂展与下方坠落包络，并核实驱动器的 **STO—抱闸联动时序**符合厂商手册要求。
+- 协作力/速/功率包络、IEC 61800-5-2 **STO / SS1** 双通道原理与典型故障树（FTA）详见 [物理安全工程与故障树分析](/docs/foundations/hardware/physical-safety-and-fault-trees#brake-drop-warning)。
 :::
 
 ### 7.3 四阶段分级上电验收清单 \{#staged-power-on}
@@ -655,7 +656,7 @@ sudo cyclictest -t -p99 -m -i200
 ## 9. 配套课程、关联文档与验证边界 \{#hands-on}
 
 - **ROS 2 与 MoveIt 2 完整课程**：[ROS 2 工程基础与 MoveIt 2 课程导览](/docs/foundations/robotics-and-ros2/intro)、[第 9 讲 URDF 建模](/docs/foundations/robotics-and-ros2/urdf_and_rsp)、[第 10 讲 MoveIt 2 基础](/docs/foundations/robotics-and-ros2/moveit2_basics) 与 [第 11 讲 MoveIt 2 仿真项目实战](/docs/foundations/robotics-and-ros2/moveit2_project)。
-- **底层总线与实时通信**：[CAN 与 MCU 通信](/docs/foundations/communication/can-mcu)（带宽计算、SocketCAN 抓包、MIT 协议与硬件排障）。
+- **底层总线与实时通信**：[物理安全工程与故障树分析](/docs/foundations/hardware/physical-safety-and-fault-trees)（协作安全包络、STO/SS1、FTA 故障树与跨平台签核表） · [CAN 与 MCU 通信](/docs/foundations/communication/can-mcu)（带宽计算、SocketCAN 抓包、MIT 协议与硬件排障）。
 - **低成本真机接线入门**：[SO-101 + LeRobot 真机教程](/docs/practices/robot-arm/data-collection/so101-lerobot-real)（串口识别、低风险点动与动作链路跑通）。
 - **控制理论与跨平台安全迁移**：[轨迹跟踪](/docs/foundations/controllers/trajectory-tracking)、[阻抗与力控](/docs/foundations/controllers/impedance-force-control) 与 [Sim2Real 工程部署指南](/docs/practices/quadruped/sim2real-guide/placeholder)。
 

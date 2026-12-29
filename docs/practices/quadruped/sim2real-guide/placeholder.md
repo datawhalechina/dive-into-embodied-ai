@@ -293,7 +293,7 @@ flowchart TD
 ```
 
 - **单次紧急停机绕过节流与去重（Single-Shot Bypass）**：`safe_stop` 与 `estop` 属于最高优先级安全原语，**必须无条件绕过指令节流、去重与乐观版本锁（`expected_state_version`），不读取也不写入幂等缓存**，防止总线拥塞或上层连发指令时把急停包吞掉。这与 [Quaddle 第 11 章 `OpenCatBridge`](/docs/practices/quadruped/quaddle-mujoco/sim2real-opencat#bridge-guards) 的 `stop / safe_stop / stand` 豁免策略（及 `watchdog_timeout_s=1.5` 断流自动下发 `kbalance` 但不锁存，锁存急停须调用 `estop()`）一脉相承。
-- **急停复位（`reset_estop`）幂等去重与显式人工确认契约**：与停机原语不同，**`reset_estop` 允许绕过节流与 `expected_state_version` 锁，但必须保留 `idempotency_key` 幂等去重，并强制要求显式 `operator_ack: true`**，以防止网络重传的旧复位回执意外解除新锁存的急停（该契约在仓库 [RUA 机械臂 MCP 沙盒](/docs/practices/robot-arm/rua-mcp-sandbox#workspace-and-side-effects) 中已实现完整单测；注：Quaddle 仓内最小脚本 `opencat_bridge.py` 的 `reset_estop()` 当前为无参示例方法，上机接入远程服务或 Agent 时应补齐幂等键与人工确认字段）。
+- **急停复位（`reset_estop`）幂等去重与显式人工确认契约**：与停机原语不同，**`reset_estop` 允许绕过节流与 `expected_state_version` 锁，但必须保留 `idempotency_key` 幂等去重，并强制要求显式 `operator_ack: true`**，以防止网络重传的旧复位回执意外解除新锁存的急停（该契约在仓库 [RUA 机械臂 MCP 沙盒](/docs/practices/robot-arm/rua-mcp-sandbox#workspace-and-side-effects) 中已实现完整单测；注：Quaddle 仓内最小脚本 `opencat_bridge.py` 的 `reset_estop()` 当前为无参示例方法，上机接入远程服务或 Agent 时应补齐幂等键与人工确认字段）。硬件 STO / SS1 双通道急停原理与故障树排查见 [物理安全工程与故障树分析](/docs/foundations/hardware/physical-safety-and-fault-trees#watchdog-vs-sto)。
 
 ## 7. 五阶段安全上机验收清单（严禁跳步） \{#bringup-checklist}
 
@@ -333,7 +333,7 @@ flowchart TD
 
 ## 9. 关联基础与实战 \{#related}
 
-- **前置理论与通信基础**：[传感器标定与 sim2real](/docs/foundations/perception/sensor-calibration-sim2real) · [ODO、时间戳与状态估计](/docs/foundations/perception/odo-timestamps-state-estimation) · [CAN 与 MCU 通信](/docs/foundations/communication/can-mcu)
+- **前置理论与通信基础**：[物理安全工程与故障树分析](/docs/foundations/hardware/physical-safety-and-fault-trees) · [传感器标定与 sim2real](/docs/foundations/perception/sensor-calibration-sim2real) · [ODO、时间戳与状态估计](/docs/foundations/perception/odo-timestamps-state-estimation) · [CAN 与 MCU 通信](/docs/foundations/communication/can-mcu)
 - **CS123 四足核心章节**：[第 1 章：执行器与 PD 控制](/docs/practices/quadruped/cs123/pid-control) · [第 4 章：搭建四足机器人（MJCF 与关节链）](/docs/practices/quadruped/cs123/quadruped-mjcf) · [第 6 章：策略训练（PPO）](/docs/practices/quadruped/cs123/rl-gait) · [第 8 章：视觉感知](/docs/practices/quadruped/cs123/perception)
 - **Petoi Quaddle 真机迁移专题**：[第 11 章：OpenCat 协议与串口桥接](/docs/practices/quadruped/quaddle-mujoco/sim2real-opencat) · [第 12 章：系统辨识与四级分级验收](/docs/practices/quadruped/quaddle-mujoco/sim2real-acceptance) · [附录 C：物理硬边界与模型近似](/docs/practices/quadruped/quaddle-mujoco/physical-limits)
 - **跨仿真压测与兄弟平台**：[四足 Sim2Sim 验证实战指南](/docs/practices/quadruped/sim2sim/placeholder) · [CPU 步态搜索与执行器扰动压测](/docs/practices/quadruped/servo-gait-cmaes/) · [Unitree Go2 官方栈 Sim2Sim](/docs/practices/amd/unitree-rl-mjx/sim2sim) · [RUA 机械臂 MCP 沙盒（契约与急停复位）](/docs/practices/robot-arm/rua-mcp-sandbox) · [SO-101 真机安全测试](/docs/practices/robot-arm/data-collection/so101-lerobot-real)

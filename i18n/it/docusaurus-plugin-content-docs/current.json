@@ -200,6 +200,9 @@
   "sidebar.foundationsOverviewSidebar.doc.执行器、遥操作与总线选型": {
     "message": "Attuatori, teleoperazione e selezione dei bus"
   },
+  "sidebar.foundationsOverviewSidebar.doc.物理安全工程与故障树分析": {
+    "message": "Ingegneria della sicurezza fisica e analisi ad albero dei guasti"
+  },
   "sidebar.foundationsRoboticsAndRos2Sidebar.link.← 理论基础": {
     "message": "← Fondamenti"
   },

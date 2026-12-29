@@ -201,6 +201,9 @@
   "sidebar.foundationsOverviewSidebar.doc.执行器、遥操作与总线选型": {
     "message": "Actuators, teleoperation & bus selection"
   },
+  "sidebar.foundationsOverviewSidebar.doc.物理安全工程与故障树分析": {
+    "message": "Physical safety engineering & fault-tree analysis"
+  },
   "sidebar.foundationsRoboticsAndRos2Sidebar.link.← 理论基础": {
     "message": "← Foundations"
   },

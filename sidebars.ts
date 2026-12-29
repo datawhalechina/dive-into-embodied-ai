@@ -86,6 +86,7 @@ const sidebars: SidebarsConfig = {
         { type: 'doc', id: 'foundations/communication/can-mcu', label: 'CAN 与 MCU 通信' },
         { type: 'doc', id: 'foundations/hardware/placeholder', label: '机械结构' },
         { type: 'doc', id: 'foundations/hardware/actuators-teleop-and-bus-architecture', label: '执行器、遥操作与总线选型' },
+        { type: 'doc', id: 'foundations/hardware/physical-safety-and-fault-trees', label: '物理安全工程与故障树分析' },
         { type: 'link', label: '数据工程与模仿学习', href: '/docs/foundations/rl-for-robotics/imitation-learning' },
       ],
     },

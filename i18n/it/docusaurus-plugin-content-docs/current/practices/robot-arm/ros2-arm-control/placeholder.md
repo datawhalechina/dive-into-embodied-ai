@@ -620,6 +620,7 @@ I quadrupedi quasi-direct-drive leggeri o i bracci da tavolo ultraleggeri utiliz
 - Quando l'E-Stop interrompe l'alimentazione o attiva **STO**, il ponte di potenza del motore perde immediatamente la capacità di erogare coppia e **lo smorzamento puramente software diventa del tutto inefficace in assenza di alimentazione o in stato STO**;
 - In mancanza di un **freno elettromagnetico fail-safe a molla normalmente chiuso in assenza di tensione (Fail-safe Mechanical Brake)**, il braccio e il carico/pinza all'estremità precipitano sotto l'azione della gravità, con grave rischio di schiacciamento per le persone o rottura della meccanica;
 - Prima di eseguire qualsiasi prova di arresto di emergenza, sgomberare l'intero inviluppo di sbraccio e la zona di caduta sottostante, e verificare che la **temporizzazione di intervento coordinato STO—freno** del driver sia conforme al manuale del costruttore.
+- Per gli inviluppi collaborativi di forza/velocità/potenza, i principi a doppio canale **STO / SS1** secondo IEC 61800-5-2 e gli alberi dei guasti (FTA) tipici vedi [Ingegneria della sicurezza fisica e analisi ad albero dei guasti](/docs/foundations/hardware/physical-safety-and-fault-trees#brake-drop-warning).
 :::
 
 ### 7.3 Lista di controllo per la messa in tensione progressiva in quattro fasi \{#staged-power-on}
@@ -655,7 +656,7 @@ Si raccomanda di stampare questa checklist e di firmarne nuovamente ogni fase do
 ## 9. Corsi correlati, documentazione di riferimento e perimetro di verifica \{#hands-on}
 
 - **Percorso completo ROS 2 e MoveIt 2**: [Panoramica su fondamenti ingegneristici di ROS 2 e MoveIt 2](/docs/foundations/robotics-and-ros2/intro), [Lezione 9: Modellazione URDF](/docs/foundations/robotics-and-ros2/urdf_and_rsp) (attualmente in cinese), [Lezione 10: Basi di MoveIt 2](/docs/foundations/robotics-and-ros2/moveit2_basics) (attualmente in cinese) e [Lezione 11: Progetto pratico di simulazione con MoveIt 2](/docs/foundations/robotics-and-ros2/moveit2_project) (attualmente in cinese).
-- **Bus di campo e comunicazione real-time**: [Comunicazione CAN e MCU](/docs/foundations/communication/can-mcu) (attualmente in cinese) (calcolo della banda, cattura pacchetti con SocketCAN, protocollo MIT e diagnostica hardware).
+- **Bus di campo e comunicazione real-time**: [Ingegneria della sicurezza fisica e analisi ad albero dei guasti](/docs/foundations/hardware/physical-safety-and-fault-trees) (inviluppi di sicurezza collaborativi, STO/SS1, FTA ad albero dei guasti e scheda di accettazione multipiattaforma) · [Comunicazione CAN e MCU](/docs/foundations/communication/can-mcu) (attualmente in cinese) (calcolo della banda, cattura pacchetti con SocketCAN, protocollo MIT e diagnostica hardware).
 - **Avvio rapido a basso costo su cablaggio reale**: [Tutorial hardware SO-101 + LeRobot](/docs/practices/robot-arm/data-collection/so101-lerobot-real) (attualmente in cinese) (riconoscimento della porta seriale, jog a basso rischio e validazione della catena di azione).
 - **Teoria del controllo e trasferimento sicuro multipiattaforma**: [Inseguimento di traiettoria](/docs/foundations/controllers/trajectory-tracking), [Controllo d'impedenza e controllo di forza](/docs/foundations/controllers/impedance-force-control) e [Guida ingegneristica al deployment Sim2Real](/docs/practices/quadruped/sim2real-guide/placeholder).
 

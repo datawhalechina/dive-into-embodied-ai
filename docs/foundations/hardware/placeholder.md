@@ -56,5 +56,5 @@ description: "具身智能硬件本体基础：自由度与构型、电机与减
 
 ## 延伸阅读与对应实战 \{#next-steps}
 
-- **底层通信与控制器**：[执行器、遥操作与总线选型](/docs/foundations/hardware/actuators-teleop-and-bus-architecture) · [CAN 与 MCU 通信](/docs/foundations/communication/can-mcu) · [控制器：PID → LQR → MPC](/docs/foundations/controllers/intro)
+- **底层通信与控制器**：[执行器、遥操作与总线选型](/docs/foundations/hardware/actuators-teleop-and-bus-architecture) · [物理安全工程与故障树分析](/docs/foundations/hardware/physical-safety-and-fault-trees) · [CAN 与 MCU 通信](/docs/foundations/communication/can-mcu) · [控制器：PID → LQR → MPC](/docs/foundations/controllers/intro)
 - **建模与实战**：[CS123 第 4 章：搭建四足机器人 MJCF](/docs/practices/quadruped/cs123/quadruped-mjcf) · [Flamingo 本体与执行器建模](/docs/practices/humanoid/flamingo-isaaclab/robot-and-env) · [SO-101 + LeRobot 真机教程](/docs/practices/robot-arm/data-collection/so101-lerobot-real)
