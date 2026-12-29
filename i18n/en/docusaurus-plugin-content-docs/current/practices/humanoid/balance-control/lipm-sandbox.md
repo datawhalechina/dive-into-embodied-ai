@@ -6,6 +6,8 @@ displayed_sidebar: practicesHumanoidSidebar
 description: "Pure Python 3 stdlib 2D LIPM + Capture Point push-recovery balance sandbox: exact analytical ZOH vs. RK4 reference, three-tier disturbance controller (ankle / bounded-CMP hip / multi-step capture), observation-latency Hopf instability boundary, static friction cone disk criterion, and reproducible experiments."
 ---
 
+import LipmBalancePlayground from '@site/src/components/docs/practices/LipmBalancePlayground';
+
 # LIPM + Capture Point Push-Recovery Balance Sandbox
 
 In the previous chapter [Bipedal Dynamic Balance and Disturbance Rejection](/docs/practices/humanoid/balance-control/placeholder#lipm-capture-point), we derived the constant-height Linear Inverted Pendulum Model (LIPM), the Instantaneous Capture Point (ICP / Divergent Component of Motion, DCM), and the Centroidal Moment Pivot (CMP), and compared reinforcement-learning push-recovery recipes across MicroDuck, Flamingo, and Unitree G1 in this repository. However, looking at equations alone makes it easy to miss four engineering boundaries that decide whether hardware stays upright:
@@ -73,6 +75,18 @@ Following the right-handed coordinate convention in [the previous chapter §1.1]
 | Max forward/backward step length `max_step_length` (m) | `0.45` | `0.09` | Idealized example parameter |
 | Swing duration `step_duration` (s) | `0.30` | `0.16` | Idealized example parameter |
 | Default static friction coefficient `friction_coeff` | `0.70` | `0.70` | Idealized example parameter |
+
+### 1.2 Interactive Online Lab: Dynamic Balance and Push Recovery \{#interactive-playground}
+
+The interactive lab below mirrors the dual-scale presets above as well as the analytical ZOH propagation, three-tier disturbance-rejection controller, FIFO observation-latency queue, Hopf critical delay, and static friction cone disk criterion from `lipm.py`, `controller.py`, and `simulation.py` in pure TypeScript (zero external physics dependencies) directly in the browser. You can switch across 13 typical scenario presets, tune CoM height `z_c`, push impulse magnitude and direction angle, constant force-pulse duration, `max_step_length`, observation latency, DCM gain `k_p`, static friction coefficient, and the slip-termination toggle in real time, and scrub the synchronized timeline cursor across the isotropic top-down 2D balance plane, sagittal side-view inverted pendulum, and diagnostic time-series plots.
+
+<LipmBalancePlayground />
+
+**Browser Proxy vs. Python Source Alignment Boundaries**:
+
+- **Faithfully mirrored dynamics and criteria**: The right-handed coordinate convention, dual-scale presets, `step_zoh` analytical transition, DCM/CMP, effective-pivot external force injection, three-tier recovery logic (including the `min_step_width` anti-self-collision guard), FIFO latency queue, Hopf critical delay, and true-circle static friction cone disk all match `codes/practices/humanoid/lipm-capture-point-sandbox/`.
+- **Two readability and boundary refinements**: First, stance-foot coordinates are saved prior to switching stance feet at touchdown to compute step width, avoiding zeroed-out observed step widths on minimal swing-tick counts (such as 1 tick). Second, the closed-form critical KPI explicitly distinguishes the **single-support reference** (`foot_y_half`) from the **double-support initial envelope** (`w_nom / 2 + foot_y_half`), and uses a support-rectangle ray approximation under oblique push angles.
+- **Parameter provenance and scope limits**: Only `g1_scale.z_c = 0.78 m`, `microduck_scale.z_c = 0.115 m`, and `microduck_scale.foot_x_min = -0.020 m` come from in-repo documentation and source code; all remaining nominal masses, toe lengths, angular-momentum budgets, step lengths, swing durations, and friction coefficients are idealized example values. The browser component does not run RK4 cross-checks, batch bisection sweeps, or JSONL file exports, and does not replace multi-rigid-body contact simulation in MuJoCo / Isaac Lab or hardware experiments.
 
 ## 2. Mathematical Derivations and Closed-Form Bounds \{#math-and-bounds}
 

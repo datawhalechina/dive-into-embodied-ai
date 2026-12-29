@@ -6,6 +6,8 @@ displayed_sidebar: practicesHumanoidSidebar
 description: "基于纯 Python 3 标准库的二维 LIPM + Capture Point 抗推平衡仿真沙盒：精确解析 ZOH 与 RK4 对照、三级抗扰控制器（踝 / 有界 CMP 髋 / 多步捕获）、观测延迟 Hopf 失稳边界、静摩擦锥圆盘判据与可复现实验。"
 ---
 
+import LipmBalancePlayground from '@site/src/components/docs/practices/LipmBalancePlayground';
+
 # LIPM + Capture Point 抗推平衡仿真沙盒
 
 在上一章 [双足动态平衡与抗扰控制](/docs/practices/humanoid/balance-control/placeholder#lipm-capture-point) 中，我们推导了常高线性倒立摆（LIPM）、瞬时捕获点（ICP / DCM）与质心力矩枢轴点（CMP），并对比了仓库内 MicroDuck、Flamingo 与 Unitree G1 的强化学习抗推配方。然而，仅看公式容易忽略四个决定真机成败的工程边界：
@@ -15,7 +17,7 @@ description: "基于纯 Python 3 标准库的二维 LIPM + Capture Point 抗推�
 3. **完全相同的观测延迟（例如 `80 ms`），为什么微型双足比全尺寸人形更容易直接振荡摔倒？**
 4. **当路面摩擦系数 $\mu$ 下降时，控制器的横向恢复力何时会率先刺穿静摩擦锥圆盘？**
 
-为此，本实战在 [`codes/practices/humanoid/lipm-capture-point-sandbox/`](https://github.com/datawhalechina/dive-into-embodied-ai/tree/master/codes/practices/humanoid/lipm-capture-point-sandbox) 交付一套**纯 Python 3 标准库（零第三方依赖、无需 GPU / MuJoCo / NumPy）**的二维 LIPM + Capture Point 抗推平衡仿真沙盒，配套 12 项确定性 `unittest` 单测与 5 组可复现实验。
+为此，本实战在 [`codes/practices/humanoid/lipm-capture-point-sandbox/`](https://github.com/datawhalechina/dive-into-embodied-ai/tree/master/codes/practices/humanoid/lipm-capture-point-sandbox) 交付一套**纯 Python 3 标准库**（零第三方依赖、无需 GPU / MuJoCo / NumPy）的二维 LIPM + Capture Point 抗推平衡仿真沙盒，配套 12 项确定性 `unittest` 单测与 5 组可复现实验。
 
 :::note[验证边界与参数来源声明]
 本沙盒为**纯 CPU 二维常高集中质量点 LIPM 仿真**，仅用于直观验证 ICP/DCM 解耦、踝/髋 CMP/多步捕获边界、观测延迟敏感度与静摩擦锥约束；它**不能替代**多刚体接触动力学仿真（如 MuJoCo / Isaac Lab）、全尺寸关节力矩与电机饱和约束、真机 IMU/编码器标定或强化学习策略评测。
@@ -74,6 +76,18 @@ flowchart TB
 | 摆动相时长 `step_duration` (s) | `0.30` | `0.16` | 理想化示例参数 |
 | 默认静摩擦系数 `friction_coeff` | `0.70` | `0.70` | 理想化示例参数 |
 
+### 1.2 在线交互实验室：动态平衡与推力恢复 \{#interactive-playground}
+
+下方交互实验室在浏览器内以纯 TypeScript（零外部物理依赖）精确镜像上表双尺度预设以及 `lipm.py`、`controller.py`、`simulation.py` 的解析 ZOH 积分、三级抗扰控制器、FIFO 观测延迟队列、Hopf 临界延迟与静摩擦锥圆盘判据。你可以切换 13 组典型场景预设，实时调节质心高度 `z_c`、推力冲量大小与方向角、恒力脉冲持续时长、最大步幅、观测延迟、DCM 增益 `k_p`、静摩擦系数与打滑中止开关，并在等比例俯视 2D 平面、矢状面侧视倒立摆和同步诊断时序图之间联动拖动时间游标。
+
+<LipmBalancePlayground />
+
+**浏览器代理与 Python 源码对照边界**：
+
+- **精确对齐的动力学与判据**：右手系坐标约定、双尺度预设、`step_zoh` 解析转移、DCM/CMP、有效支点外力注入、三级恢复逻辑（含防自碰 `min_step_width` 钳位）、FIFO 延迟队列、Hopf 临界延迟与真圆形静摩擦锥圆盘均与 `codes/practices/humanoid/lipm-capture-point-sandbox/` 一致。
+- **两项可读性与边界修正**：一是在触发迈步、切换支撑脚前预先保存支撑脚坐标以计算步宽，避免极小摆动拍数（如 1 拍）下观测步宽被记为零；二是在闭式临界 KPI 中显式区分**单脚支撑参考**（`foot_y_half`）与**双脚支撑初始包络**（`w_nom / 2 + foot_y_half`），并在斜向推力角下采用支撑矩形射线近似。
+- **参数来源与简化范围**：仅 `g1_scale.z_c = 0.78 m`、`microduck_scale.z_c = 0.115 m` 与 `microduck_scale.foot_x_min = -0.020 m` 引自仓内文档与源码；其余名义质量、脚趾长度、角动量预算、步幅、摆动时长与摩擦系数均为理想化示例值。浏览器端不执行 RK4 对照、二分批量扫描或 JSONL 文件导出，也不替代 MuJoCo / Isaac Lab 多刚体接触仿真或真机实验。
+
 ## 2. 核心数学推导与闭式边界 \{#math-and-bounds}
 
 ### 2.1 精确解析零阶保持（ZOH）与有效支点外力注入 \{#zoh-and-pivot}
@@ -88,7 +102,7 @@ p_{\text{eff},x} = p_{\text{cmp},x} - \frac{F_{\text{ext},x}}{m\omega_0^2}
 \end{equation}
 $$
 
-在单个控制步 $\Delta t$ 内保持 $p_{\text{eff},x}$ 不变时，式 $\eqref{eq:lipm-sb-peff}$ 具有无截断误差的**精确解析零阶保持（ZOH）**状态转移：
+在单个控制步 $\Delta t$ 内保持 $p_{\text{eff},x}$ 不变时，式 $\eqref{eq:lipm-sb-peff}$ 具有无截断误差的**精确解析零阶保持**（ZOH）状态转移：
 
 $$
 \begin{equation}\label{eq:lipm-sb-zoh}

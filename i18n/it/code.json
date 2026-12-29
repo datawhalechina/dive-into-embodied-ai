@@ -4145,5 +4145,377 @@
   },
   "triRatePlayground.stateShort.L3": {
     "message": "L3 E-stop blocco"
+  },
+  "lipmPlayground.eyebrow": {
+    "message": "Laboratorio interattivo di dinamica dell'equilibrio · Proxy ZOH esatto in TypeScript puro"
+  },
+  "lipmPlayground.title": {
+    "message": "Laboratorio di equilibrio dinamico e recupero da spinta LIPM / Capture Point per umanoidi"
+  },
+  "lipmPlayground.disclaimer": {
+    "message": "Dichiarazione: questo componente replica nel browser in TypeScript puro (zero dipendenze fisiche esterne) l'integrazione analitica ZOH del LIPM 2D ad altezza costante, il controllore anti-disturbo a tre livelli, la coda di latenza FIFO, la latenza critica di Hopf e il criterio circolare del disco del cono di attrito statico. Nei preset solo g1_scale.z_c = 0.78 m, microduck_scale.z_c = 0.115 m e microduck_scale.foot_x_min = -0.020 m provengono da documenti e codice sorgente del repository; gli altri sono parametri esemplificativi idealizzati che non sostituiscono la simulazione multicorpo con contatto MuJoCo/Isaac Lab o la calibrazione su robot reale."
+  },
+  "lipmPlayground.controlsRegionLabel": {
+    "message": "Scenari preimpostati e controlli di riproduzione"
+  },
+  "lipmPlayground.presetsLabel": {
+    "message": "Scenari tipici preimpostati"
+  },
+  "lipmPlayground.play": {
+    "message": "Riproduci"
+  },
+  "lipmPlayground.pause": {
+    "message": "Pausa"
+  },
+  "lipmPlayground.stepForward": {
+    "message": "Passo +0.02 s"
+  },
+  "lipmPlayground.resetScenario": {
+    "message": "Reimposta scenario"
+  },
+  "lipmPlayground.badgeRecovered": {
+    "message": "Recupero dinamico"
+  },
+  "lipmPlayground.badgeFrictionWarn": {
+    "message": "Recupero · Attrito oltre soglia"
+  },
+  "lipmPlayground.badgeFallTilt": {
+    "message": "Caduta · Inclinazione oltre limite"
+  },
+  "lipmPlayground.badgeFallSlip": {
+    "message": "Caduta · Slittamento per attrito"
+  },
+  "lipmPlayground.badgeNotSettled": {
+    "message": "Non stabilizzato entro la durata"
+  },
+  "lipmPlayground.paramsHeading": {
+    "message": "Parametri di robot, controllore e spinta"
+  },
+  "lipmPlayground.robotLabel": {
+    "message": "Preset scala robot"
+  },
+  "lipmPlayground.robot.g1_scale": {
+    "message": "g1_scale (0.78 m)"
+  },
+  "lipmPlayground.robot.microduck_scale": {
+    "message": "microduck_scale (0.115 m)"
+  },
+  "lipmPlayground.modeLabel": {
+    "message": "Livello di controllo anti-disturbo"
+  },
+  "lipmPlayground.mode.ankle": {
+    "message": "Strategia di caviglia"
+  },
+  "lipmPlayground.mode.hip_cmp": {
+    "message": "CMP limitato"
+  },
+  "lipmPlayground.mode.stepping": {
+    "message": "Cattura multi-passo"
+  },
+  "lipmPlayground.stanceLabel": {
+    "message": "Modalità di appoggio iniziale"
+  },
+  "lipmPlayground.stance.single": {
+    "message": "Appoggio monopodalico"
+  },
+  "lipmPlayground.stance.double": {
+    "message": "Appoggio bipodalico"
+  },
+  "lipmPlayground.zCLabel": {
+    "message": "Altezza del CoM z_c (m)"
+  },
+  "lipmPlayground.pushDvLabel": {
+    "message": "Impulso di spinta |Δv| (m/s)"
+  },
+  "lipmPlayground.pushAngleLabel": {
+    "message": "Angolo di direzione spinta θ (°)"
+  },
+  "lipmPlayground.pushDurationLabel": {
+    "message": "Durata impulso di forza (ms)"
+  },
+  "lipmPlayground.impulseTag": {
+    "message": "Impulso istantaneo"
+  },
+  "lipmPlayground.maxStepLengthLabel": {
+    "message": "Falcata massima max_step_length (m)"
+  },
+  "lipmPlayground.maxStepsLabel": {
+    "message": "Numero massimo di passi max_steps"
+  },
+  "lipmPlayground.delayLabel": {
+    "message": "Latenza delle osservazioni τ_d (ms)"
+  },
+  "lipmPlayground.dcmGainLabel": {
+    "message": "Guadagno di retroazione DCM k_p"
+  },
+  "lipmPlayground.muLabel": {
+    "message": "Coefficiente di attrito statico μ"
+  },
+  "lipmPlayground.slipCausesFallToggle": {
+    "message": "slip_causes_fall (interrompi e dichiara caduta al primo slittamento)"
+  },
+  "lipmPlayground.referenceNote": {
+    "message": "Nota di riferimento: in appoggio bipodalico la semilarghezza laterale iniziale è w_nom / 2 + foot_y_half (a differenza del riferimento monopodalico foot_y_half dell'API in forma chiusa Python); lungo l'asse sagittale anteroposteriore entrambi gli appoggi usano i bordi di tallone o punta."
+  },
+  "lipmPlayground.angleHint": {
+    "message": "0° indica avanti +x, 90° a sinistra +y, ±180° indietro -x, -90° a destra -y."
+  },
+  "lipmPlayground.alertTiltTitle": {
+    "message": "Allarme caduta per inclinazione oltre limite: "
+  },
+  "lipmPlayground.alertTiltBody": {
+    "message": "Lo scostamento del CoM rispetto al piede d'appoggio attuale ha superato il cerchio limite di 45°; simulazione terminata in anticipo."
+  },
+  "lipmPlayground.alertSlipTitle": {
+    "message": "Allarme arresto per slittamento da attrito: "
+  },
+  "lipmPlayground.alertSlipBody": {
+    "message": "La forza orizzontale di reazione al suolo richiesta ha perforato il disco del cono di attrito statico di Coulomb, innescando l'arresto per slittamento."
+  },
+  "lipmPlayground.alertFrictionTitle": {
+    "message": "Avviso violazione del cono di attrito statico (modalità diagnostica): "
+  },
+  "lipmPlayground.alertFrictionBody": {
+    "message": "Il CMP richiesto dal controllore si trova fuori dal disco circolare reale del cono di attrito; attivando l'interruttore di arresto per slittamento il robot cadrebbe subito."
+  },
+  "lipmPlayground.alertHopfTitle": {
+    "message": "Avviso instabilità di Hopf da latenza: "
+  },
+  "lipmPlayground.alertHopfBody": {
+    "message": "La latenza delle osservazioni attuale ha raggiunto o superato la latenza critica di Hopf della retroazione proporzionale lineare: anche perturbazioni minime provocano oscillazioni divergenti."
+  },
+  "lipmPlayground.kpiStatusLabel": {
+    "message": "Esito simulazione / Passi"
+  },
+  "lipmPlayground.kpiStepsUnit": {
+    "message": "passi"
+  },
+  "lipmPlayground.kpiMinWidthPrefix": {
+    "message": "Largh. min passo"
+  },
+  "lipmPlayground.kpiBoundLabel": {
+    "message": "|Δv| critico chiuso vs attuale"
+  },
+  "lipmPlayground.kpiBoundSingleRef": {
+    "message": "rif. monopodalico"
+  },
+  "lipmPlayground.kpiBoundDoubleRef": {
+    "message": "inviluppo bipodalico"
+  },
+  "lipmPlayground.kpiBoundOblique": {
+    "message": "approssimazione raggio obliquo"
+  },
+  "lipmPlayground.kpiHopfLabel": {
+    "message": "Latenza critica di Hopf τ_crit"
+  },
+  "lipmPlayground.kpiFrictionLabel": {
+    "message": "Picco utilizzo attrito η_max"
+  },
+  "lipmPlayground.kpiViolTicksUnit": {
+    "message": "tick oltre soglia"
+  },
+  "lipmPlayground.kpiDcmLabel": {
+    "message": "Picco DCM / Bordo supporto"
+  },
+  "lipmPlayground.kpiMomentumLabel": {
+    "message": "Picco momento angolare |L|"
+  },
+  "lipmPlayground.topViewHeading": {
+    "message": "Piano di equilibrio 2D in pianta isotropica (+x avanti, +y sinistra)"
+  },
+  "lipmPlayground.topViewBadge": {
+    "message": "SCALE_X = SCALE_Y"
+  },
+  "lipmPlayground.topViewAriaLabel": {
+    "message": "Vista in pianta 2D isotropica del piano di equilibrio, con rettangolo del piede d'appoggio, riquadro del passo pianificato, linee di riferimento della larghezza minima anti-auto-collisione, traiettorie di CoM e ICP, segmento tra ZMP/CoP e CMP, disco circolare reale del cono di attrito statico e cerchio di caduta a 45°"
+  },
+  "lipmPlayground.sideViewHeading": {
+    "message": "Pendolo inverso in vista laterale sagittale (piano x-z)"
+  },
+  "lipmPlayground.sideViewAriaLabel": {
+    "message": "Vista laterale sagittale del pendolo inverso con superficie d'appoggio asimmetrica tallone-punta, CoM con freccia di spinta, arco parabolico del piede oscillante e proiezioni a terra di ZMP, CMP e ICP"
+  },
+  "lipmPlayground.seriesHeading": {
+    "message": "Serie temporali diagnostiche sincronizzate (clicca o trascina per spostare il cursore)"
+  },
+  "lipmPlayground.seriesAxisX": {
+    "message": "Asse principale di spinta: sagittale x (m)"
+  },
+  "lipmPlayground.seriesAxisY": {
+    "message": "Asse principale di spinta: coronale y (m)"
+  },
+  "lipmPlayground.seriesSubUtil": {
+    "message": "Utilizzo attrito η e budget momento angolare |L|/L_max"
+  },
+  "lipmPlayground.seriesAriaLabel": {
+    "message": "Grafico temporale sincronizzato: in alto le traiettorie di CoM, ICP, CoP e CMP lungo l'asse principale di spinta con i bordi di supporto; in basso l'utilizzo dell'attrito η e il budget normalizzato di momento angolare"
+  },
+  "lipmPlayground.cursorLabel": {
+    "message": "Ispezione cursore temporale (s)"
+  },
+  "lipmPlayground.snapTime": {
+    "message": "Istante / Strategia"
+  },
+  "lipmPlayground.snapCom": {
+    "message": "CoM (x, y)"
+  },
+  "lipmPlayground.snapDcm": {
+    "message": "ICP (ξx, ξy)"
+  },
+  "lipmPlayground.snapCop": {
+    "message": "CoP / CMP"
+  },
+  "lipmPlayground.snapFriction": {
+    "message": "Utilizzo attrito η"
+  },
+  "lipmPlayground.snapMomentum": {
+    "message": "Momento angolare (Lx, Ly)"
+  },
+  "lipmPlayground.legendSupport": {
+    "message": "Piede d'appoggio attuale"
+  },
+  "lipmPlayground.legendTarget": {
+    "message": "Appoggio pianificato"
+  },
+  "lipmPlayground.legendGuard": {
+    "message": "Linea anti-auto-collisione"
+  },
+  "lipmPlayground.legendCom": {
+    "message": "Traiettoria CoM"
+  },
+  "lipmPlayground.legendDcm": {
+    "message": "Traiettoria ICP/DCM"
+  },
+  "lipmPlayground.legendCop": {
+    "message": "ZMP/CoP"
+  },
+  "lipmPlayground.legendCmp": {
+    "message": "CMP (fulcro momento)"
+  },
+  "lipmPlayground.legendFrictionDisk": {
+    "message": "Disco cono attrito μ·z_c"
+  },
+  "lipmPlayground.legendFallCircle": {
+    "message": "Cerchio caduta 45°"
+  },
+  "lipmPlayground.legendSwingArc": {
+    "message": "Arco piede oscillante"
+  },
+  "lipmPlayground.legendPush": {
+    "message": "Freccia forza / impulso"
+  },
+  "lipmPlayground.legendUtil": {
+    "message": "Utilizzo attrito η"
+  },
+  "lipmPlayground.legendMomentum": {
+    "message": "Quota |L|/L_max"
+  },
+  "lipmPlayground.legendSwingShade": {
+    "message": "Fase di oscillazione"
+  },
+  "lipmPlayground.svgTagHeel": {
+    "message": "Tallone"
+  },
+  "lipmPlayground.svgTagToe": {
+    "message": "Punta"
+  },
+  "lipmPlayground.svgTagAnkle": {
+    "message": "Caviglia"
+  },
+  "lipmPlayground.svgTagLimit": {
+    "message": "η=1.0"
+  },
+  "lipmPlayground.svgTagFwd": {
+    "message": "+x avanti"
+  },
+  "lipmPlayground.svgTagLeft": {
+    "message": "+y sin."
+  },
+  "lipmPlayground.strategy.ankle": {
+    "message": "Strategia di caviglia"
+  },
+  "lipmPlayground.strategy.hip_cmp": {
+    "message": "CMP limitato"
+  },
+  "lipmPlayground.strategy.stepping": {
+    "message": "Cattura con passo"
+  },
+  "lipmPlayground.preset.g1_ankle_fwd_ok": {
+    "message": "G1 caviglia avanti OK"
+  },
+  "lipmPlayground.preset.g1_ankle_fwd_fail": {
+    "message": "G1 caviglia avanti caduta"
+  },
+  "lipmPlayground.preset.g1_ankle_bwd_fail": {
+    "message": "G1 caviglia indietro caduta"
+  },
+  "lipmPlayground.preset.g1_cmp_fwd_ok": {
+    "message": "G1 CMP limitato OK"
+  },
+  "lipmPlayground.preset.g1_step1_fwd_ok": {
+    "message": "G1 cattura 1 passo"
+  },
+  "lipmPlayground.preset.g1_step2_fwd_ok": {
+    "message": "G1 cattura 2 passi"
+  },
+  "lipmPlayground.preset.g1_step3_fwd_fail": {
+    "message": "G1 oltre 3 passi caduta"
+  },
+  "lipmPlayground.preset.g1_single_lat_step": {
+    "message": "G1 monopodalico spinta laterale"
+  },
+  "lipmPlayground.preset.g1_force_pulse_ok": {
+    "message": "G1 impulso di forza 50 ms"
+  },
+  "lipmPlayground.preset.g1_low_mu_violation": {
+    "message": "G1 avviso attrito basso"
+  },
+  "lipmPlayground.preset.microduck_bwd_fail": {
+    "message": "MicroDuck indietro caduta"
+  },
+  "lipmPlayground.preset.microduck_step_ok": {
+    "message": "MicroDuck cattura passo OK"
+  },
+  "lipmPlayground.preset.microduck_hopf_80ms": {
+    "message": "MicroDuck 80 ms Hopf"
+  },
+  "lipmPlayground.presetHint.g1_ankle_fwd_ok": {
+    "message": "G1 in appoggio monopodalico con impulso in avanti di 0.40 m/s (sotto la soglia chiusa di 0.461 m/s): basta la strategia di caviglia spostando il CoP."
+  },
+  "lipmPlayground.presetHint.g1_ankle_fwd_fail": {
+    "message": "Aumentando l'impulso in avanti a 0.50 m/s, il DCM iniziale supera il bordo della punta a 0.130 m: la strategia di caviglia pura satura e il robot cade."
+  },
+  "lipmPlayground.presetHint.g1_ankle_bwd_fail": {
+    "message": "Il tallone si ferma a -0.070 m (contro +0.130 m della punta): già -0.28 m/s supera il limite posteriore di -0.248 m/s provocando la caduta all'indietro."
+  },
+  "lipmPlayground.presetHint.g1_cmp_fwd_ok": {
+    "message": "0.70 m/s supera ampiamente il limite della caviglia; attivando la strategia d'anca CMP con momento angolare limitato il fulcro virtuale avanza oltre il piede, richiama il DCM e scarica dolcemente L entro il supporto."
+  },
+  "lipmPlayground.presetHint.g1_step1_fwd_ok": {
+    "message": "Spinta in avanti da 0.95 m/s in appoggio bipodalico: estrapolando il punto d'appoggio dopo 0.30 s di oscillazione e rispettando la larghezza minima di 0.12 m, il robot cattura in 1 passo."
+  },
+  "lipmPlayground.presetHint.g1_step2_fwd_ok": {
+    "message": "La spinta in avanti da 1.15 m/s cade tra la soglia a 1 passo (1.012 m/s) e quella a 2 passi (1.202 m/s): il robot esegue 2 passi consecutivi rispettando la protezione anti-auto-collisione sulla larghezza minima."
+  },
+  "lipmPlayground.presetHint.g1_step3_fwd_fail": {
+    "message": "1.40 m/s in avanti supera il limite catturabile in 3 passi a falcata finita: anche completando tutti e 3 i passi si verifica comunque la caduta a 45°."
+  },
+  "lipmPlayground.presetHint.g1_single_lat_step": {
+    "message": "In appoggio monopodalico (piede destro) sotto spinta laterale +y di 0.55 m/s, il piede sinistro compie 1 passo verso l'esterno (larghezza osservata 0.364 m ≥ 0.12 m) completando la cattura."
+  },
+  "lipmPlayground.presetHint.g1_force_pulse_ok": {
+    "message": "Quantità di moto equivalente a 0.90 m/s distribuita in un impulso di forza costante di 50 ms: poiché all'avvio del primo passo la forza esterna sta ancora spingendo il Capture Point, servono 2 passi per stabilizzarsi."
+  },
+  "lipmPlayground.presetHint.g1_low_mu_violation": {
+    "message": "Riducendo μ a 0.15, la modalità diagnostica rileva comunque il recupero della postura, ma il disco rosso mostra che il CMP ha perforato brevemente il cono di attrito statico (utilizzo 1.111)."
+  },
+  "lipmPlayground.presetHint.microduck_bwd_fail": {
+    "message": "Il tallone di MicroDuck dista solo 20 mm dietro l'asse della caviglia (vincolo reale dal codice del repository): già -0.22 m/s supera il limite posteriore di -0.185 m/s."
+  },
+  "lipmPlayground.presetHint.microduck_step_ok": {
+    "message": "MicroDuck ha frequenza naturale ω₀ ≈ 9.24 rad/s (circa 2.6× quella di G1): una spinta in avanti di 0.45 m/s viene catturata rapidamente in 1 passo (0.16 s di oscillazione)."
+  },
+  "lipmPlayground.presetHint.microduck_hopf_80ms": {
+    "message": "La stessa latenza di 80 ms supera la soglia critica di Hopf di MicroDuck (54.8 ms a k_p = 1.5), quindi persino una micro-spinta di 0.05 m/s oscilla fino a cadere; prova ad abbassare k_p a 0.5."
   }
 }

@@ -49,6 +49,7 @@ const sources = [
   ...walk('src/theme/DocItem/TOC').filter(file => /\.tsx?$/.test(file)),
   ...walk('src/components/docs/introduction').filter(file => /\.tsx?$/.test(file)),
   ...walk('src/components/docs/practices/RuaSafetyPlayground').filter(file => /\.tsx?$/.test(file)),
+  ...walk('src/components/docs/practices/LipmBalancePlayground').filter(file => /\.tsx?$/.test(file)),
   ...walk('src/components/docs/foundations/vla/TriRateTimelinePlayground').filter(file => /\.tsx?$/.test(file)),
 ];
 let checked = 0;

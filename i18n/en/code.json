@@ -4100,5 +4100,377 @@
   },
   "triRatePlayground.stateShort.L3": {
     "message": "L3 Latched E-Stop"
+  },
+  "lipmPlayground.eyebrow": {
+    "message": "Interactive Balance Dynamics Lab · Pure TypeScript Exact ZOH Proxy"
+  },
+  "lipmPlayground.title": {
+    "message": "Humanoid LIPM / Capture Point Dynamic Balance & Push-Recovery Lab"
+  },
+  "lipmPlayground.disclaimer": {
+    "message": "Note: This widget mirrors the sandbox's 2D constant-height LIPM analytical ZOH propagation, three-tier disturbance controller, FIFO latency queue, Hopf critical delay, and static friction cone disk criterion in pure TypeScript (zero external physics dependencies) inside the browser. Among presets, only g1_scale.z_c = 0.78 m, microduck_scale.z_c = 0.115 m, and microduck_scale.foot_x_min = -0.020 m come from in-repo docs and code; all others are idealized example parameters and do not replace MuJoCo/Isaac Lab multi-rigid-body contact simulation or hardware calibration."
+  },
+  "lipmPlayground.controlsRegionLabel": {
+    "message": "Scenario presets and playback controls"
+  },
+  "lipmPlayground.presetsLabel": {
+    "message": "Scenario Presets"
+  },
+  "lipmPlayground.play": {
+    "message": "Play"
+  },
+  "lipmPlayground.pause": {
+    "message": "Pause"
+  },
+  "lipmPlayground.stepForward": {
+    "message": "Step +0.02 s"
+  },
+  "lipmPlayground.resetScenario": {
+    "message": "Reset"
+  },
+  "lipmPlayground.badgeRecovered": {
+    "message": "Recovered"
+  },
+  "lipmPlayground.badgeFrictionWarn": {
+    "message": "Recovered · Friction Violation"
+  },
+  "lipmPlayground.badgeFallTilt": {
+    "message": "Fallen · Tilt Limit"
+  },
+  "lipmPlayground.badgeFallSlip": {
+    "message": "Fallen · Friction Slip"
+  },
+  "lipmPlayground.badgeNotSettled": {
+    "message": "Not Settled in Horizon"
+  },
+  "lipmPlayground.paramsHeading": {
+    "message": "Robot, Controller & Push Parameters"
+  },
+  "lipmPlayground.robotLabel": {
+    "message": "Robot Scale Preset"
+  },
+  "lipmPlayground.robot.g1_scale": {
+    "message": "g1_scale (0.78 m)"
+  },
+  "lipmPlayground.robot.microduck_scale": {
+    "message": "microduck_scale (0.115 m)"
+  },
+  "lipmPlayground.modeLabel": {
+    "message": "Control Tier"
+  },
+  "lipmPlayground.mode.ankle": {
+    "message": "Ankle"
+  },
+  "lipmPlayground.mode.hip_cmp": {
+    "message": "Bounded CMP"
+  },
+  "lipmPlayground.mode.stepping": {
+    "message": "Multi-Step Capture"
+  },
+  "lipmPlayground.stanceLabel": {
+    "message": "Initial Stance"
+  },
+  "lipmPlayground.stance.single": {
+    "message": "Single Support"
+  },
+  "lipmPlayground.stance.double": {
+    "message": "Double Support"
+  },
+  "lipmPlayground.zCLabel": {
+    "message": "CoM height z_c (m)"
+  },
+  "lipmPlayground.pushDvLabel": {
+    "message": "Push impulse |Δv| (m/s)"
+  },
+  "lipmPlayground.pushAngleLabel": {
+    "message": "Push angle θ (°)"
+  },
+  "lipmPlayground.pushDurationLabel": {
+    "message": "Pulse duration (ms)"
+  },
+  "lipmPlayground.impulseTag": {
+    "message": "Impulse"
+  },
+  "lipmPlayground.maxStepLengthLabel": {
+    "message": "Max step length (m)"
+  },
+  "lipmPlayground.maxStepsLabel": {
+    "message": "Max allowed steps"
+  },
+  "lipmPlayground.delayLabel": {
+    "message": "Observation latency τ_d (ms)"
+  },
+  "lipmPlayground.dcmGainLabel": {
+    "message": "DCM feedback gain k_p"
+  },
+  "lipmPlayground.muLabel": {
+    "message": "Static friction coeff μ"
+  },
+  "lipmPlayground.slipCausesFallToggle": {
+    "message": "slip_causes_fall (abort immediately on first slip)"
+  },
+  "lipmPlayground.referenceNote": {
+    "message": "Reference note: Double-support initial lateral half-width is w_nom / 2 + foot_y_half (distinct from the Python closed-form API's single-support foot_y_half baseline); sagittal fore/aft limits use the heel or toe edge in both single and double support."
+  },
+  "lipmPlayground.angleHint": {
+    "message": "0° is forward +x, 90° is left +y, ±180° is backward -x, and -90° is right -y."
+  },
+  "lipmPlayground.alertTiltTitle": {
+    "message": "Tilt-limit fall alert: "
+  },
+  "lipmPlayground.alertTiltBody": {
+    "message": "CoM offset relative to the current stance foot crossed the 45° tilt circle boundary; simulation terminated early."
+  },
+  "lipmPlayground.alertSlipTitle": {
+    "message": "Friction-slip abort alert: "
+  },
+  "lipmPlayground.alertSlipBody": {
+    "message": "Required horizontal ground reaction force pierced the Coulomb static friction cone disk, triggering slip termination."
+  },
+  "lipmPlayground.alertFrictionTitle": {
+    "message": "Static friction cone warning (diagnostic mode): "
+  },
+  "lipmPlayground.alertFrictionBody": {
+    "message": "The commanded CMP lies outside the true-circle friction cone disk; enabling slip_causes_fall will classify this as an immediate slip fall."
+  },
+  "lipmPlayground.alertHopfTitle": {
+    "message": "Hopf latency instability warning: "
+  },
+  "lipmPlayground.alertHopfBody": {
+    "message": "Current observation latency meets or exceeds the closed-loop linear feedback Hopf critical delay; even tiny perturbations trigger oscillatory divergence."
+  },
+  "lipmPlayground.kpiStatusLabel": {
+    "message": "Outcome / Steps"
+  },
+  "lipmPlayground.kpiStepsUnit": {
+    "message": "steps"
+  },
+  "lipmPlayground.kpiMinWidthPrefix": {
+    "message": "Min step width"
+  },
+  "lipmPlayground.kpiBoundLabel": {
+    "message": "Closed-Form |Δv| vs Current"
+  },
+  "lipmPlayground.kpiBoundSingleRef": {
+    "message": "Single-support ref"
+  },
+  "lipmPlayground.kpiBoundDoubleRef": {
+    "message": "Double-support envelope"
+  },
+  "lipmPlayground.kpiBoundOblique": {
+    "message": "Oblique ray approx."
+  },
+  "lipmPlayground.kpiHopfLabel": {
+    "message": "Hopf critical delay τ_crit"
+  },
+  "lipmPlayground.kpiFrictionLabel": {
+    "message": "Peak friction util η_max"
+  },
+  "lipmPlayground.kpiViolTicksUnit": {
+    "message": "violation ticks"
+  },
+  "lipmPlayground.kpiDcmLabel": {
+    "message": "Peak DCM / Support Edge"
+  },
+  "lipmPlayground.kpiMomentumLabel": {
+    "message": "Peak |L| Budget Share"
+  },
+  "lipmPlayground.topViewHeading": {
+    "message": "Isotropic Top-Down 2D Balance Plane (+x fwd, +y left)"
+  },
+  "lipmPlayground.topViewBadge": {
+    "message": "SCALE_X = SCALE_Y"
+  },
+  "lipmPlayground.topViewAriaLabel": {
+    "message": "Isotropic top-down 2D balance plane showing support foot rectangles, planned landing box, anti-self-collision minimum step-width guard lines, CoM and ICP trajectories, ZMP/CoP to CMP link, true-circle static friction cone disk, and 45-degree tilt fall boundary"
+  },
+  "lipmPlayground.sideViewHeading": {
+    "message": "Sagittal Side-View Inverted Pendulum (x-z Plane)"
+  },
+  "lipmPlayground.sideViewAriaLabel": {
+    "message": "Sagittal side-view inverted pendulum diagram showing asymmetric heel-toe support sole, CoM and push force arrow, parabolic swing-foot arc, and ground projections of ZMP, CMP, and ICP"
+  },
+  "lipmPlayground.seriesHeading": {
+    "message": "Synchronized Diagnostic Time Series (Click or Drag Cursor)"
+  },
+  "lipmPlayground.seriesAxisX": {
+    "message": "Primary axis: sagittal x (m)"
+  },
+  "lipmPlayground.seriesAxisY": {
+    "message": "Primary axis: coronal y (m)"
+  },
+  "lipmPlayground.seriesSubUtil": {
+    "message": "Friction utilization η & angular-momentum budget |L|/L_max"
+  },
+  "lipmPlayground.seriesAriaLabel": {
+    "message": "Synchronized time-series plots showing CoM, ICP, CoP, and CMP trajectories with support limits on top, and friction utilization η plus normalized angular-momentum budget below"
+  },
+  "lipmPlayground.cursorLabel": {
+    "message": "Timeline Cursor Inspection (s)"
+  },
+  "lipmPlayground.snapTime": {
+    "message": "Time / Strategy"
+  },
+  "lipmPlayground.snapCom": {
+    "message": "CoM (x, y)"
+  },
+  "lipmPlayground.snapDcm": {
+    "message": "ICP (ξx, ξy)"
+  },
+  "lipmPlayground.snapCop": {
+    "message": "CoP / CMP"
+  },
+  "lipmPlayground.snapFriction": {
+    "message": "Friction util η"
+  },
+  "lipmPlayground.snapMomentum": {
+    "message": "Angular mom. (Lx, Ly)"
+  },
+  "lipmPlayground.legendSupport": {
+    "message": "Active stance foot"
+  },
+  "lipmPlayground.legendTarget": {
+    "message": "Planned foothold"
+  },
+  "lipmPlayground.legendGuard": {
+    "message": "Anti-self-collision guard"
+  },
+  "lipmPlayground.legendCom": {
+    "message": "CoM trajectory"
+  },
+  "lipmPlayground.legendDcm": {
+    "message": "ICP/DCM trajectory"
+  },
+  "lipmPlayground.legendCop": {
+    "message": "ZMP/CoP"
+  },
+  "lipmPlayground.legendCmp": {
+    "message": "CMP (moment pivot)"
+  },
+  "lipmPlayground.legendFrictionDisk": {
+    "message": "Static friction disk μ·z_c"
+  },
+  "lipmPlayground.legendFallCircle": {
+    "message": "45° tilt fall circle"
+  },
+  "lipmPlayground.legendSwingArc": {
+    "message": "Swing-foot arc"
+  },
+  "lipmPlayground.legendPush": {
+    "message": "External force / impulse arrow"
+  },
+  "lipmPlayground.legendUtil": {
+    "message": "Friction utilization η"
+  },
+  "lipmPlayground.legendMomentum": {
+    "message": "Momentum share |L|/L_max"
+  },
+  "lipmPlayground.legendSwingShade": {
+    "message": "Swing phase interval"
+  },
+  "lipmPlayground.svgTagHeel": {
+    "message": "Heel"
+  },
+  "lipmPlayground.svgTagToe": {
+    "message": "Toe"
+  },
+  "lipmPlayground.svgTagAnkle": {
+    "message": "Ankle"
+  },
+  "lipmPlayground.svgTagLimit": {
+    "message": "η=1.0"
+  },
+  "lipmPlayground.svgTagFwd": {
+    "message": "+x Fwd"
+  },
+  "lipmPlayground.svgTagLeft": {
+    "message": "+y Left"
+  },
+  "lipmPlayground.strategy.ankle": {
+    "message": "Ankle"
+  },
+  "lipmPlayground.strategy.hip_cmp": {
+    "message": "Bounded CMP"
+  },
+  "lipmPlayground.strategy.stepping": {
+    "message": "Stepping Capture"
+  },
+  "lipmPlayground.preset.g1_ankle_fwd_ok": {
+    "message": "G1 Ankle Fwd OK"
+  },
+  "lipmPlayground.preset.g1_ankle_fwd_fail": {
+    "message": "G1 Ankle Fwd Fail"
+  },
+  "lipmPlayground.preset.g1_ankle_bwd_fail": {
+    "message": "G1 Ankle Bwd Fail"
+  },
+  "lipmPlayground.preset.g1_cmp_fwd_ok": {
+    "message": "G1 Bounded CMP OK"
+  },
+  "lipmPlayground.preset.g1_step1_fwd_ok": {
+    "message": "G1 1-Step Capture"
+  },
+  "lipmPlayground.preset.g1_step2_fwd_ok": {
+    "message": "G1 2-Step Capture"
+  },
+  "lipmPlayground.preset.g1_step3_fwd_fail": {
+    "message": "G1 3-Step Fall"
+  },
+  "lipmPlayground.preset.g1_single_lat_step": {
+    "message": "G1 Single-Foot Lat Step"
+  },
+  "lipmPlayground.preset.g1_force_pulse_ok": {
+    "message": "G1 50 ms Force Pulse"
+  },
+  "lipmPlayground.preset.g1_low_mu_violation": {
+    "message": "G1 Low-μ Warning"
+  },
+  "lipmPlayground.preset.microduck_bwd_fail": {
+    "message": "MicroDuck Bwd Fail"
+  },
+  "lipmPlayground.preset.microduck_step_ok": {
+    "message": "MicroDuck Step OK"
+  },
+  "lipmPlayground.preset.microduck_hopf_80ms": {
+    "message": "MicroDuck 80 ms Hopf"
+  },
+  "lipmPlayground.presetHint.g1_ankle_fwd_ok": {
+    "message": "G1 single-support forward impulse of 0.40 m/s (below the 0.461 m/s closed-form limit); ankle-strategy CoP modulation alone restores balance."
+  },
+  "lipmPlayground.presetHint.g1_ankle_fwd_fail": {
+    "message": "Increasing the forward impulse to 0.50 m/s pushes the initial DCM past the 0.130 m toe edge; pure ankle strategy saturates and tips over."
+  },
+  "lipmPlayground.presetHint.g1_ankle_bwd_fail": {
+    "message": "Because the heel ends at -0.070 m (vs. +0.130 m at the toe), -0.28 m/s exceeds the -0.248 m/s backward limit and tips backward."
+  },
+  "lipmPlayground.presetHint.g1_cmp_fwd_ok": {
+    "message": "At 0.70 m/s—well past the ankle limit—bounded angular-momentum CMP shifts the virtual pivot ahead of the foot, pulls the DCM back, and smoothly unwinds angular momentum inside the sole."
+  },
+  "lipmPlayground.presetHint.g1_step1_fwd_ok": {
+    "message": "Double-support forward push of 0.95 m/s; extrapolating the foothold across the 0.30 s swing while enforcing a 0.12 m minimum step width captures in 1 step."
+  },
+  "lipmPlayground.presetHint.g1_step2_fwd_ok": {
+    "message": "A 1.15 m/s forward push sits between the 1-step (1.012 m/s) and 2-step (1.202 m/s) closed-form limits, triggering 2 sequential steps while respecting the anti-self-collision guard."
+  },
+  "lipmPlayground.presetHint.g1_step3_fwd_fail": {
+    "message": "A 1.40 m/s forward push exceeds the 3-step step-length-limited capture bound; even after exhausting all 3 steps, it triggers the 45° tilt fall limit."
+  },
+  "lipmPlayground.presetHint.g1_single_lat_step": {
+    "message": "Single-support (right foot) receives a +y leftward 0.55 m/s push; the left foot steps outward in 1 step (observed step width 0.364 m ≥ 0.12 m) to capture."
+  },
+  "lipmPlayground.presetHint.g1_force_pulse_ok": {
+    "message": "An equal-momentum 0.90 m/s push spread over a 50 ms constant force pulse requires 2 steps because external force keeps driving the Capture Point forward after step 1 triggers."
+  },
+  "lipmPlayground.presetHint.g1_low_mu_violation": {
+    "message": "Lowering friction μ to 0.15 still recovers kinematically in diagnostic mode, but the red disk reveals the CMP briefly piercing the static friction cone (utilization 1.111)."
+  },
+  "lipmPlayground.presetHint.microduck_bwd_fail": {
+    "message": "MicroDuck's heel sits just 20 mm behind the ankle axis (sourced from in-repo code), so -0.22 m/s breaks the -0.185 m/s backward ankle limit."
+  },
+  "lipmPlayground.presetHint.microduck_step_ok": {
+    "message": "MicroDuck's natural frequency ω₀ ≈ 9.24 rad/s (~2.6× G1's) captures a 0.45 m/s forward push rapidly within 1 step (0.16 s swing)."
+  },
+  "lipmPlayground.presetHint.microduck_hopf_80ms": {
+    "message": "The same 80 ms latency exceeds MicroDuck's 54.8 ms Hopf critical delay at k_p = 1.5, so even a 0.05 m/s perturbation oscillates and falls; try lowering k_p to 0.5."
   }
 }

@@ -6,6 +6,8 @@ displayed_sidebar: practicesHumanoidSidebar
 description: "Sandbox di simulazione 2D LIPM + Capture Point per l'equilibrio anti-spinta basata esclusivamente sulla libreria standard di Python 3: propagazione analitica esatta ZOH rispetto a RK4, controllore anti-disturbo a tre livelli (caviglia / anca CMP limitato / passo di recupero multiplo), soglia di instabilità di Hopf da latenza delle osservazioni, criterio circolare del cono di attrito statico ed esperimenti riproducibili."
 ---
 
+import LipmBalancePlayground from '@site/src/components/docs/practices/LipmBalancePlayground';
+
 # Sandbox di simulazione di equilibrio anti-spinta LIPM + Capture Point
 
 Nel capitolo precedente, [Equilibrio dinamico bipede e controllo anti-disturbo](/docs/practices/humanoid/balance-control/placeholder#lipm-capture-point), abbiamo derivato il **Modello a pendolo inverso lineare (LIPM)** ad altezza costante, il **Capture Point istantaneo (ICP / Componente divergente del moto, DCM)** e il **Punto di momento centroidale (CMP)**, confrontando poi le ricette di addestramento RL anti-spinta di MicroDuck, Flamingo e Unitree G1 presenti nel repository. Tuttavia, limitarsi alle formule rischia di far passare in secondo piano quattro confini ingegneristici che decidono il successo o il fallimento sull'hardware reale:
@@ -73,6 +75,18 @@ Mantenendo il sistema di riferimento destrorso di [capitolo precedente §1.1](/d
 | Falcata massima avanti/indietro `max_step_length` (m) | `0.45` | `0.09` | Parametro esemplificativo idealizzato |
 | Durata della fase di oscillazione `step_duration` (s) | `0.30` | `0.16` | Parametro esemplificativo idealizzato |
 | Attrito statico predefinito `friction_coeff` | `0.70` | `0.70` | Parametro esemplificativo idealizzato |
+
+### 1.2 Laboratorio interattivo online: equilibrio dinamico e recupero da spinta \{#interactive-playground}
+
+Il laboratorio interattivo qui sotto replica nel browser in TypeScript puro (zero dipendenze fisiche esterne) i preset a doppia scala della tabella precedente insieme all'integrazione analitica esatta ZOH, al controllore anti-disturbo a tre livelli, alla coda FIFO della latenza delle osservazioni, alla latenza critica di Hopf e al criterio del disco del cono di attrito statico implementati in `lipm.py`, `controller.py` e `simulation.py`. Puoi alternare 13 scenari tipici preimpostati, regolare in tempo reale l'altezza del CoM `z_c`, l'ampiezza e l'angolo di direzione dell'impulso di spinta, la durata dell'impulso di forza costante, la falcata massima, la latenza delle osservazioni, il guadagno DCM `k_p`, il coefficiente di attrito statico e l'interruttore di interruzione per slittamento, e trascinare in modo sincronizzato il cursore temporale tra la vista in pianta 2D isotropica, il pendolo inverso sul piano sagittale e i grafici diagnostici nel tempo.
+
+<LipmBalancePlayground />
+
+**Confini di corrispondenza tra il proxy nel browser e il codice Python**:
+
+- **Dinamica e criteri allineati con esattezza**: la convenzione destrorsa degli assi, i preset a doppia scala, la transizione analitica `step_zoh`, il disaccoppiamento DCM/CMP, l'iniezione della forza esterna tramite fulcro effettivo, la logica di recupero a tre livelli (inclusa la protezione anti-auto-collisione con larghezza minima del passo `min_step_width`), la coda di latenza FIFO, la latenza critica di Hopf e il disco circolare reale del cono di attrito statico coincidono con `codes/practices/humanoid/lipm-capture-point-sandbox/`.
+- **Due affinamenti di leggibilità e margine**: in primo luogo, le coordinate del piede d'appoggio vengono salvate prima del cambio di supporto all'avvio del passo, evitando che la larghezza del passo osservata risulti nulla per durate di oscillazione minime (ad esempio 1 tick); in secondo luogo, nei KPI critici in forma chiusa si distingue esplicitamente tra **riferimento in appoggio monopodalico** (`foot_y_half`) e **inviluppo iniziale in appoggio bipodalico** (`w_nom / 2 + foot_y_half`), adottando un'approssimazione a raggio sul rettangolo di supporto per gli angoli di spinta obliqui.
+- **Origine dei parametri e ambito di semplificazione**: soltanto `g1_scale.z_c = 0.78 m`, `microduck_scale.z_c = 0.115 m` e `microduck_scale.foot_x_min = -0.020 m` provengono da documentazione e codice sorgente del repository; massa nominale, lunghezza della punta, budget di momento angolare, falcata, durata della fase di oscillazione e coefficiente di attrito sono valori esemplificativi idealizzati. La versione nel browser non esegue il confronto con RK4, la scansione per bisezione in batch né l'esportazione su file JSONL, e non sostituisce la simulazione multicorpo con contatto di MuJoCo / Isaac Lab o i test su robot reale.
 
 ## 2. Derivazione matematica principale e soglie in forma chiusa \{#math-and-bounds}
 
