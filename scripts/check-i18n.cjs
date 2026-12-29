@@ -120,6 +120,7 @@ const translatedPages = [
   'build/docs/foundations/rl-for-robotics/intro.html',
   'build/docs/foundations/agentic-robotics/intro.html',
   'build/docs/foundations/agentic-robotics/from-vla-to-rua.html',
+  'build/docs/foundations/agentic-robotics/rua-runtime-and-safety.html',
 ];
 assert(translatedPages.length > 2, 'Missing introduction pages');
 for (const locale of locales) {

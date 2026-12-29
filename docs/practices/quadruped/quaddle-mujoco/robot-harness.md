@@ -36,7 +36,7 @@ flowchart TD
     C -->|"恢复耗尽 / 通道封闭 / 摔倒"| X["立刻安全停车，如实报告未完成"]
 ```
 
-这种“低频语义判断 + 本地确定性执行外壳 + 可测试原子技能（含动作策略模型）”的思路，与具身前沿将长程规划和执行校验解耦的研究方向高度一致（参考 [CoRL The Harness](https://web.eecs.umich.edu/~stellayu/publication/2026harnessCoRLL.html) 与 [四足巡检 HROS](https://arxiv.org/abs/2609.11225)）。
+这种“低频语义判断 + 本地确定性执行外壳 + 可测试原子技能（含动作策略模型）”的思路，与具身前沿将长程规划和执行校验解耦的研究方向高度一致（参考 [CoRL The Harness](https://web.eecs.umich.edu/~stellayu/publication/2026harnessCoRLL.html) 与 [四足巡检 HROS](https://arxiv.org/abs/2609.11225)）。更完整的理论推导（端到端延迟预算、观测新鲜度边界、MCP 技能契约、`robotd`/持久化 Python 内核分层与 Temporal Verifier）见 [RUA 第 2 章：低延迟运行时架构、MCP 工具契约、时序验证器与安全围栏](/docs/foundations/agentic-robotics/rua-runtime-and-safety)。
 
 ## 2. 三种调度架构对比：`fixed` vs `step` vs `event` \{#supervisors}
 

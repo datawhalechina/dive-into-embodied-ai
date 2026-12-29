@@ -32,7 +32,7 @@ flowchart TD
     C -->|"Retries exhausted / blocked / fallen"| X["Immediate safe_stop; honestly report incomplete"]
 ```
 
-References: [CoRL The Harness](https://web.eecs.umich.edu/~stellayu/publication/2026harnessCoRLL.html) · [Quadruped Inspection HROS](https://arxiv.org/abs/2609.11225).
+References: [CoRL The Harness](https://web.eecs.umich.edu/~stellayu/publication/2026harnessCoRLL.html) · [Quadruped Inspection HROS](https://arxiv.org/abs/2609.11225). For the full theoretical treatment—end-to-end latency budgets, observation freshness bounds, MCP skill contracts, `robotd` / persistent Python kernel layering, and the Temporal Verifier—see [RUA Chapter 2: Low-Latency Runtime Architecture, MCP Tool Contracts, Temporal Verifiers, and Safety Guardrails](/docs/foundations/agentic-robotics/rua-runtime-and-safety).
 
 ## 2. Three Supervisors: `fixed` vs `step` vs `event` \{#supervisors}
 

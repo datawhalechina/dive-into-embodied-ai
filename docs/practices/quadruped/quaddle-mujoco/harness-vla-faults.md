@@ -115,4 +115,4 @@ OPENBLAS_NUM_THREADS=1 .venv-rl/bin/python tests_harness_and_bridge.py
 - 注入的旧帧被准确拦截 1 次（`stale_rejects: 1`），拦截瞬间强制切入 `stop`；
 - 上层 10 Hz 累计发出 `85` 次技能调用，经 `OpenCatBridge` 去重与节流后仅向串口发射 `8` 条有效 OpenCat 令牌（`kwkF ×4`、`ktrR ×2`、`kbalance ×2`），省去 90% 冗余写串口开销。
 
-仿真世界里的五层系统已经彻底合龙。最后两章进入 **模块 5：Sim2Real 与真机预备**，在 [第 11 章：OpenCat 协议与串口桥接](./sim2real-opencat) 中，我们把刚导出的 `trace.json` 送进真机桥接层做台架前验证。
+仿真世界里的五层系统已经彻底合龙。关于本章故障门禁、独立评审器、`PlannerBackend` 兜底与 `OpenCatBridge` 节流/急停背后的通用理论框架（延迟预算方程、帧龄与制动距离上界、Temporal Verifier 状态机及硬安全围栏），可对照阅读 [RUA 第 2 章：低延迟运行时架构、MCP 工具契约、时序验证器与安全围栏](/docs/foundations/agentic-robotics/rua-runtime-and-safety)。最后两章进入 **模块 5：Sim2Real 与真机预备**，在 [第 11 章：OpenCat 协议与串口桥接](./sim2real-opencat) 中，我们把刚导出的 `trace.json` 送进真机桥接层做台架前验证。
