@@ -128,6 +128,7 @@ const translatedPages = [
   'build/docs/practices/robot-arm/imitation-learning/placeholder.html',
   'build/docs/practices/robot-arm/ros2-arm-control/placeholder.html',
   'build/docs/practices/quadruped/sim2real-guide/placeholder.html',
+  'build/docs/practices/quadruped/sim2sim/placeholder.html',
   'build/docs/practices/mobile-manipulation/placeholder.html',
   'build/docs/practices/mobile-manipulation/navigation-basics/placeholder.html',
   'build/docs/practices/mobile-manipulation/vision-language-nav/placeholder.html',

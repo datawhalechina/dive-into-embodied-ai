@@ -200,7 +200,7 @@ The delay, damping, and friction parameters above must be identified from **real
 
 ## 6. Sim2Sim Pre-Deployment Checklist and In-Repo Practice \{#practice}
 
-Before exporting ONNX from your trainer to MuJoCo Sim2Sim or physical hardware, verify all seven gates below (see [Sim2Sim Verification Practical Guide](/docs/practices/quadruped/sim2sim/placeholder) (currently in Chinese) for cross-engine debugging details):
+Before exporting ONNX from your trainer to MuJoCo Sim2Sim or physical hardware, verify all seven gates below (see [Sim2Sim Verification Practical Guide](/docs/practices/quadruped/sim2sim/placeholder) for cross-engine debugging details):
 
 - [ ] **Name-based joint & actuator mapping**: Never hardcode array indices; build explicit `policy_idx ↔ joint_id ↔ actuator_id` maps (preventing DFS vs. BFS joint-order bugs).
 - [ ] **Consistent observation contract & frame signs**: Check `wxyz / xyzw` quaternion ordering, body-frame angular velocity, upright projected gravity `[0, 0, -1]`, horizontal local-frame reference transforms, and bake `EmpiricalNormalization` / `VecNormalize` statistics into the ONNX graph.
@@ -215,5 +215,5 @@ Before exporting ONNX from your trainer to MuJoCo Sim2Sim or physical hardware, 
 - **Simplified periodic phase tracking**: [Unitree G1 locomotion overview](/docs/practices/humanoid/unitree-g1/) (currently in Chinese) (12-DoF 47D observation + `T = 0.8 s` phase encoding + stateless LSTM ONNX deployment) · [Reward decomposition](/docs/practices/humanoid/unitree-g1/reward-and-training) (currently in Chinese) · [AMP / Get-Up / GR00T WBC](/docs/practices/humanoid/unitree-g1/whole-body-extensions) (currently in Chinese)
 - **MoCap-free curriculum learning**: [MicroDuck 12-step wall-jump curriculum](/docs/practices/humanoid/microduck-rl/wall-curriculum) (currently in Chinese) (chaining run, jump, roll, and a `5 cm` low wall, with `PPOWithSymmetry` mirror loss and midroll reverse curriculum to escape the 180°–220° supine potential well)
 - **Dynamic balance & residual baseline**: [Bipedal dynamic balance and disturbance rejection](/docs/practices/humanoid/balance-control/placeholder) · [Petoi Quaddle residual PPO foundations](/docs/practices/quadruped/quaddle-mujoco/residual-ppo)
-- **Cross-simulator verification toolchain**: [Flamingo ONNX export & MuJoCo Sim2Sim](/docs/practices/humanoid/flamingo-isaaclab/onnx-and-sim2sim) (currently in Chinese) · [Sim2Sim verification practical guide](/docs/practices/quadruped/sim2sim/placeholder) (currently in Chinese)
+- **Cross-simulator verification toolchain**: [Flamingo ONNX export & MuJoCo Sim2Sim](/docs/practices/humanoid/flamingo-isaaclab/onnx-and-sim2sim) (currently in Chinese) · [Sim2Sim verification practical guide](/docs/practices/quadruped/sim2sim/placeholder)
 - **Zero-setup browser playground**: Open the [online simulation lab](/simulation) and press `P` on **Unitree G1 / H1 / H1-2 / MicroDuck** to test closed-loop push recovery live.
