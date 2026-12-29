@@ -218,5 +218,5 @@ $$
 - **无需动捕的课程学习路线**：[MicroDuck 12 步跳墙课程](/docs/practices/humanoid/microduck-rl/wall-curriculum)（串联跑跳滚翻与 `5 cm` 矮墙，含 `PPOWithSymmetry` 对称损失与突破 180°–220° 仰面势阱的 midroll 反向课程）
 - **动态平衡与残差对照**：[双足动态平衡与抗扰控制](/docs/practices/humanoid/balance-control/placeholder) · [Petoi Quaddle 残差 PPO 入门](/docs/practices/quadruped/quaddle-mujoco/residual-ppo)
 - **跨仿真验证工具链**：[Flamingo ONNX 导出与 MuJoCo Sim2Sim](/docs/practices/humanoid/flamingo-isaaclab/onnx-and-sim2sim) · [Sim2Sim 验证实战指南](/docs/practices/quadruped/sim2sim/placeholder)
-- **上层双臂与全身操作前沿**：[VLA 第 15 章：双臂协同与全身移动操作前沿（ALOHA / Helix / DexVLA）](/docs/foundations/vla/bimanual-and-loco-manipulation)
+- **上层双臂与全身操作前沿**：[VLA 第 15 章：双臂协同与全身移动操作前沿（ALOHA / Helix / DexVLA）](/docs/foundations/vla/bimanual-and-loco-manipulation) · [VLA 第 16 章：人类第一视角视频迁移与超大规模真机数据（EgoHumanoid / AgiBot World）](/docs/foundations/vla/human-video-and-cross-embodiment-data)
 - **零配置在线试玩**：打开 [在线仿真实验室](/simulation)，在 **Unitree G1 / H1 / H1-2 / MicroDuck** 上直接按 `P` 体验闭环推撞恢复。

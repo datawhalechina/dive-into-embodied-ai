@@ -67,18 +67,20 @@ Image observations + language instructions
 | 13 | Edge deployment & tri-rate async inference | How Agent 1Hz / VLA 50Hz / PD 500Hz decouple with low latency and degrade safely |
 | 14 | Open-weights VLA & humanoid models comparison | How to choose among SmolVLA, OpenVLA-OFT, and GR00T N1 and connect to tri-rate edge deployment |
 | 15 | Bimanual & whole-body loco-manipulation frontier | How the ALOHA lineage, Figure Helix dual-system, and DexVLA bridge closed-chain compliance and whole-body coupling |
+| 16 | Egocentric human video transfer & large-scale real-robot data | How EgoHumanoid, latent action learning, AgiBot World, and cross-embodiment pretraining recipes break through the data ceiling |
 
 ## 5. Reading guide \{#5-阅读建议}
 
-- Recommended sequence: `1 -> 2 -> 3 -> ... -> 15`
-- Engineering & deployment focus: prioritize `5 -> 10 -> 13 -> 14 -> 15 -> 11`
-- Open-weights selection focus: prioritize `5 -> 8 -> 14 -> 15 -> 13`
-- Action modeling focus: prioritize `6 -> 7 -> 8 -> 9 -> 15`
-- Frontier trends focus: prioritize `1 -> 9 -> 11 -> 12 -> 15`
+- Recommended sequence: `1 -> 2 -> 3 -> ... -> 16`
+- Engineering & deployment focus: prioritize `5 -> 10 -> 13 -> 14 -> 15 -> 16 -> 11`
+- Open-weights selection focus: prioritize `5 -> 8 -> 14 -> 15 -> 16 -> 13`
+- Action modeling focus: prioritize `6 -> 7 -> 8 -> 9 -> 15 -> 16`
+- Data & scaling focus: prioritize `4 -> 8 -> 9 -> 16 -> 11`
+- Frontier trends focus: prioritize `1 -> 9 -> 11 -> 12 -> 15 -> 16`
 
 ## 6. Chapter directory \{#6-章节目录}
 
-The series guide and all 15 chapters (Chapters 1–15) are translated into English.
+The series guide and all 16 chapters (Chapters 1–16) are translated into English.
 
 - [1. A line from language to action](/docs/foundations/vla/vla_landscape)
 - [2. RT-1: why 3 Hz, why 256 bins](/docs/foundations/vla/rt1_architecture)
@@ -95,3 +97,4 @@ The series guide and all 15 chapters (Chapters 1–15) are translated into Engli
 - [13. Edge Low-Latency Deployment and Tri-Rate Asynchronous Inference Architecture (Agent 1Hz + VLA 50Hz + PD 500Hz)](/docs/foundations/vla/edge-deployment-and-tri-rate-architecture)
 - [14. Open-Weights Lightweight VLAs & Humanoid Foundation Models: SmolVLA, OpenVLA-OFT, and GR00T N1](/docs/foundations/vla/open-weights-vla-and-humanoid-models)
 - [15. Bimanual Manipulation and Whole-Body Loco-Manipulation Frontier: ALOHA, Helix, and DexVLA](/docs/foundations/vla/bimanual-and-loco-manipulation)
+- [16. Egocentric Human Video Transfer & Large-Scale Real-Robot Data: EgoHumanoid, AgiBot World, and Cross-Embodiment Pretraining](/docs/foundations/vla/human-video-and-cross-embodiment-data)

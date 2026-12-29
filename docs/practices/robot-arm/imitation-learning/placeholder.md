@@ -139,7 +139,7 @@ sample = dataset[100]
 
 - **从零跑通首个闭环**：优先用同构主从遥操作（如 [SO-101](/docs/practices/robot-arm/data-collection/so101-lerobot-real) 单臂或 ALOHA 双臂），先消除运动学重定向与遮挡变量，最快验证模型与数据管线。
 - **跨场景规模化采数**：当单工作站成为产能瓶颈时，评估 UMI 式手持夹爪并行外出采数，但必须先锁定与部署机器人一致的夹爪指尖几何、相机视场角与外参标定，再用真机示教完成域校准。
-- **开放世界语义与长尾物体**：把第一视角人类视频和 Web 图文留在**上层预训练/高层子任务层**，切忌跳过动作对齐把它直接当低层控制标签。
+- **开放世界语义与长尾物体**：把第一视角人类视频和 Web 图文留在**上层预训练/高层子任务层**，切忌跳过动作对齐把它直接当低层控制标签。关于五维形态鸿沟、$\mathrm{SE}(3)$ 视角对齐、潜动作学习（Genie LAM / LAPA / UniVLA / GO-1）与 **EgoHumanoid V1/V2** 的完整机制拆解，详见 [VLA 第 16 章：人类第一视角视频迁移与超大规模真机数据](/docs/foundations/vla/human-video-and-cross-embodiment-data)。
 
 ---
 
@@ -508,4 +508,4 @@ $$
 - **长时程后训练与轻量 VLA 闭环**：[π₀.₅ + RECAP（LIBERO 复现）](/docs/practices/vla/recap) · [Quaddle 第 6 章：VLA 数据工程](/docs/practices/quadruped/quaddle-mujoco/vla-data) · [Quaddle 第 7 章：SmolVLA 微调与 Temporal Ensembling](/docs/practices/quadruped/quaddle-mujoco/vla-training)
 - **执行安全与契约校验**：[RUA 机械臂 MCP 沙盒实战](/docs/practices/robot-arm/rua-mcp-sandbox) · [机械臂系列总览](/docs/practices/robot-arm/placeholder)
 - **数据资源与开源基准索引**：[具身数据集](/docs/introduction/resources/datasets)
-- **理论底座与论文精读**：[数据工程与模仿学习理论](/docs/foundations/rl-for-robotics/imitation-learning) · [ACT 原理精读](/docs/foundations/vla/act_action_chunking) · [Diffusion Policy 原理精读](/docs/foundations/vla/diffusion_policy) · [Open X-Embodiment 与数据扩展](/docs/foundations/vla/openx_data_scaling) · [π₀ 架构与训练配方](/docs/foundations/vla/pi0_foundation_model) · [π₀.₅ 开放世界与分层执行](/docs/foundations/vla/pi05_open_world) · [π₀.₆ 在线闭环与优势策略](/docs/foundations/vla/pi06_online_learning)
+- **理论底座与论文精读**：[数据工程与模仿学习理论](/docs/foundations/rl-for-robotics/imitation-learning) · [ACT 原理精读](/docs/foundations/vla/act_action_chunking) · [Diffusion Policy 原理精读](/docs/foundations/vla/diffusion_policy) · [Open X-Embodiment 与数据扩展](/docs/foundations/vla/openx_data_scaling) · [π₀ 架构与训练配方](/docs/foundations/vla/pi0_foundation_model) · [π₀.₅ 开放世界与分层执行](/docs/foundations/vla/pi05_open_world) · [π₀.₆ 在线闭环与优势策略](/docs/foundations/vla/pi06_online_learning) · [人类第一视角视频迁移与超大规模真机数据（VLA 第 16 章）](/docs/foundations/vla/human-video-and-cross-embodiment-data)

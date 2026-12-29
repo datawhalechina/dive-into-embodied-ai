@@ -67,18 +67,20 @@ Osservazioni visive + Istruzioni linguistiche
 | 13 | Deployment edge e inferenza asincrona a tre frequenze | Come disaccoppiare a bassa latenza Agent 1Hz / VLA 50Hz / PD 500Hz con degradazione sicura |
 | 14 | Confronto tra VLA open-weights leggeri e modelli fondazionali umanoidi | Come scegliere tra SmolVLA, OpenVLA-OFT e GR00T N1 e come collegarli all'architettura edge a tre frequenze |
 | 15 | Frontiere della manipolazione bimanuale e della loco-manipolazione a corpo intero | Come la genealogia ALOHA, il doppio sistema Figure Helix e DexVLA procedono verso la cedevolezza a catena chiusa e l'accoppiamento a corpo intero |
+| 16 | Trasferimento da video umani e dati reali su larghissima scala | Come cooperano EgoHumanoid, apprendimento di azioni latenti, AgiBot World e ricette di pre-addestramento cross-embodiment per superare il tetto dei dati |
 
 ## 5. Consigli di lettura \{#5-阅读建议}
 
-- Ordine consigliato: `1 -> 2 -> 3 -> ... -> 15`
-- Se sei orientato al deployment ingegneristico: leggi prima `5 -> 10 -> 13 -> 14 -> 15 -> 11`
-- Se sei orientato alla selezione open source: leggi prima `5 -> 8 -> 14 -> 15 -> 13`
-- Se sei orientato alla modellazione dell'azione: leggi prima `6 -> 7 -> 8 -> 9 -> 15`
-- Se sei orientato alle tendenze di frontiera: leggi prima `1 -> 9 -> 11 -> 12 -> 15`
+- Ordine consigliato: `1 -> 2 -> 3 -> ... -> 16`
+- Se sei orientato al deployment ingegneristico: leggi prima `5 -> 10 -> 13 -> 14 -> 15 -> 16 -> 11`
+- Se sei orientato alla selezione open source: leggi prima `5 -> 8 -> 14 -> 15 -> 16 -> 13`
+- Se sei orientato alla modellazione dell'azione: leggi prima `6 -> 7 -> 8 -> 9 -> 15 -> 16`
+- Se sei orientato ai dati e allo scaling: leggi prima `4 -> 8 -> 9 -> 16 -> 11`
+- Se sei orientato alle tendenze di frontiera: leggi prima `1 -> 9 -> 11 -> 12 -> 15 -> 16`
 
 ## 6. Indice dei capitoli \{#6-章节目录}
 
-Questa guida introduttiva e tutti i capitoli della serie (capitoli 1–15) sono tradotti in italiano.
+Questa guida introduttiva e tutti i capitoli della serie (capitoli 1–16) sono tradotti in italiano.
 
 - [1. Una linea dal linguaggio all'azione](/docs/foundations/vla/vla_landscape)
 - [2. RT-1: perché 3 Hz e perché 256 bin](/docs/foundations/vla/rt1_architecture)
@@ -95,3 +97,4 @@ Questa guida introduttiva e tutti i capitoli della serie (capitoli 1–15) sono 
 - [13. Deployment edge a bassa latenza e architettura di inferenza asincrona a tre frequenze (Agent 1Hz + VLA 50Hz + PD 500Hz)](/docs/foundations/vla/edge-deployment-and-tri-rate-architecture)
 - [14. Confronto tra VLA open-weights leggeri e modelli fondazionali umanoidi: SmolVLA, OpenVLA-OFT e GR00T N1](/docs/foundations/vla/open-weights-vla-and-humanoid-models)
 - [15. Frontiere della manipolazione bimanuale e della loco-manipolazione a corpo intero: ALOHA, Helix e DexVLA](/docs/foundations/vla/bimanual-and-loco-manipulation)
+- [16. Trasferimento da video umani in prima persona e dati reali su larghissima scala: EgoHumanoid, AgiBot World e pre-addestramento cross-embodiment](/docs/foundations/vla/human-video-and-cross-embodiment-data)
