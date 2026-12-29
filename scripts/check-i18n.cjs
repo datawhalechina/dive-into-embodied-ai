@@ -151,6 +151,7 @@ const translatedPages = [
   'build/docs/foundations/vla/bimanual-and-loco-manipulation.html',
   'build/docs/foundations/vla/human-video-and-cross-embodiment-data.html',
   'build/docs/foundations/vla/tactile-and-force-aware-vla.html',
+  'build/docs/foundations/vla/deformable-object-manipulation.html',
   'build/docs/foundations/world-model/intro.html',
   'build/docs/foundations/rl-for-robotics/intro.html',
   'build/docs/foundations/agentic-robotics/intro.html',

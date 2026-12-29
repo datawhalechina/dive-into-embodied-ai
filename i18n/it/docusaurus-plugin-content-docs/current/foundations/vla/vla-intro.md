@@ -69,20 +69,21 @@ Osservazioni visive + Istruzioni linguistiche
 | 15 | Frontiere della manipolazione bimanuale e della loco-manipolazione a corpo intero | Come la genealogia ALOHA, il doppio sistema Figure Helix e DexVLA procedono verso la cedevolezza a catena chiusa e l'accoppiamento a corpo intero |
 | 16 | Trasferimento da video umani e dati reali su larghissima scala | Come cooperano EgoHumanoid, apprendimento di azioni latenti, AgiBot World e ricette di pre-addestramento cross-embodiment per superare il tetto dei dati |
 | 17 | Frontiere dei VLA force-aware e visuo-tattili | Come rappresentazioni tattili auto-supervisionate Sparsh, routing dinamico ForceVLA e Tactile-VLA superano i punti ciechi di contatto della sola visione |
+| 18 | Frontiere della manipolazione di oggetti deformabili | Evoluzione di SoftGym, GarmentLab e DexGarmentLab per simulazione di tessuti/indumenti, raccolta dati, politica gerarchica HALO e Sim2Real, con sandbox di fumo per tessuti su sola CPU |
 
 ## 5. Consigli di lettura \{#5-阅读建议}
 
-- Ordine consigliato: `1 -> 2 -> 3 -> ... -> 17`
-- Se sei orientato al deployment ingegneristico: leggi prima `5 -> 10 -> 13 -> 14 -> 15 -> 16 -> 17 -> 11`
-- Se sei orientato alla selezione open source: leggi prima `5 -> 8 -> 14 -> 15 -> 16 -> 17 -> 13`
-- Se sei orientato alla modellazione dell'azione: leggi prima `6 -> 7 -> 8 -> 9 -> 15 -> 16 -> 17`
-- Se sei orientato a contatto e manipolazione forza/tatto: leggi prima `6 -> 7 -> 8 -> 13 -> 15 -> 17`
-- Se sei orientato ai dati e allo scaling: leggi prima `4 -> 8 -> 9 -> 16 -> 11`
-- Se sei orientato alle tendenze di frontiera: leggi prima `1 -> 9 -> 11 -> 12 -> 15 -> 16 -> 17`
+- Ordine consigliato: `1 -> 2 -> 3 -> ... -> 18`
+- Se sei orientato al deployment ingegneristico: leggi prima `5 -> 10 -> 13 -> 14 -> 15 -> 16 -> 17 -> 18 -> 11`
+- Se sei orientato alla selezione open source: leggi prima `5 -> 8 -> 14 -> 15 -> 16 -> 17 -> 18 -> 13`
+- Se sei orientato alla modellazione dell'azione: leggi prima `6 -> 7 -> 8 -> 9 -> 15 -> 16 -> 17 -> 18`
+- Se sei orientato a contatto e manipolazione forza/tatto: leggi prima `6 -> 7 -> 8 -> 13 -> 15 -> 17 -> 18`
+- Se sei orientato ai dati e allo scaling: leggi prima `4 -> 8 -> 9 -> 16 -> 18 -> 11`
+- Se sei orientato alle tendenze di frontiera: leggi prima `1 -> 9 -> 11 -> 12 -> 15 -> 16 -> 17 -> 18`
 
 ## 6. Indice dei capitoli \{#6-章节目录}
 
-Questa guida introduttiva e tutti i capitoli della serie (capitoli 1–17) sono tradotti in italiano.
+Questa guida introduttiva e tutti i capitoli della serie (capitoli 1–18) sono tradotti in italiano.
 
 - [1. Una linea dal linguaggio all'azione](/docs/foundations/vla/vla_landscape)
 - [2. RT-1: perché 3 Hz e perché 256 bin](/docs/foundations/vla/rt1_architecture)
@@ -101,3 +102,4 @@ Questa guida introduttiva e tutti i capitoli della serie (capitoli 1–17) sono 
 - [15. Frontiere della manipolazione bimanuale e della loco-manipolazione a corpo intero: ALOHA, Helix e DexVLA](/docs/foundations/vla/bimanual-and-loco-manipulation)
 - [16. Trasferimento da video umani in prima persona e dati reali su larghissima scala: EgoHumanoid, AgiBot World e pre-addestramento cross-embodiment](/docs/foundations/vla/human-video-and-cross-embodiment-data)
 - [17. Frontiere dei VLA force-aware e visuo-tattili: Sparsh, ForceVLA e Tactile-VLA](/docs/foundations/vla/tactile-and-force-aware-vla)
+- [18. Frontiere della manipolazione di oggetti deformabili: SoftGym, GarmentLab e DexGarmentLab](/docs/foundations/vla/deformable-object-manipulation)
