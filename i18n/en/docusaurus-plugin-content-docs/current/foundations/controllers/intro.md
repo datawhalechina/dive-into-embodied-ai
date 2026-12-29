@@ -32,7 +32,7 @@ After completing this series, you should be able to answer these questions:
 
 ## Chapters \{#课程章节}
 
-This overview and Chapters 1–3 are translated; Chapters 4–8 linked below are currently available in Chinese and display a translation notice when opened.
+This overview and Chapters 1–6 are translated; Chapters 7–8 linked below are currently available in Chinese and display a translation notice when opened.
 
 | Chapter | Topic | What you will learn |
 |---|---|---|
