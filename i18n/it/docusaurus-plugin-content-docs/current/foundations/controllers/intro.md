@@ -32,7 +32,7 @@ Al termine di questo percorso dovresti saper rispondere a queste domande:
 
 ## Capitoli del corso \{#课程章节}
 
-Questa panoramica e i capitoli da 1 a 6 sono in italiano; i capitoli collegati da 7 a 8 sono attualmente disponibili in cinese e mostrano un avviso di traduzione all'apertura.
+Questa panoramica e tutti i capitoli da 1 a 8 sono in italiano.
 
 | Capitolo | Tema | Che cosa imparerai |
 |---|---|---|

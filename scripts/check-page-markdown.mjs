@@ -45,7 +45,7 @@ assert.throws(() => pageToMarkdown(parse('<button>Only chrome</button>'), url));
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const pages = [
   'build/docs/introduction/intro.html', 'build/en/docs/introduction/intro.html',
-  'build/en/docs/foundations/controllers/integration.html',
+  'build/en/docs/foundations/communication/can-mcu.html',
   'build/docs/foundations/rl-for-robotics/mdp.html',
   'build/en/docs/foundations/rl-for-robotics/mdp.html',
 ];
@@ -56,7 +56,7 @@ for (const file of pages) {
   const result = pageToMarkdown(surface, url);
   assert(result.includes('# '), `${file}: missing heading`);
   assert(!result.includes('Markdown 选项') && !result.includes('Markdown options'), `${file}: included copy controls`);
-  if (file.includes('controllers')) assert(result.includes('This page is currently available in Chinese.'));
+  if (file.includes('can-mcu')) assert(result.includes('This page is currently available in Chinese.'));
   if (file.endsWith('/mdp.html')) {
     // Explanations must remain available when copied while their panels are closed.
     assert(surface.querySelector('details:not([open])'), `${file}: missing collapsed explanation`);

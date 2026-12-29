@@ -119,6 +119,8 @@ const translatedPages = [
   'build/docs/foundations/controllers/trajectory-tracking.html',
   'build/docs/foundations/controllers/mpc.html',
   'build/docs/foundations/controllers/impedance-force-control.html',
+  'build/docs/foundations/controllers/integration.html',
+  'build/docs/foundations/controllers/practice-roadmap.html',
   'build/docs/foundations/simulation/intro.html',
   'build/docs/foundations/vlm/intro.html',
   'build/docs/foundations/vla/vla-intro.html',
@@ -204,7 +206,7 @@ for (const locale of locales) {
     const alternate = file.replace('build/', `build/${locale}/`);
     assert(fs.existsSync(path.join(root, alternate)), `${locale}: missing tutorial route ${alternate}`);
   }
-  const fallbackPath = 'docs/foundations/controllers/integration';
+  const fallbackPath = 'docs/foundations/communication/can-mcu';
   const fallback = parse(`build/${locale}/${fallbackPath}.html`);
   const fallbackNotice = fallback.querySelector('[data-translation-notice="fallback"]');
   assert(fallbackNotice, `${locale}: missing fallback notice`);
