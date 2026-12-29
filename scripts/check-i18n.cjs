@@ -128,6 +128,7 @@ const translatedPages = [
   'build/docs/foundations/controllers/impedance-force-control.html',
   'build/docs/foundations/controllers/integration.html',
   'build/docs/foundations/controllers/practice-roadmap.html',
+  'build/docs/foundations/controllers/optimal-control-and-motion-gen-stack.html',
   'build/docs/foundations/simulation/intro.html',
   'build/docs/foundations/simulation/gpu-simulators-and-world-models.html',
   'build/docs/foundations/vlm/intro.html',

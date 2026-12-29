@@ -138,6 +138,7 @@ const sidebars: SidebarsConfig = {
         { type: 'doc', id: 'foundations/controllers/impedance-force-control', label: '6. 阻抗与力控' },
         { type: 'doc', id: 'foundations/controllers/integration', label: '7. 系统集成' },
         { type: 'doc', id: 'foundations/controllers/practice-roadmap', label: '8. 练习路线' },
+        { type: 'doc', id: 'foundations/controllers/optimal-control-and-motion-gen-stack', label: '9. 最优控制与规划工程栈' },
       ],
     },
   ],

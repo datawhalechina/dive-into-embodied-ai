@@ -658,7 +658,7 @@ sudo cyclictest -t -p99 -m -i200
 - **ROS 2 与 MoveIt 2 完整课程**：[ROS 2 工程基础与 MoveIt 2 课程导览](/docs/foundations/robotics-and-ros2/intro)、[第 9 讲 URDF 建模](/docs/foundations/robotics-and-ros2/urdf_and_rsp)、[第 10 讲 MoveIt 2 基础](/docs/foundations/robotics-and-ros2/moveit2_basics) 与 [第 11 讲 MoveIt 2 仿真项目实战](/docs/foundations/robotics-and-ros2/moveit2_project)。
 - **底层总线与实时通信**：[物理安全工程与故障树分析](/docs/foundations/hardware/physical-safety-and-fault-trees)（协作安全包络、STO/SS1、FTA 故障树与跨平台签核表） · [CAN 与 MCU 通信](/docs/foundations/communication/can-mcu)（带宽计算、SocketCAN 抓包、MIT 协议与硬件排障）。
 - **低成本真机接线入门**：[SO-101 + LeRobot 真机教程](/docs/practices/robot-arm/data-collection/so101-lerobot-real)（串口识别、低风险点动与动作链路跑通）。
-- **控制理论与跨平台安全迁移**：[轨迹跟踪](/docs/foundations/controllers/trajectory-tracking)、[阻抗与力控](/docs/foundations/controllers/impedance-force-control) 与 [Sim2Real 工程部署指南](/docs/practices/quadruped/sim2real-guide/placeholder)。
+- **控制理论与跨平台安全迁移**：[轨迹跟踪](/docs/foundations/controllers/trajectory-tracking)、[阻抗与力控](/docs/foundations/controllers/impedance-force-control)、[最优控制与规划工程栈（Pinocchio / Crocoddyl / cuRobo）](/docs/foundations/controllers/optimal-control-and-motion-gen-stack)（含 GPU 并行无碰撞运动生成 vs MoveIt 2 选型矩阵与时间基准对齐）与 [Sim2Real 工程部署指南](/docs/practices/quadruped/sim2real-guide/placeholder)。
 
 :::note[本章验证边界（交付说明）]
 本章代码骨架（C++ `SystemInterface`、Python `FollowJointTrajectory` 客户端）、YAML 配置（`ros2_controllers.yaml`、`servo_parameters.yaml`、`ompl_planning.yaml`、`joint_limits.yaml`）以及诊断命令均按 ROS 2 Jazzy、MoveIt 2 与 Linux `rt-tests` 官方语义核对编写，**未在本机连接真实机械臂、USB-CAN 设备或 `PREEMPT_RT` 内核执行编译与实测**。文档站构建检查仅验证页面渲染、链接、锚点与公式引用，上线实体机械臂前务必完成第 7 节四阶段分级上电验收并填入第 6 节实测延迟记录。

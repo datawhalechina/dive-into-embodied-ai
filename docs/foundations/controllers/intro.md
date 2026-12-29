@@ -19,6 +19,7 @@ displayed_sidebar: foundationsControllersSidebar
   -> MPC
   -> 阻抗控制与力控
   -> ROS2 / 仿真 / RL / VLA 集成
+  -> 最优控制与规划工程栈（Pinocchio / Crocoddyl / cuRobo）
 ```
 
 学完后，你应该能回答这些问题：
@@ -29,6 +30,7 @@ displayed_sidebar: foundationsControllersSidebar
 - LQR 和 MPC 相比 PID 多利用了哪些模型信息？
 - 接触任务为什么不能只做位置控制？
 - 控制器怎样接到 MoveIt 2、`ros2_control`、MuJoCo、强化学习策略和 VLA 动作上？
+- Pinocchio、Crocoddyl 与 NVIDIA cuRobo 各自解决哪一层问题，应如何按自由度、接触切换与算力平台选型？
 
 ## 课程章节
 
@@ -42,6 +44,7 @@ displayed_sidebar: foundationsControllersSidebar
 | [6. 阻抗控制与力控](./impedance-force-control) | 让机器人安全接触环境 | 刚度、阻尼、顺从性、末端接触力 |
 | [7. 系统集成](./integration) | 接到真实机器人软件栈 | `ros2_control`、MoveIt 2、MuJoCo、RL / VLA 动作接口 |
 | [8. 练习路线](./practice-roadmap) | 从仿真到项目的训练安排 | 练习题、排错清单、面试问题 |
+| [9. 最优控制与规划工程栈](./optimal-control-and-motion-gen-stack) | 连接公式与现代开源工程栈 | Pinocchio 解析导数、Crocoddyl FDDP/BoxFDDP、cuRobo GPU 避障轨迹优化与选型矩阵 |
 
 ## 控制栈位置
 
@@ -50,8 +53,8 @@ displayed_sidebar: foundationsControllersSidebar
 | 层级 | 输入 | 输出 | 常见模块 |
 |---|---|---|---|
 | 任务层 | 指令、目标物体、场景状态 | 子任务或目标位姿 | VLA、LLM planner、有限状态机 |
-| 规划层 | 目标位姿、地图、机器人模型 | 路径、轨迹、接触序列 | MoveIt 2、RRT、CHOMP、步态规划 |
-| 控制层 | 期望轨迹、当前状态 | 位置 / 速度 / 力矩命令 | PID、LQR、MPC、阻抗控制 |
+| 规划层 | 目标位姿、地图、机器人模型 | 路径、轨迹、接触序列 | MoveIt 2、cuRobo、RRT、CHOMP、步态规划 |
+| 控制层 | 期望轨迹、当前状态 | 位置 / 速度 / 力矩命令 | PID、LQR、MPC、阻抗控制、Pinocchio / Crocoddyl |
 | 执行层 | 控制命令 | 电机电流、关节运动 | 电机驱动器、MCU、CAN、EtherCAT |
 
 控制器最核心的职责是**缩小期望状态和真实状态之间的差距**。这个差距可能是关节角误差、末端位姿误差、质心速度误差，也可能是接触力误差。
