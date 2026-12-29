@@ -478,6 +478,7 @@ const sidebars: SidebarsConfig = {
         'practices/humanoid/balance-control/placeholder',
         'practices/humanoid/balance-control/lipm-sandbox',
         'practices/humanoid/motion-tracking/placeholder',
+        'practices/humanoid/motion-tracking/wbc-foundation-models',
         'practices/humanoid/task-planning-demo/placeholder',
       ],
     },
