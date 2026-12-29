@@ -95,6 +95,9 @@
   "sidebar.practicesQuadrupedSidebar.link.从零到一搭建四足机器人": {
     "message": "Costruisci un quadrupede da zero"
   },
+  "sidebar.practicesQuadrupedSidebar.doc.CPU 步态搜索与执行器扰动压测": {
+    "message": "Ricerca andature su CPU e test attuatori"
+  },
   "sidebar.practicesQuadrupedSidebar.category.Petoi Quaddle 四足步行仿真": {
     "message": "Simulazione di camminata Petoi Quaddle"
   },

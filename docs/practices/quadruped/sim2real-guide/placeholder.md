@@ -67,4 +67,4 @@ flowchart LR
 ## 关联基础与实战 \{#related}
 
 - **前置理论**：[传感器标定与 sim2real](/docs/foundations/perception/sensor-calibration-sim2real) · [ODO、时间戳与状态估计](/docs/foundations/perception/odo-timestamps-state-estimation) · [CAN 与 MCU 通信](/docs/foundations/communication/can-mcu)
-- **前置实战**：[四足 Sim2Sim 验证实战指南](/docs/practices/quadruped/sim2sim/placeholder) · [Unitree Go2 官方栈 Sim2Sim](/docs/practices/amd/unitree-rl-mjx/sim2sim) · [SO-101 真机安全测试](/docs/practices/robot-arm/data-collection/so101-lerobot-real)
+- **前置实战**：[四足 Sim2Sim 验证实战指南](/docs/practices/quadruped/sim2sim/placeholder) · [CPU 步态搜索与执行器扰动压测](/docs/practices/quadruped/servo-gait-cmaes/) · [Unitree Go2 官方栈 Sim2Sim](/docs/practices/amd/unitree-rl-mjx/sim2sim) · [SO-101 真机安全测试](/docs/practices/robot-arm/data-collection/so101-lerobot-real)

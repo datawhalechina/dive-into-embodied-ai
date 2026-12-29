@@ -276,6 +276,7 @@ const sidebars: SidebarsConfig = {
     { type: 'link', label: '← 项目实战', href: '/practices' },
     { type: 'doc', id: 'practices/quadruped/placeholder', label: '四足系列总览' },
     { type: 'link', label: '从零到一搭建四足机器人', href: '/docs/practices/quadruped/cs123/intro' },
+    { type: 'doc', id: 'practices/quadruped/servo-gait-cmaes/index', label: 'CPU 步态搜索与执行器扰动压测' },
     { type: 'link', label: 'Petoi Quaddle 从零到一（控制 · VLA · Harness）', href: '/docs/practices/quadruped/quaddle-mujoco' },
     { type: 'link', label: 'petoi at family', href: '/docs/practices/quadruped/petoi-at-family' },
     { type: 'link', label: 'Unitree Go2 运控（MJX / Sim2Sim）', href: '/docs/practices/amd/unitree-rl-mjx' },

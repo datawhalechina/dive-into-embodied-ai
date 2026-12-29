@@ -80,4 +80,5 @@ npm run check:simulation
 ## 下一步 \{#next}
 
 - 完成跨引擎验证后，进入 [四足 Sim2Real 工程部署指南](/docs/practices/quadruped/sim2real-guide/placeholder) 准备真机标定与安全上机。
+- 想在纯 CPU 仿真侧单因素排查扭矩-转速衰减、延迟、背隙与电池压降，可先跑一遍 [CPU 步态搜索与执行器扰动压测](/docs/practices/quadruped/servo-gait-cmaes/)。
 - 动手复现两条完整端到端教程：[Go2 MJX → 官方栈 Sim2Sim](/docs/practices/amd/unitree-rl-mjx/sim2sim) · [Flamingo Isaac Lab → MuJoCo Sim2Sim](/docs/practices/humanoid/flamingo-isaaclab/onnx-and-sim2sim)。

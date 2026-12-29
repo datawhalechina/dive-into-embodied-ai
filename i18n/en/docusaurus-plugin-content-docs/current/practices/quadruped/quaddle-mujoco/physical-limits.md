@@ -21,7 +21,7 @@ Under unmodified MuJoCo physics and zero artificial base forces, this appendix c
 ## 2. Simulation Approximations Requiring Hardware Calibration \{#model-approximations}
 
 1. **Passive elastic support**: Modeled via uncalibrated torsional joint springs (preload, stiffness curve, and hysteresis unmeasured).
-2. **Actuator dynamics**: Nominal `kp = 0.15`, `kv = 0.006`, `±0.245 N·m` without measured serial latency, gear backlash, or battery voltage sag.
+2. **Actuator dynamics**: Nominal `kp = 0.15`, `kv = 0.006`, `±0.245 N·m` without measured serial latency, gear backlash, or battery voltage sag (for a white-box CPU ablation showing how these actuator imperfections break walking gaits, see [CPU Gait Search & Actuator Perturbation Stress-Testing](/docs/practices/quadruped/servo-gait-cmaes/)).
 3. **Privileged simulation channels**: 44D stairs lookahead (Ch 5), VLA `state[6:8]` `bearing/dist` (Ch 6–8), and Harness ideal relocalization fix (Ch 9–10) must be replaced with overhead or onboard vision on hardware (see [Chapter 12](./sim2real-acceptance)).
 
 ## 3. Cross-Engine & Version Notes \{#version-notes}

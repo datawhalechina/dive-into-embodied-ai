@@ -96,6 +96,9 @@
   "sidebar.practicesQuadrupedSidebar.link.从零到一搭建四足机器人": {
     "message": "Build a quadruped from scratch"
   },
+  "sidebar.practicesQuadrupedSidebar.doc.CPU 步态搜索与执行器扰动压测": {
+    "message": "CPU gait search & actuator stress test"
+  },
   "sidebar.practicesQuadrupedSidebar.category.Petoi Quaddle 四足步行仿真": {
     "message": "Petoi Quaddle walking simulation"
   },
