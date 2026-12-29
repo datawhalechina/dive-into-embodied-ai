@@ -51,6 +51,7 @@ const sources = [
   ...walk('src/components/docs/practices/RuaSafetyPlayground').filter(file => /\.tsx?$/.test(file)),
   ...walk('src/components/docs/practices/LipmBalancePlayground').filter(file => /\.tsx?$/.test(file)),
   ...walk('src/components/docs/foundations/vla/TriRateTimelinePlayground').filter(file => /\.tsx?$/.test(file)),
+  ...walk('src/components/docs/foundations/vla/ActionChunkingPlayground').filter(file => /\.tsx?$/.test(file)),
 ];
 let checked = 0;
 function checkMessage(file, key, message) {

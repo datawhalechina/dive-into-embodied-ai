@@ -4472,5 +4472,269 @@
   },
   "lipmPlayground.presetHint.microduck_hopf_80ms": {
     "message": "The same 80 ms latency exceeds MicroDuck's 54.8 ms Hopf critical delay at k_p = 1.5, so even a 0.05 m/s perturbation oscillates and falls; try lowering k_p to 0.5."
+  },
+  "actionChunkingPlayground.eyebrow": {
+    "message": "Interactive 50 Hz Trajectory Smoothing Playground · Closed-Form Bimodal Rectified Flow Surrogate"
+  },
+  "actionChunkingPlayground.title": {
+    "message": "Action Chunking & RTC (Real-Time Chunking) Trajectory Smoothing Playground"
+  },
+  "actionChunkingPlayground.disclaimer": {
+    "message": "Disclaimer: This component runs a 50 Hz (Δt = 20 ms, 80 steps) closed-form two-mode Gaussian-mixture flow-matching teaching surrogate and analytical VJP in pure TypeScript with a fixed-seed PRNG inside your browser, strictly aligned with the indexing and weight equations in Chapter 6 §5 and Chapter 10 §1.1/§3.2–§3.4/§4.2. It is NOT a trained π₀.₅ checkpoint, real VJP runtime benchmark, or physical robot validation."
+  },
+  "actionChunkingPlayground.controlsRegionLabel": {
+    "message": "Preset scenarios and playback controls"
+  },
+  "actionChunkingPlayground.presetsLabel": {
+    "message": "One-Click Teaching Presets"
+  },
+  "actionChunkingPlayground.play": {
+    "message": "Play Cursor"
+  },
+  "actionChunkingPlayground.pause": {
+    "message": "Pause"
+  },
+  "actionChunkingPlayground.stepForward": {
+    "message": "Step +20 ms"
+  },
+  "actionChunkingPlayground.resetPreset": {
+    "message": "Reset Preset"
+  },
+  "actionChunkingPlayground.badgeFeasible": {
+    "message": "d ≤ H − s Met"
+  },
+  "actionChunkingPlayground.badgeInfeasible": {
+    "message": "Deadline Miss · ZOH"
+  },
+  "actionChunkingPlayground.alertHeading": {
+    "message": "Underrun / Deadline-Miss Alert (Explicit Zero-Order Hold Active)"
+  },
+  "actionChunkingPlayground.feasibility.ok": {
+    "message": "All chunks swap atomically before the active chunk drains, with no zero-order hold underruns."
+  },
+  "actionChunkingPlayground.feasibility.s_ge_h": {
+    "message": "Execution horizon s ≥ H: the current chunk drains before triggering the next inference, forcing zero-order hold (ZOH) at the tail."
+  },
+  "actionChunkingPlayground.feasibility.d_ge_h": {
+    "message": "Inference delay d ≥ H: when the new chunk arrives, index d exceeds horizon length H, so the incoming chunk is already stale."
+  },
+  "actionChunkingPlayground.feasibility.d_gt_h_minus_s": {
+    "message": "Inference delay d > H − s: the committed prefix drains before the new chunk arrives, forcing zero-order hold on gap steps and flagging out-of-bounds padding."
+  },
+  "actionChunkingPlayground.feasibility.single_worker_second_cycle_underrun": {
+    "message": "In single-worker inference mode, d > s raises the effective stride to s_eff = max(s, d) = d, and 2d > H causes underruns in subsequent cycles."
+  },
+  "actionChunkingPlayground.paramsHeading": {
+    "message": "Timing & Guidance Parameters"
+  },
+  "actionChunkingPlayground.scenarioLabel": {
+    "message": "Action Distribution Scenario"
+  },
+  "actionChunkingPlayground.scenario.bifurcation": {
+    "message": "Bimodal Obstacle Bifurcation"
+  },
+  "actionChunkingPlayground.scenario.unimodal": {
+    "message": "Unimodal Tracking Drift"
+  },
+  "actionChunkingPlayground.maskModeLabel": {
+    "message": "RTC Mask Schedule"
+  },
+  "actionChunkingPlayground.maskMode.soft": {
+    "message": "Soft Mask"
+  },
+  "actionChunkingPlayground.maskMode.hard": {
+    "message": "Hard Mask"
+  },
+  "actionChunkingPlayground.delayLabel": {
+    "message": "Inference delay d (steps)"
+  },
+  "actionChunkingPlayground.horizonLabel": {
+    "message": "Prediction horizon H (steps)"
+  },
+  "actionChunkingPlayground.execHorizonLabel": {
+    "message": "Execution / replan horizon s (steps)"
+  },
+  "actionChunkingPlayground.betaLabel": {
+    "message": "Guidance strength cap β (default 5)"
+  },
+  "actionChunkingPlayground.teDecayLabel": {
+    "message": "TE exponential decay weight m (default 0.20)"
+  },
+  "actionChunkingPlayground.schedulerNote": {
+    "message": "Indexing contract follows Ch. 10 §4.2 single-worker InferenceLoop: inference starts at tStart with A_prev = A_cur[s_eff:] (right-padded to H) and swaps atomically at tAvail = tStart + d; the first chunk (k = 1) still triggers at configured s, while steady-state chunks (k ≥ 2) expand to s_eff = max(s, d) when d > s."
+  },
+  "actionChunkingPlayground.kpiFeasibility": {
+    "message": "Feasibility / Margin H − s"
+  },
+  "actionChunkingPlayground.kpiFreezeRatio": {
+    "message": "Freeze Ratio d / H (s_eff)"
+  },
+  "actionChunkingPlayground.kpiPeakAccel": {
+    "message": "Peak Accel max |Δ²y| (Naive/TE/RTC)"
+  },
+  "actionChunkingPlayground.kpiSeamJump": {
+    "message": "Max Seam Jump max |Δy| (Naive/TE/RTC)"
+  },
+  "actionChunkingPlayground.kpiObstacle": {
+    "message": "Obstacle Hits |y| < 0.35"
+  },
+  "actionChunkingPlayground.kpiObstacleNa": {
+    "message": "N/A (Unimodal)"
+  },
+  "actionChunkingPlayground.kpiUnderrun": {
+    "message": "Underrun / ZOH Steps (RTC / TE)"
+  },
+  "actionChunkingPlayground.trajHeading": {
+    "message": "50 Hz Trajectory Position Comparison (Normalized y)"
+  },
+  "actionChunkingPlayground.trajAriaLabel": {
+    "message": "50 Hz action trajectory comparison: dashed Naive Async Open-Loop Chunking curve, dash-dot Temporal Ensembling curve with central obstacle hit markers, and solid 5-step RTC Soft-Mask Guided Inference curve"
+  },
+  "actionChunkingPlayground.trajHint": {
+    "message": "Click anywhere on a chart or drag the cursor slider to inspect all three policies and acceleration at that control step."
+  },
+  "actionChunkingPlayground.accelHeading": {
+    "message": "Second-Difference Acceleration Impulse (Δ²y(t) = y(t+1) − 2y(t) + y(t−1))"
+  },
+  "actionChunkingPlayground.accelAriaLabel": {
+    "message": "Synchronized second-difference acceleration impulse curves contrasting naive async seam spikes against RTC-guided peak suppression"
+  },
+  "actionChunkingPlayground.weightsHeading": {
+    "message": "Steady-State RTC Mask Weights W_i Across Three Zones (by s_eff, i = 0…H − 1)"
+  },
+  "actionChunkingPlayground.weightsAriaLabel": {
+    "message": "RTC weight bar chart computed with steady-state stride s_eff = max(s, d) (first chunk k = 1 still triggers at configured s), distinguishing the frozen prefix zone, Soft Mask exponential decay zone, free generation zone, and deadline-miss right-padding overflow"
+  },
+  "actionChunkingPlayground.obstacleLabel": {
+    "message": "Obstacle |y|<0.35"
+  },
+  "actionChunkingPlayground.legendNaive": {
+    "message": "Naive Async Open-Loop Chunking (dashed)"
+  },
+  "actionChunkingPlayground.legendTe": {
+    "message": "Temporal Ensembling (dash-dot)"
+  },
+  "actionChunkingPlayground.legendRtc": {
+    "message": "5-Step RTC Guided (solid)"
+  },
+  "actionChunkingPlayground.legendZoh": {
+    "message": "ZOH Underrun Window"
+  },
+  "actionChunkingPlayground.legendObstacleHit": {
+    "message": "TE Obstacle Hit"
+  },
+  "actionChunkingPlayground.weightFrozen": {
+    "message": "Frozen Prefix (i < d)"
+  },
+  "actionChunkingPlayground.weightSoft": {
+    "message": "Soft Decay (d ≤ i < H − s_eff)"
+  },
+  "actionChunkingPlayground.weightFree": {
+    "message": "Free Generation (i ≥ H − s_eff)"
+  },
+  "actionChunkingPlayground.weightOverflow": {
+    "message": "Right-Pad Overflow (H − s_eff ≤ i < d)"
+  },
+  "actionChunkingPlayground.cursorLabel": {
+    "message": "Inspect Control Step t (20 ms / step)"
+  },
+  "actionChunkingPlayground.snapStep": {
+    "message": "Step / Time"
+  },
+  "actionChunkingPlayground.snapZone": {
+    "message": "Timing Zone"
+  },
+  "actionChunkingPlayground.snapNaive": {
+    "message": "Naive y / Δ²y"
+  },
+  "actionChunkingPlayground.snapTe": {
+    "message": "TE y / Candidates"
+  },
+  "actionChunkingPlayground.snapRtc": {
+    "message": "RTC y / Δ²y"
+  },
+  "actionChunkingPlayground.snapChunk": {
+    "message": "Active Chunk"
+  },
+  "actionChunkingPlayground.zoneNormal": {
+    "message": "Nominal Execution"
+  },
+  "actionChunkingPlayground.zonePrefix": {
+    "message": "Committed Prefix [s, s+d)"
+  },
+  "actionChunkingPlayground.zoneZoh": {
+    "message": "ZOH Underrun"
+  },
+  "actionChunkingPlayground.tableHeading": {
+    "message": "Chunk Async Schedule & Guidance Audit Log"
+  },
+  "actionChunkingPlayground.colChunkId": {
+    "message": "Chunk k"
+  },
+  "actionChunkingPlayground.colStartAvail": {
+    "message": "tStart → tAvail"
+  },
+  "actionChunkingPlayground.colStride": {
+    "message": "s_eff"
+  },
+  "actionChunkingPlayground.colOverlapPad": {
+    "message": "Overlap / Pad"
+  },
+  "actionChunkingPlayground.colModes": {
+    "message": "Prior / RTC End"
+  },
+  "actionChunkingPlayground.colProbPlus": {
+    "message": "Final p_+"
+  },
+  "actionChunkingPlayground.colStatus": {
+    "message": "Delivery Status"
+  },
+  "actionChunkingPlayground.modePlus": {
+    "message": "Upper +y"
+  },
+  "actionChunkingPlayground.modeMinus": {
+    "message": "Lower −y"
+  },
+  "actionChunkingPlayground.modeUnimodal": {
+    "message": "Unimodal"
+  },
+  "actionChunkingPlayground.statusOnTime": {
+    "message": "Atomic Swap"
+  },
+  "actionChunkingPlayground.statusUnderrun": {
+    "message": "Deadline Miss (ZOH)"
+  },
+  "actionChunkingPlayground.statusWarm": {
+    "message": "Warm Start"
+  },
+  "actionChunkingPlayground.preset.steady_rtc": {
+    "message": "Steady RTC"
+  },
+  "actionChunkingPlayground.preset.high_delay": {
+    "message": "High Delay"
+  },
+  "actionChunkingPlayground.preset.short_horizon_bifurcation": {
+    "message": "Short-Horizon Bimodal"
+  },
+  "actionChunkingPlayground.preset.deadline_miss": {
+    "message": "Deadline Miss"
+  },
+  "actionChunkingPlayground.preset.unimodal_jitter": {
+    "message": "Unimodal Jitter"
+  },
+  "actionChunkingPlayground.presetHint.steady_rtc": {
+    "message": "H = 24, s = 8, d = 5 (100 ms inference delay at 50 Hz; freeze ratio 20.8%). Satisfies d ≤ H − s = 16: Soft Mask sharply suppresses seam jumps and second-difference spikes while avoiding TE's obstacle-piercing average. Switch to Hard Mask or drag β to 0 to inspect unguided degradation."
+  },
+  "actionChunkingPlayground.presetHint.high_delay": {
+    "message": "H = 24, s = 8, d = 12 (freeze ratio rises to 50%). Chunk k = 1 still triggers at configured s = 8; from steady-state chunks (k ≥ 2) onward, the single-worker effective stride expands to s_eff = max(s, d) = 12, and the W_i chart uses s_eff—compressing the Soft decay zone to zero and narrowing closed-loop correction room."
+  },
+  "actionChunkingPlayground.presetHint.short_horizon_bifurcation": {
+    "message": "H = 20, s = 4, d = 2 (high-frequency replanning). Compare Soft Mask against Hard Mask: when only the first 2 steps are hard-pinned, the tail of the new chunk is more easily pulled toward the alternate prior branch."
+  },
+  "actionChunkingPlayground.presetHint.deadline_miss": {
+    "message": "H = 16, s = 10, d = 9 (d > H − s = 6). The prior chunk drains before the next arrives, triggering an explicit alert, yellow zero-order hold (ZOH) bands on the trajectory curve, and red overflow padding bars in W_i."
+  },
+  "actionChunkingPlayground.presetHint.unimodal_jitter": {
+    "message": "H = 20, s = 6, d = 4 in the Unimodal Tracking Drift scenario. Without an obstacle bifurcation, Temporal Ensembling's exponentially weighted overlap cancels per-step estimation jitter—explaining when Chapter 6 §5's TE assumptions hold."
   }
 }
