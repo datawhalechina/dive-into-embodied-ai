@@ -1,6 +1,7 @@
 ---
 title: "移动底盘 + 机械臂协同操作实战"
 sidebar_position: 4
+displayed_sidebar: practicesMobileManipulationSidebar
 description: "端到端移动操作（Mobile Manipulation）工程指南：解耦分层/全身优化/联合策略对比、逆可达性图（IRM）与 Yoshikawa 可操作度停靠规划、AX=XB 手眼标定与 IBVS/PBVS/2.5D 视觉伺服、底盘-机械臂零空间与 QP 协调、RUA 失败回退状态机与免节流急停蓝图。"
 ---
 

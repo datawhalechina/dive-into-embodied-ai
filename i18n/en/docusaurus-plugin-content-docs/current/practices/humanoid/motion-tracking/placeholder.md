@@ -35,7 +35,7 @@ flowchart LR
 
 ## 2. MoCap Parameterization and Optimization-Based Kinematic Retargeting \{#retargeting}
 
-### 2.1 SMPL Structure vs. Humanoid Kinematic Trees
+### 2.1 SMPL Structure vs. Humanoid Kinematic Trees \{#21-smpl-参数结构与机器人运动学树差异}
 
 Common open MoCap sources include **AMASS** (massive everyday walking, running, jumping, and gymnastics clips) and **LAFAN1** (high-quality long sequences, turns, and get-up motions). Taking the widely used **SMPL** family as an example:
 
@@ -45,7 +45,7 @@ Common open MoCap sources include **AMASS** (massive everyday walking, running, 
   2. **Different link ratios and mass distribution**: Thigh-to-shin ratios, shoulder width, and foot dimensions differ sharply from humans; naively copying Euler angles immediately causes floating feet, knee-ground penetration, or arms clipping through the torso.
   3. **Different foot and contact semantics**: Human feet flex across arches and toes, whereas robots usually use rigid flat plates or discrete spherical contacts (e.g., the 12-DoF G1 simulation model uses only 4 spherical contact points of radius `r = 5 mm` per foot).
 
-### 2.2 Scale Alignment, Foot Anchoring, and $SO(3)$ Optimization IK
+### 2.2 Scale Alignment, Foot Anchoring, and $SO(3)$ Optimization IK \{#22-尺度对齐足底锚定与-so3-优化式-ik}
 
 Standard practice first scales the human root trajectory by leg-length and pelvis-height ratios, performs **foot-ground anchoring** (aligning the lowest stance-foot contact point to $z = 0$ to prevent global floating or sinking), and then solves a constrained nonlinear Inverse Kinematics (IK) problem per frame:
 
@@ -70,7 +70,7 @@ where:
 
 **Trajectory post-processing**: Resample $\mathbf{q}_{\text{ref}}(t)$ to the policy control rate (e.g., `50 Hz`, `dt = 0.02 s`; use SLERP for quaternions), apply a low-pass filter (such as Savitzky-Golay) *before* finite-differencing $\dot{\mathbf{q}}_{\text{ref}}(t)$ so differentiation does not amplify high-frequency jitter.
 
-### 2.3 Five Common Retargeting Artifacts and Fixes
+### 2.3 Five Common Retargeting Artifacts and Fixes \{#23-五类典型重定向伪影与修复策略}
 
 | Artifact | Typical Symptom | Root Cause | Engineering Fix |
 | :--- | :--- | :--- | :--- |
@@ -84,7 +84,7 @@ where:
 
 ## 3. Core RL Tracking Mechanisms and Common Pitfalls \{#rl-tracking}
 
-### 3.1 Reference State Initialization (RSI) and the "Fake Stand-Up" Rule
+### 3.1 Reference State Initialization (RSI) and the "Fake Stand-Up" Rule \{#31-参考状态初始化rsi与假起身避坑铁律}
 
 Always resetting episodes at frame 0 in a static standing pose traps policies in early segments so they never explore challenging transitions later in the clip. **Reference State Initialization (RSI)** samples a start time $t_0$ at each `reset` (uniformly or weighted by failure rate on hard frames) and initializes `qpos / qvel` directly to $\mathbf{q}_{\text{ref}}(t_0), \dot{\mathbf{q}}_{\text{ref}}(t_0)$, dramatically accelerating long-horizon imitation.
 
@@ -92,11 +92,11 @@ Always resetting episodes at frame 0 in a static standing pose traps policies in
 As documented in the real debugging log of [Unitree G1 Chapter 3: AMP Experience](/docs/practices/humanoid/unitree-g1/whole-body-extensions#amp-experience) (currently in Chinese), many imitation configs leave `delay_reset_env_ratio = 1.0` and `max_delay_steps = 250` (~`5 s`) active in `play` mode. A fallen robot triggers a **forced reset** after 5 s and is **teleported** by RSI straight onto a standing reference frame, masquerading in subsampled replays as "autonomous recovery." **Always disable delayed resets during evaluation (e.g., `max_delay_steps = 1e7`), continuously log `root_z(t)` alongside `done/reset` counts, and clear action buffers, phase, and LSTM hidden states upon reset.**
 :::
 
-### 3.2 Early Termination
+### 3.2 Early Termination \{#32-提前终止early-termination}
 
 When non-foot links (torso, hips, thighs) contact the ground illegally, pelvis/keypoint errors exceed thresholds (e.g., position error `> 0.25–0.5 m` or excessive orientation drift), or physics produces numerical faults (`nan_state`, as checked in MicroDuck environments), immediately terminate the episode (`terminated`, no value bootstrapping) so rollouts are not wasted thrashing after a fall. Episodes reaching the time limit must return `truncated` so the Critic still bootstraps future value.
 
-### 3.3 Hierarchical Gaussian Tracking Rewards
+### 3.3 Hierarchical Gaussian Tracking Rewards \{#33-分层高斯跟踪奖励}
 
 Map joint angles, joint velocities, keypoint positions, orientations, and root state into bounded Gaussian rewards, minus action and mechanics regularization $\mathcal{R}_{\text{reg}}$ (e.g., `action_rate`, `dof_acc`, torque squared, foot slip, and self-collision penalties):
 
@@ -117,13 +117,13 @@ Two design trade-offs govern $\eqref{eq:tracking-reward}$:
 - **Additive vs. multiplicative composition**: Additive terms supply independent gradients during cold start when multiple body parts are misaligned; multiplicative composition (such as MicroDuck's `standing_composite` / `posture_composite`) eliminates reward hacking where the policy maximizes one term while sacrificing others. A practical recipe pairs broad-kernel additive guidance with narrow-kernel or multiplicative refinement.
 - **Scale sensitivity of bandwidth $\alpha$**: If $\alpha$ is too large, moderate errors fall onto the flat exponential tail (vanishing gradients); if too small, tracking stays sloppy. Following the dimensional-analysis discipline in [Unitree G1 Chapter 1](/docs/practices/humanoid/unitree-g1/reward-and-training) (currently in Chinese), monitor the actual net contribution of each term in training logs after multiplying by weight and `dt`, rather than inspecting raw config numbers alone.
 
-### 3.4 Lookahead Reference Observations and Local Coordinates
+### 3.4 Lookahead Reference Observations and Local Coordinates \{#34-前瞻参考观测与局部坐标系表达}
 
 Alongside current proprioception (local angular velocity, projected gravity, joint positions/velocities, previous action), the Actor needs **future reference frames** (e.g., relative poses and joint targets at `+0.02 s, +0.1 s, +0.2 s`) or periodic phase encodings $(\sin\phi, \cos\phi)$ (such as the 2D `T = 0.8 s` phase input in the Unitree G1 12-DoF baseline) to anticipate weight shifts and foot liftoff.
 
 **Critical detail**: Transform all reference keypoint positions and orientations into the **robot's current pelvis/anchor yaw-aligned local frame** (stripping global $(x, y)$ and absolute yaw); otherwise, policies learned near the training origin fail to generalize across arbitrary field locations and headings.
 
-### 3.5 Teacher-Student Distillation vs. AMP
+### 3.5 Teacher-Student Distillation vs. AMP \{#35-teacher-student-蒸馏与-amp-对比}
 
 - **Teacher-Student (Privileged Learning + DAgger / BC)**: Train a Teacher or Critic first using privileged ground-truth world linear velocity, exact contact forces, friction coefficients, and noise-free references, then distill via **DAgger** (querying Teacher actions on Student-visited rollouts to eliminate offline BC covariate shift) into a Student relying purely on onboard proprioception and commands.
 - **Explicit frame-level tracking vs. AMP style discriminators**: Frame-level tracking $\eqref{eq:tracking-reward}$ excels at faithfully reproducing specific motion clips; **AMP** supplies a style prior via a discriminator without rigid timestamps (better suited to free-speed locomotion). However, as shown in [Unitree G1 Chapter 3](/docs/practices/humanoid/unitree-g1/whole-body-extensions#amp-experience) (currently in Chinese), if the MoCap dataset contains only a single get-up clip, AMP still fails to cover multi-modal prone/supine/side recovery poses.
@@ -165,7 +165,7 @@ flowchart TB
 
 Even when tracking rewards plateau near perfection in Isaac Gym, Isaac Lab, or mjlab, real hardware frequently exhibits phase lag or high-frequency oscillation caused by **actuator latency, gear damping, Coulomb/Stribeck friction, backlash, voltage/torque saturation, and sensor mounting offsets**.
 
-### 5.1 Action-Space Residual Overlay (Zero Residual = Baseline)
+### 5.1 Action-Space Residual Overlay (Zero Residual = Baseline) \{#51-动作空间残差叠加zero-residual--baseline}
 
 Superimposing a small, bounded residual policy $\pi_{\text{res}}$ on top of a baseline tracking policy (or retargeted reference / classical controller) is a practical way to lower Sim2Real risk and sample complexity:
 
@@ -183,7 +183,7 @@ In $\eqref{eq:residual-action}$, $\mathbf{q}_t^{\text{base}}$ is the joint targe
 
 > **In-repo reference (small-scale quadruped prototype)**: [Petoi Quaddle Chapter 4: Residual PPO Foundations](/docs/practices/quadruped/quaddle-mujoco/residual-ppo) validates the exact same "zero residual = baseline" principle using $q_t^{\text{desired}} = \operatorname{clip}(q_t^{\text{reference}} + 0.12\, a_t, -1.2, 1.2)$, paired with an `8 rad/s` slew-rate limiter and `±0.245 N·m` servo torque cap. When scaling up to 20–30+ DoF humanoids, prioritize bounding $\mathbf{s}_{\text{res}}$ and action slew rates so a saturating residual network cannot instantaneously slam hardware limits.
 
-### 5.2 Key Physical Parameter Identification and Verification Boundaries
+### 5.2 Key Physical Parameter Identification and Verification Boundaries \{#52-关键物理参数辨识与验证边界}
 
 | Identification / Calibration Target | Common Modeling Mismatch | Comparable In-Repo Implementation |
 | :--- | :--- | :--- |
@@ -210,7 +210,7 @@ Before exporting ONNX from your trainer to MuJoCo Sim2Sim or physical hardware, 
 - [ ] **Safety guardrails & fault protection**: Enable `nan_state` checks, software E-stops for tilt/overspeed/torque saturation, and DDS communication timeout watchdogs.
 - [ ] **Multi-command & directional push regression**: Cover forward, backward, lateral, in-place turn, standstill, plus sagittal and coronal pushes (run `npm run check:simulation` for in-repo simulation verification).
 
-### Direct In-Repo Practice Entry Points
+### Direct In-Repo Practice Entry Points \{#仓库内可直接延伸的实战入口}
 
 - **Simplified periodic phase tracking**: [Unitree G1 locomotion overview](/docs/practices/humanoid/unitree-g1/) (currently in Chinese) (12-DoF 47D observation + `T = 0.8 s` phase encoding + stateless LSTM ONNX deployment) · [Reward decomposition](/docs/practices/humanoid/unitree-g1/reward-and-training) (currently in Chinese) · [AMP / Get-Up / GR00T WBC](/docs/practices/humanoid/unitree-g1/whole-body-extensions) (currently in Chinese)
 - **MoCap-free curriculum learning**: [MicroDuck 12-step wall-jump curriculum](/docs/practices/humanoid/microduck-rl/wall-curriculum) (currently in Chinese) (chaining run, jump, roll, and a `5 cm` low wall, with `PPOWithSymmetry` mirror loss and midroll reverse curriculum to escape the 180°–220° supine potential well)

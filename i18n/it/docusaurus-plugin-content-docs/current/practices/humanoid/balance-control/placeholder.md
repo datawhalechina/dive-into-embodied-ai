@@ -13,7 +13,7 @@ A differenza dei robot quadrupedi, che dispongono di un ampio poligono di suppor
 
 ## 1. Poligono di supporto, LIPM e Capture Point istantaneo (ICP / DCM) \{#lipm-capture-point}
 
-### 1.1 Convenzione del sistema di riferimento e criteri CoM / CoP / ZMP
+### 1.1 Convenzione del sistema di riferimento e criteri CoM / CoP / ZMP \{#11-坐标系约定与-com--cop--zmp-判据}
 
 In tutto il capitolo adottiamo un sistema di riferimento destrorso solidale al corpo/terreno:
 
@@ -26,7 +26,7 @@ Per stabilire se il robot rischia il ribaltamento occorre distinguere due concet
 - **Poligono di supporto (Support Polygon, $\mathcal{S}$)**: inviluppo convesso sul piano del terreno ($z = 0$) di tutti i punti di contatto attivi. Quando entrambi i piedi poggiano a terra coincide con l'inviluppo convesso delle due suole; in appoggio monopodalico si restringe alla singola pianta del piede; in un **bipede su ruote** si riduce ulteriormente a **un singolo segmento** che congiunge i due punti di contatto delle ruote.
 - **Proiezione del CoM vs CoP / ZMP**: l'equilibrio statico richiede che la proiezione orizzontale del **Centro di massa (CoM)** $(x, y)$ resti all'interno di $\mathcal{S}$. Nella camminata dinamica il CoM può uscire temporaneamente da $\mathcal{S}$, purché il **Centro di pressione (CoP)** — che su terreno piano coincide con il **Punto di momento zero (ZMP)**, ossia il punto al suolo in cui il momento orizzontale di ribaltamento si annulla — rimanga dentro il poligono di supporto ($p_x, p_y \in \mathcal{S}$): in tal caso la suola non ruota attorno a punta o tallone. Non appena la coppia di recupero richiesta costringerebbe lo ZMP ideale oltre il bordo della suola, il piede inizia inevitabilmente a ribaltarsi per rotolamento passivo.
 
-### 1.2 Derivazione del Modello a pendolo inverso lineare (LIPM)
+### 1.2 Derivazione del Modello a pendolo inverso lineare (LIPM) \{#12-线性倒立摆模型lipm推导}
 
 Assumiamo che il CoM del robot mantenga un'altezza costante $z_c$ ($\ddot{z} = 0 \implies F_z = m g$), che il terreno sia piano ($z_p = 0$) e che sia trascurabile la variazione del momento angolare dell'intero corpo attorno al CoM ($\dot{\mathbf{L}} = \mathbf{0}$, modello a massa concentrata). Imponendo l'equilibrio dei momenti sul piano sagittale rispetto al CoP al suolo $\mathbf{p} = [p_x, p_y, 0]^\top$:
 
@@ -46,7 +46,7 @@ dove $\omega_0$ è la frequenza naturale del pendolo inverso (in $\text{rad/s}$)
 
 > **Intuizione fisica**: maggiore è l'altezza del CoM, minore è $\omega_0$ e più lenta è la dinamica di caduta (offrendo al controllore una finestra temporale leggermente più ampia, pur con un braccio gravitazionale maggiore). Viceversa, un bipede miniaturizzato (come MicroDuck, con altezza in piedi di circa $0.115\text{ m}$) ha $1/\omega_0 \approx 0.11\text{ s}$, quasi $1/2.6$ rispetto a un umanoide a scala reale (come Unitree G1 con altezza pelvica intorno a $0.78\text{ m}$ e $1/\omega_0 \approx 0.28\text{ s}$), risultando molto più sensibile ai ritardi di controllo e alla latenza delle osservazioni.
 
-### 1.3 Disaccoppiamento al primo ordine con il Capture Point istantaneo (ICP / DCM)
+### 1.3 Disaccoppiamento al primo ordine con il Capture Point istantaneo (ICP / DCM) \{#13-瞬时捕获点icp--dcm一阶解耦}
 
 L'equazione $\eqref{eq:lipm-dynamics}$ descrive un sistema instabile del secondo ordine che combina un modo esponenzialmente divergente e uno esponenzialmente convergente. Introduciamo il **Capture Point istantaneo (ICP)**, noto anche come **Componente divergente del moto (DCM)**:
 
@@ -69,7 +69,7 @@ Questa scomposizione mette in luce la proprietà strutturale fondamentale dell'e
 2. **Tutta l'instabilità risiede in $\xi_x$**: se $p_x$ rimane fisso nel futuro, la soluzione analitica di $\eqref{eq:lipm-dcm}$ è $\xi_x(t) = p_x + (\xi_x(0) - p_x)e^{\omega_0 t}$; qualunque scostamento iniziale $(\xi_x(0) - p_x) \ne 0$ cresce esponenzialmente come $e^{\omega_0 t}$.
 3. **Significato esatto di «cattura»**: quando una spinta imprime istantaneamente al robot una velocità in avanti $\dot{x} > 0$, posizionare il punto di appoggio (nuovo piede d'appoggio) esattamente in $p_x = \xi_x(0) = x + \dot{x}/\omega_0$ annulla $\dot{\xi}_x = 0$. Dal punto di vista energetico, ciò equivale esattamente al fatto che l'energia cinetica iniziale $\frac{1}{2}m\dot{x}^2$ si converta integralmente nell'energia potenziale del pendolo inverso $\frac{1}{2}m\omega_0^2(p_x - x)^2$ proprio mentre il CoM raggiunge la verticale sopra il fulcro.
 
-### 1.4 Gerarchia a tre livelli delle strategie di recupero dai disturbi
+### 1.4 Gerarchia a tre livelli delle strategie di recupero dai disturbi \{#14-三级抗扰恢复策略层级}
 
 Dall'equazione $\eqref{eq:lipm-dcm}$ discende direttamente la scala progressiva in tre livelli con cui un bipede risponde a disturbi di intensità crescente:
 
@@ -97,7 +97,7 @@ flowchart TD
 
 I robot umanoidi e ruota-gamba reali non sono masse puntiformi. Quando il robot piega bruscamente il busto, slancia le braccia per salvarsi o riceve una spinta violenta, il tasso di variazione del momento angolare attorno al CoM è $\dot{\mathbf{L}} \ne \mathbf{0}$ e l'ipotesi puntiforme dell'equazione $\eqref{eq:lipm-dynamics}$ decade.
 
-### 2.1 Convenzione del segno destrorsa e derivazione dell'equazione CMP
+### 2.1 Convenzione del segno destrorsa e derivazione dell'equazione CMP \{#21-右手法则符号约定与-cmp-方程推导}
 
 Mantenendo il sistema destrorso della Sezione 1.1 ($+x$ avanti, $+y$ sinistra, $+z$ alto), il punto di applicazione della forza al suolo è il CoP $\mathbf{p} = [p_x, p_y, 0]^\top$ e il vettore braccio rispetto al CoM $\mathbf{c} = [x, y, z_c]^\top$ vale $\mathbf{r} = \mathbf{p} - \mathbf{c} = [p_x - x,\; p_y - y,\; -z_c]^\top$.
 
@@ -120,7 +120,7 @@ $$
 - **Forma corrispondente sul piano coronale**: dal medesimo prodotto vettoriale $\dot{L}_x = r_y F_z - r_z F_y = (p_y - y)mg + z_c m\ddot{y}$, il CMP coronale soddisfa $p_{\text{cmp},y} = p_y - \frac{\dot{L}_x}{mg}$ (segno opposto rispetto al piano sagittale, poiché nella regola della mano destra una rotazione positiva attorno a $+x$ inclina il corpo verso destra, lungo $-y$).
 - **Differenza essenziale tra CoP e CMP**: il CoP $p_x$ deve restare rigorosamente confinato entro il poligono di supporto fisico $\mathcal{S}$ dei piedi; il CMP $p_{\text{cmp},x}$ è invece l'intersezione tra il terreno e la retta d'azione della forza totale di reazione al suolo passante per il CoM. Finché esiste $\dot{L}_y \ne 0$, il CMP può **uscire temporaneamente oltre il bordo del piede**, ampliando sensibilmente la fascia di Capture Point recuperabili senza muovere un passo. Analogamente, una variazione di momento angolare di imbardata $\dot{L}_z$ si traduce in una coppia torsionale sotto il piede: se un rapido movimento delle braccia si combina con un attrito insufficiente al suolo, provoca slittamento torsionale sul posto e deriva di imbardata (vedi [Tracking del movimento a corpo intero: accoppiamento dinamico tra arti superiori e inferiori](/docs/practices/humanoid/motion-tracking/placeholder#upper-lower-coupling)).
 
-### 2.2 Dimensioni finite del piede e vincolo anolonomo laterale nei bipedi su ruote
+### 2.2 Dimensioni finite del piede e vincolo anolonomo laterale nei bipedi su ruote \{#22-有限足底尺寸与两轮足非完整约束}
 
 Quando si applica l'equazione $\eqref{eq:cmp-angular-momentum}$ a un robot reale entrano in gioco tre vincoli fisici spesso trascurati nei modelli puramente teorici:
 
@@ -138,7 +138,7 @@ Quando si applica l'equazione $\eqref{eq:cmp-angular-momentum}$ a un robot reale
 
 Le politiche moderne per bipedi e ruota-gamba raramente risolvono in forma esplicita il sistema LIPM / CMP; al contrario, in simulazione GPU parallela combinano **impulsi di velocità di spinta + regolarizzazione su postura e momento angolare + domain randomization + vincoli o curriculum** facendo emergere spontaneamente la catena coordinata «caviglia — anca — passo di recupero».
 
-### 3.1 MicroDuck RL: correzione dell'attribuzione e verifica delle configurazioni reali
+### 3.1 MicroDuck RL: correzione dell'attribuzione e verifica delle configurazioni reali \{#31-microduck-rl修正引用偏差并核对真实源码配置}
 
 :::note[Nota di rettifica delle fonti]
 Una versione precedente di questa pagina attribuiva l'intervallo di spinta `±0.3 m/s` alle [note sperimentali e movimenti creativi di MicroDuck](/docs/practices/humanoid/microduck-rl/experiment-notes) (attualmente in cinese). Una verifica diretta ha confermato che `experiment-notes.md` documenta soltanto i test di accettazione offscreen a condizioni fisse (`RollerStandUp`, `Velocity-Swizzle`, `BallKick-Flat` e la lista storica delle riproduzioni) e **non riporta i parametri di spinta dell'addestramento**. Tutti i valori nella tabella seguente provengono direttamente dai file di configurazione degli ambienti sotto `codes/practices/humanoid/microduck-rl/src/mjlab_microduck/tasks/`.
@@ -160,7 +160,7 @@ Oltre alle spinte, la ricetta complementare di `microduck_velocity_env_cfg.py` o
 - **Regolarizzazione di postura e momento angolare**: `upright` (peso `2.0`, `std = √0.05`, introdotto per correggere il vecchio `1.0 / std² = 0.1` in cui un'inclinazione in avanti di `4°` era pressoché gratuita e circa `2/3` delle cadute avvenivano in avanti), `body_ang_vel` (`-0.05`), `angular_momentum` (`-0.02`), `action_rate_l2` (curriculum progressivamente irrigidito da `-0.1` a `-1.0`).
 - **Latenza delle osservazioni e DR fisica**: curriculum del CoM di `trunk_base` limitato a `±15 mm`, CoM della testa entro `±10 mm`, attrito della suola `(0.7, 1.3)`, disallineamento casuale degli assi IMU `±6°`, offset degli encoder `±0.015 rad`, ritardo dell'IMU pari a `0–1` passi di controllo e di `joint_vel` pari a `1` passo, massa e inerzia randomizzate congiuntamente in `[0.95, 1.05]` tramite `dr.pseudo_inertia`.
 
-### 3.2 Bipede su ruote Flamingo: vincoli CaT e stress test anisotropo
+### 3.2 Bipede su ruote Flamingo: vincoli CaT e stress test anisotropo \{#32-flamingo-两轮足cat-约束与各向异性压测机制}
 
 Nel [capitolo 3 di Flamingo: apprendimento per rinforzo vincolato (CaT)](/docs/practices/humanoid/flamingo-isaaclab/cat-constrained-rl) (attualmente in cinese), la politica adotta **CaT (Constraints as Terminations, ICRA 2024, [arXiv:2403.18765](https://arxiv.org/abs/2403.18765))**: invece di accumulare pesi negativi manuali, ogni violazione $c_i \ge 0$ viene normalizzata con la media mobile del massimo di batch ($\tau = 0.95$) e mappata in una probabilità di terminazione virtuale morbida $\delta_t = \max_i p_i \in [0, 1]$, comprimendo dinamicamente il fattore di sconto effettivo GAE a $(1 - \delta_t)\gamma$ senza resettare la simulazione fisica (solo i vincoli rigidi come `base_contact` applicano $\delta_t = 1.0$ con reset fisico). I vincoli morbidi tipici coprono saturazione di coppia (`joint_effort`, `p_max = 0.05`), eccesso di velocità articolare (`vel_limits`, `p_max = 0.10`), allineamento simmetrico delle gambe (`joint_align_*`, `p_max = 0.25`) e stazionarietà a comando nullo (`stand_still`, `p_max = 0.25`).
 
@@ -172,7 +172,7 @@ Nel modulo `sim2sim_onnx/manager/` del [capitolo 5 di Flamingo: valutazione dell
 > [!WARNING] Distinguere gli intervalli di tendenza di riferimento dai benchmark misurati localmente
 > Gli intervalli comparativi **PPO vs CaT** riportati nel [capitolo 5 §5.4 di Flamingo](/docs/practices/humanoid/flamingo-isaaclab/robustness-eval#benchmark-analysis) (attualmente in cinese) — inclusi tasso di sopravvivenza e $\text{TSR}$ — sono **andamenti rappresentativi di riferimento utili a verificare la riproduzione**, non benchmark misurati localmente su GPU / MuJoCo in questo repository; non vanno quindi citati come risultati sperimentali già eseguiti e verificati.
 
-### 3.3 Unitree G1: limiti verificati di resistenza alle spinte e trappola del falso recupero RSI
+### 3.3 Unitree G1: limiti verificati di resistenza alle spinte e trappola del falso recupero RSI \{#33-unitree-g1已验证推撞边界与-rsi-假恢复陷阱}
 
 I risultati reali e simulati già registrati nel repository per Unitree G1 delimitano due confini chiari:
 
@@ -183,7 +183,7 @@ I risultati reali e simulati già registrati nel repository per Unitree G1 delim
 Nelle configurazioni di imitazione con inizializzazione allo stato di riferimento (RSI), se la modalità di valutazione mantiene `delay_reset_env_ratio = 1.0` e `max_delay_steps = 250` (circa `5 s`), il robot caduto viene **resettato forzatamente e teletrasportato** dopo 5 secondi in un fotogramma casuale della sequenza di rialzata del motion capture, creando nei replay visivi l'illusione che «si sia rialzato da solo dopo essere stato abbattuto». **Per validare la rialzata e la resistenza limite alle spinte occorre disattivare il reset ritardato (ad esempio impostando `max_delay_steps = 1e7`) e verificare insieme la curva continua `root_z(t)` e l'assenza di eventi `done/reset`.**
 :::
 
-### 3.4 Guida rapida alle modalità di guasto tipiche
+### 3.4 Guida rapida alle modalità di guasto tipiche \{#34-典型失效模式速查}
 
 | Sintomo di guasto | Causa principale tipica | Intervento ingegneristico |
 | :--- | :--- | :--- |

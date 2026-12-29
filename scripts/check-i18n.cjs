@@ -159,6 +159,29 @@ const translatedPages = [
   'build/docs/practices/mobile-manipulation/vision-language-nav/placeholder.html',
   'build/docs/practices/humanoid/task-planning-demo/placeholder.html',
   'build/docs/practices/mobile-manipulation/mobile-manip-demo/placeholder.html',
+  'build/docs/foundations/intro.html',
+  'build/docs/foundations/hardware/placeholder.html',
+  'build/docs/foundations/perception/placeholder.html',
+  'build/docs/foundations/rl-for-robotics/dynamic-programming.html',
+  'build/docs/foundations/rl-for-robotics/monte-carlo.html',
+  'build/docs/foundations/rl-for-robotics/policy-gradient.html',
+  'build/docs/foundations/vla/rt2_semantic_transfer.html',
+  'build/docs/foundations/vla/openx_data_scaling.html',
+  'build/docs/foundations/vla/openvla_engineering.html',
+  'build/docs/foundations/vla/act_action_chunking.html',
+  'build/docs/foundations/world-model/dreamerv3-reacher.html',
+  'build/docs/foundations/world-model/cardreamer-right-turn.html',
+  'build/docs/foundations/world-model/video-world-models-and-real2sim.html',
+  'build/docs/practices/humanoid/placeholder.html',
+  'build/docs/practices/humanoid/balance-control/placeholder.html',
+  'build/docs/practices/humanoid/motion-tracking/placeholder.html',
+  'build/docs/practices/quadruped/petoi-at-family.html',
+  'build/docs/practices/quadruped/petoi-at-family/scout.html',
+  'build/docs/practices/quadruped/quaddle-mujoco/optimization.html',
+  'build/docs/practices/robot-arm/placeholder.html',
+  // Intentionally excluded while keeping !hasHan() strict:
+  // - build/docs/foundations/rl-for-robotics/ppo.html: EN L161/L163 quote original Chinese figure labels for errata cross-reference.
+  // - build/docs/foundations/rl-for-robotics/sac.html: EN/IT L194 quote the original Chinese pseudocode line for errata cross-reference.
 ];
 assert(translatedPages.length > 2, 'Missing introduction pages');
 for (const locale of locales) {

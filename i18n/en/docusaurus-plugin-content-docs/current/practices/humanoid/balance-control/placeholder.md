@@ -13,7 +13,7 @@ Unlike quadrupeds with wide multi-point support polygons, biped and wheeled-bipe
 
 ## 1. Support Polygon, LIPM, and Instantaneous Capture Point (ICP / DCM) \{#lipm-capture-point}
 
-### 1.1 Coordinate Convention and CoM / CoP / ZMP Criteria
+### 1.1 Coordinate Convention and CoM / CoP / ZMP Criteria \{#11-坐标系约定与-com--cop--zmp-判据}
 
 Throughout this chapter, we adopt a right-handed body/ground reference frame:
 
@@ -26,7 +26,7 @@ Determining whether a robot will tip over requires distinguishing two boundary c
 - **Support Polygon ($\mathcal{S}$)**: The convex hull of all active contact points on the ground ($z = 0$). During double-support stance on a biped, $\mathcal{S}$ is the convex hull enclosing both foot soles; during single-support stance, it shrinks to the single sole area; on a wheeled biped, it further degenerates into a **single line segment** connecting the left and right wheel contact points.
 - **CoM Projection vs. CoP / ZMP**: Static balance requires the horizontal projection $(x, y)$ of the Center of Mass (CoM) to remain inside $\mathcal{S}$. Dynamic walking allows the CoM to temporarily leave $\mathcal{S}$, provided the **Center of Pressure (CoP)**—which coincides on flat ground with the **Zero Moment Point (ZMP)**, the ground point where horizontal tipping moments vanish—stays inside the support polygon ($p_x, p_y \in \mathcal{S}$) so that the foot does not roll over its toe or heel. Once the required restoring torque would force the ideal ZMP past the sole edge, the foot undergoes passive tipping rotation.
 
-### 1.2 Linear Inverted Pendulum Model (LIPM) Derivation
+### 1.2 Linear Inverted Pendulum Model (LIPM) Derivation \{#12-线性倒立摆模型lipm推导}
 
 Assume the robot maintains a constant CoM height $z_c$ ($\ddot{z} = 0 \implies F_z = m g$) over flat ground ($z_p = 0$), and temporarily neglect the rate of change of centroidal angular momentum ($\dot{\mathbf{L}} = \mathbf{0}$, treating the robot as a point mass). Taking sagittal-plane moment balance about the ground CoP $\mathbf{p} = [p_x, p_y, 0]^\top$ gives:
 
@@ -46,7 +46,7 @@ Here $\omega_0$ is the natural frequency of the inverted pendulum ($\text{rad/s}
 
 > **Physical intuition**: A higher CoM produces a smaller $\omega_0$ and slower tipping dynamics (giving the controller a slightly longer reaction window, albeit with a larger gravitational moment arm). Conversely, a miniature biped (such as MicroDuck at roughly $0.115\text{ m}$ standing height) has $1/\omega_0 \approx 0.11\text{ s}$—nearly $1/2.6$ that of a full-size humanoid (such as Unitree G1 at roughly $0.78\text{ m}$ pelvis height, $1/\omega_0 \approx 0.28\text{ s}$)—making it far more sensitive to control latency and observation lag.
 
-### 1.3 First-Order Decoupling via Instantaneous Capture Point (ICP / DCM)
+### 1.3 First-Order Decoupling via Instantaneous Capture Point (ICP / DCM) \{#13-瞬时捕获点icp--dcm一阶解耦}
 
 Equation $\eqref{eq:lipm-dynamics}$ is an unstable second-order system containing both an exponentially diverging mode and an exponentially converging mode. Introducing the **Instantaneous Capture Point (ICP)**, also known as the **Divergent Component of Motion (DCM)**:
 
@@ -69,7 +69,7 @@ This decoupling reveals the core structural property of bipedal balance:
 2. **All instability is concentrated in $\xi_x$**: If $p_x$ remains constant, the analytical solution to $\eqref{eq:lipm-dcm}$ is $\xi_x(t) = p_x + (\xi_x(0) - p_x)e^{\omega_0 t}$, so any initial offset $(\xi_x(0) - p_x) \ne 0$ grows exponentially as $e^{\omega_0 t}$.
 3. **Exact meaning of "capture"**: When an external push instantaneously imparts forward velocity $\dot{x} > 0$, placing the pivot (the new foothold) exactly at $p_x = \xi_x(0) = x + \dot{x}/\omega_0$ sets $\dot{\xi}_x = 0$. From an energy perspective, the initial kinetic energy $\frac{1}{2}m\dot{x}^2$ converts completely into inverted-pendulum potential energy $\frac{1}{2}m\omega_0^2(p_x - x)^2$ just as the CoM comes to rest directly above the pivot.
 
-### 1.4 Three-Tier Disturbance Recovery Hierarchy
+### 1.4 Three-Tier Disturbance Recovery Hierarchy \{#14-三级抗扰恢复策略层级}
 
 Equation $\eqref{eq:lipm-dcm}$ directly induces a three-tier escalation hierarchy as disturbance magnitude grows:
 
@@ -97,7 +97,7 @@ flowchart TD
 
 Real humanoids and wheeled-leg robots are not point masses. When a robot pitches its torso sharply forward, swings its arms to recover, or absorbs a fast impulse, the rate of change of centroidal angular momentum $\dot{\mathbf{L}} \ne \mathbf{0}$, and the point-mass assumption of $\eqref{eq:lipm-dynamics}$ breaks down.
 
-### 2.1 Right-Hand-Rule Sign Convention and CMP Equation Derivation
+### 2.1 Right-Hand-Rule Sign Convention and CMP Equation Derivation \{#21-右手法则符号约定与-cmp-方程推导}
 
 Using the right-handed frame from Section 1.1 ($+x$ forward, $+y$ left, $+z$ up), the ground reaction force acts at the CoP $\mathbf{p} = [p_x, p_y, 0]^\top$, with moment arm $\mathbf{r} = \mathbf{p} - \mathbf{c} = [p_x - x,\; p_y - y,\; -z_c]^\top$ relative to the CoM $\mathbf{c} = [x, y, z_c]^\top$.
 
@@ -120,7 +120,7 @@ $$
 - **Coronal-plane counterpart**: Applying the same cross product $\dot{L}_x = r_y F_z - r_z F_y = (p_y - y)mg + z_c m\ddot{y}$ gives the coronal CMP $p_{\text{cmp},y} = p_y - \frac{\dot{L}_x}{mg}$ (note the opposite sign relative to the sagittal plane, because a positive rotation about $+x$ rolls the body toward $-y$, i.e., to the right).
 - **Essential difference between CoP and CMP**: The CoP $p_x$ must stay strictly inside the physical foot support polygon $\mathcal{S}$. By contrast, the CMP $p_{\text{cmp},x}$ is the ground intersection of the line of action of the resultant ground reaction force passing through the CoM; whenever $\dot{L}_y \ne 0$, the CMP can **temporarily step outside the sole boundary**, significantly enlarging the Capture Point region recoverable without taking a step. Likewise, yaw angular momentum rate $\dot{L}_z$ converts into a ground torsional reaction torque—if rapid arm swings combine with insufficient stance-foot friction, the robot suffers yaw slip and heading drift (see [Whole-Body Humanoid Motion Tracking: Upper-Lower-Body Dynamic Coupling](/docs/practices/humanoid/motion-tracking/placeholder#upper-lower-coupling)).
 
-### 2.2 Finite Foot Size and Wheeled-Biped Nonholonomic Constraints
+### 2.2 Finite Foot Size and Wheeled-Biped Nonholonomic Constraints \{#22-有限足底尺寸与两轮足非完整约束}
 
 When applying $\eqref{eq:cmp-angular-momentum}$ to real hardware, two hard physical constraints are frequently overlooked by idealized models:
 
@@ -138,7 +138,7 @@ When applying $\eqref{eq:cmp-angular-momentum}$ to real hardware, two hard physi
 
 Modern bipedal and wheeled-leg policies rarely solve LIPM / CMP explicitly online; instead, GPU-parallel RL training combines **velocity-impulse pushes, posture/angular-momentum regularization, domain randomization, and constraints/curricula** so that coordinated "ankle–hip–stepping" recovery emerges naturally.
 
-### 3.1 MicroDuck RL: Correcting Reference Drift and Auditing Real Configs
+### 3.1 MicroDuck RL: Correcting Reference Drift and Auditing Real Configs \{#31-microduck-rl修正引用偏差并核对真实源码配置}
 
 :::note[Citation Correction]
 Earlier drafts of this page attributed the `±0.3 m/s` push range to [MicroDuck: experiment notes & creative motions](/docs/practices/humanoid/microduck-rl/experiment-notes) (currently in Chinese). A source audit confirmed that `experiment-notes.md` only documents fixed-condition offscreen playback acceptance runs (such as `RollerStandUp`, `Velocity-Swizzle`, `BallKick-Flat`, and historical playback logs) and **does not record training push parameters**. All values below are verified directly against the environment configs under `codes/practices/humanoid/microduck-rl/src/mjlab_microduck/tasks/`.
@@ -160,7 +160,7 @@ Beyond push velocity ranges, `microduck_velocity_env_cfg.py` pairs several compl
 - **Posture and angular-momentum regularization**: `upright` (weight `2.0`, `std = √0.05`, fixing an earlier `1.0 / std²=0.1` setting where a `4°` forward lean was nearly free and roughly `2/3` of accelerated pushes tipped forward), `body_ang_vel` (`-0.05`), `angular_momentum` (`-0.02`), and `action_rate_l2` (curriculum tightening from `-0.1` to `-1.0`).
 - **Observation latency and physical DR**: `trunk_base` CoM cap `±15 mm`, head CoM cap `±10 mm`, foot friction `(0.7, 1.3)`, IMU random axis mounting offset `±6°`, encoder offset `±0.015 rad`, IMU lag `0–1` control steps, `joint_vel` lag `1` control step, and joint mass/inertia scaling `[0.95, 1.05]` via `dr.pseudo_inertia`.
 
-### 3.2 Flamingo Wheeled Biped: CaT Constraints and Anisotropic Stress Testing
+### 3.2 Flamingo Wheeled Biped: CaT Constraints and Anisotropic Stress Testing \{#32-flamingo-两轮足cat-约束与各向异性压测机制}
 
 In [Flamingo Chapter 3: Constrained RL (CaT)](/docs/practices/humanoid/flamingo-isaaclab/cat-constrained-rl) (currently in Chinese), the wheeled-leg policy adopts ICRA 2024 **CaT (Constraints as Terminations, [arXiv:2403.18765](https://arxiv.org/abs/2403.18765))**: instead of manually tuning stacked negative penalty weights, constraint violations $c_i \ge 0$ are normalized by an exponential moving batch maximum ($\tau = 0.95$) and mapped to a stochastic virtual termination probability $\delta_t = \max_i p_i \in [0, 1]$, dynamically compressing the GAE effective discount factor to $(1 - \delta_t)\gamma$ without resetting the physics simulation (hard resets with $\delta_t = 1.0$ are reserved for events like `base_contact`). Typical soft constraints include torque saturation (`joint_effort`, `p_max = 0.05`), joint overspeed (`vel_limits`, `p_max = 0.10`), bilateral leg alignment (`joint_align_*`, `p_max = 0.25`), and zero-velocity standstill (`stand_still`, `p_max = 0.25`).
 
@@ -172,7 +172,7 @@ In the `sim2sim_onnx/manager/` module of [Flamingo Chapter 5: Robustness & Distu
 > [!WARNING] Distinguish Reference Trends from In-Repo Benchmarks
 > The **PPO vs. CaT** comparison ranges (such as survival rate and $\text{TSR}$) in [Flamingo Chapter 5 §5.4](/docs/practices/humanoid/flamingo-isaaclab/robustness-eval#benchmark-analysis) (currently in Chinese) are **representative reference trends for readers verifying reproduced runs**, not local GPU / MuJoCo measurements executed in this repository. Never cite them as locally reproduced experimental results.
 
-### 3.3 Unitree G1: Verified Push Boundaries and the RSI False-Recovery Pitfall
+### 3.3 Unitree G1: Verified Push Boundaries and the RSI False-Recovery Pitfall \{#33-unitree-g1已验证推撞边界与-rsi-假恢复陷阱}
 
 Recorded simulation and evaluation boundaries for Unitree G1 in this repository span two clear regimes:
 
@@ -183,7 +183,7 @@ Recorded simulation and evaluation boundaries for Unitree G1 in this repository 
 In motion-imitation configs using Reference State Initialization (RSI), leaving `delay_reset_env_ratio = 1.0` and `max_delay_steps = 250` (about `5 s`) enabled during evaluation causes a fallen robot to be **force-reset and teleported** 5 s later to a random standing frame in the mocap clip—easily masquerading in replay videos as "standing back up after being knocked down." **Always disable delayed resets during stand-up and limit-push evaluations (e.g., set `max_delay_steps = 1e7`) and verify both a continuous `root_z(t)` curve and zero `done/reset` triggers.**
 :::
 
-### 3.4 Quick Reference for Common Failure Modes
+### 3.4 Quick Reference for Common Failure Modes \{#34-典型失效模式速查}
 
 | Failure Symptom | Typical Root Cause | Engineering Fix |
 | :--- | :--- | :--- |

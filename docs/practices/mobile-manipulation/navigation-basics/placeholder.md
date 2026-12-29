@@ -1,6 +1,7 @@
 ---
 title: "建图与自主导航实战（SLAM + Nav2）"
 sidebar_position: 2
+displayed_sidebar: practicesMobileManipulationSidebar
 description: "基于 ROS 2 Jazzy + SLAM Toolbox + Nav2 的自主导航工程指南：REP-105 坐标树与时间同步、SLAM 建图与 posegraph 序列化、AMCL KLD 定位、Costmap 2D 插件与指数膨胀数学、Nav2 全局/局部规划器（NavFn / Smac / RPP / DWB / MPPI）、BehaviorTree.CPP 行为树调度与高频排错。"
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: "视觉语言导航（VLN）实战"
 sidebar_position: 3
+displayed_sidebar: practicesMobileManipulationSidebar
 description: "视觉语言导航（VLN）完整工程路线：离散 vs 连续基准（R2R / VLN-CE / RxR / GOAT-Bench）、SPL/SR/NE/OSR 指标方程、3D 语义拓扑地图与场景图、VLFM/NoMaD、VLM/视频 VLA 导航横评、Quaddle SmolVLA 与 RUA 长程编排实战。"
 ---
 

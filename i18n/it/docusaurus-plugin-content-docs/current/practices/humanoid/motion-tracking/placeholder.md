@@ -35,7 +35,7 @@ flowchart LR
 
 ## 2. Struttura dei parametri MoCap e retargeting cinematico ottimizzato \{#retargeting}
 
-### 2.1 Parametri SMPL e differenze rispetto all'albero cinematico del robot
+### 2.1 Parametri SMPL e differenze rispetto all'albero cinematico del robot \{#21-smpl-参数结构与机器人运动学树差异}
 
 Le sorgenti MoCap pubbliche più usate includono **AMASS** (ampia copertura di camminata, corsa, salti e ginnastica) e **LAFAN1** (sequenze lunghe di alta qualità con rotazioni e rialzate). Prendendo come riferimento la famiglia **SMPL**:
 
@@ -45,7 +45,7 @@ Le sorgenti MoCap pubbliche più usate includono **AMASS** (ampia copertura di c
   2. **Proporzioni dei link e distribuzione di massa diverse**: rapporto coscia/gamba, larghezza delle spalle e dimensioni del piede differiscono nettamente da quelli umani; copiare direttamente gli angoli di Eulero produce immediatamente piedi sospesi in aria, ginocchia che attraversano il suolo o braccia che compenetrano il torace.
   3. **Semantica del piede e dei contatti diversa**: il piede umano ha arco plantare e flessione delle dita, mentre i robot adottano spesso una piastra rigida o pochi punti sferici di contatto (ad esempio il modello di simulazione G1 a 12-DoF usa solo 4 sfere di raggio `r = 5 mm` sotto ciascun piede).
 
-### 2.2 Allineamento di scala, ancoraggio plantare e IK ottimizzata su $SO(3)$
+### 2.2 Allineamento di scala, ancoraggio plantare e IK ottimizzata su $SO(3)$ \{#22-尺度对齐足底锚定与-so3-优化式-ik}
 
 Nella pratica ingegneristica si scala dapprima la traiettoria della radice umana secondo il rapporto tra lunghezza delle gambe e altezza del bacino, eseguendo un **ancoraggio al suolo del piede d'appoggio** (portando il punto più basso della suola in appoggio a $z = 0$ per evitare galleggiamenti o sprofondamenti); quindi, fotogramma per fotogramma, si risolve una cinematica inversa (IK) non lineare vincolata:
 
@@ -70,7 +70,7 @@ dove:
 
 **Post-elaborazione della traiettoria**: ricampionare $\mathbf{q}_{\text{ref}}(t)$ al periodo di controllo della politica (es. `50 Hz`, `dt = 0.02 s`; usando SLERP per i quaternioni), applicare un filtro passa-basso (es. Savitzky-Golay) e poi differenziare numericamente per ricavare $\dot{\mathbf{q}}_{\text{ref}}(t)$, evitando di amplificare il rumore ad alta frequenza.
 
-### 2.3 Cinque artefatti tipici di retargeting e strategie di correzione
+### 2.3 Cinque artefatti tipici di retargeting e strategie di correzione \{#23-五类典型重定向伪影与修复策略}
 
 | Tipo di artefatto | Manifestazione tipica | Causa principale | Correzione ingegneristica |
 | :--- | :--- | :--- | :--- |
@@ -84,7 +84,7 @@ dove:
 
 ## 3. Meccanismi chiave dell'addestramento RL di tracking e trappole ricorrenti \{#rl-tracking}
 
-### 3.1 Inizializzazione allo stato di riferimento (RSI) e regola ferrea contro la «finta rialzata»
+### 3.1 Inizializzazione allo stato di riferimento (RSI) e regola ferrea contro la «finta rialzata» \{#31-参考状态初始化rsi与假起身避坑铁律}
 
 Se ogni episodio partisse sempre dal fotogramma 0 in posizione eretta statica, la politica si bloccherebbe ripetutamente nella prima metà della sequenza senza esplorare mai le fasi finali più dinamiche. L'**inizializzazione allo stato di riferimento (RSI)** campiona a ogni `reset` un istante $t_0$ lungo la traiettoria (in modo uniforme oppure pesato per tasso di fallimento sui fotogrammi difficili), inizializzando direttamente `qpos / qvel` a $\mathbf{q}_{\text{ref}}(t_0), \dot{\mathbf{q}}_{\text{ref}}(t_0)$ e moltiplicando l'efficienza di apprendimento su sequenze lunghe.
 
@@ -92,11 +92,11 @@ Se ogni episodio partisse sempre dal fotogramma 0 in posizione eretta statica, l
 Come documentato nel [capitolo 3 di Unitree G1: esperienza AMP](/docs/practices/humanoid/unitree-g1/whole-body-extensions#amp-experience) (attualmente in cinese), molte configurazioni di apprendimento per imitazione mantengono in modalità `play` i parametri `delay_reset_env_ratio = 1.0` e `max_delay_steps = 250` (circa `5 s`). Dopo 5 secondi a terra, il robot subisce un **reset forzato** e viene **teletrasportato** dall'RSI su un fotogramma eretto della traiettoria di riferimento, apparendo nei video sottocampionati come se si fosse rialzato da solo. **In fase di accettazione occorre disattivare il reset ritardato (es. `max_delay_steps = 1e7`), registrare in continuo `root_z(t)` e il contatore `done/reset`, e azzerare sempre buffer delle azioni precedenti, fase e stati nascosti LSTM al reset.**
 :::
 
-### 3.2 Terminazione anticipata (Early Termination)
+### 3.2 Terminazione anticipata (Early Termination) \{#32-提前终止early-termination}
 
 Quando link non plantari (torso, bacino, cosce) toccano illegalmente il suolo, quando bacino o punti chiave deviano dal riferimento oltre la soglia (es. errore di posizione `> 0.25–0.5 m` o eccessivo scostamento d'assetto), oppure in presenza di instabilità numeriche (`nan_state`, controllato nativamente negli ambienti MicroDuck), l'episodio termina immediatamente come `terminated` (senza bootstrapping del valore), evitando di sprecare campioni in stati inutili «a terra che si dimenano». La scadenza naturale del tempo limite deve invece restituire `truncated`, preservando il bootstrapping del Critic.
 
-### 3.3 Ricompense gaussiane gerarchiche di tracking
+### 3.3 Ricompense gaussiane gerarchiche di tracking \{#33-分层高斯跟踪奖励}
 
 Errori su angoli articolari, velocità articolari, posizioni dei punti chiave, orientamenti e stato della radice vengono mappati in termini gaussiani limitati, combinati con la regolarizzazione dinamica e d'azione $\mathcal{R}_{\text{reg}}$ (`action_rate`, `dof_acc`, coppia al quadrato, slittamento del piede e auto-collisioni):
 
@@ -117,13 +117,13 @@ Nel progettare l'equazione $\eqref{eq:tracking-reward}$ contano due compromessi 
 - **Combinazione additiva vs moltiplicativa**: la forma additiva fornisce gradienti indipendenti per ciascuna parte ed è adatta all'avvio a freddo; la forma moltiplicativa (come `standing_composite` / `posture_composite` in MicroDuck) blocca alla radice il reward hacking basato sul massimizzare un solo termine sacrificando il resto del corpo. In pratica si usa spesso una struttura gerarchica «additiva a nucleo largo come guida + moltiplicativa o a nucleo stretto per la rifinitura».
 - **Sensibilità alla scala della larghezza di banda $\alpha$**: se $\alpha$ è troppo grande, anche errori moderati finiscono nella coda piatta dell'esponenziale (gradiente nullo); se $\alpha$ è troppo piccolo, l'inseguimento diventa lasco. Seguendo il principio di analisi dimensionale del [capitolo 1 di Unitree G1](/docs/practices/humanoid/unitree-g1/reward-and-training) (attualmente in cinese), occorre controllare nei log il contributo netto reale di ciascun termine dopo aver moltiplicato per peso e `dt`.
 
-### 3.4 Osservazioni predittive di riferimento e rappresentazione in coordinate locali
+### 3.4 Osservazioni predittive di riferimento e rappresentazione in coordinate locali \{#34-前瞻参考观测与局部坐标系表达}
 
 Oltre alla propriocezione istantanea (velocità angolare locale, gravità proiettata, posizioni/velocità articolari, azione precedente), l'Actor riceve **più fotogrammi futuri di riferimento** (es. pose relative e angoli articolari a `+0.02 s, +0.1 s, +0.2 s`) oppure una codifica di fase periodica $(\sin\phi, \cos\phi)$ (come la baseline Unitree G1 a 12-DoF con periodo `T = 0.8 s`), consentendo alla politica di anticipare il trasferimento di peso e il distacco del piede.
 
 **Dettaglio essenziale**: tutte le posizioni e gli orientamenti dei punti chiave di riferimento devono essere espressi nel **sistema locale orizzontale ancorato al bacino attuale del robot** (rimuovendo $(x, y)$ assoluti e imbardata globale), altrimenti una politica appresa attorno all'origine non generalizzerà a posizioni e direzioni arbitrarie.
 
-### 3.5 Distillazione Teacher-Student rispetto al discriminatore AMP
+### 3.5 Distillazione Teacher-Student rispetto al discriminatore AMP \{#35-teacher-student-蒸馏与-amp-对比}
 
 - **Teacher-Student (apprendimento privilegiato + DAgger / Behavioral Cloning)**: il Teacher o il Critic sfruttano inizialmente velocità lineare reale nel mondo, forze di contatto esatte, attrito e riferimenti privi di rumore per convergere rapidamente; poi tramite **DAgger** (interrogando il Teacher lungo la distribuzione effettiva delle traiettorie dello Student, così da evitare il covariate shift del BC offline) si distilla uno Student basato solo su propriocezione di bordo e comandi.
 - **Tracking esplicito fotogramma per fotogramma vs discriminatore di stile AMP**: il tracking diretto tramite $\eqref{eq:tracking-reward}$ è ideale per replicare fedelmente sequenze specifiche; **AMP** fornisce invece un prior stilistico senza vincolo rigido sul timestamp (adatto alla camminata a velocità libera). Tuttavia, come verificato nel [capitolo 3 di Unitree G1](/docs/practices/humanoid/unitree-g1/whole-body-extensions#amp-experience) (attualmente in cinese), se il dataset MoCap contiene una sola clip di rialzata, AMP potrebbe comunque non coprire posture multimodali come prono, supino o sul fianco.
@@ -165,7 +165,7 @@ flowchart TB
 
 Anche quando la ricompensa di tracking in Isaac Gym / Isaac Lab / mjlab raggiunge valori molto elevati, sull'hardware reale compaiono spesso sfasamenti o oscillazioni ad alta frequenza dovuti a **latenza degli attuatori, smorzamento degli ingranaggi, attrito di Coulomb / Stribeck, gioco meccanico (backlash), saturazione di tensione/coppia e disallineamento dei sensori**.
 
-### 5.1 Sovrapposizione residua nello spazio d'azione (Zero Residual = Baseline)
+### 5.1 Sovrapposizione residua nello spazio d'azione (Zero Residual = Baseline) \{#51-动作空间残差叠加zero-residual--baseline}
 
 Aggiungere sopra una politica di tracking base (o sopra una traiettoria di riferimento / controllore classico) una piccola politica residua limitata $\pi_{\text{res}}$ è un paradigma molto efficace per contenere il rischio Sim2Real e il numero di campioni necessari:
 
@@ -183,7 +183,7 @@ Nell'equazione $\eqref{eq:residual-action}$, $\mathbf{q}_t^{\text{base}}$ è il 
 
 > **Confronto interno su scala ridotta (quadrupede)**: il [capitolo 4 di Petoi Quaddle: introduzione a Residual PPO](/docs/practices/quadruped/quaddle-mujoco/residual-ppo) (attualmente in cinese) dimostra con la medesima struttura il vantaggio di «residuo nullo = baseline»: la legge è $q_t^{\text{desired}} = \operatorname{clip}(q_t^{\text{reference}} + 0.12\, a_t, -1.2, 1.2)$, abbinata a un limite sul tasso di variazione di `8 rad/s` e a un tetto di coppia di `±0.245 N·m`. Trasferendo lo schema a un umanoide a 20–30+ DoF occorre allo stesso modo limitare rigorosamente $\mathbf{s}_{\text{res}}$ e il tasso di variazione dell'azione, impedendo che una rete residua instabile saturi all'istante i limiti hardware.
 
-### 5.2 Identificazione dei parametri fisici chiave e confini di validazione
+### 5.2 Identificazione dei parametri fisici chiave e confini di validazione \{#52-关键物理参数辨识与验证边界}
 
 | Oggetto di identificazione / calibrazione | Disallineamento tipico | Implementazioni confrontabili nel repository |
 | :--- | :--- | :--- |
@@ -210,7 +210,7 @@ Prima di esportare un file ONNX dall'ambiente di addestramento verso MuJoCo Sim2
 - [ ] **Guardrail di sicurezza e gestione anomalie**: attivare intercettazione `nan_state`, arresto software su inclinazione/velocità/saturazione di coppia e watchdog di timeout DDS.
 - [ ] **Regressione multi-comando e spinte direzionali separate**: coprire marcia avanti/indietro/laterale/rotazione sul posto/stazionarietà e spinte sui piani sagittale e coronale (nel repository è disponibile la verifica automatica `npm run check:simulation`).
 
-### Ingressi pratici diretti nel repository
+### Ingressi pratici diretti nel repository \{#仓库内可直接延伸的实战入口}
 
 - **Tracking semplificato con fase periodica** (attualmente in cinese): [Panoramica locomozione Unitree G1](/docs/practices/humanoid/unitree-g1/) (12-DoF, osservazioni 47-D + codifica di fase `T = 0.8 s` + deployment LSTM ONNX stateless) · [Analisi delle ricompense](/docs/practices/humanoid/unitree-g1/reward-and-training) · [AMP / Get-Up / GR00T WBC](/docs/practices/humanoid/unitree-g1/whole-body-extensions)
 - **Curriculum senza motion capture** (attualmente in cinese): [Curriculum in 12 passi di salto dell'ostacolo MicroDuck](/docs/practices/humanoid/microduck-rl/wall-curriculum) (catena corsa-salto-capovolta oltre un muretto da `5 cm`, con perdita di simmetria `PPOWithSymmetry` e curriculum inverso midroll per superare la buca di potenziale supina a 180°–220°)
