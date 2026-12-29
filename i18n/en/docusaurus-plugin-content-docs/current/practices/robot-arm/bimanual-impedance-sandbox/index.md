@@ -6,6 +6,8 @@ displayed_sidebar: practicesRobotArmSidebar
 description: "Pure Python 3 standard-library 6-DoF bimanual cooperative impedance control and internal-force allocation simulation sandbox: grasp-matrix duality, characteristic-length weighted pseudoinverse with m/mm unit-scaling invariance, null-space internal-force clamping, unilateral friction-cone slip, and 5 reproducible experiments."
 ---
 
+import BimanualImpedancePlayground from '@site/src/components/docs/practices/BimanualImpedancePlayground';
+
 # Bimanual Cooperative Impedance Control and Internal-Force Allocation Sandbox
 
 In [VLA Chapter 15: Bimanual Manipulation and Whole-Body Loco-Manipulation Frontier](/docs/foundations/vla/bimanual-and-loco-manipulation#closed-chain-and-grasp-matrix) and [6. Impedance and Force Control](/docs/foundations/controllers/impedance-force-control), we derived the bimanual closed-chain grasp matrix $\mathbf{G}$, internal-force null-space orthogonal decomposition, and object-space compliant impedance control law. Looking only at equations, however, makes it easy to miss four engineering details that determine whether a real bimanual system succeeds or fails:
@@ -76,6 +78,17 @@ The sandbox uses a right-handed coordinate system ($+z$ vertically upward, $g = 
 | Rigid independent PD gains `k_rigid_pos` / `d_rigid_pos` | `80000 N/m` / `400 N·s/m` | Idealized illustrative parameter |
 | Object-space impedance gains `k_obj_pos` / `d_obj_pos` | `400 N/m` / `60 N·s/m` | Idealized illustrative parameter |
 | Object-space orientation gains `k_obj_rot` / `d_obj_rot` | `18 N·m/rad` / `3 N·m·s/rad` | Idealized illustrative parameter |
+
+### 1.2 Interactive Browser Playground: Bimanual Cooperative Impedance and Internal-Force Allocation \{#interactive-playground}
+
+The interactive playground below ports all 5 Python source files of this sandbox (`linalg.py`, `mechanics.py`, `controller.py`, `simulation.py`, and `run_sandbox.py`) 1:1 into pure TypeScript in the browser (zero external dependencies). It lets you switch across 7 reproducible scenario presets with one click, adjust the control mode, adaptive anti-slip squeeze toggle `adaptive_squeeze`, desired grip internal force `f_grip_des_n`, normal safety cap `f_int_max_n`, static friction coefficient `mu_static`, 3D follower calibration offsets, and external force/torque impulses in real time, and simultaneously inspect the front (`x–z`) contact-force vectors, dual-arm Coulomb static/kinetic friction cone phase plot, 3-track synchronized diagnostic time series, and a collapsible live verification table for grasp duality and `m/mm` unit-scaling invariance.
+
+<BimanualImpedancePlayground />
+
+**Browser proxy vs. Python source alignment boundary** (cross-checked against `codes/practices/robot-arm/bimanual-impedance-sandbox/`):
+
+- **Core models with strict numerical alignment**: 6-DoF rigid-body Newton–Euler `500 Hz` RK4 integration, `SO(3)` `exp`/`log` maps and Gram-Schmidt orthonormal re-projection, grasp matrix $\mathbf{G}$, characteristic-length weighted pseudoinverse $\mathbf{G}_W^+$, null-space projection matrix $\mathbf{N}$, unilateral tensile separation and Coulomb static/kinetic friction-cone slip-braking criteria, all three control modes, and slew-rate-limited `adaptive_squeeze` ramps are mirrored item-for-item from the Python source. Cross-checking all 17 rows of the scenario matrix via `node --experimental-strip-types` against `python3 run_sandbox.py --experiment all --json` matches every integer status and termination tick, with maximum absolute floating-point error within $8 \times 10^{-13}$, while `runDualityAndScaling()` reproduces the exact duality residuals and `50% / 50%` split under pure $M_z$ loading.
+- **Intentional interactive and boundary differences**: the browser proxy keeps the replay trajectory array in page memory rather than reading or writing local JSONL trace files; the `mu_static` slider on the control panel modifies only the environment's ground-truth friction coefficient while keeping the controller's internal `mu_estimate` fixed at the Python default of `0.50` (to observe anti-slip margin behavior under friction-model mismatch); external disturbances and follower offsets retain each scenario's default active time window (such as `[0.5, 0.8) s` or `[0.0, 2.5) s`); and the Python CLI remains authoritative for the full 17-row batch matrix comparison and 11-case regression unit tests.
 
 ## 2. Core Mechanics Derivations and Constraint Equations \{#math-and-constraints}
 

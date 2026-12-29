@@ -3173,52 +3173,144 @@
   "quaddle.sim.caption": {
     "message": "Tutti i 46 comandi inviano solo bersagli di posizione [-1.2, 1.2] rad ai quattro servo, senza forze esterne. Il browser esegue la libreria verificata Fase 1+2 (skills_phase2.json); via CLI sono disponibili anche le politiche PPO residue multi-comando e per gradini."
   },
-  "quaddle.skill.kup": { "message": "In piedi" },
-  "quaddle.skill.calib": { "message": "Zero calib" },
-  "quaddle.skill.krest": { "message": "Riposo" },
-  "quaddle.skill.khi": { "message": "Saluta" },
-  "quaddle.skill.kpd": { "message": "Finto morto" },
-  "quaddle.skill.krc": { "message": "Recupero" },
-  "quaddle.skill.body_pose": { "message": "Posa corpo" },
-  "quaddle.skill.kwkF": { "message": "Avanti" },
-  "quaddle.skill.kbkF": { "message": "Indietro" },
-  "quaddle.skill.kwkL": { "message": "Avanti sx" },
-  "quaddle.skill.kwkR": { "message": "Avanti dx" },
-  "quaddle.skill.kbkL": { "message": "Indietro sx" },
-  "quaddle.skill.kbkR": { "message": "Indietro dx" },
-  "quaddle.skill.kvtL": { "message": "Ruota sx" },
-  "quaddle.skill.kvtR": { "message": "Ruota dx" },
-  "quaddle.skill.kcrF": { "message": "Striscia av." },
-  "quaddle.skill.kcrL": { "message": "Striscia sx" },
-  "quaddle.skill.kcrR": { "message": "Striscia dx" },
-  "quaddle.skill.ktrF": { "message": "Trotto av." },
-  "quaddle.skill.ktrL": { "message": "Trotto sx" },
-  "quaddle.skill.ktrR": { "message": "Trotto dx" },
-  "quaddle.skill.ksideL": { "message": "Laterale sx" },
-  "quaddle.skill.ksideR": { "message": "Laterale dx" },
-  "quaddle.skill.kpaceF": { "message": "Ambio" },
-  "quaddle.skill.kbdF": { "message": "Balzo" },
-  "quaddle.skill.ktiptoeF": { "message": "In punta" },
-  "quaddle.skill.kmarchF": { "message": "Marcia" },
-  "quaddle.skill.kdragWkF": { "message": "Passo trasc." },
-  "quaddle.skill.kslide": { "message": "Scivolata" },
-  "quaddle.skill.kqFrontScoot": { "message": "Spinta ant." },
-  "quaddle.skill.kbackScoot": { "message": "Spinta post." },
-  "quaddle.skill.kglide": { "message": "Planata" },
-  "quaddle.skill.ktriCatF": { "message": "Tri-Cat av." },
-  "quaddle.skill.ktriCatL": { "message": "Tri-Cat sx" },
-  "quaddle.skill.ktriCatR": { "message": "Tri-Cat dx" },
-  "quaddle.skill.kvt2L": { "message": "Ruota2 sx" },
-  "quaddle.skill.kvt2R": { "message": "Ruota2 dx" },
-  "quaddle.skill.kqDance": { "message": "Danza" },
-  "quaddle.skill.kqStepHalf": { "message": "Mezzo grad." },
-  "quaddle.skill.kqStep": { "message": "Gradini" },
-  "quaddle.skill.khds": { "message": "Verticale" },
-  "quaddle.skill.kqBiped": { "message": "Bipede" },
-  "quaddle.skill.kjumpSlide": { "message": "Salto sciv." },
-  "quaddle.skill.kbf": { "message": "Impulso ind." },
-  "quaddle.skill.kff": { "message": "Impulso av." },
-  "quaddle.skill.kflipRoll": { "message": "Rotolamento" },
+  "quaddle.skill.kup": {
+    "message": "In piedi"
+  },
+  "quaddle.skill.calib": {
+    "message": "Zero calib"
+  },
+  "quaddle.skill.krest": {
+    "message": "Riposo"
+  },
+  "quaddle.skill.khi": {
+    "message": "Saluta"
+  },
+  "quaddle.skill.kpd": {
+    "message": "Finto morto"
+  },
+  "quaddle.skill.krc": {
+    "message": "Recupero"
+  },
+  "quaddle.skill.body_pose": {
+    "message": "Posa corpo"
+  },
+  "quaddle.skill.kwkF": {
+    "message": "Avanti"
+  },
+  "quaddle.skill.kbkF": {
+    "message": "Indietro"
+  },
+  "quaddle.skill.kwkL": {
+    "message": "Avanti sx"
+  },
+  "quaddle.skill.kwkR": {
+    "message": "Avanti dx"
+  },
+  "quaddle.skill.kbkL": {
+    "message": "Indietro sx"
+  },
+  "quaddle.skill.kbkR": {
+    "message": "Indietro dx"
+  },
+  "quaddle.skill.kvtL": {
+    "message": "Ruota sx"
+  },
+  "quaddle.skill.kvtR": {
+    "message": "Ruota dx"
+  },
+  "quaddle.skill.kcrF": {
+    "message": "Striscia av."
+  },
+  "quaddle.skill.kcrL": {
+    "message": "Striscia sx"
+  },
+  "quaddle.skill.kcrR": {
+    "message": "Striscia dx"
+  },
+  "quaddle.skill.ktrF": {
+    "message": "Trotto av."
+  },
+  "quaddle.skill.ktrL": {
+    "message": "Trotto sx"
+  },
+  "quaddle.skill.ktrR": {
+    "message": "Trotto dx"
+  },
+  "quaddle.skill.ksideL": {
+    "message": "Laterale sx"
+  },
+  "quaddle.skill.ksideR": {
+    "message": "Laterale dx"
+  },
+  "quaddle.skill.kpaceF": {
+    "message": "Ambio"
+  },
+  "quaddle.skill.kbdF": {
+    "message": "Balzo"
+  },
+  "quaddle.skill.ktiptoeF": {
+    "message": "In punta"
+  },
+  "quaddle.skill.kmarchF": {
+    "message": "Marcia"
+  },
+  "quaddle.skill.kdragWkF": {
+    "message": "Passo trasc."
+  },
+  "quaddle.skill.kslide": {
+    "message": "Scivolata"
+  },
+  "quaddle.skill.kqFrontScoot": {
+    "message": "Spinta ant."
+  },
+  "quaddle.skill.kbackScoot": {
+    "message": "Spinta post."
+  },
+  "quaddle.skill.kglide": {
+    "message": "Planata"
+  },
+  "quaddle.skill.ktriCatF": {
+    "message": "Tri-Cat av."
+  },
+  "quaddle.skill.ktriCatL": {
+    "message": "Tri-Cat sx"
+  },
+  "quaddle.skill.ktriCatR": {
+    "message": "Tri-Cat dx"
+  },
+  "quaddle.skill.kvt2L": {
+    "message": "Ruota2 sx"
+  },
+  "quaddle.skill.kvt2R": {
+    "message": "Ruota2 dx"
+  },
+  "quaddle.skill.kqDance": {
+    "message": "Danza"
+  },
+  "quaddle.skill.kqStepHalf": {
+    "message": "Mezzo grad."
+  },
+  "quaddle.skill.kqStep": {
+    "message": "Gradini"
+  },
+  "quaddle.skill.khds": {
+    "message": "Verticale"
+  },
+  "quaddle.skill.kqBiped": {
+    "message": "Bipede"
+  },
+  "quaddle.skill.kjumpSlide": {
+    "message": "Salto sciv."
+  },
+  "quaddle.skill.kbf": {
+    "message": "Impulso ind."
+  },
+  "quaddle.skill.kff": {
+    "message": "Impulso av."
+  },
+  "quaddle.skill.kflipRoll": {
+    "message": "Rotolamento"
+  },
   "hub.rua": {
     "message": "Agente per l'uso di robot (RUA)"
   },
@@ -4844,5 +4936,446 @@
   },
   "actionChunkingPlayground.presetHint.unimodal_jitter": {
     "message": "H = 20, s = 6, d = 4 nello scenario «Deriva unimodale». Senza biforcazione attorno a un ostacolo, la media esponenziale di TE attenua efficacemente le oscillazioni tra stime allo stesso istante, illustrando l'ipotesi di validità di TE nel Capitolo 6 §5."
+  },
+  "bimanualPlayground.eyebrow": {
+    "message": "Console interattiva controllo di forza bimanuale · Proxy RK4 500 Hz in puro TypeScript"
+  },
+  "bimanualPlayground.title": {
+    "message": "Console interattiva di controllo d'impedenza cooperativo bimanuale e ripartizione delle forze interne"
+  },
+  "bimanualPlayground.disclaimer": {
+    "message": "Dichiarazione: questo componente replica nel browser in puro TypeScript (zero dipendenze esterne) la dinamica di Newton-Eulero a 6-DoF RK4 a 500 Hz, la mappa dell'algebra di Lie SO(3), la pseudo-inversa destra pesata G_W^+ della matrice di presa, il clamping della forza interna nello spazio nullo e il modello del cono d'attrito statico/dinamico di Coulomb della sandbox. La scatola predefinita da 0.4 m e r_L/r_R sono allineati a VLA Cap. 15 §8.4 Esercizio 1; massa, attrito, guadagni, limiti e impulsi sono parametri esemplificativi idealizzati e non sostituiscono la dinamica multi-corpo in MuJoCo/Isaac Lab o la calibrazione su hardware reale."
+  },
+  "bimanualPlayground.controlsRegionLabel": {
+    "message": "Preset degli scenari e controlli di riproduzione"
+  },
+  "bimanualPlayground.presetsLabel": {
+    "message": "7 preset di scenari riproducibili"
+  },
+  "bimanualPlayground.play": {
+    "message": "Riproduci"
+  },
+  "bimanualPlayground.pause": {
+    "message": "Pausa"
+  },
+  "bimanualPlayground.stepForward": {
+    "message": "Passo +0.02 s"
+  },
+  "bimanualPlayground.resetScenario": {
+    "message": "Reimposta scenario"
+  },
+  "bimanualPlayground.badgeOk": {
+    "message": "Trasporto completato in sicurezza"
+  },
+  "bimanualPlayground.badgeClampedOk": {
+    "message": "Clamping attivo · Trasporto completato"
+  },
+  "bimanualPlayground.badgeRescueOk": {
+    "message": "Anti-slittamento adattivo · Arresto recuperato"
+  },
+  "bimanualPlayground.badgeOverlimit": {
+    "message": "Allarme sovralimite forza normale"
+  },
+  "bimanualPlayground.badgeSlipDrop": {
+    "message": "Caduta · Slittamento oltre soglia"
+  },
+  "bimanualPlayground.badgeSeparatedDrop": {
+    "message": "Caduta · Separazione a trazione unilaterale"
+  },
+  "bimanualPlayground.badgeObjectDrop": {
+    "message": "Caduta · Quota sotto soglia"
+  },
+  "bimanualPlayground.badgeSlipRecovered": {
+    "message": "Micro-slittamento transitorio · Recuperato"
+  },
+  "bimanualPlayground.paramsHeading": {
+    "message": "Parametri di controllo, contatto e disturbo"
+  },
+  "bimanualPlayground.modeLabel": {
+    "message": "Modalità di controllo"
+  },
+  "bimanualPlayground.mode.rigid_independent": {
+    "message": "PD rigido indipendente"
+  },
+  "bimanualPlayground.mode.impedance_unprotected": {
+    "message": "Impedenza senza clamping"
+  },
+  "bimanualPlayground.mode.impedance_protected": {
+    "message": "Impedenza con clamping nullo"
+  },
+  "bimanualPlayground.adaptiveToggle": {
+    "message": "adaptive_squeeze (recupero con aumento adattivo della pressione anti-slittamento)"
+  },
+  "bimanualPlayground.adaptiveHint": {
+    "message": "Attivo solo in modalità impedance_protected: usa la stima nominale μ̂ = 0.50; quando l'utilizzo tangenziale > 0.85 o si verifica separazione a trazione, incrementa la pressione con fattore di sicurezza 1.25× e rampa limitata a 500 N/s (entro f_int_max)."
+  },
+  "bimanualPlayground.fGripLabel": {
+    "message": "Forza interna di serraggio desiderata f_grip_des (N)"
+  },
+  "bimanualPlayground.fIntMaxLabel": {
+    "message": "Limite di sicurezza normale f_int_max (N)"
+  },
+  "bimanualPlayground.muStaticLabel": {
+    "message": "Coefficiente d'attrito statico μ_s"
+  },
+  "bimanualPlayground.muKineticPrefix": {
+    "message": "Attrito dinamico μ_k = 0.85·μ_s"
+  },
+  "bimanualPlayground.biasGroupLabel": {
+    "message": "Scostamento di calibrazione 3D del braccio follower offset_o (mm)"
+  },
+  "bimanualPlayground.biasWindowLabel": {
+    "message": "Finestra attiva"
+  },
+  "bimanualPlayground.biasXLabel": {
+    "message": "Δx (mm)"
+  },
+  "bimanualPlayground.biasYLabel": {
+    "message": "Δy (mm)"
+  },
+  "bimanualPlayground.biasZLabel": {
+    "message": "Δz (mm)"
+  },
+  "bimanualPlayground.biasHint": {
+    "message": "Δx < 0 indica compressione del follower verso l'interno della scatola; Δx > 0 indica trazione verso l'esterno (può innescare separazione a trazione unilaterale)."
+  },
+  "bimanualPlayground.distForceGroupLabel": {
+    "message": "Impulso di forza esterna di disturbo F_ext,W (N)"
+  },
+  "bimanualPlayground.distTorqueGroupLabel": {
+    "message": "Impulso di coppia esterna di disturbo M_ext,O (N·m)"
+  },
+  "bimanualPlayground.distForceXLabel": {
+    "message": "Fx (N)"
+  },
+  "bimanualPlayground.distForceYLabel": {
+    "message": "Fy (N)"
+  },
+  "bimanualPlayground.distForceZLabel": {
+    "message": "Fz (N)"
+  },
+  "bimanualPlayground.distTorqueXLabel": {
+    "message": "Mx (N·m)"
+  },
+  "bimanualPlayground.distTorqueYLabel": {
+    "message": "My (N·m)"
+  },
+  "bimanualPlayground.distTorqueZLabel": {
+    "message": "Mz (N·m)"
+  },
+  "bimanualPlayground.alertSepTitle": {
+    "message": "Allarme separazione a trazione unilaterale: "
+  },
+  "bimanualPlayground.alertSepBody": {
+    "message": "almeno un lato ha forza normale f_n ≤ 0; i pad piani non possono esercitare trazione, il wrench di contatto è azzerato e si innesca slittamento in caduta libera."
+  },
+  "bimanualPlayground.alertSlipTitle": {
+    "message": "Superamento del cono d'attrito statico di Coulomb: "
+  },
+  "bimanualPlayground.alertSlipBody": {
+    "message": "la richiesta tangenziale supera μ_s·f_n; la forza tangenziale trasmessa viene saturata all'attrito dinamico μ_k·f_n e il pad accumula slittamento."
+  },
+  "bimanualPlayground.alertOverlimitTitle": {
+    "message": "Superamento soglia forza normale su un braccio: "
+  },
+  "bimanualPlayground.alertOverlimitBody": {
+    "message": "il picco normale supera f_int_max. Seleziona \"Impedenza con clamping nullo\" per ridurre il picco senza perturbare il wrench di moto."
+  },
+  "bimanualPlayground.alertClampTitle": {
+    "message": "Clamping della forza interna nello spazio nullo attivo: "
+  },
+  "bimanualPlayground.alertClampBody": {
+    "message": "il controllore scala solo la forza interna nello spazio nullo f_int tramite α ∈ [0, 1], mantenendo rigorosamente G(α·f_int) = 0."
+  },
+  "bimanualPlayground.alertAdaptiveTitle": {
+    "message": "Recupero con aumento adattivo della pressione anti-slittamento attivo: "
+  },
+  "bimanualPlayground.alertAdaptiveBody": {
+    "message": "l'utilizzo tangenziale ha raggiunto la soglia 0.85; incremento della forza di serraggio su rampa da 500 N/s per ripristinare il margine d'attrito."
+  },
+  "bimanualPlayground.kpiOutcomeLabel": {
+    "message": "Esito trasporto / passi"
+  },
+  "bimanualPlayground.kpiOutcomeOk": {
+    "message": "Completato ok"
+  },
+  "bimanualPlayground.kpiOutcomeSlipDrop": {
+    "message": "slip_exceeded"
+  },
+  "bimanualPlayground.kpiOutcomeObjDrop": {
+    "message": "object_dropped"
+  },
+  "bimanualPlayground.kpiTicksUnit": {
+    "message": "passi"
+  },
+  "bimanualPlayground.kpiNormalLabel": {
+    "message": "Forza normale picco / minimo"
+  },
+  "bimanualPlayground.kpiLimitPrefix": {
+    "message": "Limite"
+  },
+  "bimanualPlayground.kpiInternalLabel": {
+    "message": "Forza interna max / passi clamping"
+  },
+  "bimanualPlayground.kpiClampUnit": {
+    "message": "passi con clamping"
+  },
+  "bimanualPlayground.kpiRigidNoNull": {
+    "message": "Nessuno spazio nullo in PD rigido"
+  },
+  "bimanualPlayground.kpiFrictionLabel": {
+    "message": "Utilizzo di picco / slittamento max"
+  },
+  "bimanualPlayground.kpiSlipUnit": {
+    "message": "passi in slittamento"
+  },
+  "bimanualPlayground.kpiPosErrLabel": {
+    "message": "Errore di posizione max / finale"
+  },
+  "bimanualPlayground.kpiPosErrSubPrefix": {
+    "message": "max / finale"
+  },
+  "bimanualPlayground.kpiNullResLabel": {
+    "message": "Residuo spazio nullo ‖G·f_int‖₂"
+  },
+  "bimanualPlayground.kpiExactZeroNote": {
+    "message": "Valore teorico 0"
+  },
+  "bimanualPlayground.frontViewHeading": {
+    "message": "Vista frontale (x–z) di presa bimanuale e forze di contatto"
+  },
+  "bimanualPlayground.frontViewBadge": {
+    "message": "Isotropo SCALE_X = SCALE_Z"
+  },
+  "bimanualPlayground.frontViewAriaLabel": {
+    "message": "Schema 2D frontale x–z della presa bimanuale con scatola desiderata tratteggiata, scatola reale ruotata, pad sinistro e destro, eventuale luce di separazione, spostamento di slittamento, scudo di clamping nello spazio nullo, vettori di forza normale e tangenziale, impulsi esterni e scostamento di calibrazione del braccio follower"
+  },
+  "bimanualPlayground.coneHeading": {
+    "message": "Diagramma di fase del cono d'attrito statico/dinamico di Coulomb"
+  },
+  "bimanualPlayground.coneAriaLabel": {
+    "message": "Diagramma di fase del cono d'attrito di Coulomb bimanuale con forza normale f_n sull'asse orizzontale e norma tangenziale ‖f_t‖₂ sull'asse verticale, confini statico μ_s e dinamico μ_k, limite normale f_int_max, zona di separazione e traiettorie di braccio sinistro e destro"
+  },
+  "bimanualPlayground.seriesHeading": {
+    "message": "Serie temporali diagnostiche sincronizzate (clic/trascinamento o frecce)"
+  },
+  "bimanualPlayground.seriesBadge": {
+    "message": "500 Hz · dt = 0.002 s"
+  },
+  "bimanualPlayground.seriesAriaLabel": {
+    "message": "Grafico temporale diagnostico sincronizzato su tre tracce: forze normali sinistra e destra e f_grip_state in alto, utilizzo massimo dell'attrito util_max con soglia η=1.0 al centro, fattore di clamping nello spazio nullo clamp_alpha e slittamento massimo del pad in basso"
+  },
+  "bimanualPlayground.seriesSubNormal": {
+    "message": "Forze normali f_n,L / f_n,R e f_grip_state (N)"
+  },
+  "bimanualPlayground.seriesSubUtil": {
+    "message": "Utilizzo di picco dell'attrito util_max (scala limitata)"
+  },
+  "bimanualPlayground.seriesSubClampSlip": {
+    "message": "Fattore di clamping nello spazio nullo α ∈ [0,1] e slittamento (mm)"
+  },
+  "bimanualPlayground.svgTagLeftArm": {
+    "message": "L"
+  },
+  "bimanualPlayground.svgTagRightArm": {
+    "message": "R"
+  },
+  "bimanualPlayground.svgTagDesired": {
+    "message": "Target"
+  },
+  "bimanualPlayground.svgTagSepGap": {
+    "message": "Separazione"
+  },
+  "bimanualPlayground.svgTagClampShield": {
+    "message": "Clamping"
+  },
+  "bimanualPlayground.svgTagSepZone": {
+    "message": "Zona sep. f_n≤0"
+  },
+  "bimanualPlayground.svgTagSlipZone": {
+    "message": "Slittamento"
+  },
+  "bimanualPlayground.svgTagStickZone": {
+    "message": "Aderenza"
+  },
+  "bimanualPlayground.svgTagMaxLimit": {
+    "message": "f_int_max"
+  },
+  "bimanualPlayground.svgTagUtilLimit": {
+    "message": "η=1.0"
+  },
+  "bimanualPlayground.svgTagUtilCap": {
+    "message": "Saturato"
+  },
+  "bimanualPlayground.svgTagSlipLimit": {
+    "message": "30 mm"
+  },
+  "bimanualPlayground.svgTagDistBand": {
+    "message": "Disturbo"
+  },
+  "bimanualPlayground.svgTagBias": {
+    "message": "bias"
+  },
+  "bimanualPlayground.legendDesired": {
+    "message": "Scatola / traiettoria desiderata"
+  },
+  "bimanualPlayground.legendFnLeft": {
+    "message": "Braccio L f_n,L"
+  },
+  "bimanualPlayground.legendFnRight": {
+    "message": "Braccio R f_n,R"
+  },
+  "bimanualPlayground.legendFt": {
+    "message": "Forza tangenziale f_t"
+  },
+  "bimanualPlayground.legendExtForce": {
+    "message": "Impulso esterno / bias"
+  },
+  "bimanualPlayground.legendClampShield": {
+    "message": "Scudo clamping spazio nullo"
+  },
+  "bimanualPlayground.legendMuStatic": {
+    "message": "Attrito statico μ_s·f_n"
+  },
+  "bimanualPlayground.legendMuKinetic": {
+    "message": "Attrito dinamico μ_k·f_n"
+  },
+  "bimanualPlayground.legendGripState": {
+    "message": "f_grip_state"
+  },
+  "bimanualPlayground.legendUtilMax": {
+    "message": "util_max"
+  },
+  "bimanualPlayground.legendClampAlpha": {
+    "message": "clamp_alpha"
+  },
+  "bimanualPlayground.legendSlipDisp": {
+    "message": "Slittamento (mm)"
+  },
+  "bimanualPlayground.legendBandDist": {
+    "message": "Finestra impulso di disturbo"
+  },
+  "bimanualPlayground.legendBandSlip": {
+    "message": "Finestra slittamento / separazione"
+  },
+  "bimanualPlayground.legendBandClamp": {
+    "message": "Clamping attivo"
+  },
+  "bimanualPlayground.cursorLabel": {
+    "message": "Ispezione cursore temporale (s)"
+  },
+  "bimanualPlayground.snapTime": {
+    "message": "Istante / passo"
+  },
+  "bimanualPlayground.snapNormal": {
+    "message": "f_n (L / R)"
+  },
+  "bimanualPlayground.snapTangential": {
+    "message": "‖f_t‖₂ (L / R)"
+  },
+  "bimanualPlayground.snapUtil": {
+    "message": "util_max"
+  },
+  "bimanualPlayground.snapClampGrip": {
+    "message": "α / f_grip_state"
+  },
+  "bimanualPlayground.snapSlipErr": {
+    "message": "Slittamento / errore pos."
+  },
+  "bimanualPlayground.dualityToggleTitle": {
+    "message": "Verifica dualità della presa e invarianza di scala m/mm (VLA Cap. 15 Esercizio 1)"
+  },
+  "bimanualPlayground.dualityToggleShow": {
+    "message": "Espandi tabella"
+  },
+  "bimanualPlayground.dualityToggleHide": {
+    "message": "Comprimi tabella"
+  },
+  "bimanualPlayground.dualityIntro": {
+    "message": "Esegue in tempo reale nel browser runDualityAndScaling() (r_L = (-0.2, 0, 0) m, r_R = (0.2, 0, 0) m, l_c = 0.2 m, fattore di scala s = 1000), confrontando la matrice non pesata I_12 e la matrice pesata con lunghezza caratteristica W nei sistemi di unità m e mm."
+  },
+  "bimanualPlayground.dualityColWeighting": {
+    "message": "Matrice di pesatura"
+  },
+  "bimanualPlayground.dualityColRightInv": {
+    "message": "Errore inv. destra"
+  },
+  "bimanualPlayground.dualityColNullRes": {
+    "message": "Residuo spazio nullo"
+  },
+  "bimanualPlayground.dualityColWOrtho": {
+    "message": "Errore W-ortogonalità"
+  },
+  "bimanualPlayground.dualityColPower": {
+    "message": "Errore potenza"
+  },
+  "bimanualPlayground.dualityColMotDiff": {
+    "message": "Scarto moto m/mm"
+  },
+  "bimanualPlayground.dualityColIntDiff": {
+    "message": "Scarto interna m/mm"
+  },
+  "bimanualPlayground.dualityColInvariant": {
+    "message": "Invariante alla scala"
+  },
+  "bimanualPlayground.dualityYes": {
+    "message": "True"
+  },
+  "bimanualPlayground.dualityNo": {
+    "message": "False"
+  },
+  "bimanualPlayground.dualityIdemLabel": {
+    "message": "Errore di idempotenza del proiettore ‖N² − N‖_F"
+  },
+  "bimanualPlayground.dualityMzLabel": {
+    "message": "Ripartizione con momento puro M_z = 1.0 N·m (coppia di forze / polso)"
+  },
+  "bimanualPlayground.dualityMzForceTag": {
+    "message": "Quota coppia di forze"
+  },
+  "bimanualPlayground.dualityMzWristTag": {
+    "message": "Quota coppia al polso"
+  },
+  "bimanualPlayground.preset.nominal": {
+    "message": "Trasporto ordinario 35 N"
+  },
+  "bimanualPlayground.preset.slip_low_grip": {
+    "message": "Caduta serraggio basso 12 N"
+  },
+  "bimanualPlayground.preset.slip_rescue": {
+    "message": "Recupero adattivo anti-slittamento"
+  },
+  "bimanualPlayground.preset.overlimit_cmd_95n": {
+    "message": "Clamping comando 95 N"
+  },
+  "bimanualPlayground.preset.overlimit_bias_2mm": {
+    "message": "Picco compressione rigida 2 mm"
+  },
+  "bimanualPlayground.preset.tensile_separation": {
+    "message": "Caduta separazione a trazione"
+  },
+  "bimanualPlayground.preset.disturbance_recovery": {
+    "message": "Recupero impulso e scostamento"
+  },
+  "bimanualPlayground.presetHint.nominal": {
+    "message": "Il precarico di 35 N garantisce margine d'attrito per il trasporto sotto gravità (picco utilizzo 0.606 < 1.0); tutte e tre le modalità completano senza slittamenti né sovralimiti convergendo a errore finale nullo."
+  },
+  "bimanualPlayground.presetHint.slip_low_grip": {
+    "message": "12 N di forza normale non bastano a sostenere il carico tangenziale gravitazionale di 9.81 N per braccio (peso totale 19.62 N; con μ_s = 0.50 servono f_n ≥ 19.62 N per braccio); il solo clamping nello spazio nullo non evita lo slittamento e la scatola cade al passo 41."
+  },
+  "bimanualPlayground.presetHint.slip_rescue": {
+    "message": "Con adaptive_squeeze attivo, il controllore rileva il superamento della soglia di utilizzo e sale dolcemente a 500 N/s fino a 27.00 N, arrestando il micro-slittamento (6.1 mm) entro 15 passi e completando il trasporto."
+  },
+  "bimanualPlayground.presetHint.overlimit_cmd_95n": {
+    "message": "La forza interna comandata raggiunge 95 N oltre il limite di sicurezza di 60 N. La barriera di clamping nello spazio nullo scala solo f_int per tutti i 1250 passi mantenendo il picco esattamente a 60.00 N con errore finale nullo."
+  },
+  "bimanualPlayground.presetHint.overlimit_bias_2mm": {
+    "message": "Uno scostamento di calibrazione di 2 mm verso l'interno genera un picco di compressione di 195.00 N in PD rigido indipendente (80000 N/m); passando a \"Impedenza con clamping nullo\" il picco scende a 35.90 N con offset finale esatto di 1.0 mm."
+  },
+  "bimanualPlayground.presetHint.tensile_separation": {
+    "message": "Precarico nullo combinato con scostamento di 2 mm verso l'esterno produce trazione unilaterale (f_n < 0): i pad si separano istantaneamente (util = ∞) e la scatola cade al passo 14 per superamento dello slittamento."
+  },
+  "bimanualPlayground.presetHint.disturbance_recovery": {
+    "message": "Tra 0.5 e 0.8 s vengono iniettati (0, 10, -6) N e 0.8 N·m con scostamento follower a gradino (-2, 2, -1) mm. Passa a \"PD rigido indipendente\" per confrontare il picco di 194.31 N con l'assorbimento cedevole (35.93 N)."
   }
 }

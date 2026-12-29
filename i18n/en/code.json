@@ -4799,5 +4799,446 @@
   },
   "actionChunkingPlayground.presetHint.unimodal_jitter": {
     "message": "H = 20, s = 6, d = 4 in the Unimodal Tracking Drift scenario. Without an obstacle bifurcation, Temporal Ensembling's exponentially weighted overlap cancels per-step estimation jitter—explaining when Chapter 6 §5's TE assumptions hold."
+  },
+  "bimanualPlayground.eyebrow": {
+    "message": "Interactive Bimanual Force-Control Lab · Pure TypeScript 500 Hz RK4 Proxy"
+  },
+  "bimanualPlayground.title": {
+    "message": "Bimanual Cooperative Impedance Control & Internal-Force Allocation Playground"
+  },
+  "bimanualPlayground.disclaimer": {
+    "message": "Note: This browser playground mirrors the sandbox's 6-DoF Newton–Euler 500 Hz RK4 dynamics, SO(3) Lie-algebra mappings, characteristic-length weighted pseudoinverse G_W^+, null-space internal-force clamping, and Coulomb static/kinetic friction-cone model 1:1 in pure TypeScript (zero external dependencies). Only the default 0.4 m box and r_L/r_R match VLA Ch. 15 §8.4 Exercise 1; mass, friction, gains, force limits, and impulses are idealized illustrative parameters and do not replace MuJoCo/Isaac Lab multi-body dynamics or hardware calibration."
+  },
+  "bimanualPlayground.controlsRegionLabel": {
+    "message": "Scenario presets and playback controls"
+  },
+  "bimanualPlayground.presetsLabel": {
+    "message": "7 Reproducible Scenario Presets"
+  },
+  "bimanualPlayground.play": {
+    "message": "Play"
+  },
+  "bimanualPlayground.pause": {
+    "message": "Pause"
+  },
+  "bimanualPlayground.stepForward": {
+    "message": "Step +0.02 s"
+  },
+  "bimanualPlayground.resetScenario": {
+    "message": "Reset"
+  },
+  "bimanualPlayground.badgeOk": {
+    "message": "Transport complete"
+  },
+  "bimanualPlayground.badgeClampedOk": {
+    "message": "Clamped · Transport complete"
+  },
+  "bimanualPlayground.badgeRescueOk": {
+    "message": "Adaptive anti-slip · Arrested"
+  },
+  "bimanualPlayground.badgeOverlimit": {
+    "message": "Normal force overlimit"
+  },
+  "bimanualPlayground.badgeSlipDrop": {
+    "message": "Dropped · Slip exceeded"
+  },
+  "bimanualPlayground.badgeSeparatedDrop": {
+    "message": "Dropped · Tensile separation"
+  },
+  "bimanualPlayground.badgeObjectDrop": {
+    "message": "Dropped · Height below threshold"
+  },
+  "bimanualPlayground.badgeSlipRecovered": {
+    "message": "Brief micro-slip · Recovered"
+  },
+  "bimanualPlayground.paramsHeading": {
+    "message": "Control Law, Contact & Disturbance Parameters"
+  },
+  "bimanualPlayground.modeLabel": {
+    "message": "Control mode"
+  },
+  "bimanualPlayground.mode.rigid_independent": {
+    "message": "Rigid independent PD"
+  },
+  "bimanualPlayground.mode.impedance_unprotected": {
+    "message": "Unclamped impedance"
+  },
+  "bimanualPlayground.mode.impedance_protected": {
+    "message": "Null-space clamped"
+  },
+  "bimanualPlayground.adaptiveToggle": {
+    "message": "adaptive_squeeze (adaptive anti-slip squeeze rescue)"
+  },
+  "bimanualPlayground.adaptiveHint": {
+    "message": "Active only in null-space clamped impedance mode: uses nominal friction estimate μ̂ = 0.50; when tangential utilization > 0.85 or tensile separation occurs, smoothly ramps grip with a 1.25× safety factor and 500 N/s slew limit (capped by f_int_max)."
+  },
+  "bimanualPlayground.fGripLabel": {
+    "message": "Desired grip internal force f_grip_des (N)"
+  },
+  "bimanualPlayground.fIntMaxLabel": {
+    "message": "Normal safety cap f_int_max (N)"
+  },
+  "bimanualPlayground.muStaticLabel": {
+    "message": "Static friction coefficient μ_s"
+  },
+  "bimanualPlayground.muKineticPrefix": {
+    "message": "Kinetic friction μ_k = 0.85·μ_s"
+  },
+  "bimanualPlayground.biasGroupLabel": {
+    "message": "Follower 3D calibration offset offset_o (mm)"
+  },
+  "bimanualPlayground.biasWindowLabel": {
+    "message": "Active window"
+  },
+  "bimanualPlayground.biasXLabel": {
+    "message": "Δx (mm)"
+  },
+  "bimanualPlayground.biasYLabel": {
+    "message": "Δy (mm)"
+  },
+  "bimanualPlayground.biasZLabel": {
+    "message": "Δz (mm)"
+  },
+  "bimanualPlayground.biasHint": {
+    "message": "Δx < 0 squeezes the follower inward into the box; Δx > 0 pulls outward (prone to unilateral tensile separation)."
+  },
+  "bimanualPlayground.distForceGroupLabel": {
+    "message": "External force impulse F_ext,W (N)"
+  },
+  "bimanualPlayground.distTorqueGroupLabel": {
+    "message": "External torque impulse M_ext,O (N·m)"
+  },
+  "bimanualPlayground.distForceXLabel": {
+    "message": "Fx (N)"
+  },
+  "bimanualPlayground.distForceYLabel": {
+    "message": "Fy (N)"
+  },
+  "bimanualPlayground.distForceZLabel": {
+    "message": "Fz (N)"
+  },
+  "bimanualPlayground.distTorqueXLabel": {
+    "message": "Mx (N·m)"
+  },
+  "bimanualPlayground.distTorqueYLabel": {
+    "message": "My (N·m)"
+  },
+  "bimanualPlayground.distTorqueZLabel": {
+    "message": "Mz (N·m)"
+  },
+  "bimanualPlayground.alertSepTitle": {
+    "message": "Tensile separation alert: "
+  },
+  "bimanualPlayground.alertSepBody": {
+    "message": "At least one arm has normal force f_n ≤ 0; flat pads cannot pull, so transmitted contact wrench is zeroed and free-fall slip begins."
+  },
+  "bimanualPlayground.alertSlipTitle": {
+    "message": "Coulomb static friction cone breached: "
+  },
+  "bimanualPlayground.alertSlipBody": {
+    "message": "Tangential demand exceeds μ_s·f_n; transmitted tangential force is clamped to kinetic friction μ_k·f_n and pad slip accumulates."
+  },
+  "bimanualPlayground.alertOverlimitTitle": {
+    "message": "Per-arm normal force overlimit: "
+  },
+  "bimanualPlayground.alertOverlimitBody": {
+    "message": "Peak normal force exceeds safety cap f_int_max. Switch to null-space clamped impedance to clip peaks without disturbing the object motion wrench."
+  },
+  "bimanualPlayground.alertClampTitle": {
+    "message": "Null-space internal-force clamping active: "
+  },
+  "bimanualPlayground.alertClampBody": {
+    "message": "Controller scales only null-space internal force f_int by α ∈ [0, 1], strictly preserving G(α·f_int) = 0."
+  },
+  "bimanualPlayground.alertAdaptiveTitle": {
+    "message": "Adaptive anti-slip squeeze rescue active: "
+  },
+  "bimanualPlayground.alertAdaptiveBody": {
+    "message": "Tangential utilization crossed 0.85; ramping desired grip along the 500 N/s slew limit to restore friction margin."
+  },
+  "bimanualPlayground.kpiOutcomeLabel": {
+    "message": "Outcome / Ticks"
+  },
+  "bimanualPlayground.kpiOutcomeOk": {
+    "message": "Complete (ok)"
+  },
+  "bimanualPlayground.kpiOutcomeSlipDrop": {
+    "message": "slip_exceeded"
+  },
+  "bimanualPlayground.kpiOutcomeObjDrop": {
+    "message": "object_dropped"
+  },
+  "bimanualPlayground.kpiTicksUnit": {
+    "message": "ticks"
+  },
+  "bimanualPlayground.kpiNormalLabel": {
+    "message": "Normal force peak / min"
+  },
+  "bimanualPlayground.kpiLimitPrefix": {
+    "message": "Cap"
+  },
+  "bimanualPlayground.kpiInternalLabel": {
+    "message": "Max internal force / Clamped"
+  },
+  "bimanualPlayground.kpiClampUnit": {
+    "message": "clamped ticks"
+  },
+  "bimanualPlayground.kpiRigidNoNull": {
+    "message": "No null space in rigid mode"
+  },
+  "bimanualPlayground.kpiFrictionLabel": {
+    "message": "Peak utilization / Max slip"
+  },
+  "bimanualPlayground.kpiSlipUnit": {
+    "message": "slip ticks"
+  },
+  "bimanualPlayground.kpiPosErrLabel": {
+    "message": "Max / Final position error"
+  },
+  "bimanualPlayground.kpiPosErrSubPrefix": {
+    "message": "max / end"
+  },
+  "bimanualPlayground.kpiNullResLabel": {
+    "message": "Null-space residual ‖G·f_int‖₂"
+  },
+  "bimanualPlayground.kpiExactZeroNote": {
+    "message": "Theoretical value is 0"
+  },
+  "bimanualPlayground.frontViewHeading": {
+    "message": "Front (x–z) Bimanual Grasp & Contact Force View"
+  },
+  "bimanualPlayground.frontViewBadge": {
+    "message": "Isotropic SCALE_X = SCALE_Z"
+  },
+  "bimanualPlayground.frontViewAriaLabel": {
+    "message": "2D front x–z bimanual grasp and contact-force diagram showing the desired dashed box, actual rotated box, left and right flat pads, separation gaps, slip offsets, null-space clamp shield, normal and tangential contact force vectors, external wrench impulses, and follower calibration offset"
+  },
+  "bimanualPlayground.coneHeading": {
+    "message": "Dual-Arm Coulomb Static/Kinetic Friction Cone"
+  },
+  "bimanualPlayground.coneAriaLabel": {
+    "message": "Dual-arm Coulomb friction cone phase plot with normal grip force f_n on the horizontal axis and tangential force norm ‖f_t‖₂ on the vertical axis, showing static μ_s and kinetic μ_k boundaries, normal safety cap f_int_max, separation zone, and left/right arm trajectories and operating points"
+  },
+  "bimanualPlayground.seriesHeading": {
+    "message": "Synchronized Diagnostic Time Series (drag or use Left/Right arrows)"
+  },
+  "bimanualPlayground.seriesBadge": {
+    "message": "500 Hz · dt = 0.002 s"
+  },
+  "bimanualPlayground.seriesAriaLabel": {
+    "message": "Synchronized diagnostic time series showing left/right normal forces and grip state f_grip_state at top, peak friction utilization util_max with η=1.0 threshold in the middle, and null-space clamp factor clamp_alpha with max pad slip displacement at bottom"
+  },
+  "bimanualPlayground.seriesSubNormal": {
+    "message": "Normal forces f_n,L / f_n,R & f_grip_state (N)"
+  },
+  "bimanualPlayground.seriesSubUtil": {
+    "message": "Peak friction utilization util_max (plot capped)"
+  },
+  "bimanualPlayground.seriesSubClampSlip": {
+    "message": "Null-space clamp α ∈ [0,1] & slip displacement (mm)"
+  },
+  "bimanualPlayground.svgTagLeftArm": {
+    "message": "L"
+  },
+  "bimanualPlayground.svgTagRightArm": {
+    "message": "R"
+  },
+  "bimanualPlayground.svgTagDesired": {
+    "message": "Desired"
+  },
+  "bimanualPlayground.svgTagSepGap": {
+    "message": "Tensile sep."
+  },
+  "bimanualPlayground.svgTagClampShield": {
+    "message": "Clamp shield"
+  },
+  "bimanualPlayground.svgTagSepZone": {
+    "message": "Sep. f_n≤0"
+  },
+  "bimanualPlayground.svgTagSlipZone": {
+    "message": "Slip zone"
+  },
+  "bimanualPlayground.svgTagStickZone": {
+    "message": "Stick zone"
+  },
+  "bimanualPlayground.svgTagMaxLimit": {
+    "message": "f_int_max"
+  },
+  "bimanualPlayground.svgTagUtilLimit": {
+    "message": "η=1.0"
+  },
+  "bimanualPlayground.svgTagUtilCap": {
+    "message": "Capped"
+  },
+  "bimanualPlayground.svgTagSlipLimit": {
+    "message": "30 mm"
+  },
+  "bimanualPlayground.svgTagDistBand": {
+    "message": "Dist."
+  },
+  "bimanualPlayground.svgTagBias": {
+    "message": "bias"
+  },
+  "bimanualPlayground.legendDesired": {
+    "message": "Desired box / trail"
+  },
+  "bimanualPlayground.legendFnLeft": {
+    "message": "Left f_n,L"
+  },
+  "bimanualPlayground.legendFnRight": {
+    "message": "Right f_n,R"
+  },
+  "bimanualPlayground.legendFt": {
+    "message": "Tangential f_t"
+  },
+  "bimanualPlayground.legendExtForce": {
+    "message": "External impulse / bias"
+  },
+  "bimanualPlayground.legendClampShield": {
+    "message": "Null-space clamp shield"
+  },
+  "bimanualPlayground.legendMuStatic": {
+    "message": "Static μ_s·f_n"
+  },
+  "bimanualPlayground.legendMuKinetic": {
+    "message": "Kinetic μ_k·f_n"
+  },
+  "bimanualPlayground.legendGripState": {
+    "message": "f_grip_state"
+  },
+  "bimanualPlayground.legendUtilMax": {
+    "message": "util_max"
+  },
+  "bimanualPlayground.legendClampAlpha": {
+    "message": "clamp_alpha"
+  },
+  "bimanualPlayground.legendSlipDisp": {
+    "message": "Slip disp. (mm)"
+  },
+  "bimanualPlayground.legendBandDist": {
+    "message": "Impulse window"
+  },
+  "bimanualPlayground.legendBandSlip": {
+    "message": "Slip / sep. window"
+  },
+  "bimanualPlayground.legendBandClamp": {
+    "message": "Clamp active"
+  },
+  "bimanualPlayground.cursorLabel": {
+    "message": "Time Cursor Inspection (s)"
+  },
+  "bimanualPlayground.snapTime": {
+    "message": "Time / Tick"
+  },
+  "bimanualPlayground.snapNormal": {
+    "message": "f_n (L / R)"
+  },
+  "bimanualPlayground.snapTangential": {
+    "message": "‖f_t‖₂ (L / R)"
+  },
+  "bimanualPlayground.snapUtil": {
+    "message": "util_max"
+  },
+  "bimanualPlayground.snapClampGrip": {
+    "message": "α / f_grip_state"
+  },
+  "bimanualPlayground.snapSlipErr": {
+    "message": "Slip / Pos. err."
+  },
+  "bimanualPlayground.dualityToggleTitle": {
+    "message": "Grasp Duality & m/mm Scaling-Invariance Check (VLA Ch. 15 Ex. 1)"
+  },
+  "bimanualPlayground.dualityToggleShow": {
+    "message": "Show table"
+  },
+  "bimanualPlayground.dualityToggleHide": {
+    "message": "Hide table"
+  },
+  "bimanualPlayground.dualityIntro": {
+    "message": "Runs runDualityAndScaling() live in the browser (r_L = (-0.2, 0, 0) m, r_R = (0.2, 0, 0) m, l_c = 0.2 m, scale s = 1000) to compare unweighted I_12 vs. characteristic-length W force allocation across m and mm units."
+  },
+  "bimanualPlayground.dualityColWeighting": {
+    "message": "Weighting"
+  },
+  "bimanualPlayground.dualityColRightInv": {
+    "message": "Right-inv err"
+  },
+  "bimanualPlayground.dualityColNullRes": {
+    "message": "Null-space res"
+  },
+  "bimanualPlayground.dualityColWOrtho": {
+    "message": "W-ortho err"
+  },
+  "bimanualPlayground.dualityColPower": {
+    "message": "Power err"
+  },
+  "bimanualPlayground.dualityColMotDiff": {
+    "message": "m/mm mot diff"
+  },
+  "bimanualPlayground.dualityColIntDiff": {
+    "message": "m/mm int diff"
+  },
+  "bimanualPlayground.dualityColInvariant": {
+    "message": "Scale invariant"
+  },
+  "bimanualPlayground.dualityYes": {
+    "message": "True"
+  },
+  "bimanualPlayground.dualityNo": {
+    "message": "False"
+  },
+  "bimanualPlayground.dualityIdemLabel": {
+    "message": "Projector idempotence ‖N² − N‖_F"
+  },
+  "bimanualPlayground.dualityMzLabel": {
+    "message": "Pure M_z = 1.0 N·m split (force couple / wrist torque)"
+  },
+  "bimanualPlayground.dualityMzForceTag": {
+    "message": "Force couple"
+  },
+  "bimanualPlayground.dualityMzWristTag": {
+    "message": "Wrist torque"
+  },
+  "bimanualPlayground.preset.nominal": {
+    "message": "Nominal transport 35 N"
+  },
+  "bimanualPlayground.preset.slip_low_grip": {
+    "message": "Low-grip slip 12 N"
+  },
+  "bimanualPlayground.preset.slip_rescue": {
+    "message": "Adaptive anti-slip rescue"
+  },
+  "bimanualPlayground.preset.overlimit_cmd_95n": {
+    "message": "Overlimit cmd 95 N clamp"
+  },
+  "bimanualPlayground.preset.overlimit_bias_2mm": {
+    "message": "2 mm rigid squeeze spike"
+  },
+  "bimanualPlayground.preset.tensile_separation": {
+    "message": "Tensile separation drop"
+  },
+  "bimanualPlayground.preset.disturbance_recovery": {
+    "message": "Impulse & offset recovery"
+  },
+  "bimanualPlayground.presetHint.nominal": {
+    "message": "35 N preload satisfies transport friction margin (peak utilization 0.606 < 1.0); all three control modes achieve zero slip, zero overlimit, and exact target convergence."
+  },
+  "bimanualPlayground.presetHint.slip_low_grip": {
+    "message": "12 N normal force cannot support the 9.81 N per-arm gravity shear load (total weight 19.62 N; μ_s = 0.50 requires f_n ≥ 19.62 N per arm); null-space clamping alone cannot prevent slip, and the box drops at tick 41."
+  },
+  "bimanualPlayground.presetHint.slip_rescue": {
+    "message": "With adaptive_squeeze enabled, the controller detects utilization breach and ramps grip at 500 N/s up to 27.00 N, arresting micro-slip (6.1 mm) within 15 ticks and completing transport safely."
+  },
+  "bimanualPlayground.presetHint.overlimit_cmd_95n": {
+    "message": "Commanded internal force of 95 N exceeds the 60 N safety cap. Null-space clamping scales only f_int across all 1250 ticks, locking peak normal force at 60.00 N with zero final position error."
+  },
+  "bimanualPlayground.presetHint.overlimit_bias_2mm": {
+    "message": "An inward 2 mm calibration offset triggers a 195.00 N squeeze spike under rigid independent PD (80000 N/m); switching to null-space clamped impedance immediately drops peak force to 35.90 N with exactly 1.0 mm steady-state offset."
+  },
+  "bimanualPlayground.presetHint.tensile_separation": {
+    "message": "Zero preload plus an outward 2 mm offset induces unilateral tension (f_n < 0); flat pads separate immediately (util = ∞) and the box drops at tick 14 due to slip limit."
+  },
+  "bimanualPlayground.presetHint.disturbance_recovery": {
+    "message": "Injects (0, 10, -6) N and 0.8 N·m impulses over 0.5–0.8 s plus a (-2, 2, -1) mm step offset. Switch to rigid independent PD to compare its 194.31 N spike against compliant absorption (35.93 N)."
   }
 }

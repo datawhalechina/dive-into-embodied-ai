@@ -6,6 +6,8 @@ displayed_sidebar: practicesRobotArmSidebar
 description: "基于纯 Python 3 标准库的 6-DoF 双臂协同阻抗控制与内力分配仿真沙盒：抓取矩阵对偶、特征长度加权伪逆与 m/mm 单位缩放不变性、零空间内力钳位、单侧摩擦锥滑移及 5 组可复现实验。"
 ---
 
+import BimanualImpedancePlayground from '@site/src/components/docs/practices/BimanualImpedancePlayground';
+
 # 双臂协同阻抗控制与内力分配仿真沙盒
 
 在 [VLA 第 15 章：双臂协同操作与全身移动操作前沿](/docs/foundations/vla/bimanual-and-loco-manipulation#closed-chain-and-grasp-matrix) 与 [6. 阻抗与力控](/docs/foundations/controllers/impedance-force-control) 中，我们推导了双臂闭链抓取矩阵 $\mathbf{G}$、内力零空间正交分解与物体空间柔顺阻抗控制律。但只看方程很容易忽略四类决定工程成败的细节：
@@ -76,6 +78,17 @@ flowchart TB
 | 刚性独立 PD 增益 `k_rigid_pos` / `d_rigid_pos` | `80000 N/m` / `400 N·s/m` | 理想化示例参数 |
 | 物体空间阻抗增益 `k_obj_pos` / `d_obj_pos` | `400 N/m` / `60 N·s/m` | 理想化示例参数 |
 | 物体空间姿态增益 `k_obj_rot` / `d_obj_rot` | `18 N·m/rad` / `3 N·m·s/rad` | 理想化示例参数 |
+
+### 1.2 交互式浏览器演示台：双臂协同阻抗与内力分配 \{#interactive-playground}
+
+下方交互演示台在浏览器内以纯 TypeScript（零外部依赖）1:1 移植本沙盒的 5 个 Python 源文件（`linalg.py`、`mechanics.py`、`controller.py`、`simulation.py`、`run_sandbox.py`），支持在 7 组可复现预设之间一键切换，实时调整控制模式、防滑自适应增压开关 `adaptive_squeeze`、目标夹持内力 `f_grip_des_n`、法向安全上限 `f_int_max_n`、静摩擦系数 `mu_static`、从臂三维标定偏差与外部扰动力/力矩脉冲，并同步检视正面（`x–z`）受力矢量、双臂库伦静/动摩擦锥相图、三轨诊断时序图以及可折叠的“抓取对偶与 `m/mm` 缩放不变性”实时校验表。
+
+<BimanualImpedancePlayground />
+
+**浏览器代理与 Python 源码对照边界**（核对 `codes/practices/robot-arm/bimanual-impedance-sandbox/`）：
+
+- **严格数值对齐的核心模型**：6-DoF 刚体牛顿-欧拉 `500 Hz` RK4 积分、`SO(3)` `exp`/`log` 与 Gram-Schmidt 重投影、抓取矩阵 $\mathbf{G}$、特征长度加权伪逆 $\mathbf{G}_W^+$、零空间投影矩阵 $\mathbf{N}$、单侧法向受拉分离与库伦静/动摩擦锥滑移制动判据、三种控制模式及 `adaptive_squeeze` 限速增压均与 Python 源码逐项镜像；以 `node --experimental-strip-types` 与 `python3 run_sandbox.py --experiment all --json` 核对全部 17 行场景矩阵，所有整值状态与停机拍号一致，浮点指标最大绝对误差不超过 $8 \times 10^{-13}$，`runDualityAndScaling()` 对偶残差与纯 $M_z$ 载荷 `50% / 50%` 分配一致。
+- **有意识保留的交互与边界差异**：浏览器端仅在当前页面内存维护回放轨迹数组，不读写本地文件系统 JSONL trace；控制面板暴露的 `mu_static` 滑块仅修改物理环境真值摩擦系数，控制器内部的 `mu_estimate` 仍固定为 Python 默认值 `0.50`（用于观察摩擦模型失配下的防滑裕度边界）；外部扰动与从臂偏移默认沿用对应场景的作用时间窗（如 `[0.5, 0.8) s` 或 `[0.0, 2.5) s`），批量 17 行矩阵对照与 11 项回归单测仍以 Python CLI 为准。
 
 ## 2. 核心力学推导与约束方程 \{#math-and-constraints}
 

@@ -6,6 +6,8 @@ displayed_sidebar: practicesRobotArmSidebar
 description: "Sandbox di simulazione per controllo d'impedenza cooperativo bimanuale a 6-DoF e ripartizione delle forze interne nella sola libreria standard Python 3: dualità della matrice di presa, pseudo-inversa pesata con lunghezza caratteristica e invarianza di scala m/mm, clamping delle forze interne nello spazio nullo, slittamento su contatto unilaterale con cono d'attrito e 5 esperimenti riproducibili."
 ---
 
+import BimanualImpedancePlayground from '@site/src/components/docs/practices/BimanualImpedancePlayground';
+
 # Sandbox di simulazione per controllo d'impedenza bimanuale e ripartizione delle forze interne
 
 In [VLA Capitolo 15: Frontiere della manipolazione bimanuale e della loco-manipolazione a corpo intero](/docs/foundations/vla/bimanual-and-loco-manipulation#closed-chain-and-grasp-matrix) e [6. Controllo d'impedenza e controllo di forza](/docs/foundations/controllers/impedance-force-control) abbiamo ricavato la matrice di presa a catena chiusa bimanuale $\mathbf{G}$, la decomposizione ortogonale nello spazio nullo della forza interna e la legge d'impedenza cedevole nello spazio dell'oggetto. Guardando soltanto le equazioni, però, è facile trascurare quattro dettagli che decidono il successo o il fallimento ingegneristico:
@@ -76,6 +78,17 @@ La sandbox adotta un sistema di riferimento destrogiro ($+z$ verticale verso l'a
 | Guadagni PD rigidi indipendenti `k_rigid_pos` / `d_rigid_pos` | `80000 N/m` / `400 N·s/m` | Parametro esemplificativo idealizzato |
 | Guadagni d'impedenza nello spazio dell'oggetto `k_obj_pos` / `d_obj_pos` | `400 N/m` / `60 N·s/m` | Parametro esemplificativo idealizzato |
 | Guadagni rotazionali nello spazio dell'oggetto `k_obj_rot` / `d_obj_rot` | `18 N·m/rad` / `3 N·m·s/rad` | Parametro esemplificativo idealizzato |
+
+### 1.2 Console interattiva nel browser: controllo d'impedenza cooperativo bimanuale e ripartizione delle forze interne \{#interactive-playground}
+
+La console interattiva sottostante esegue nel browser un porting 1:1 in puro TypeScript (zero dipendenze esterne) dei 5 file sorgente Python della sandbox (`linalg.py`, `mechanics.py`, `controller.py`, `simulation.py`, `run_sandbox.py`), consentendo di passare con un clic tra i 7 preset riproducibili, regolare in tempo reale modalità di controllo, interruttore di recupero con aumento adattivo della pressione anti-slittamento `adaptive_squeeze`, forza di serraggio interna desiderata `f_grip_des_n`, limite di sicurezza normale `f_int_max_n`, coefficiente d'attrito statico `mu_static`, scostamento di calibrazione 3D del braccio follower e impulsi di forza/coppia esterna, ispezionando in modo sincronizzato i vettori di forza nella vista frontale (`x–z`), il diagramma di fase del cono d'attrito statico/dinamico di Coulomb bimanuale, i grafici temporali diagnostici a tre tracce e la tabella richiudibile di verifica in tempo reale su «dualità della presa e invarianza di scala `m/mm`».
+
+<BimanualImpedancePlayground />
+
+**Confini di allineamento tra proxy browser e sorgente Python** (verificati rispetto a `codes/practices/robot-arm/bimanual-impedance-sandbox/`):
+
+- **Modello numerico strettamente allineato**: l'integrazione RK4 a `500 Hz` di corpo rigido di Newton-Eulero a 6-DoF, le mappe `SO(3)` `exp`/`log` con riproiezione di Gram-Schmidt, la matrice di presa $\mathbf{G}$, la pseudo-inversa destra pesata con lunghezza caratteristica $\mathbf{G}_W^+$, la matrice di proiezione nello spazio nullo $\mathbf{N}$, la separazione a trazione su contatto normale unilaterale e il criterio di frenata/slittamento sul cono d'attrito statico/dinamico di Coulomb, le tre modalità di controllo e la rampa limitata di `adaptive_squeeze` rispecchiano fedelmente il sorgente Python; confrontando con `node --experimental-strip-types` e `python3 run_sandbox.py --experiment all --json` tutte le 17 righe della matrice di scenari, tutti gli stati interi e i passi di arresto coincidono, l'errore assoluto massimo sugli indicatori in virgola mobile non supera $8 \times 10^{-13}$ e i residui di dualità di `runDualityAndScaling()` nonché la ripartizione `50% / 50%` sotto carico puro $M_z$ corrispondono.
+- **Differenze intenzionali d'interazione e perimetro**: lato browser la traiettoria di riproduzione è mantenuta esclusivamente in memoria nella pagina corrente senza leggere o scrivere file JSONL trace sul filesystem locale; lo slider `mu_static` esposto nel pannello modifica unicamente il coefficiente d'attrito reale dell'ambiente fisico, mentre `mu_estimate` interno al controllore resta fissato al valore predefinito Python `0.50` (per osservare il margine anti-slittamento in presenza di disadattamento del modello d'attrito); i disturbi esterni e lo scostamento del braccio follower mantengono la finestra temporale predefinita dello scenario corrispondente (ad es. `[0.5, 0.8) s` o `[0.0, 2.5) s`), mentre la matrice batch a 17 righe e gli 11 unit test di regressione fanno riferimento alla CLI Python.
 
 ## 2. Derivazione meccanica fondamentale ed equazioni di vincolo \{#math-and-constraints}
 
