@@ -192,6 +192,9 @@
   "sidebar.foundationsOverviewSidebar.link.定位、触觉与感知总览": {
     "message": "Perception, localization & tactile"
   },
+  "sidebar.foundationsOverviewSidebar.doc.视触觉感知与灵巧手操作": {
+    "message": "Visuo-tactile sensing & dexterous manipulation"
+  },
   "sidebar.foundationsRoboticsAndRos2Sidebar.link.← 理论基础": {
     "message": "← Foundations"
   },

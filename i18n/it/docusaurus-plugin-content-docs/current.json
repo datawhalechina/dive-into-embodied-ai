@@ -191,6 +191,9 @@
   "sidebar.foundationsOverviewSidebar.link.定位、触觉与感知总览": {
     "message": "Percezione, localizzazione e tatto"
   },
+  "sidebar.foundationsOverviewSidebar.doc.视触觉感知与灵巧手操作": {
+    "message": "Percezione visuo-tattile e manipolazione con mani articolate"
+  },
   "sidebar.foundationsRoboticsAndRos2Sidebar.link.← 理论基础": {
     "message": "← Fondamenti"
   },

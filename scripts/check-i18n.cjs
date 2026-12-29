@@ -122,6 +122,7 @@ const translatedPages = [
   'build/docs/foundations/agentic-robotics/from-vla-to-rua.html',
   'build/docs/foundations/agentic-robotics/rua-runtime-and-safety.html',
   'build/docs/foundations/agentic-robotics/building-and-evolving-agents.html',
+  'build/docs/foundations/perception/tactile-and-dexterous-manipulation.html',
   'build/docs/practices/robot-arm/rua-mcp-sandbox.html',
 ];
 assert(translatedPages.length > 2, 'Missing introduction pages');

@@ -30,19 +30,20 @@ During insertion, unscrewing caps, grasping fragile objects, or blind locomotion
 - **Foot contact estimation**: Quadrupeds without foot force sensors typically use a **generalized momentum observer** or motor current residuals to estimate contact forces, combined with sudden spikes in foot acceleration to detect touchdown.
 - **Manipulation touch**:
   - *Low-dimensional arrays / force-torque sensors*: Output 6-axis forces and torques directly ($F_x, F_y, F_z, \tau_x, \tau_y, \tau_z$), integrating naturally with [impedance and force control](/docs/foundations/controllers/impedance-force-control);
-  - *Visuo-tactile sensors (e.g., GelSight / DIGIT)*: Use a miniature camera to capture elastomer surface deformation, outputting high-resolution contact textures and slip vectors that can feed directly into multimodal encoders for imitation learning or VLA policies.
+  - *Visuo-tactile sensors (e.g., GelSight / DIGIT)*: Use a miniature camera to capture elastomer surface deformation, outputting high-resolution contact textures and slip vectors that can feed directly into multimodal encoders for imitation learning or VLA policies (see [Visuo-tactile sensing & dexterous manipulation](/docs/foundations/perception/tactile-and-dexterous-manipulation)).
 
 ## 4. Perception learning path on this site \{#learning-path}
 
-This section features 4 engineering deep-dive topics and 1 multimodal vision topic, recommended in problem-driven order. Linked chapters without an English translation yet will open in Chinese with a translation notice.
+This section features 5 engineering deep-dive topics and 1 multimodal vision topic, recommended in problem-driven order (this overview, "Visuo-tactile sensing & dexterous manipulation", and the VLM guide are available in Chinese, English, and Italian; the remaining 4 perception chapters and other untranslated linked chapters such as impedance and force control are currently in Chinese only and will display a Chinese fallback notice when opened on non-Chinese locales):
 
-| Topic | Core problem addressed | Interactive / further reading |
-| :--- | :--- | :--- |
-| [1. Sensor calibration and Sim2Real](/docs/foundations/perception/sensor-calibration-sim2real) | How coordinate transforms, time synchronization, and extrinsic calibration errors break real-robot closed-loop control | [Sensor Calibration Playground](/perception/sensor-calibration-playground) |
-| [2. Odometry, timestamps, and state estimation](/docs/foundations/perception/odo-timestamps-state-estimation) | Odometry drift, multi-rate sensor alignment, and practical sensor-fusion state estimation | — |
-| [3. Camera, LiDAR, and IMU extrinsics and projection](/docs/foundations/perception/sensor-projection) | Pinhole model, distortion correction, point-cloud-to-image projection, and hand-eye extrinsic calibration | — |
-| [4. Online calibration, evaluation, and fault diagnosis](/docs/foundations/perception/online-calibration-diagnosis) | Runtime drift detection, online extrinsic fine-tuning, and common perception fault checklists | — |
-| [Vision-Language Models (VLM)](/docs/foundations/vlm/intro) | How ViT visual representations, vision-language alignment, and multimodal understanding connect to VLA | [VLA foundation models](/docs/foundations/vla/vla-intro) |
+| Topic | Core problem addressed | Translation status | Interactive / further reading |
+| :--- | :--- | :--- | :--- |
+| [1. Sensor calibration and Sim2Real](/docs/foundations/perception/sensor-calibration-sim2real) | How coordinate transforms, time synchronization, and extrinsic calibration errors break real-robot closed-loop control | Chinese only | [Sensor Calibration Playground](/perception/sensor-calibration-playground) |
+| [2. Odometry, timestamps, and state estimation](/docs/foundations/perception/odo-timestamps-state-estimation) | Odometry drift, multi-rate sensor alignment, and practical sensor-fusion state estimation | Chinese only | — |
+| [3. Camera, LiDAR, and IMU extrinsics and projection](/docs/foundations/perception/sensor-projection) | Pinhole model, distortion correction, point-cloud-to-image projection, and hand-eye extrinsic calibration | Chinese only | — |
+| [4. Online calibration, evaluation, and fault diagnosis](/docs/foundations/perception/online-calibration-diagnosis) | Runtime drift detection, online extrinsic fine-tuning, and common perception fault checklists | Chinese only | — |
+| [5. Visuo-tactile sensing & dexterous manipulation](/docs/foundations/perception/tactile-and-dexterous-manipulation) | GelSight/DIGIT photometric stereo and slip detection, hybrid position/force & admittance control, dexterous hand retargeting, and tactile simulation trade-offs | ZH / EN / IT | [Impedance and force control](/docs/foundations/controllers/impedance-force-control) |
+| [Vision-Language Models (VLM)](/docs/foundations/vlm/intro) | How ViT visual representations, vision-language alignment, and multimodal understanding connect to VLA | ZH / EN / IT | [VLA foundation models](/docs/foundations/vla/vla-intro) |
 
 ## Related projects \{#related-practices}
 

@@ -30,19 +30,20 @@ Durante operazioni come inserimenti, svitamenti, presa di oggetti fragili o camm
 - **Stima del contatto dei piedi**: i quadrupedi privi di sensori di forza ai piedi utilizzano spesso un **Osservatore del momento generalizzato** o i residui della corrente dei motori per stimare le forze di contatto, combinandoli con picchi improvvisi dell'accelerazione del piede per rilevare l'istante di impatto al suolo.
 - **Tatto nella manipolazione**:
   - *Matrici a bassa dimensionalità / sensori di forza-coppia*: forniscono direttamente forza e coppia a 6 assi ($F_x, F_y, F_z, \tau_x, \tau_y, \tau_z$), integrandosi naturalmente con il [controllo di impedenza e di forza](/docs/foundations/controllers/impedance-force-control);
-  - *Sensori visuo-tattili (es. GelSight / DIGIT)*: impiegano una microcamera per riprendere la deformazione di una superficie elastomerica, restituendo texture di contatto ad alta risoluzione e vettori di slittamento che possono essere forniti direttamente ai codificatori multimodali delle politiche di apprendimento per imitazione o VLA.
+  - *Sensori visuo-tattili (es. GelSight / DIGIT)*: impiegano una microcamera per riprendere la deformazione di una superficie elastomerica, restituendo texture di contatto ad alta risoluzione e vettori di slittamento che possono essere forniti direttamente ai codificatori multimodali delle politiche di apprendimento per imitazione o VLA (si veda [Percezione visuo-tattile e manipolazione con mani articolate](./tactile-and-dexterous-manipulation)).
 
 ## 4. Percorso di studio sulla percezione nel sito \{#learning-path}
 
-Questa sezione raccoglie 4 approfondimenti ingegneristici dedicati e 1 modulo sulla visione multimodale; si consiglia di leggerli seguendo un ordine guidato dai problemi. I capitoli collegati che non dispongono ancora di una traduzione italiana si aprono attualmente in cinese con un avviso di traduzione.
+Questa sezione raccoglie 5 approfondimenti ingegneristici dedicati e 1 modulo sulla visione multimodale; si consiglia di leggerli seguendo un ordine guidato dai problemi (questa panoramica, «Percezione visuo-tattile e manipolazione con mani articolate» e la guida VLM sono disponibili in cinese, inglese e italiano; gli altri 4 moduli sulla percezione sono attualmente disponibili solo in cinese e mostrano un avviso di traduzione all'apertura):
 
-| Modulo | Problema principale affrontato | Esperimento / Approfondimento |
-| :--- | :--- | :--- |
-| [1. Calibrazione dei sensori e sim2real](/docs/foundations/perception/sensor-calibration-sim2real) | Come trasformazioni di coordinate, sincronizzazione temporale ed errori estrinseci compromettono l'anello chiuso su hardware reale | [Laboratorio interattivo di calibrazione dei sensori](/perception/sensor-calibration-playground) |
-| [2. ODO, timestamp e stima dello stato](/docs/foundations/perception/odo-timestamps-state-estimation) | Deriva dell'odometria, allineamento di sensori a frequenze diverse e implementazione della fusione per la stima dello stato | — |
-| [3. Estrinseci e proiezione di camera, LiDAR e IMU](/docs/foundations/perception/sensor-projection) | Modello pinhole, correzione della distorsione, proiezione di nuvole di punti su immagine e calibrazione mano-occhio (hand-eye) | — |
-| [4. Calibrazione online, valutazione e diagnostica dei guasti](/docs/foundations/perception/online-calibration-diagnosis) | Rilevamento della deriva a runtime, regolazione fine degli estrinseci online e checklist per la diagnosi dei guasti di percezione | — |
-| [Modelli visione-linguaggio (VLM)](/docs/foundations/vlm/intro) | Rappresentazione visiva ViT, allineamento immagine-testo e collegamento tra comprensione multimodale e VLA | [Approfondimento sui modelli VLA](/docs/foundations/vla/vla-intro) |
+| Modulo | Problema principale affrontato | Stato della traduzione | Esperimento / Approfondimento |
+| :--- | :--- | :--- | :--- |
+| [1. Calibrazione dei sensori e sim2real](/docs/foundations/perception/sensor-calibration-sim2real) | Come trasformazioni di coordinate, sincronizzazione temporale ed errori estrinseci compromettono l'anello chiuso su hardware reale | Solo cinese | [Laboratorio interattivo di calibrazione dei sensori](/perception/sensor-calibration-playground) |
+| [2. ODO, timestamp e stima dello stato](/docs/foundations/perception/odo-timestamps-state-estimation) | Deriva dell'odometria, allineamento di sensori a frequenze diverse e implementazione della fusione per la stima dello stato | Solo cinese | — |
+| [3. Estrinseci e proiezione di camera, LiDAR e IMU](/docs/foundations/perception/sensor-projection) | Modello pinhole, correzione della distorsione, proiezione di nuvole di punti su immagine e calibrazione mano-occhio (hand-eye) | Solo cinese | — |
+| [4. Calibrazione online, valutazione e diagnostica dei guasti](/docs/foundations/perception/online-calibration-diagnosis) | Rilevamento della deriva a runtime, regolazione fine degli estrinseci online e checklist per la diagnosi dei guasti di percezione | Solo cinese | — |
+| [5. Percezione visuo-tattile e manipolazione con mani articolate](./tactile-and-dexterous-manipulation) | Fotometria stereo GelSight/DIGIT e rilevamento slittamento, controllo ibrido/ammettenza, retargeting per mani articolate e compromessi di simulazione tattile | ZH / EN / IT | [Controllo di impedenza e di forza](/docs/foundations/controllers/impedance-force-control) |
+| [Modelli visione-linguaggio (VLM)](/docs/foundations/vlm/intro) | Rappresentazione visiva ViT, allineamento immagine-testo e collegamento tra comprensione multimodale e VLA | ZH / EN / IT | [Approfondimento sui modelli VLA](/docs/foundations/vla/vla-intro) |
 
 ## Progetti pratici correlati \{#related-practices}
 

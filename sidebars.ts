@@ -72,6 +72,7 @@ const sidebars: SidebarsConfig = {
         { type: 'doc', id: 'foundations/perception/odo-timestamps-state-estimation', label: 'ODO、时间戳与状态估计' },
         { type: 'doc', id: 'foundations/perception/sensor-projection', label: '相机、LiDAR 与 IMU 外参与投影' },
         { type: 'doc', id: 'foundations/perception/online-calibration-diagnosis', label: '在线标定、评测与故障诊断' },
+        { type: 'doc', id: 'foundations/perception/tactile-and-dexterous-manipulation', label: '视触觉感知与灵巧手操作' },
       ],
     },
     {
