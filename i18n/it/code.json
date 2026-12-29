@@ -2148,7 +2148,10 @@
     "message": "Manipolazione mobile e navigazione"
   },
   "hub.planningDescription": {
-    "message": "3 guide complete: navigazione autonoma SLAM + Nav2, navigazione visione-linguaggio (VLN) e coordinazione base mobile + braccio."
+    "message": "4 guide complete: navigazione autonoma SLAM + Nav2, navigazione visione-linguaggio (VLN), sandbox di pianificazione topologica anti-ciclo su sola CPU (12 test unitari) e manipolazione coordinata base mobile + braccio."
+  },
+  "hub.vlnTopoSandbox": {
+    "message": "Sandbox topologica VLN anti-ciclo (12 test unitari)"
   },
   "hub.mobile": {
     "message": "Panoramica manipolazione mobile"
@@ -2198,8 +2201,14 @@
   "hub.vla": {
     "message": "Modelli visione–linguaggio–azione"
   },
+  "hub.vlaDescription": {
+    "message": "Percorso completo dei capitoli 1–17 (inclusi VLA bimanuali, cross-embodiment e visuo-tattili), con laboratori interattivi RTC e inferenza tri-frequenza collegati ai progetti ACT / RECAP / Quaddle."
+  },
   "hub.world": {
     "message": "Modelli del mondo"
+  },
+  "hub.worldDescription": {
+    "message": "Copre DreamerV3 / CarDreamer, modelli video generativi e allineamento Real-to-Sim con 3DGS, oltre alla valutazione fisica con RoboScape / WorldEval / dWorldEval."
   },
   "hub.controllers": {
     "message": "Controllori: PID → LQR → MPC"
@@ -2239,6 +2248,12 @@
   },
   "hub.imitation": {
     "message": "Dati e apprendimento per imitazione"
+  },
+  "hub.debuggingPlaybook": {
+    "message": "Manuale di debug e diagnosi dei guasti per politiche incarnate"
+  },
+  "hub.debuggingPlaybookDescription": {
+    "message": "Albero decisionale di triage e test di isolamento minimo per oscillazioni, prese a vuoto, perdita di memoria a lungo orizzonte, instabilità Sim2Real e reward hacking."
   },
   "hub.apply": {
     "message": "Applica in un progetto"
@@ -2571,7 +2586,7 @@
     "message": "Manipolazione mobile e navigazione autonoma (SLAM / VLN)"
   },
   "home.more.mobileDesc": {
-    "message": "Collega SLAM + Nav2, navigazione visione-linguaggio (VLN), accoppiamento cinematico whole-body e orchestrazione di compiti a lungo orizzonte RUA."
+    "message": "Collega SLAM + Nav2, VLN e sandbox topologica anti-ciclo su sola CPU (12 test unitari), coordinamento whole-body e orchestrazione RUA."
   },
   "home.more.mobileBadge": {
     "message": "Mobile manip"
@@ -2600,11 +2615,23 @@
   "hub.balanceControlDescription": {
     "message": "Recupero di centro di massa e momento angolare, test di spinta laterale e simulazione live nel browser."
   },
+  "hub.lipmSandbox": {
+    "message": "Sandbox equilibrio anti-spinta LIPM + Capture Point"
+  },
+  "hub.lipmSandboxDescription": {
+    "message": "12 test unitari in sola libreria standard e laboratorio nel browser: ZOH/RK4, strategia d'anca CMP limitata, instabilità di Hopf da latenza e cono di attrito."
+  },
   "hub.motionTracking": {
     "message": "Tracciamento del moto whole-body umanoide"
   },
   "hub.motionTrackingDescription": {
     "message": "Retargeting mocap, ricompense di tracciamento e imitazione whole-body."
+  },
+  "hub.wbcFoundation": {
+    "message": "Frontiere dei modelli fondazionali WBC per umanoidi: HOVER / ExBody2 / ASAP / GEAR-SONIC"
+  },
+  "hub.wbcFoundationDescription": {
+    "message": "Analisi di mascheramento multi-modalità dei comandi, filtraggio disaccoppiato, allineamento della dinamica residua e token di movimento unificati FSQ."
   },
   "hub.taskPlanning": {
     "message": "Pianificazione di alto livello per bipedi"
@@ -3202,7 +3229,13 @@
     "message": "Sandbox MCP per RUA su bracci robotici"
   },
   "hub.ruaSandboxDescription": {
-    "message": "Sandbox pick-and-place a 20 Hz nella sola libreria standard di Python: contratti JSON-RPC 2.0, limite da distanza di frenata, arresto di emergenza con blocco esente da limitazione della frequenza e auto-ripristino su 8 classi di guasti."
+    "message": "Sandbox pick-and-place a 20 Hz nella sola libreria standard Python e console interattiva: 25 test unitari, limite da distanza di frenata, arresto di emergenza esente da throttling e auto-ripristino su 8 classi di guasti."
+  },
+  "hub.bimanualSandbox": {
+    "message": "Sandbox di impedenza cooperativa bimanuale e forze interne"
+  },
+  "hub.bimanualSandboxDescription": {
+    "message": "Sandbox a catena chiusa 6-DoF a 500 Hz in sola libreria standard Python: 11 test unitari, pseudo-inversa pesata invariante di scala, clamping nello spazio nullo e recupero da slittamento."
   },
   "hub.ruaFoundationsEyebrow": {
     "message": "Nuova serie · Percorso teorico"
@@ -3211,7 +3244,7 @@
     "message": "RUA e Robotica agentica: da VLA ad agenti incarnati sicuri e controllabili"
   },
   "hub.ruaFoundationsDescription": {
-    "message": "Tutti e 4 i capitoli pubblicati: chiarisce i ruoli rispetto a VLA e modelli del mondo e analizza i paradigmi Acting / Building / Evolving, il runtime a bassa latenza, i contratti MCP, il Temporal Verifier e le barriere di sicurezza rigide."
+    "message": "Tutti e 6 i capitoli pubblicati (0–5): chiarisce i ruoli rispetto a VLA e modelli del mondo e analizza Acting / Building / Evolving, runtime a bassa latenza, bridge MCP nativo per ROS 2 e orchestrazione multi-robot."
   },
   "hub.ruaFoundationsCta": {
     "message": "Apri la guida introduttiva RUA"
@@ -3228,6 +3261,12 @@
   "hub.ruaCh3": {
     "message": "3. Building ed Evolving"
   },
+  "hub.ruaCh4": {
+    "message": "4. Bridge MCP nativo per ROS 2"
+  },
+  "hub.ruaCh5": {
+    "message": "5. Orchestrazione multi-robot e grafo di scena"
+  },
   "hub.ruaCrossSandbox": {
     "message": "Pratica: Sandbox MCP per RUA su bracci robotici"
   },
@@ -3238,7 +3277,7 @@
     "message": "Sandbox MCP per RUA su bracci robotici: contratti, barriere di sicurezza e auto-ripristino dai guasti"
   },
   "hub.ruaPracticesDescription": {
-    "message": "Zero dipendenze esterne e zero GPU, con 17 test unitari e una matrice di guasti su 10 scenari eseguibili in meno di 1 secondo: verifica registro di idempotenza, lock ottimistico state_version, isolamento UNKNOWN_STATE e auto-ripristino tramite Temporal Verifier a doppio fotogramma."
+    "message": "Zero dipendenze esterne e zero GPU, con 25 test unitari, matrice di guasti su 10 scenari e console interattiva online in meno di 1 secondo: verifica registro di idempotenza, lock ottimistico state_version, isolamento UNKNOWN_STATE e auto-ripristino a doppio fotogramma."
   },
   "hub.ruaPracticesCta": {
     "message": "Apri il laboratorio Sandbox MCP"
@@ -3319,19 +3358,19 @@
     "message": "Mostra tutti i corsi"
   },
   "path.algo.vlaTitle": {
-    "message": "Guida VLA in 14 capitoli"
+    "message": "Guida VLA in 17 capitoli"
   },
   "path.algo.vlaDesc": {
     "message": "Da RT-1 / ACT / π₀.₅ alla distribuzione a tripla frequenza e al confronto SmolVLA / OpenVLA-OFT / GR00T N1"
   },
   "path.meta.vlaGuide": {
-    "message": "Solo CPU · 14 capitoli"
+    "message": "Solo CPU · 17 capitoli"
   },
   "path.algo.ruaTitle": {
-    "message": "Teoria degli agenti RUA (5 capitoli)"
+    "message": "Teoria degli agenti RUA (6 capitoli)"
   },
   "path.algo.ruaDesc": {
-    "message": "I capitoli 0–4 coprono barriere di sicurezza a runtime, evoluzione ad anello chiuso e MCP nativo su ROS 2"
+    "message": "I capitoli 0–5 coprono barriere di sicurezza a runtime, evoluzione ad anello chiuso, MCP nativo su ROS 2 e orchestrazione multi-robot"
   },
   "path.meta.ruaTheory": {
     "message": "Solo CPU · Teoria"
@@ -3373,13 +3412,37 @@
     "message": "Sandbox MCP per braccio robotico RUA"
   },
   "home.more.ruaShort": {
-    "message": "Sandbox pick-and-place a 20 Hz in sola libreria standard Python 3, zero dipendenze, con 25 test unitari deterministici, limiti di frenata e isolamento UNKNOWN_STATE."
+    "message": "Sandbox pick-and-place a 20 Hz in sola libreria standard Python 3, zero dipendenze, con 25 test unitari deterministici, limiti di frenata, isolamento UNKNOWN_STATE e console interattiva."
   },
   "home.more.vlaTitle": {
-    "message": "VLA (14 cap.) e distribuzione edge a tripla frequenza"
+    "message": "VLA (17 cap.) e distribuzione edge a tripla frequenza"
   },
   "home.more.vlaShort": {
-    "message": "Confronto tra SmolVLA / OpenVLA-OFT / GR00T N1 e disaccoppiamento asincrono Agent 1 Hz / VLA 50 Hz / PD 500 Hz."
+    "message": "Collega i cap. 15–17 su VLA bimanuali, cross-embodiment e visuo-tattili, con laboratori interattivi di smoothing RTC e inferenza asincrona tri-frequenza."
+  },
+  "home.more.bimanualTitle": {
+    "message": "Sandbox di impedenza cooperativa bimanuale e forze interne"
+  },
+  "home.more.bimanualShort": {
+    "message": "Sandbox a catena chiusa 6-DoF a 500 Hz in sola libreria standard: 11 test unitari, pseudo-inversa pesata invariante di scala, clamping delle forze interne e recupero da slittamento."
+  },
+  "home.more.lipmTitle": {
+    "message": "Equilibrio anti-spinta LIPM e laboratorio interattivo"
+  },
+  "home.more.lipmShort": {
+    "message": "12 test unitari in sola libreria standard + laboratorio nel browser per verificare Capture Point DCM, strategia d'anca CMP, instabilità di Hopf da latenza e cono di attrito."
+  },
+  "home.more.vlnTopoTitle": {
+    "message": "Sandbox di pianificazione topologica VLN anti-ciclo"
+  },
+  "home.more.vlnTopoShort": {
+    "message": "12 test unitari in sola libreria standard: ripianificazione su blocchi dinamici, valutazione delle frontiere con penalità di visita, guardia anti-ciclo e arresto onesto."
+  },
+  "home.more.debugTitle": {
+    "message": "Manuale di debug e diagnosi dei guasti per politiche incarnate"
+  },
+  "home.more.debugShort": {
+    "message": "Albero decisionale di triage e test di isolamento minimo per oscillazioni, prese a vuoto, perdita di memoria a lungo orizzonte, instabilità Sim2Real e reward hacking."
   },
   "home.more.sim2simTitle": {
     "message": "Manuale di validazione Sim2Sim / Sim2Real per quadrupedi"

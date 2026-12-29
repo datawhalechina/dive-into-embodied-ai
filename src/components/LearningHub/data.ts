@@ -49,10 +49,16 @@ export type FoundationGroup = {id: string; title: string; lead: string; descript
 // - simulation/models.json: quaddle, go2, g1, h1, h1-2, pupper-v3, microduck
 // - In-repo interactive demos: src/pages/cs123/{pd,fk,ik}-playground.jsx,
 //   src/components/QuaddleSimulator, src/components/docs/practices/MicroDuckLesson,
+//   src/components/docs/practices/RuaSafetyPlayground,
+//   src/components/docs/practices/LipmBalancePlayground,
+//   src/components/docs/foundations/vla/ActionChunkingPlayground,
+//   src/components/docs/foundations/vla/TriRateTimelinePlayground,
 //   src/components/docs/tutorial/simulation/gymnasium/CartPolePyodide,
 //   src/components/docs/tutorial/rl/dqn/DqnViz,
 //   src/pages/perception/sensor-calibration-playground.jsx
 // - Verified codes/ directories under codes/practices/** and codes/foundations/**
+//   (incl. rua-mcp-sandbox, bimanual-impedance-sandbox, vln-topo-sandbox,
+//   lipm-capture-point-sandbox, and codes/practices/vla/{act,quaddle-data,recap})
 
 export function practiceGroups(): PracticeGroup[] {
   const t = hubText();
@@ -75,7 +81,9 @@ export function practiceGroups(): PracticeGroup[] {
         {title: t.flamingo, to: '/docs/practices/humanoid/flamingo-isaaclab/intro', description: t.flamingoDescription, tags: 'Isaac Lab · CaT', meta: t.metaAdvGpu, tone: 'gpu', hardware: ['cpu', 'gpu'], topics: ['humanoid', 'rl']},
         {title: t.wall, to: '/docs/practices/humanoid/microduck-rl/wall-curriculum', description: t.wallDescription, meta: t.metaAdvGpu, tone: 'gpu', hardware: ['gpu'], topics: ['humanoid', 'rl'], hasCode: true},
         {title: t.balanceControl, to: '/docs/practices/humanoid/balance-control/placeholder', description: t.balanceControlDescription, meta: t.metaBrowser, tone: 'free', hardware: ['browser'], topics: ['humanoid'], interactive: true},
+        {title: t.lipmSandbox, to: '/docs/practices/humanoid/balance-control/lipm-sandbox', description: t.lipmSandboxDescription, tags: 'LIPM · DCM · 12 Tests', meta: t.metaBrowser, tone: 'free', hardware: ['browser', 'cpu'], topics: ['humanoid'], interactive: true, hasCode: true},
         {title: t.motionTracking, to: '/docs/practices/humanoid/motion-tracking/placeholder', description: t.motionTrackingDescription, meta: t.metaGuide, tone: 'free', hardware: ['cpu'], topics: ['humanoid', 'rl']},
+        {title: t.wbcFoundation, to: '/docs/practices/humanoid/motion-tracking/wbc-foundation-models', description: t.wbcFoundationDescription, tags: 'HOVER · ExBody2 · ASAP · SONIC', meta: t.metaGuide, tone: 'free', hardware: ['cpu'], topics: ['humanoid', 'vla', 'rl']},
         {title: t.taskPlanning, to: '/docs/practices/humanoid/task-planning-demo/placeholder', description: t.taskPlanningDescription, meta: t.metaGuide, tone: 'free', hardware: ['cpu'], topics: ['humanoid', 'rua', 'vla']},
         {title: t.experiments, to: '/docs/practices/humanoid/microduck-rl/experiment-notes', description: t.experimentsDescription, meta: t.metaNotes, tone: 'free', hardware: ['cpu'], topics: ['humanoid', 'rl']},
       ]},
@@ -84,7 +92,8 @@ export function practiceGroups(): PracticeGroup[] {
       courses: [
         {title: t.act, to: '/docs/practices/vla/act', description: t.actDescription, tags: 'ACT · ALOHA', meta: t.metaMidGpu, tone: 'gpu', hardware: ['gpu'], topics: ['arm', 'vla'], hasCode: true},
         {title: t.mujoco, to: '/docs/practices/robot-arm/mujoco-arm-pick-place', description: t.mujocoDescription, meta: t.metaIntroCpu, tone: 'free', hardware: ['cpu'], topics: ['arm']},
-        {title: t.ruaSandbox, to: '/docs/practices/robot-arm/rua-mcp-sandbox', description: t.ruaSandboxDescription, tags: 'MCP · Guardrails · Verifier', meta: t.metaIntroCpu, tone: 'free', hardware: ['cpu'], topics: ['arm', 'rua'], hasCode: true},
+        {title: t.ruaSandbox, to: '/docs/practices/robot-arm/rua-mcp-sandbox', description: t.ruaSandboxDescription, tags: 'MCP · Guardrails · 25 Tests', meta: t.metaBrowser, tone: 'free', hardware: ['browser', 'cpu'], topics: ['arm', 'rua'], interactive: true, hasCode: true},
+        {title: t.bimanualSandbox, to: '/docs/practices/robot-arm/bimanual-impedance-sandbox', description: t.bimanualSandboxDescription, tags: '6-DoF · Impedance · 11 Tests', meta: t.metaIntroCpu, tone: 'free', hardware: ['cpu'], topics: ['arm'], hasCode: true},
         {title: t.ddpg, to: '/docs/practices/robot-arm/ddpg-mujoco/reacher-v5', meta: t.metaIntroCpu, tone: 'free', hardware: ['cpu'], topics: ['arm', 'rl'], children: [
           {title: 'InvertedPendulum', to: '/docs/practices/robot-arm/ddpg-mujoco/invertedpendulum-v5'},
           {title: 'Reacher', to: '/docs/practices/robot-arm/ddpg-mujoco/reacher-v5'},
@@ -114,6 +123,7 @@ export function planningCourses(): Course[] {
     {title: t.mobile, to: '/docs/practices/mobile-manipulation/placeholder', meta: t.metaGuide, tone: 'free', hardware: ['cpu'], topics: ['mobile-manipulation', 'rua']},
     {title: t.mobileNav, to: '/docs/practices/mobile-manipulation/navigation-basics/placeholder', meta: t.metaGuide, tone: 'free', hardware: ['cpu'], topics: ['mobile-manipulation']},
     {title: t.mobileVln, to: '/docs/practices/mobile-manipulation/vision-language-nav/placeholder', meta: t.metaGuide, tone: 'free', hardware: ['cpu', 'gpu'], topics: ['mobile-manipulation', 'vla']},
+    {title: t.vlnTopoSandbox, to: '/docs/practices/mobile-manipulation/vision-language-nav/topo-sandbox', meta: t.metaIntroCpu, tone: 'free', hardware: ['cpu'], topics: ['mobile-manipulation', 'rua'], hasCode: true},
     {title: t.mobileDemo, to: '/docs/practices/mobile-manipulation/mobile-manip-demo/placeholder', meta: t.metaGuide, tone: 'free', hardware: ['cpu', 'gpu'], topics: ['mobile-manipulation', 'arm']},
   ];
 }
@@ -123,8 +133,8 @@ export function foundationGroups(): FoundationGroup[] {
   return [
     {id: 'decision', title: t.brain, lead: t.brainLead, description: t.brainDescription, project: '/docs/practices/quadruped/quaddle-mujoco/vla-data', courses: [
       {title: t.rl, to: '/docs/foundations/rl-for-robotics/intro', meta: t.metaBrowser, tone: 'free', hardware: ['browser', 'cpu'], topics: ['rl'], interactive: true},
-      {title: t.vla, to: '/docs/foundations/vla/vla-intro', meta: t.metaGuide, tone: 'free', hardware: ['cpu'], topics: ['vla']},
-      {title: t.world, to: '/docs/foundations/world-model/intro', meta: t.metaAdvGpu, tone: 'gpu', hardware: ['cpu', 'gpu'], topics: ['world-model', 'rl'], hasCode: true},
+      {title: t.vla, to: '/docs/foundations/vla/vla-intro', description: t.vlaDescription, meta: t.metaBrowser, tone: 'free', hardware: ['browser', 'cpu'], topics: ['vla'], interactive: true, hasCode: true},
+      {title: t.world, to: '/docs/foundations/world-model/intro', description: t.worldDescription, meta: t.metaAdvGpu, tone: 'gpu', hardware: ['cpu', 'gpu'], topics: ['world-model', 'rl'], hasCode: true},
       {title: t.rua, to: '/docs/foundations/agentic-robotics/intro', description: t.ruaDescription, meta: t.metaIntroCpu, tone: 'free', hardware: ['cpu'], topics: ['rua']},
     ]},
     {id: 'control', title: t.control, lead: t.controlLead, description: t.controlDescription, project: '/docs/practices/quadruped/cs123/intro', courses: [
@@ -146,6 +156,7 @@ export function foundationGroups(): FoundationGroup[] {
       {title: t.communication, to: '/docs/foundations/communication/can-mcu', meta: t.metaRealGuide, tone: 'real', hardware: ['real'], topics: []},
       {title: t.hardware, to: '/docs/foundations/hardware/placeholder', meta: t.metaRealGuide, tone: 'real', hardware: ['real'], topics: ['arm', 'quadruped', 'humanoid']},
       {title: t.imitation, to: '/docs/foundations/rl-for-robotics/imitation-learning', meta: t.metaGuide, tone: 'free', hardware: ['cpu'], topics: ['vla', 'arm']},
+      {title: t.debuggingPlaybook, to: '/docs/overview/embodied-debugging-playbook', description: t.debuggingPlaybookDescription, meta: t.metaGuide, tone: 'free', hardware: ['cpu', 'real'], topics: ['vla', 'rl', 'rua']},
     ]},
   ];
 }

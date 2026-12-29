@@ -186,6 +186,7 @@ function RuaSpotlight({kind, text}: {kind: 'practices' | 'foundations'; text: Hu
   const links = isPractice
     ? [
         {label: text.ruaCh2, to: '/docs/foundations/agentic-robotics/rua-runtime-and-safety'},
+        {label: text.ruaCh4, to: '/docs/foundations/agentic-robotics/ros2-mcp-and-skill-servers'},
         {label: text.ruaCh0, to: '/docs/foundations/agentic-robotics/intro'},
       ]
     : [
@@ -193,6 +194,8 @@ function RuaSpotlight({kind, text}: {kind: 'practices' | 'foundations'; text: Hu
         {label: text.ruaCh1, to: '/docs/foundations/agentic-robotics/from-vla-to-rua'},
         {label: text.ruaCh2, to: '/docs/foundations/agentic-robotics/rua-runtime-and-safety'},
         {label: text.ruaCh3, to: '/docs/foundations/agentic-robotics/building-and-evolving-agents'},
+        {label: text.ruaCh4, to: '/docs/foundations/agentic-robotics/ros2-mcp-and-skill-servers'},
+        {label: text.ruaCh5, to: '/docs/foundations/agentic-robotics/multi-robot-rua-orchestration'},
         {label: text.ruaCrossSandbox, to: '/docs/practices/robot-arm/rua-mcp-sandbox', cross: true},
       ];
   return <section id="rua-spotlight" className={styles.spotlight} aria-labelledby="rua-spotlight-title">

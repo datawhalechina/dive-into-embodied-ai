@@ -75,16 +75,16 @@ export default function HomepageFeatures(): React.JSX.Element {
       steps: [
         {
           step: '01',
-          title: translate({id: 'path.algo.vlaTitle', message: 'VLA 14 章系统导读'}),
+          title: translate({id: 'path.algo.vlaTitle', message: 'VLA 17 章系统导读'}),
           outcome: translate({id: 'path.algo.vlaDesc', message: '贯通 RT-1 / ACT / π₀.₅、三频部署与 SmolVLA / OpenVLA-OFT / GR00T N1 横评'}),
-          meta: translate({id: 'path.meta.vlaGuide', message: '纯 CPU · 14 章主线'}),
+          meta: translate({id: 'path.meta.vlaGuide', message: '纯 CPU · 17 章主线'}),
           tone: 'cpu',
           to: '/docs/foundations/vla/vla-intro',
         },
         {
           step: '02',
-          title: translate({id: 'path.algo.ruaTitle', message: 'RUA 智能体理论（5 篇）'}),
-          outcome: translate({id: 'path.algo.ruaDesc', message: '第 0–4 章覆盖运行时安全围栏、闭环演化与 ROS 2 原生 MCP'}),
+          title: translate({id: 'path.algo.ruaTitle', message: 'RUA 智能体理论（6 篇）'}),
+          outcome: translate({id: 'path.algo.ruaDesc', message: '第 0–5 章覆盖运行时安全围栏、闭环演化、ROS 2 原生 MCP 与多机协同编排'}),
           meta: translate({id: 'path.meta.ruaTheory', message: '纯 CPU · 理论主线'}),
           tone: 'cpu',
           to: '/docs/foundations/agentic-robotics/intro',

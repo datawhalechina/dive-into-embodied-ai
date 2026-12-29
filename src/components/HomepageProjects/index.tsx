@@ -3,6 +3,7 @@ import React, {useState} from 'react';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import {
+  Activity,
   ArrowRight,
   ArrowUpRight,
   Bot,
@@ -13,7 +14,10 @@ import {
   GitCompareArrows,
   Globe,
   Layers,
+  Route,
+  Scale,
   ShieldCheck,
+  Stethoscope,
   Terminal,
   Wrench,
   Zap,
@@ -133,24 +137,52 @@ export default function HomepageProjects(): React.JSX.Element {
   const topics: TopicProject[] = [
     {
       title: translate({id: 'home.more.ruaTitle', message: 'RUA 机械臂 MCP 沙盒'}),
-      description: translate({id: 'home.more.ruaShort', message: '纯 Python 3 标准库零依赖 20 Hz 抓放沙盒，含 25 项确定性单测、制动限速与 UNKNOWN_STATE 隔离。'}),
+      description: translate({id: 'home.more.ruaShort', message: '纯 Python 3 零依赖 20 Hz 抓放沙盒，含 25 项确定性单测、制动限速、UNKNOWN_STATE 隔离与交互演示台。'}),
       to: '/docs/practices/robot-arm/rua-mcp-sandbox',
       icon: ShieldCheck,
-      tiers: ['cpu'],
+      tiers: ['browser', 'cpu'],
     },
     {
-      title: translate({id: 'home.more.vlaTitle', message: 'VLA 14 章与端侧三频部署'}),
-      description: translate({id: 'home.more.vlaShort', message: '覆盖 SmolVLA / OpenVLA-OFT / GR00T N1 横评，拆解 Agent 1 Hz / VLA 50 Hz / PD 500 Hz 异步解耦。'}),
+      title: translate({id: 'home.more.vlaTitle', message: 'VLA 17 章与端侧三频部署'}),
+      description: translate({id: 'home.more.vlaShort', message: '串联 15–17 章双臂/跨本体/视触觉 VLA，内置 RTC 轨迹平滑与三频异步交互实验室。'}),
       to: '/docs/foundations/vla/edge-deployment-and-tri-rate-architecture',
       icon: Layers,
-      tiers: ['cpu', 'gpu'],
+      tiers: ['browser', 'cpu', 'gpu'],
     },
     {
       title: translate({id: 'home.more.mobileTitle', message: '移动操作与自主导航（SLAM / VLN）'}),
-      description: translate({id: 'home.more.mobileDesc', message: '串联 SLAM + Nav2、视觉语言导航（VLN）、全身运动学耦合与 RUA 长程任务编排。'}),
+      description: translate({id: 'home.more.mobileDesc', message: '串联 SLAM + Nav2、VLN 与纯 CPU 拓扑防死循环沙盒（12 项单测）、全身协同与 RUA 编排。'}),
       to: '/docs/practices/mobile-manipulation/placeholder',
       icon: Compass,
       tiers: ['cpu', 'gpu'],
+    },
+    {
+      title: translate({id: 'home.more.bimanualTitle', message: '双臂协同阻抗与内力沙盒'}),
+      description: translate({id: 'home.more.bimanualShort', message: '纯标准库 500 Hz 6-DoF 闭链沙盒，含 11 项单测、加权伪逆缩放不变性、内力钳位与滑移救援。'}),
+      to: '/docs/practices/robot-arm/bimanual-impedance-sandbox',
+      icon: Scale,
+      tiers: ['cpu'],
+    },
+    {
+      title: translate({id: 'home.more.lipmTitle', message: 'LIPM 抗推平衡与交互实验室'}),
+      description: translate({id: 'home.more.lipmShort', message: '纯标准库 12 项单测 + 网页交互台，验证 DCM 捕获点、CMP 髋策略、延迟 Hopf 失稳与摩擦锥。'}),
+      to: '/docs/practices/humanoid/balance-control/lipm-sandbox',
+      icon: Activity,
+      tiers: ['browser', 'cpu'],
+    },
+    {
+      title: translate({id: 'home.more.vlnTopoTitle', message: 'VLN 拓扑规划防死循环沙盒'}),
+      description: translate({id: 'home.more.vlnTopoShort', message: '纯标准库 12 项单测，验证动态封路重规划、访问惩罚前沿打分、成环守卫与诚实停机。'}),
+      to: '/docs/practices/mobile-manipulation/vision-language-nav/topo-sandbox',
+      icon: Route,
+      tiers: ['cpu'],
+    },
+    {
+      title: translate({id: 'home.more.debugTitle', message: '具身策略调试与失效诊断手册'}),
+      description: translate({id: 'home.more.debugShort', message: '面向震荡、空抓、长程忘步、Sim2Real 失稳与奖励作弊的分诊决策树及最小隔离实验。'}),
+      to: '/docs/overview/embodied-debugging-playbook',
+      icon: Stethoscope,
+      tiers: ['cpu', 'real'],
     },
     {
       title: translate({id: 'home.more.sim2simTitle', message: '四足 Sim2Sim / Sim2Real 验证手册'}),

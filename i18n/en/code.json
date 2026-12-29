@@ -1857,7 +1857,7 @@
     "message": "Mobile manipulation & navigation"
   },
   "hub.planningDescription": {
-    "message": "3 complete guides covering SLAM + Nav2 autonomous navigation, vision-language navigation (VLN), and mobile-base + arm coordination."
+    "message": "4 complete guides covering SLAM + Nav2 autonomous navigation, vision-language navigation (VLN), a CPU-only topological loop-guard sandbox (12 unit tests), and mobile-base + arm coordination."
   },
   "hub.mobile": {
     "message": "Mobile manipulation overview"
@@ -1907,8 +1907,14 @@
   "hub.vla": {
     "message": "Vision–language–action models"
   },
+  "hub.vlaDescription": {
+    "message": "Complete Ch. 1–17 track (including bimanual, cross-embodiment, and visuo-tactile VLA) with built-in RTC and tri-rate async playgrounds, linking to ACT / RECAP / Quaddle code."
+  },
   "hub.world": {
     "message": "World models"
+  },
+  "hub.worldDescription": {
+    "message": "Covers DreamerV3 / CarDreamer, video diffusion and 3DGS Real-to-Sim alignment, plus RoboScape / WorldEval / dWorldEval physics evaluation."
   },
   "hub.controllers": {
     "message": "Controllers: PID → LQR → MPC"
@@ -1948,6 +1954,12 @@
   },
   "hub.imitation": {
     "message": "Data and imitation learning"
+  },
+  "hub.debuggingPlaybook": {
+    "message": "Embodied policy debugging & failure playbook"
+  },
+  "hub.debuggingPlaybookDescription": {
+    "message": "Triage decision trees and minimal isolation experiments for oscillation, air-grasps, long-horizon forgetting, Sim2Real instability, and reward hacking."
   },
   "hub.apply": {
     "message": "Apply it in a project"
@@ -2280,7 +2292,7 @@
     "message": "Mobile manipulation & navigation (SLAM / VLN)"
   },
   "home.more.mobileDesc": {
-    "message": "Connect SLAM + Nav2, vision-language navigation (VLN), whole-body kinematic coupling, and long-horizon RUA task orchestration."
+    "message": "Connect SLAM + Nav2, VLN and a CPU-only topological loop-guard sandbox (12 unit tests), whole-body coordination, and RUA orchestration."
   },
   "home.more.mobileBadge": {
     "message": "Mobile manip"
@@ -2290,6 +2302,9 @@
   },
   "hub.mobileVln": {
     "message": "Vision-language navigation (VLN)"
+  },
+  "hub.vlnTopoSandbox": {
+    "message": "VLN topological loop-guard sandbox (12 tests)"
   },
   "hub.mobileDemo": {
     "message": "Mobile pick-and-place capstone"
@@ -2309,11 +2324,23 @@
   "hub.balanceControlDescription": {
     "message": "CoM and angular-momentum recovery, lateral push tests, and live browser simulation."
   },
+  "hub.lipmSandbox": {
+    "message": "LIPM + Capture Point push-recovery sandbox"
+  },
+  "hub.lipmSandboxDescription": {
+    "message": "Zero-dependency stdlib 12 unit tests & browser playground: ZOH/RK4, bounded CMP hip strategy, latency Hopf instability, and friction cones."
+  },
   "hub.motionTracking": {
     "message": "Humanoid whole-body motion tracking"
   },
   "hub.motionTrackingDescription": {
     "message": "Mocap retargeting, reference-tracking rewards, and whole-body imitation training."
+  },
+  "hub.wbcFoundation": {
+    "message": "Humanoid WBC foundation models: HOVER / ExBody2 / ASAP / GEAR-SONIC"
+  },
+  "hub.wbcFoundationDescription": {
+    "message": "Unpack multi-mode command masking, decoupled filtering, residual dynamics alignment, and FSQ unified motion tokens."
   },
   "hub.taskPlanning": {
     "message": "Humanoid high-level task planning"
@@ -2460,16 +2487,16 @@
     "message": "Knows PyTorch"
   },
   "path.algo.vlaTitle": {
-    "message": "14-chapter VLA guide"
+    "message": "17-chapter VLA guide"
   },
   "path.algo.vlaDesc": {
     "message": "Connect RT-1 / ACT / π₀.₅, tri-rate edge deployment, and a SmolVLA / OpenVLA-OFT / GR00T N1 comparison"
   },
   "path.algo.ruaTitle": {
-    "message": "RUA agent theory (5 docs)"
+    "message": "RUA agent theory (6 docs)"
   },
   "path.algo.ruaDesc": {
-    "message": "Chapters 0–4 cover runtime safety guardrails, closed-loop evolution, and native ROS 2 MCP"
+    "message": "Chapters 0–5 cover runtime safety guardrails, closed-loop evolution, native ROS 2 MCP, and multi-robot orchestration"
   },
   "path.algo.s1Title": {
     "message": "Fill control & frame gaps"
@@ -2565,7 +2592,7 @@
     "message": "CPU-only · Runs locally"
   },
   "path.meta.vlaGuide": {
-    "message": "CPU-only · 14 chapters"
+    "message": "CPU-only · 17 chapters"
   },
   "path.meta.ruaTheory": {
     "message": "CPU-only · Theory track"
@@ -2628,13 +2655,37 @@
     "message": "RUA Robot-Arm MCP Sandbox"
   },
   "home.more.ruaShort": {
-    "message": "Zero-dependency Python 3 stdlib 20 Hz pick-and-place sandbox with 25 deterministic unit tests, braking speed limits, and UNKNOWN_STATE isolation."
+    "message": "Zero-dependency Python 3 20 Hz pick-and-place sandbox with 25 deterministic unit tests, braking speed limits, UNKNOWN_STATE isolation, and an interactive playground."
   },
   "home.more.vlaTitle": {
-    "message": "14-chapter VLA track & tri-rate edge deployment"
+    "message": "17-chapter VLA track & tri-rate edge deployment"
   },
   "home.more.vlaShort": {
-    "message": "Compares SmolVLA, OpenVLA-OFT, and GR00T N1, and breaks down async decoupling (Agent 1 Hz / VLA 50 Hz / PD 500 Hz)."
+    "message": "Covers Ch. 15–17 (bimanual, cross-embodiment, and visuo-tactile VLA) with built-in RTC trajectory smoothing and tri-rate async interactive labs."
+  },
+  "home.more.bimanualTitle": {
+    "message": "Bimanual Cooperative Impedance & Internal-Force Sandbox"
+  },
+  "home.more.bimanualShort": {
+    "message": "Zero-dependency stdlib 500 Hz 6-DoF closed-chain sandbox with 11 unit tests, weighted pseudoinverse scale invariance, internal-force clamping, and slip rescue."
+  },
+  "home.more.lipmTitle": {
+    "message": "LIPM Push-Recovery Balance & Interactive Lab"
+  },
+  "home.more.lipmShort": {
+    "message": "Zero-dependency stdlib 12 unit tests + browser playground verifying DCM capture point, CMP hip strategy, latency Hopf instability, and friction cones."
+  },
+  "home.more.vlnTopoTitle": {
+    "message": "VLN Topological Loop-Guard Sandbox"
+  },
+  "home.more.vlnTopoShort": {
+    "message": "Zero-dependency stdlib 12 unit tests verifying dynamic blockage replanning, visit-penalized frontier scoring, loop guards, and honest halting."
+  },
+  "home.more.debugTitle": {
+    "message": "Embodied Policy Debugging & Failure Playbook"
+  },
+  "home.more.debugShort": {
+    "message": "Triage decision trees and minimal isolation experiments for oscillation, air-grasps, long-horizon forgetting, Sim2Real instability, and reward hacking."
   },
   "home.more.sim2simTitle": {
     "message": "Quadruped Sim2Sim / Sim2Real validation guide"
@@ -2727,7 +2778,13 @@
     "message": "RUA Robot-Arm MCP Sandbox"
   },
   "hub.ruaSandboxDescription": {
-    "message": "Pure Python stdlib 20 Hz pick-and-place sandbox: JSON-RPC 2.0 contracts, braking-distance speed limits, rate-limit-exempt latched E-stop, and 8-class fault self-recovery."
+    "message": "Zero-dependency Python stdlib 20 Hz pick-and-place sandbox & interactive playground: 25 unit tests, braking-distance speed limits, rate-limit-exempt latched E-stop, and 8-class fault self-recovery."
+  },
+  "hub.bimanualSandbox": {
+    "message": "Bimanual cooperative impedance & internal-force sandbox"
+  },
+  "hub.bimanualSandboxDescription": {
+    "message": "Zero-dependency Python stdlib 500 Hz 6-DoF closed-chain sandbox: 11 unit tests, weighted pseudoinverse scale invariance, null-space clamping, and slip rescue."
   },
   "hub.ruaFoundationsEyebrow": {
     "message": "New Track · Theory"
@@ -2736,7 +2793,7 @@
     "message": "RUA & Agentic Robotics: From VLA to Safe Embodied Agents"
   },
   "hub.ruaFoundationsDescription": {
-    "message": "All 4 chapters live: clarify how RUA divides work with VLAs and world models, and unpack Acting / Building / Evolving, low-latency runtimes, MCP contracts, Temporal Verifiers, and hard safety guardrails."
+    "message": "All 6 chapters live (0–5): clarify how RUA divides work with VLAs and world models, and unpack Acting / Building / Evolving, low-latency runtimes, native ROS 2 MCP bridging, and multi-robot orchestration."
   },
   "hub.ruaFoundationsCta": {
     "message": "Explore RUA Guide"
@@ -2753,6 +2810,12 @@
   "hub.ruaCh3": {
     "message": "3. Building & Evolving"
   },
+  "hub.ruaCh4": {
+    "message": "4. Native ROS 2 MCP Bridging"
+  },
+  "hub.ruaCh5": {
+    "message": "5. Multi-Robot Orchestration & Scene Graphs"
+  },
   "hub.ruaCrossSandbox": {
     "message": "Lab: RUA Robot-Arm MCP Sandbox"
   },
@@ -2763,7 +2826,7 @@
     "message": "RUA Robot-Arm MCP Sandbox: Contracts, Guardrails & Self-Recovery"
   },
   "hub.ruaPracticesDescription": {
-    "message": "Zero external dependencies and no GPU—run 17 unit tests and a 10-scenario fault matrix in under 1 s to verify idempotency ledgers, state_version optimistic locking, UNKNOWN_STATE isolation, and dual-frame TemporalVerifier self-recovery."
+    "message": "Zero external dependencies and no GPU—run 25 unit tests, a 10-scenario fault matrix, and an interactive browser playground in under 1 s to verify idempotency ledgers, state_version optimistic locking, UNKNOWN_STATE isolation, and dual-frame TemporalVerifier self-recovery."
   },
   "hub.ruaPracticesCta": {
     "message": "Open MCP Sandbox Lab"
