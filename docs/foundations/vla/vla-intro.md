@@ -68,31 +68,34 @@ displayed_sidebar: foundationsVlaSidebar
 | 14 | 开源轻量 VLA 与人形基座横评 | SmolVLA、OpenVLA-OFT 与 GR00T N1 怎么选、怎么接端侧三频 |
 | 15 | 双臂协同与全身移动操作前沿 | ALOHA 谱系、Figure Helix 双系统与 DexVLA 如何迈向闭链柔顺与全身耦合 |
 | 16 | 人类视频迁移与超大规模真机数据 | EgoHumanoid、潜动作学习、AgiBot World 与跨本体预训练配方如何协同突破数据天花板 |
+| 17 | 力感知与视触觉 VLA 前沿 | Sparsh 自监督触觉表征、ForceVLA 动态路由与 Tactile-VLA 如何突破纯视觉接触盲区 |
 
 ## 5. 阅读建议
 
-- 推荐顺序:`1 -> 2 -> 3 -> ... -> 16`
-- 若偏工程部署:优先读 `5 -> 10 -> 13 -> 14 -> 15 -> 16 -> 11`
-- 若偏开源选型:优先读 `5 -> 8 -> 14 -> 15 -> 16 -> 13`
-- 若偏动作建模:优先读 `6 -> 7 -> 8 -> 9 -> 15 -> 16`
+- 推荐顺序:`1 -> 2 -> 3 -> ... -> 17`
+- 若偏工程部署:优先读 `5 -> 10 -> 13 -> 14 -> 15 -> 16 -> 17 -> 11`
+- 若偏开源选型:优先读 `5 -> 8 -> 14 -> 15 -> 16 -> 17 -> 13`
+- 若偏动作建模:优先读 `6 -> 7 -> 8 -> 9 -> 15 -> 16 -> 17`
+- 若偏接触与力/触觉操作:优先读 `6 -> 7 -> 8 -> 13 -> 15 -> 17`
 - 若偏数据与扩规模:优先读 `4 -> 8 -> 9 -> 16 -> 11`
-- 若偏前沿趋势:优先读 `1 -> 9 -> 11 -> 12 -> 15 -> 16`
+- 若偏前沿趋势:优先读 `1 -> 9 -> 11 -> 12 -> 15 -> 16 -> 17`
 
 ## 6. 章节目录
 
-- [1. 一条从语言到动作的线](1.vla_landscape.md)
-- [2. RT-1:为什么是 3 Hz,为什么是 256 个 bin](2.rt1_architecture.md)
-- [3. RT-2:一个机械臂怎么学会了"把苹果放到数字 3 上"](3.rt2_semantic_transfer.md)
-- [4. Open X:数据与跨机体迁移](4.openx_data_scaling.md)
-- [5. OpenVLA:复现与关键取舍](5.openvla_engineering.md)
-- [6. ACT:当误差以 $O(L^T)$ 增长时,你该怎么办](6.act_action_chunking.md)
-- [7. Diffusion Policy:动作建模](7.diffusion_policy.md)
-- [8. pi0:架构与训练配方](8.pi0_foundation_model.md)
-- [9. pi0.5:开放世界与分层执行](9.pi05_open_world.md)
-- [10. RTC:实时执行与系统交付](10.rtc_realtime_execution.md)
-- [11. pi0.6:在线闭环与优势策略](11.pi06_online_learning.md)
-- [12. pi0.7:可引导与组合泛化(终篇)](12.pi07_steerable_emergence.md)
-- [13. 端侧低延迟部署与三频异步推理架构（Agent 1Hz + VLA 50Hz + PD 500Hz）](13.edge-deployment-and-tri-rate-architecture.md)
+- [1. 一条从语言到动作的线](/docs/foundations/vla/vla_landscape)
+- [2. RT-1:为什么是 3 Hz,为什么是 256 个 bin](/docs/foundations/vla/rt1_architecture)
+- [3. RT-2:一个机械臂怎么学会了"把苹果放到数字 3 上"](/docs/foundations/vla/rt2_semantic_transfer)
+- [4. Open X:数据与跨机体迁移](/docs/foundations/vla/openx_data_scaling)
+- [5. OpenVLA:复现与关键取舍](/docs/foundations/vla/openvla_engineering)
+- [6. ACT:当误差以 $O(L^T)$ 增长时,你该怎么办](/docs/foundations/vla/act_action_chunking)
+- [7. Diffusion Policy:动作建模](/docs/foundations/vla/diffusion_policy)
+- [8. pi0:架构与训练配方](/docs/foundations/vla/pi0_foundation_model)
+- [9. pi0.5:开放世界与分层执行](/docs/foundations/vla/pi05_open_world)
+- [10. RTC:实时执行与系统交付](/docs/foundations/vla/rtc_realtime_execution)
+- [11. pi0.6:在线闭环与优势策略](/docs/foundations/vla/pi06_online_learning)
+- [12. pi0.7:可引导与组合泛化(终篇)](/docs/foundations/vla/pi07_steerable_emergence)
+- [13. 端侧低延迟部署与三频异步推理架构（Agent 1Hz + VLA 50Hz + PD 500Hz）](/docs/foundations/vla/edge-deployment-and-tri-rate-architecture)
 - [14. 开源轻量 VLA 与人形基座横评：SmolVLA、OpenVLA-OFT 与 GR00T N1](/docs/foundations/vla/open-weights-vla-and-humanoid-models)
 - [15. 双臂协同操作与全身移动操作前沿：ALOHA、Helix 与 DexVLA](/docs/foundations/vla/bimanual-and-loco-manipulation)
 - [16. 人类第一视角视频迁移与超大规模真机数据：EgoHumanoid、AgiBot World 与跨本体预训练](/docs/foundations/vla/human-video-and-cross-embodiment-data)
+- [17. 力感知与视触觉 VLA 前沿：Sparsh、ForceVLA 与 Tactile-VLA](/docs/foundations/vla/tactile-and-force-aware-vla)

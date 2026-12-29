@@ -324,7 +324,7 @@ flowchart LR
 
 - **感知与标定底座**：[定位、触觉与感知系统总览](./placeholder) · [传感器标定与 sim2real](./sensor-calibration-sim2real) · [ODO、时间戳与状态估计](./odo-timestamps-state-estimation)
 - **接触控制与运动学**：[6. 阻抗与力控](/docs/foundations/controllers/impedance-force-control) · [控制器导览](/docs/foundations/controllers/intro) · [运动学与坐标变换](/docs/foundations/robotics-and-ros2/kinematics_transform) · [FK/IK 实现](/docs/foundations/robotics-and-ros2/fk_ik_implementation)
-- **本体、仿真与学习策略**：[机械结构与执行器选型](/docs/foundations/hardware/placeholder) · [MuJoCo 仿真入门](/docs/foundations/simulation/mujoco) · [PPO 算法](/docs/foundations/rl-for-robotics/ppo) · [SAC 算法](/docs/foundations/rl-for-robotics/sac) · [模仿学习](/docs/foundations/rl-for-robotics/imitation-learning) · [VLA 大模型专题](/docs/foundations/vla/vla-intro) · [VLA 第 15 章：双臂协同与全身移动操作前沿](/docs/foundations/vla/bimanual-and-loco-manipulation)
+- **本体、仿真与学习策略**：[机械结构与执行器选型](/docs/foundations/hardware/placeholder) · [MuJoCo 仿真入门](/docs/foundations/simulation/mujoco) · [PPO 算法](/docs/foundations/rl-for-robotics/ppo) · [SAC 算法](/docs/foundations/rl-for-robotics/sac) · [模仿学习](/docs/foundations/rl-for-robotics/imitation-learning) · [VLA 大模型专题](/docs/foundations/vla/vla-intro) · [VLA 第 15 章：双臂协同与全身移动操作前沿](/docs/foundations/vla/bimanual-and-loco-manipulation) · [VLA 第 17 章：力感知与视触觉 VLA 前沿（Sparsh、ForceVLA 与 Tactile-VLA）](/docs/foundations/vla/tactile-and-force-aware-vla)
 - **项目实战与经典脉络**：[机械臂实战系列总览](/docs/practices/robot-arm/placeholder) · [具身智能发展简史（含 OpenAI 灵巧手 2018/2019 案例）](/docs/introduction/history)
 
 **经典参考文献（仅标注已核实原理与出处）**
