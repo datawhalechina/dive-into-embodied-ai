@@ -116,6 +116,7 @@ if reply is not None:
 ## 6. 与站内实战衔接 \{#next-steps}
 
 - **硬件与执行器选型**：[机械结构与执行器选型](/docs/foundations/hardware/placeholder)
+- **ROS 2 机械臂控制全链路**：[ROS 2 机械臂控制实战](/docs/practices/robot-arm/ros2-arm-control/placeholder)（MoveIt 2 + `ros2_control` 硬件接口、SocketCAN / `PREEMPT_RT` 抖动排查与三层真机安全限位）
 - **串口舵机真机实操**：[SO-101 + LeRobot 真机教程](/docs/practices/robot-arm/data-collection/so101-lerobot-real)（含 USB 串口权限、供电排查与安全回零）
 - **真机策略上线**：[Sim2Real 工程部署指南](/docs/practices/quadruped/sim2real-guide/placeholder)（看门狗、阻尼卸力与逐级上电清单）
 - **时间同步与标定**：[时间戳与状态估计](/docs/foundations/perception/odo-timestamps-state-estimation)

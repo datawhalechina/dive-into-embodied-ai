@@ -21,7 +21,7 @@ Centered on robot arms and bimanual tabletop manipulation, this track connects t
 | Data & algorithm notes | [LeRobot course notes in Chinese](/docs/practices/robot-arm/data-collection/lerobot-course) | Systematically review classical robotics bottlenecks, the `LeRobotDataset` data structure, and the end-to-end robot learning toolchain |
 | Real-robot deployment | [SO-101 + LeRobot hardware tutorial](/docs/practices/robot-arm/data-collection/so101-lerobot-real) (currently in Chinese) | Complete SO-101 serial port verification, low-risk safe homing checks, and first real-arm trajectory playback |
 | RUA & safe execution | [RUA robot-arm MCP sandbox](/docs/practices/robot-arm/rua-mcp-sandbox) | Pure Python 3 standard-library 20 Hz tabletop pick-and-place sandbox, MCP JSON-RPC 2.0 contracts, hard safety guardrails, 8 fault-injection scenarios & dual-frame temporal self-recovery |
-| Engineering extensions | [ROS 2 arm control](/docs/practices/robot-arm/ros2-arm-control/placeholder) (currently in Chinese) / [Embodied data flywheel & benchmarks](/docs/practices/robot-arm/imitation-learning/placeholder) | `ros2_control` + MoveIt 2 real-arm control stack, plus LeRobot dataset structure, collection modalities, data-mixing recipes, and five open manipulation benchmarks |
+| Engineering extensions | [ROS 2 arm control](/docs/practices/robot-arm/ros2-arm-control/placeholder) / [Embodied data flywheel & benchmarks](/docs/practices/robot-arm/imitation-learning/placeholder) | `ros2_control` + MoveIt 2 real-arm control stack, plus LeRobot dataset structure, collection modalities, data-mixing recipes, and five open manipulation benchmarks |
 
 ## 🎬 Demos \{#demos}
 
@@ -71,7 +71,7 @@ Bridge the final mile from understanding datasets and mastering toolchains to sa
 | :--- | :--- |
 | [LeRobot course notes in Chinese](/docs/practices/robot-arm/data-collection/lerobot-course) | Curated notes for Hugging Face Robotics Course Units 0–2: planar arm kinematics, `LeRobotDataset` temporal structure, and the evolution of data-driven methods |
 | [SO-101 + LeRobot hardware tutorial](/docs/practices/robot-arm/data-collection/so101-lerobot-real) (currently in Chinese) | Ubuntu setup, USB serial & power troubleshooting, safe homing tests, and real-arm motion playback checklist |
-| [ROS 2 arm control guide](/docs/practices/robot-arm/ros2-arm-control/placeholder) (currently in Chinese) | `ros2_control` hardware interfaces, MoveIt 2 trajectory planning, and safe arm execution pipelines |
+| [ROS 2 arm control guide](/docs/practices/robot-arm/ros2-arm-control/placeholder) | `ros2_control` hardware interfaces, MoveIt 2 trajectory planning, and safe arm execution pipelines |
 | [Imitation Learning in Practice: Embodied Data Flywheel and Open Benchmarks](/docs/practices/robot-arm/imitation-learning/placeholder) | `LeRobotDataset` format and pitfalls, UMI vs. leader-follower teleoperation comparison, real/sim/human-video data-mixing recipes, five open benchmarks compared, and an anti-overfitting evaluation checklist |
 
 ### 4. RUA runtime & safe execution \{#rua-safety}

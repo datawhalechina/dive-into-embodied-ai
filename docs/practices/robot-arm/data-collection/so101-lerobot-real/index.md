@@ -80,3 +80,4 @@ ls /dev/ttyUSB*
 
 - 基于这个流程补一份“数据采集 -> 清洗 -> 回放”的完整实践记录。
 - 把你在 SO-101 上验证通过的配置沉淀为项目模板，便于复用。
+- 若需将机械臂接入标准运动规划与安全控制框架，延伸阅读 [ROS 2 机械臂控制实战](/docs/practices/robot-arm/ros2-arm-control/placeholder)（MoveIt 2 + `ros2_control` 硬件接口、轨迹时间参数化与真机分级上电验收）。
