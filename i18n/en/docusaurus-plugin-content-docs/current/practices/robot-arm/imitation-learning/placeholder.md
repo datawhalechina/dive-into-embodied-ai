@@ -137,7 +137,7 @@ The ceiling of a data flywheel is determined not just by "how many trajectories 
 
 **Practical modality selection rules by project stage**:
 
-- **Getting the first closed loop running from scratch**: Prefer isomorphic leader-follower teleoperation (such as a [SO-101](/docs/practices/robot-arm/data-collection/so101-lerobot-real) (currently in Chinese) single arm or ALOHA bimanual rig) to eliminate retargeting and occlusion variables and validate the model and data pipeline fastest.
+- **Getting the first closed loop running from scratch**: Prefer isomorphic leader-follower teleoperation (such as a [SO-101](/docs/practices/robot-arm/data-collection/so101-lerobot-real) single arm or ALOHA bimanual rig) to eliminate retargeting and occlusion variables and validate the model and data pipeline fastest.
 - **Scaling collection across diverse scenes**: Once a single workstation becomes the throughput bottleneck, evaluate a UMI (Universal Manipulation Interface) handheld gripper for parallel field collection—but lock fingertip geometry, camera FOV, and extrinsic calibration to match the deployment robot first, then run domain calibration with real-robot demos.
 - **Open-world semantics and long-tail objects**: Keep egocentric human video and Web image-text data in **upper-level pre-training or high-level subtask layers**; never bypass action alignment to treat them directly as low-level control labels. For a complete breakdown of the five-dimensional embodiment gap, $\mathrm{SE}(3)$ view alignment, latent action learning (Genie LAM / LAPA / UniVLA / GO-1), and **EgoHumanoid V1/V2**, see [VLA Chapter 16: Egocentric Human Video Transfer & Large-Scale Real-Robot Data](/docs/foundations/vla/human-video-and-cross-embodiment-data).
 
@@ -509,7 +509,7 @@ Before claiming any model, data-mixing recipe, or algorithmic change is "better"
 ## 9. Hands-On Guides, Data Resources, and Theory Entry Points \{#hands-on}
 
 - **ACT Bimanual Manipulation**: [ACT Bimanual Manipulation Training (CUDA)](/docs/practices/vla/act) (currently in Chinese) · [ACT Bimanual Manipulation Training (AMD ROCm)](/docs/practices/amd/vla-act) (currently in Chinese)
-- **LeRobot Data Format & Low-Cost Real-Robot Collection**: [LeRobot Course Notes](/docs/practices/robot-arm/data-collection/lerobot-course) (currently in Chinese) · [SO-101 + LeRobot Real-Robot Tutorial](/docs/practices/robot-arm/data-collection/so101-lerobot-real) (currently in Chinese)
+- **LeRobot Data Format & Low-Cost Real-Robot Collection**: [LeRobot Course Notes](/docs/practices/robot-arm/data-collection/lerobot-course) (currently in Chinese) · [SO-101 + LeRobot Real-Robot Tutorial](/docs/practices/robot-arm/data-collection/so101-lerobot-real)
 - **Long-Horizon Post-Training & Lightweight VLA Closed Loops**: [π₀.₅ + RECAP (LIBERO Reproduction)](/docs/practices/vla/recap) (currently in Chinese) · [Quaddle Chapter 6: VLA Hierarchy & Data Engineering](/docs/practices/quadruped/quaddle-mujoco/vla-data) · [Quaddle Chapter 7: SmolVLA Fine-Tuning & Temporal Ensembling](/docs/practices/quadruped/quaddle-mujoco/vla-training)
 - **Execution Safety & Contract Verification**: [RUA Robot-Arm MCP Sandbox](/docs/practices/robot-arm/rua-mcp-sandbox) · [Robot Arm Series Overview](/docs/practices/robot-arm/placeholder)
 - **Data Resources & Open Benchmarks**: [Embodied AI Datasets](/docs/introduction/resources/datasets)

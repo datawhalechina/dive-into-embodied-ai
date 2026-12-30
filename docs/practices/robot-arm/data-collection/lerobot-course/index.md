@@ -838,6 +838,8 @@ $$\dot{q} = J(q)^+(\dot{p}^* + k_p \Delta p)$$
 - 不一定要先搭仿真器
 - 更容易对“从数据到动作”的工作流建立完整直觉
 
+当你准备把这一思路落到实体桌面机械臂上时，可以直接衔接 [SO-101 + LeRobot 真机教程](/docs/practices/robot-arm/data-collection/so101-lerobot-real)（按供电安全隔离、`udev` 串口绑定、舵机 ID 初始化、主从标定、相机 V4L2 固定曝光、录制五步质检、回放及 ACT / SmolVLA 预检逐节实操），再结合 [具身数据飞轮与开源评测基准全景](/docs/practices/robot-arm/imitation-learning/placeholder) 建立可复现的 Group Split 与评测模板。
+
 ## 学习自测
 
 下面这些问题适合你在读完整份讲义后自己回答。它们不是机械记忆题，而是用来检查你的结构性理解。
