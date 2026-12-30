@@ -1857,7 +1857,7 @@
     "message": "Mobile manipulation & navigation"
   },
   "hub.planningDescription": {
-    "message": "5 complete guides covering SLAM + Nav2 autonomous navigation, vision-language navigation (VLN), a CPU-only topological loop-guard sandbox (12 unit tests + VlnTopoPlayground interactive lab), a sensor time synchronization & extrinsic projection verification sandbox (14 unit tests), and mobile-base + arm coordination."
+    "message": "9 complete guides live: SLAM + Nav2 autonomous navigation, a CPU-only MPC / MPPI obstacle-avoidance sandbox (14 unit tests), vision-language navigation (VLN) & streaming VLN foundation models (NaVILA / Uni-NaVid / StreamVLN / InternVLA-N1), a topological loop-guard sandbox (12 unit tests + VlnTopoPlayground interactive lab), a sensor time synchronization & extrinsic projection verification sandbox (15 unit tests), mobile-base + arm coordination, and a null-space whole-body IK sandbox (13 unit tests)."
   },
   "hub.mobile": {
     "message": "Mobile manipulation overview"
@@ -1908,13 +1908,13 @@
     "message": "Vision–language–action models"
   },
   "hub.vlaDescription": {
-    "message": "Complete Ch. 1–21 track (including bimanual, cross-embodiment, Sparsh / ForceVLA / Tactile-VLA, deformable object manipulation, spatial-reasoning VLAs, SimpleVLA-RL / RLinf post-training, and SpatialVLA / RDT2 / MemoryVLA long-horizon memory) with built-in RTC and tri-rate async playgrounds, linking to ACT / RECAP / Quaddle code."
+    "message": "Complete Ch. 1–22 track (including bimanual, cross-embodiment, Sparsh / ForceVLA / Tactile-VLA, deformable object manipulation, spatial-reasoning VLAs, SimpleVLA-RL / RLinf post-training, SpatialVLA / RDT2 / MemoryVLA long-horizon memory, and adaptive action chunking & async real-time correction via A2C2 / AAC / GeoAAC / CA³C / VLA-Rolling) with built-in RTC and tri-rate async playgrounds, linking to ACT / RECAP / Quaddle code."
   },
   "hub.world": {
     "message": "World models"
   },
   "hub.worldDescription": {
-    "message": "Covers DreamerV3 / CarDreamer, video diffusion and 3DGS Real-to-Sim alignment, RoboScape / WorldEval / dWorldEval physics evaluation, and Ch. 6 WAM / V-JEPA 2-AC."
+    "message": "Covers DreamerV3 / CarDreamer, video diffusion and 3DGS Real-to-Sim alignment, RoboScape / WorldEval / dWorldEval physics evaluation, Ch. 6 WAM / V-JEPA 2-AC, and Ch. 7 DreamDojo / Ctrl-World / WoVR / GigaWorld-1 (WMBench) RL simulators & evaluation proxies."
   },
   "hub.controllers": {
     "message": "Controllers: PID → LQR → MPC"
@@ -2301,7 +2301,7 @@
     "message": "Mobile manipulation & navigation (SLAM / VLN)"
   },
   "home.more.mobileDesc": {
-    "message": "Connect SLAM + Nav2, VLN, a CPU-only topological loop-guard sandbox (12 unit tests), a sensor sync & calibration sandbox (14 unit tests), whole-body coordination, and RUA orchestration."
+    "message": "Connect SLAM + Nav2, CPU-only MPC / MPPI obstacle avoidance (14 unit tests), VLN & streaming VLN foundation models (NaVILA / Uni-NaVid / StreamVLN / InternVLA-N1), topological loop-guard (12 unit tests), sensor sync & calibration (15 unit tests), whole-body coordinated IK (13 unit tests), and RUA orchestration."
   },
   "home.more.mobileBadge": {
     "message": "Mobile manip"
@@ -2309,20 +2309,38 @@
   "hub.mobileNav": {
     "message": "Mapping & navigation (SLAM / Nav2)"
   },
+  "hub.mpcNavSandbox": {
+    "message": "MPC / MPPI obstacle-avoidance & tracking sandbox (14 tests)"
+  },
+  "hub.mpcNavSandboxDescription": {
+    "message": "Pure-stdlib Python 2D unicycle RK2 & receding-horizon obstacle-avoidance sandbox: 14 unit tests, velocity/acceleration hard bounds, dynamic obstacles, MPPI / CEM myopic traps, bimodal fallback, and fail-closed safety stopping."
+  },
   "hub.mobileVln": {
     "message": "Vision-language navigation (VLN)"
+  },
+  "hub.vlnFoundationModels": {
+    "message": "Streaming VLN foundation models: NaVILA / Uni-NaVid / StreamVLN / InternVLA-N1"
+  },
+  "hub.vlnFoundationModelsDescription": {
+    "message": "Unpacks three generations of embodied navigation, monocular token merging, SlowFast context with sliding-window KV, DualVLN dual-system async control, and deterministic safety fallback."
   },
   "hub.vlnTopoSandbox": {
     "message": "VLN topological loop-guard sandbox (12 tests)"
   },
   "hub.sensorSyncCalibSandbox": {
-    "message": "Sensor sync & extrinsic projection verification sandbox (14 tests)"
+    "message": "Sensor sync & extrinsic projection verification sandbox (15 tests)"
   },
   "hub.sensorSyncCalibSandboxDescription": {
-    "message": "Zero-dependency Python stdlib perception calibration closed-loop sandbox: 14 unit tests, affine clock MAD/Huber robust estimation, Brown-Conrady distortion fold-back bounds, AX=XB observability, and SO(3) geodesic guards."
+    "message": "Zero-dependency Python stdlib perception calibration closed-loop sandbox: 15 unit tests, affine clock MAD/Huber robust estimation, Brown-Conrady distortion fold-back bounds, AX=XB observability, and SO(3) geodesic guards."
   },
   "hub.mobileDemo": {
     "message": "Mobile pick-and-place capstone"
+  },
+  "hub.wholeBodyIkSandbox": {
+    "message": "Whole-body coordinated IK null-space sandbox (13 tests)"
+  },
+  "hub.wholeBodyIkSandboxDescription": {
+    "message": "Pure-stdlib Python planar 6-DoF whole-body Jacobian sandbox: 13 unit tests, Gaussian elimination & Jacobi SVD manipulability, weighted DLS damping protection, joint-limit avoidance, and the λ > 0 task-leakage identity."
   },
   "hub.sim2sim": {
     "message": "Sim2Sim validation guide"
@@ -2362,6 +2380,12 @@
   },
   "hub.wbcFoundationDescription": {
     "message": "Unpack multi-mode command masking, decoupled filtering, residual dynamics alignment, and FSQ unified motion tokens."
+  },
+  "hub.wholeBodyTeleopHoi": {
+    "message": "Humanoid whole-body teleoperation & HOI frontiers: OmniH2O / TWIST2 / AMO / CLONE / HDMI"
+  },
+  "hub.wholeBodyTeleopHoiDescription": {
+    "message": "Traces three generations from optical mocap studios and portable VR/MR closed-loop active perception to teleop-free monocular human-video interaction, covering drift correction and contact-reward boundaries."
   },
   "hub.taskPlanning": {
     "message": "Humanoid high-level task planning"
@@ -2679,10 +2703,10 @@
     "message": "Zero-dependency Python 3 20 Hz pick-and-place sandbox with 25 deterministic unit tests, braking speed limits, UNKNOWN_STATE isolation, and an interactive playground."
   },
   "home.more.vlaTitle": {
-    "message": "21-chapter VLA track & tri-rate edge deployment"
+    "message": "22-chapter VLA track & tri-rate edge deployment"
   },
   "home.more.vlaShort": {
-    "message": "Covers Ch. 15–21 (bimanual, cross-embodiment, visuo-tactile Sparsh / ForceVLA / Tactile-VLA, deformable, spatial-reasoning VLAs, RL post-training via SimpleVLA-RL / RLinf / GRPO, and 3D memory via SpatialVLA / RDT2 / MemoryVLA) with built-in RTC trajectory smoothing and tri-rate async interactive labs."
+    "message": "Covers Ch. 15–22 (bimanual, cross-embodiment, visuo-tactile Sparsh / ForceVLA / Tactile-VLA, deformable, spatial-reasoning VLAs, RL post-training via SimpleVLA-RL / RLinf / GRPO, 3D memory via SpatialVLA / RDT2 / MemoryVLA, and adaptive action chunking & async real-time correction via A2C2 / AAC / GeoAAC / CA³C / VLA-Rolling) with built-in RTC trajectory smoothing and tri-rate async interactive labs."
   },
   "home.more.bimanualTitle": {
     "message": "Bimanual Cooperative Impedance & Internal-Force Sandbox"
@@ -2694,7 +2718,7 @@
     "message": "ReKep 2D Relational Keypoint Constraint Sandbox"
   },
   "home.more.rekepShort": {
-    "message": "Zero-dependency stdlib 11 unit tests + RekepConstraintPlayground verifying SE(2) rigid attachment, damped LM anti-tunneling detouring, conflict rejection, and bounded backtracking."
+    "message": "Pure-stdlib 13 unit tests + RekepConstraintPlayground verifying SE(2) rigid attachment, damped LM anti-tunneling detouring, conflict rejection, and bounded backtracking."
   },
   "home.more.safetyEnvelopeTitle": {
     "message": "Cobot Physical Safety Envelope Sandbox"
@@ -2706,7 +2730,13 @@
     "message": "CBF-QP Real-Time Safety Filter Sandbox"
   },
   "home.more.cbfShort": {
-    "message": "Zero-dependency stdlib 12 unit tests verifying 100 Hz 2D velocity-level CBF-QP forward invariance, symmetric saddle deadlock, and drift-saturation infeasible fail-closed braking."
+    "message": "Pure-stdlib 12 unit tests + CbfSafetyFilterPlayground verifying 100 Hz 2D velocity-level CBF-QP forward invariance, symmetric saddle deadlock, and drift-saturation infeasible fail-closed braking."
+  },
+  "home.more.asyncRuaTitle": {
+    "message": "Async RUA Latency Benchmark Sandbox"
+  },
+  "home.more.asyncRuaShort": {
+    "message": "Pure-stdlib 100 Hz synthetic benchmark with 12 unit tests comparing blocking serial, 3D offload, and QuickSpotter async decoupling under four γ drift levels, jitter isolation, and frame-expiry E-stop behavior."
   },
   "home.more.lipmTitle": {
     "message": "LIPM Push-Recovery Balance & Interactive Lab"
@@ -2720,11 +2750,29 @@
   "home.more.vlnTopoShort": {
     "message": "Zero-dependency stdlib 12 unit tests + VlnTopoPlayground browser playground verifying dynamic blockage replanning, visit-penalized frontier scoring, loop guards, and honest halting."
   },
+  "home.more.mpcNavTitle": {
+    "message": "MPC / MPPI Obstacle-Avoidance & Tracking Sandbox"
+  },
+  "home.more.mpcNavShort": {
+    "message": "Pure-stdlib 2D unicycle RK2 with 14 unit tests verifying velocity/acceleration hard bounds, dynamic obstacles, MPPI / CEM myopic traps, bimodal fallback, and fail-closed stopping."
+  },
+  "home.more.wholeBodyIkTitle": {
+    "message": "Whole-Body Coordinated IK Null-Space Sandbox"
+  },
+  "home.more.wholeBodyIkShort": {
+    "message": "Pure-stdlib planar 6-DoF whole-body Jacobian with 13 unit tests verifying weighted DLS damping protection, Jacobi SVD manipulability, joint-limit avoidance, and the λ > 0 task-leakage identity."
+  },
   "home.more.sysidTitle": {
     "message": "Actuator System Identification (SysID) & Calibration Sandbox"
   },
   "home.more.sysidShort": {
     "message": "Zero-dependency stdlib 10 unit tests + SysidActuatorPlayground interactive web lab verifying ZOH midpoint alignment, saturation masking, Jacobi condition-number diagnostics, delay sweep, and poor-excitation rejection."
+  },
+  "home.more.roadmapTitle": {
+    "message": "Embodied AI Technical Roadmap"
+  },
+  "home.more.roadmapShort": {
+    "message": "Layered L0–L3 technical roadmap, four-tier progressive hardware paths, and core topic quick reference linking straight to foundations, interactive playgrounds, sandboxes, and multi-platform projects."
   },
   "home.more.debugTitle": {
     "message": "Embodied Policy Debugging & Failure Playbook"
@@ -2835,7 +2883,7 @@
     "message": "ReKep 2D relational keypoint constraint sandbox"
   },
   "hub.rekepSandboxDescription": {
-    "message": "Zero-dependency Python stdlib SE(2) constraint-optimization sandbox & browser playground (RekepConstraintPlayground): 11 unit tests, damped LM anti-tunneling, conflict rejection, NaN fail-closed, and bounded backtracking."
+    "message": "Zero-dependency Python stdlib SE(2) constraint-optimization sandbox & browser playground (RekepConstraintPlayground): 13 unit tests, damped LM anti-tunneling, conflict rejection, NaN fail-closed, and bounded backtracking."
   },
   "hub.safetyEnvelopeSandbox": {
     "message": "Cobot physical safety envelope sandbox"
@@ -2847,7 +2895,13 @@
     "message": "CBF-QP real-time safety filter sandbox"
   },
   "hub.cbfSafetyFilterSandboxDescription": {
-    "message": "Zero-dependency Python stdlib 100 Hz 2D velocity-level CBF-QP safety filter sandbox: 12 unit tests, closed-form & active-set KKT, symmetric saddle deadlock, and infeasible fail-closed braking."
+    "message": "Zero-dependency Python stdlib 100 Hz 2D velocity-level CBF-QP safety filter sandbox & browser playground (CbfSafetyFilterPlayground): 12 unit tests, closed-form & active-set KKT, symmetric saddle deadlock, browser detour-escape comparison, and infeasible fail-closed braking."
+  },
+  "hub.asyncRuaLatencySandbox": {
+    "message": "Async RUA latency benchmark sandbox"
+  },
+  "hub.asyncRuaLatencySandboxDescription": {
+    "message": "Pure-stdlib Python 100 Hz synthetic teaching benchmark: 12 unit tests comparing blocking serial, 3D offload, and FlashRUA-style QuickSpotter async decoupling across four γ drift levels, jitter isolation, and frame-expiry fail-closed."
   },
   "hub.ruaFoundationsEyebrow": {
     "message": "New Track · Theory"

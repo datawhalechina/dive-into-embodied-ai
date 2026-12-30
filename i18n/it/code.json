@@ -2166,16 +2166,34 @@
     "message": "Manipolazione mobile e navigazione"
   },
   "hub.planningDescription": {
-    "message": "5 guide complete: navigazione autonoma SLAM + Nav2, navigazione visione-linguaggio (VLN), sandbox di pianificazione topologica anti-ciclo su sola CPU (12 test unitari + console VlnTopoPlayground), sandbox di sincronizzazione sensori e verifica della proiezione estrinseca (14 test unitari) e manipolazione coordinata base mobile + braccio."
+    "message": "9 guide complete: navigazione autonoma SLAM + Nav2, sandbox MPC / MPPI per evitamento ostacoli su sola CPU (14 test unitari), navigazione visione-linguaggio (VLN) e frontiere dei modelli fondazionali (NaVILA / Uni-NaVid / StreamVLN / InternVLA-N1), sandbox di pianificazione topologica anti-ciclo (12 test unitari + console VlnTopoPlayground), sandbox di sincronizzazione sensori e verifica della proiezione estrinseca (15 test unitari), manipolazione coordinata base mobile + braccio e sandbox Whole-Body IK nello spazio nullo (13 test unitari)."
+  },
+  "hub.mpcNavSandbox": {
+    "message": "Sandbox MPC / MPPI di inseguimento ed evitamento ostacoli (14 test unitari)"
+  },
+  "hub.mpcNavSandboxDescription": {
+    "message": "Sandbox 2D unicycle RK2 e a orizzonte scorrevole per evitamento ostacoli in sola libreria standard Python: 14 test unitari, vincoli hard di velocità/accelerazione, ostacoli dinamici, MPPI / CEM con trappola a orizzonte corto, ripiegamento da media bimodale e arresto sicuro fail-closed."
+  },
+  "hub.vlnFoundationModels": {
+    "message": "Frontiere dei modelli fondazionali VLN: NaVILA / Uni-NaVid / StreamVLN / InternVLA-N1"
+  },
+  "hub.vlnFoundationModelsDescription": {
+    "message": "Analisi dell'evoluzione in tre generazioni della navigazione incarnata, fusione monoculare dei token, contesto SlowFast con cache KV a finestra scorrevole, controllo asincrono a doppio sistema DualVLN e fallback deterministico di sicurezza."
   },
   "hub.vlnTopoSandbox": {
     "message": "Sandbox topologica VLN anti-ciclo (12 test unitari)"
   },
   "hub.sensorSyncCalibSandbox": {
-    "message": "Sandbox di sincronizzazione sensori e verifica proiezione estrinseca (14 test unitari)"
+    "message": "Sandbox di sincronizzazione sensori e verifica proiezione estrinseca (15 test unitari)"
   },
   "hub.sensorSyncCalibSandboxDescription": {
-    "message": "Sandbox a ciclo chiuso per calibrazione percettiva in sola libreria standard Python: 14 test unitari, stima robusta MAD/Huber per clock affine, fold-back della distorsione Brown-Conrady, osservabilità AX=XB e guardia geodetica SO(3)."
+    "message": "Sandbox a ciclo chiuso per calibrazione percettiva in sola libreria standard Python: 15 test unitari, stima robusta MAD/Huber per clock affine, fold-back della distorsione Brown-Conrady, osservabilità AX=XB e guardia geodetica SO(3)."
+  },
+  "hub.wholeBodyIkSandbox": {
+    "message": "Sandbox Whole-Body IK nello spazio nullo (13 test unitari)"
+  },
+  "hub.wholeBodyIkSandboxDescription": {
+    "message": "Sandbox planare a 6-DoF con Jacobiano a corpo intero in sola libreria standard Python: 13 test unitari, eliminazione gaussiana e manipolabilità ai valori singolari di Jacobi, protezione DLS pesata, evitamento dei limiti articolari e identità di perdita (leakage) del compito per λ > 0."
   },
   "hub.mobile": {
     "message": "Panoramica manipolazione mobile"
@@ -2226,13 +2244,13 @@
     "message": "Modelli visione–linguaggio–azione"
   },
   "hub.vlaDescription": {
-    "message": "Percorso completo dei capitoli 1–21 (inclusi VLA bimanuali, cross-embodiment, Sparsh / ForceVLA / Tactile-VLA, manipolazione di oggetti deformabili, VLA con ragionamento spaziale, post-addestramento RL SimpleVLA-RL / RLinf e memoria a lungo orizzonte SpatialVLA / RDT2 / MemoryVLA), con laboratori interattivi RTC e inferenza asincrona tri-frequenza collegati ai progetti ACT / RECAP / Quaddle."
+    "message": "Percorso completo dei capitoli 1–22 (inclusi VLA bimanuali, cross-embodiment, Sparsh / ForceVLA / Tactile-VLA, manipolazione di oggetti deformabili, VLA con ragionamento spaziale, post-addestramento RL SimpleVLA-RL / RLinf, memoria a lungo orizzonte SpatialVLA / RDT2 / MemoryVLA e chunking adattivo e correzione asincrona in tempo reale A2C2 / AAC / GeoAAC / CA³C / VLA-Rolling), con laboratori interattivi RTC e inferenza asincrona tri-frequenza collegati ai progetti ACT / RECAP / Quaddle."
   },
   "hub.world": {
     "message": "Modelli del mondo"
   },
   "hub.worldDescription": {
-    "message": "Copre DreamerV3 / CarDreamer, modelli video generativi e allineamento Real-to-Sim con 3DGS, valutazione fisica con RoboScape / WorldEval / dWorldEval e il capitolo 6 su WAM / V-JEPA 2-AC."
+    "message": "Copre DreamerV3 / CarDreamer, modelli video generativi e allineamento Real-to-Sim con 3DGS, valutazione fisica con RoboScape / WorldEval / dWorldEval, il capitolo 6 su WAM / V-JEPA 2-AC e il capitolo 7 su simulatori RL e surrogati di valutazione DreamDojo / Ctrl-World / WoVR / GigaWorld-1 (WMBench)."
   },
   "hub.controllers": {
     "message": "Controllori: PID → LQR → MPC"
@@ -2619,7 +2637,7 @@
     "message": "Manipolazione mobile e navigazione autonoma (SLAM / VLN)"
   },
   "home.more.mobileDesc": {
-    "message": "Collega SLAM + Nav2, VLN, sandbox topologica anti-ciclo su sola CPU (12 test unitari) e sandbox di sincronizzazione e calibrazione sensori (14 test unitari), coordinamento whole-body e orchestrazione RUA."
+    "message": "Collega SLAM + Nav2, evitamento ostacoli MPC / MPPI su sola CPU (14 test unitari), VLN e modelli fondazionali VLN in streaming (NaVILA / Uni-NaVid / StreamVLN / InternVLA-N1), sandbox topologica anti-ciclo (12 test unitari), sincronizzazione e calibrazione sensori (15 test unitari), Whole-Body IK coordinato (13 test unitari) e orchestrazione RUA."
   },
   "home.more.mobileBadge": {
     "message": "Mobile manip"
@@ -2671,6 +2689,12 @@
   },
   "hub.wbcFoundationDescription": {
     "message": "Analisi di mascheramento multi-modalità dei comandi, filtraggio disaccoppiato, allineamento della dinamica residua e token di movimento unificati FSQ."
+  },
+  "hub.wholeBodyTeleopHoi": {
+    "message": "Frontiere della teleoperazione a corpo intero e HOI per umanoidi: OmniH2O / TWIST2 / AMO / CLONE / HDMI"
+  },
+  "hub.wholeBodyTeleopHoiDescription": {
+    "message": "Analisi dell'evoluzione in tre generazioni dallo studio MoCap ottico, all'anello chiuso portatile VR/MR con visione attiva, fino all'interazione da video umano monoculare senza teleoperazione, con correzione della deriva e confini delle ricompense di contatto."
   },
   "hub.taskPlanning": {
     "message": "Pianificazione di alto livello per bipedi"
@@ -3372,7 +3396,7 @@
     "message": "Sandbox di vincoli relazionali su punti chiave 2D ReKep"
   },
   "hub.rekepSandboxDescription": {
-    "message": "Sandbox di ottimizzazione a vincoli SE(2) nella sola libreria standard Python con console interattiva nel browser (RekepConstraintPlayground): 11 test unitari, LM smorzato anti-tunneling, rifiuto dei conflitti, fail-closed su NaN e backtracking limitato."
+    "message": "Sandbox di ottimizzazione a vincoli SE(2) nella sola libreria standard Python con console interattiva nel browser (RekepConstraintPlayground): 13 test unitari, LM smorzato anti-tunneling, rifiuto dei conflitti, fail-closed su NaN e backtracking limitato."
   },
   "hub.safetyEnvelopeSandbox": {
     "message": "Sandbox di inviluppo di sicurezza fisico per robot collaborativi"
@@ -3384,7 +3408,13 @@
     "message": "Sandbox di filtraggio di sicurezza CBF-QP in tempo reale"
   },
   "hub.cbfSafetyFilterSandboxDescription": {
-    "message": "Sandbox di filtraggio di sicurezza con funzioni barriera di controllo (CBF-QP) 2D in velocità a 100 Hz nella sola libreria standard Python: 12 test unitari, proiezione chiusa e KKT a insieme attivo, stallo simmetrico a punto di sella e frenata fail-closed su inammissibilità."
+    "message": "Sandbox di filtraggio di sicurezza con funzioni barriera di controllo (CBF-QP) 2D in velocità a 100 Hz nella sola libreria standard Python con console interattiva nel browser (CbfSafetyFilterPlayground): 12 test unitari, proiezione chiusa e KKT a insieme attivo, stallo simmetrico a punto di sella, confronto di aggiramento ed evasione nel browser e frenata fail-closed su inammissibilità."
+  },
+  "hub.asyncRuaLatencySandbox": {
+    "message": "Sandbox di valutazione della latenza RUA asincrona"
+  },
+  "hub.asyncRuaLatencySandboxDescription": {
+    "message": "Benchmark didattico sintetico a 100 Hz in sola libreria standard Python: 12 test unitari, confronto tra RUA seriale bloccante, offloading 3D e disaccoppiamento asincrono QuickSpotter in stile FlashRUA su quattro regimi di deriva γ, isolamento dal jitter e fail-closed su frame scaduti."
   },
   "hub.ruaFoundationsEyebrow": {
     "message": "Nuova serie · Percorso teorico"
@@ -3573,10 +3603,10 @@
     "message": "Sandbox pick-and-place a 20 Hz in sola libreria standard Python 3, zero dipendenze, con 25 test unitari deterministici, limiti di frenata, isolamento UNKNOWN_STATE e console interattiva."
   },
   "home.more.vlaTitle": {
-    "message": "VLA (21 cap.) e distribuzione edge a tripla frequenza"
+    "message": "VLA (22 cap.) e distribuzione edge a tripla frequenza"
   },
   "home.more.vlaShort": {
-    "message": "Collega i cap. 15–21 su VLA bimanuali, cross-embodiment, visuo-tattili (Sparsh / ForceVLA / Tactile-VLA), per oggetti deformabili, con ragionamento spaziale, post-addestramento RL (SimpleVLA-RL / RLinf / GRPO) e memoria 3D (SpatialVLA / RDT2 / MemoryVLA), con laboratori interattivi RTC e inferenza asincrona tri-frequenza."
+    "message": "Collega i cap. 15–22 su VLA bimanuali, cross-embodiment, visuo-tattili (Sparsh / ForceVLA / Tactile-VLA), per oggetti deformabili, con ragionamento spaziale, post-addestramento RL (SimpleVLA-RL / RLinf / GRPO), memoria 3D (SpatialVLA / RDT2 / MemoryVLA) e chunking adattivo e correzione asincrona in tempo reale (A2C2 / AAC / GeoAAC / CA³C / VLA-Rolling), con laboratori interattivi RTC e inferenza asincrona tri-frequenza."
   },
   "home.more.bimanualTitle": {
     "message": "Sandbox di impedenza cooperativa bimanuale e forze interne"
@@ -3588,7 +3618,7 @@
     "message": "Sandbox di vincoli relazionali su punti chiave 2D ReKep"
   },
   "home.more.rekepShort": {
-    "message": "11 test unitari in sola libreria standard + console interattiva RekepConstraintPlayground per verificare vincolo rigido SE(2), aggiramento ostacoli con LM smorzato anti-tunneling, rifiuto dei conflitti e backtracking limitato."
+    "message": "13 test unitari in sola libreria standard + console interattiva RekepConstraintPlayground per verificare vincolo rigido SE(2), aggiramento ostacoli con LM smorzato anti-tunneling, rifiuto dei conflitti e backtracking limitato."
   },
   "home.more.safetyEnvelopeTitle": {
     "message": "Sandbox di inviluppo di sicurezza fisico per robot collaborativi"
@@ -3600,7 +3630,13 @@
     "message": "Sandbox di filtraggio di sicurezza CBF-QP in tempo reale"
   },
   "home.more.cbfShort": {
-    "message": "12 test unitari in sola libreria standard per verificare invarianza in avanti del CBF-QP 2D in velocità a 100 Hz, stallo simmetrico a punto di sella e frenata fail-closed su inammissibilità da deriva e saturazione."
+    "message": "12 test unitari in sola libreria standard + console interattiva CbfSafetyFilterPlayground per verificare invarianza in avanti del CBF-QP 2D in velocità a 100 Hz, stallo simmetrico a punto di sella e frenata fail-closed su inammissibilità da deriva e saturazione."
+  },
+  "home.more.asyncRuaTitle": {
+    "message": "Sandbox di valutazione della latenza RUA asincrona"
+  },
+  "home.more.asyncRuaShort": {
+    "message": "Benchmark sintetico a 100 Hz in sola libreria standard con 12 test unitari, per confrontare RUA seriale bloccante, offloading 3D e disaccoppiamento asincrono QuickSpotter sotto quattro regimi di deriva γ, isolamento dal jitter e arresto d'emergenza su frame scaduti."
   },
   "home.more.lipmTitle": {
     "message": "Equilibrio anti-spinta LIPM e laboratorio interattivo"
@@ -3614,11 +3650,29 @@
   "home.more.vlnTopoShort": {
     "message": "12 test unitari in sola libreria standard + console interattiva VlnTopoPlayground nel browser: ripianificazione su blocchi dinamici, valutazione delle frontiere con penalità di visita, guardia anti-ciclo e arresto onesto."
   },
+  "home.more.mpcNavTitle": {
+    "message": "Sandbox MPC / MPPI di inseguimento ed evitamento ostacoli"
+  },
+  "home.more.mpcNavShort": {
+    "message": "2D unicycle RK2 in sola libreria standard con 14 test unitari per verificare vincoli hard di velocità/accelerazione, ostacoli dinamici, MPPI / CEM con trappola a orizzonte corto, ripiegamento bimodale e arresto fail-closed."
+  },
+  "home.more.wholeBodyIkTitle": {
+    "message": "Sandbox Whole-Body IK nello spazio nullo"
+  },
+  "home.more.wholeBodyIkShort": {
+    "message": "Jacobiano planare a 6-DoF a corpo intero in sola libreria standard con 13 test unitari per verificare protezione DLS pesata, manipolabilità ai valori singolari di Jacobi, evitamento dei limiti articolari e identità di leakage per λ > 0."
+  },
   "home.more.sysidTitle": {
     "message": "Sandbox SysID di identificazione e calibrazione dell'attuatore"
   },
   "home.more.sysidShort": {
     "message": "10 test unitari in sola libreria standard + console interattiva SysidActuatorPlayground nel browser per verificare allineamento al punto medio ZOH, maschera di saturazione, diagnostica del numero di condizionamento Jacobi, scansione del ritardo e rifiuto di scarsa eccitazione."
+  },
+  "home.more.roadmapTitle": {
+    "message": "Roadmap tecnica panoramica dell'IA incarnata"
+  },
+  "home.more.roadmapShort": {
+    "message": "Roadmap tecnica stratificata L0–L3, percorsi progressivi su quattro soglie hardware e indice rapido dei temi principali del sito verso fondamenti teorici, laboratori interattivi, sandbox e progetti multi-piattaforma."
   },
   "home.more.debugTitle": {
     "message": "Manuale di debug e diagnosi dei guasti per politiche incarnate"

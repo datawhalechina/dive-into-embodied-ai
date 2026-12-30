@@ -51,7 +51,7 @@
 .bottom > span {font-family: var(--ifm-font-family-monospace); font-size: .78rem; color: var(--site-muted);}
 .bottom > svg {flex-shrink: 0;}
 
-/* Featured topic cards (8 items, 2-column grid) */
+/* Featured topic cards (20 items, 2-column symmetric grid) */
 .moreProjects {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem; margin-top: 1.4rem;}
 .moreProjectsSolo {margin-top: 0;}
 .moreCard {display: flex; align-items: flex-start; gap: 1rem; min-width: 0; padding: 1.3rem 1.4rem; background: var(--site-panel); border: 1px solid var(--site-border); border-radius: 18px; color: var(--site-ink); transition: border-color .18s ease, transform .2s ease, box-shadow .2s ease;}
