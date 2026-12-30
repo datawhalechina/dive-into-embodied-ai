@@ -21,6 +21,9 @@ import {
   Code2,
   RotateCcw,
   SearchX,
+  LayoutGrid,
+  GitBranch,
+  Sparkles,
 } from 'lucide-react';
 import {
   foundationGroups,
@@ -35,9 +38,18 @@ import {
   type FoundationGroup,
 } from './data';
 import {hubText} from './messages';
+import {loadExploredIds} from '../LabsArcade/progress';
+import {LABS, type LabId} from '../LabsArcade/data';
+import {
+  loadLearnedChapterIds,
+  stringArraysEqual,
+  subscribeLearningProgress,
+} from '@site/src/utils/learningProgress';
 import ParticleScene from './ParticleScene';
 import ModuleDiagram from './ModuleDiagram';
 import CategoryMotion from './CategoryMotion';
+import SkillTreeView from './SkillTreeView';
+import type {HubCardAnchor} from './skillTreeData';
 import styles from './styles.module.css';
 
 const icons = {
@@ -323,6 +335,15 @@ function FilterBar({
   </section>;
 }
 
+type HubViewMode = 'cards' | 'tree';
+
+function formatViewSummary(template: string, chapters: number, labs: number, totalLabs: number): string {
+  return template
+    .replace('{chapters}', String(chapters))
+    .replace('{labs}', String(labs))
+    .replace('{totalLabs}', String(totalLabs));
+}
+
 export default function LearningHub({kind}: {kind: 'practices' | 'foundations'}) {
   const text = hubText();
   const isPractice = kind === 'practices';
@@ -331,6 +352,9 @@ export default function LearningHub({kind}: {kind: 'practices' | 'foundations'})
   const {i18n} = useDocusaurusContext();
   const [active, setActive] = useState('');
   const [paused, setPaused] = useState(false);
+  const [view, setView] = useState<HubViewMode>('cards');
+  const [learnedIds, setLearnedIds] = useState<string[]>([]);
+  const [exploredLabIds, setExploredLabIds] = useState<LabId[]>([]);
   const [filter, setFilter] = useState<FilterState>(EMPTY_FILTER);
   const pendingScrollRef = useRef<string | null>(null);
 
@@ -349,6 +373,48 @@ export default function LearningHub({kind}: {kind: 'practices' | 'foundations'})
   const title = isPractice ? text.practices : text.foundations;
   const description = isPractice ? text.practiceDescription : text.foundationDescription;
 
+  const switchView = (nextView: HubViewMode, updateHistory = true) => {
+    setView(nextView);
+    if (!updateHistory || typeof window === 'undefined') return;
+    try {
+      const url = new URL(window.location.href);
+      if (nextView === 'tree') {
+        url.searchParams.set('view', 'tree');
+      } else {
+        url.searchParams.delete('view');
+        if (url.hash === '#skill-tree') {
+          url.hash = '';
+        }
+      }
+      window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+    } catch {
+      // Ignore history mutation errors in restricted environments.
+    }
+  };
+
+  useEffect(() => {
+    const syncViewFromUrl = () => {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('view') === 'tree' || window.location.hash === '#skill-tree') {
+        setView('tree');
+      }
+    };
+    syncViewFromUrl();
+    window.addEventListener('hashchange', syncViewFromUrl);
+    return () => window.removeEventListener('hashchange', syncViewFromUrl);
+  }, []);
+
+  useEffect(() => {
+    const syncProgress = () => {
+      const nextLearned = loadLearnedChapterIds();
+      const nextExplored = loadExploredIds();
+      setLearnedIds(prev => (stringArraysEqual(prev, nextLearned) ? prev : nextLearned));
+      setExploredLabIds(prev => (stringArraysEqual(prev, nextExplored) ? prev : nextExplored));
+    };
+    syncProgress();
+    return subscribeLearningProgress(syncProgress);
+  }, []);
+
   const resetFilters = () => setFilter(EMPTY_FILTER);
   const handleHardwareChange = (hardware: HardwareTier | null) => setFilter(prev => ({...prev, hardware}));
   const handleTopicToggle = (topic: TopicTag) => setFilter(prev => ({
@@ -359,22 +425,46 @@ export default function LearningHub({kind}: {kind: 'practices' | 'foundations'})
 
   const handleAnchorClick = (groupId: string) => {
     setActive(groupId);
-    if (!visibleIds.has(groupId)) {
+    const needsSwitch = view !== 'cards';
+    const needsReset = !visibleIds.has(groupId);
+    if (needsSwitch || needsReset) {
       pendingScrollRef.current = groupId;
-      resetFilters();
+      if (needsSwitch) switchView('cards');
+      if (needsReset) resetFilters();
+    }
+  };
+
+  const handleJumpToCategory = (anchor: HubCardAnchor) => {
+    const matchingGroup = groups.some(group => group.id === anchor) ? anchor : groups[0]?.id;
+    if (!matchingGroup) {
+      switchView('cards');
+      return;
+    }
+    handleAnchorClick(matchingGroup);
+  };
+
+  const handleTabKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      event.preventDefault();
+      const nextView: HubViewMode = view === 'cards' ? 'tree' : 'cards';
+      switchView(nextView);
+      const nextTabId = nextView === 'tree' ? 'hub-view-tab-tree' : 'hub-view-tab-cards';
+      document.getElementById(nextTabId)?.focus();
     }
   };
 
   useEffect(() => {
+    if (view !== 'cards') return;
     const targetId = pendingScrollRef.current;
     if (!targetId) return;
     const target = document.getElementById(targetId);
     if (!target) return;
     pendingScrollRef.current = null;
     target.scrollIntoView({behavior: 'auto', block: 'start'});
-  }, [visibleSectionKey]);
+  }, [view, visibleSectionKey]);
 
   useEffect(() => {
+    if (view !== 'cards') return undefined;
     const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-hub-section]'));
     if (sections.length === 0) {
       setActive('');
@@ -403,7 +493,7 @@ export default function LearningHub({kind}: {kind: 'practices' | 'foundations'})
     window.addEventListener('scroll', onScroll, {passive: true});
     window.addEventListener('resize', onScroll);
     return () => {cancelAnimationFrame(frame); window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll);};
-  }, [kind, visibleSectionKey]);
+  }, [kind, view, visibleSectionKey]);
 
   return <Layout title={title} description={description}>
     <main className={styles.hub} data-learning-hub={kind} data-motion-paused={paused}>
@@ -412,9 +502,14 @@ export default function LearningHub({kind}: {kind: 'practices' | 'foundations'})
           {groups.map(group => <a
             href={`#${group.id}`}
             key={group.id}
-            data-dimmed={isFiltered && !visibleIds.has(group.id) ? 'true' : undefined}
-            onClick={() => handleAnchorClick(group.id)}
-            aria-current={active === group.id ? 'location' : undefined}
+            data-dimmed={view === 'cards' && isFiltered && !visibleIds.has(group.id) ? 'true' : undefined}
+            onClick={event => {
+              if (view === 'tree') {
+                event.preventDefault();
+              }
+              handleAnchorClick(group.id);
+            }}
+            aria-current={view === 'cards' && active === group.id ? 'location' : undefined}
           >
             <CategoryMotion kind={group.id} /><span>{group.title}</span>
           </a>)}
@@ -423,7 +518,16 @@ export default function LearningHub({kind}: {kind: 'practices' | 'foundations'})
       <header className={styles.hero}>
         <div className={styles.heroCopy}><p className={styles.eyebrow}>{title}</p><h1>{isPractice ? text.practiceTitle : text.foundationTitle}</h1><p className={styles.heroDescription}>{description}</p>
           <div className={styles.heroActions}>
-            <a className="site-button site-button--primary" href={`#${groups[0].id}`} onClick={() => handleAnchorClick(groups[0].id)}>
+            <a
+              className="site-button site-button--primary"
+              href={`#${groups[0].id}`}
+              onClick={event => {
+                if (view === 'tree') {
+                  event.preventDefault();
+                }
+                handleAnchorClick(groups[0].id);
+              }}
+            >
               {isPractice ? text.explore : text.exploreTheory}<ArrowDown size={16} aria-hidden="true" />
             </a>
             <Link className={styles.textLink} to={isPractice ? '/simulation' : '/practices'}>{isPractice ? text.simulation : text.viewPractices}<ArrowUpRight size={16} aria-hidden="true" /></Link>
@@ -431,6 +535,53 @@ export default function LearningHub({kind}: {kind: 'practices' | 'foundations'})
         </div><ParticleScene kind={kind} paused={paused} onToggle={() => setPaused(value => !value)} />
       </header>
       <div className={styles.content}>
+        <div className={styles.viewSwitchBar}>
+          <div
+            className={styles.viewTabs}
+            role="tablist"
+            aria-label={text.viewSwitcherLabel}
+            onKeyDown={handleTabKeyDown}
+          >
+            <button
+              id="hub-view-tab-cards"
+              type="button"
+              role="tab"
+              aria-selected={view === 'cards'}
+              aria-controls="hub-view-panel-cards"
+              tabIndex={view === 'cards' ? 0 : -1}
+              className={`${styles.viewTab} ${view === 'cards' ? styles.viewTabActive : ''}`}
+              onClick={() => switchView('cards')}
+            >
+              <LayoutGrid size={16} aria-hidden="true" />
+              <span>{text.viewCards}</span>
+            </button>
+            <button
+              id="hub-view-tab-tree"
+              type="button"
+              role="tab"
+              aria-selected={view === 'tree'}
+              aria-controls="hub-view-panel-tree"
+              tabIndex={view === 'tree' ? 0 : -1}
+              className={`${styles.viewTab} ${view === 'tree' ? styles.viewTabActive : ''}`}
+              onClick={() => switchView('tree')}
+            >
+              <GitBranch size={16} aria-hidden="true" />
+              <span>{text.viewTree}</span>
+            </button>
+          </div>
+          <div className={styles.viewProgressPill} aria-live="polite">
+            <Sparkles size={14} aria-hidden="true" />
+            <span>{formatViewSummary(text.viewProgressSummary, learnedIds.length, exploredLabIds.length, LABS.length)}</span>
+          </div>
+        </div>
+        {view === 'tree' ? <div id="hub-view-panel-tree" role="tabpanel" aria-labelledby="hub-view-tab-tree">
+          <SkillTreeView
+            kind={kind}
+            text={text}
+            motionPaused={paused}
+            onJumpToCategory={handleJumpToCategory}
+          />
+        </div> : <div id="hub-view-panel-cards" role="tabpanel" aria-labelledby="hub-view-tab-cards">
         {!isPractice && <div className={styles.loop} role="group" aria-label={text.loop}>
           {[text.observation, text.policy, text.action, text.feedback].map((label, index) => <React.Fragment key={label}>
             {index > 0 && <ArrowRight size={18} aria-hidden="true" />}<span>{label}</span>
@@ -475,6 +626,7 @@ export default function LearningHub({kind}: {kind: 'practices' | 'foundations'})
             </div>
           </aside>}
         </>}
+        </div>}
         <section className={styles.bridge}>
           <h2>{text.bridgeTitle}</h2><p>{isPractice ? text.bridgePractice : text.bridgeTheory}</p>
           <Link className="site-button site-button--primary" to={isPractice ? '/foundations' : '/practices'}>{isPractice ? text.viewFoundations : text.viewPractices}<ArrowRight size={16} aria-hidden="true" /></Link>

@@ -8419,5 +8419,446 @@
   },
   "home.bento.directoryNote": {
     "message": "Copre sandbox solo CPU senza dipendenze, navigazione mobile, identificazione del controllo e checklist su hardware reale."
+  },
+  "hub.view.switcherLabel": {
+    "message": "Cambia vista dei contenuti"
+  },
+  "hub.view.cards": {
+    "message": "Vista a schede"
+  },
+  "hub.view.tree": {
+    "message": "Albero delle competenze interattivo"
+  },
+  "hub.view.progressSummary": {
+    "message": "Completati {chapters} cap. · Laboratori {labs} / {totalLabs}"
+  },
+  "hub.skillTree.regionLabel": {
+    "message": "Albero delle competenze interattivo full-stack per l'IA incarnata"
+  },
+  "hub.skillTree.title": {
+    "message": "Albero delle competenze interattivo full-stack per l'IA incarnata"
+  },
+  "hub.skillTree.subtitle": {
+    "message": "Esplora la topologia delle dipendenze su 5 livelli e 14 nodi: dall'introduzione e dalle basi ingegneristiche ai modelli fondazionali, agli agenti RUA e ai quattro cicli robotici. Seleziona un nodo o naviga con i tasti freccia per sincronizzare capitoli completati e laboratori esplorati."
+  },
+  "hub.skillTree.routesLabel": {
+    "message": "Percorsi di apprendimento consigliati"
+  },
+  "hub.skillTree.clearHighlight": {
+    "message": "Rimuovi evidenziazione"
+  },
+  "hub.skillTree.routeProgress": {
+    "message": "Avanzamento percorso {pct}% ({done} / {total})"
+  },
+  "hub.skillTree.overallProgress": {
+    "message": "Avanzamento albero: {chapters} / {totalChapters} cap. · {labs} / {totalLabs} lab"
+  },
+  "hub.skillTree.keyboardHint": {
+    "message": "Usa Frecce / Tab / Invio per navigare i nodi, Esc per rimuovere l'evidenziazione."
+  },
+  "hub.skillTree.stageLabel": {
+    "message": "Livello {index}"
+  },
+  "hub.skillTree.stage.0": {
+    "message": "Introduzione e panoramica"
+  },
+  "hub.skillTree.stage.1": {
+    "message": "Basi ingegneristiche"
+  },
+  "hub.skillTree.stage.2": {
+    "message": "Apprendimento e modelli fondazionali"
+  },
+  "hub.skillTree.stage.3": {
+    "message": "RUA e orchestrazione sicura"
+  },
+  "hub.skillTree.stage.4": {
+    "message": "Quattro cicli applicativi"
+  },
+  "hub.skillTree.inspectorLabel": {
+    "message": "Dettagli del nodo e avanzamento"
+  },
+  "hub.skillTree.nodeProgress": {
+    "message": "Completamento del nodo"
+  },
+  "hub.skillTree.progressBreakdown": {
+    "message": "Capitoli principali {doneChapters}/{totalChapters} · Laboratori interattivi {doneLabs}/{totalLabs}"
+  },
+  "hub.skillTree.prereqs": {
+    "message": "Prerequisiti"
+  },
+  "hub.skillTree.next": {
+    "message": "Prossimi passi"
+  },
+  "hub.skillTree.noPrereqs": {
+    "message": "Punto di partenza: nessun prerequisito"
+  },
+  "hub.skillTree.noNext": {
+    "message": "Ciclo applicativo finale"
+  },
+  "hub.skillTree.coreChapters": {
+    "message": "Capitoli principali"
+  },
+  "hub.skillTree.linkedLabs": {
+    "message": "Laboratori interattivi correlati"
+  },
+  "hub.skillTree.noLinkedLabs": {
+    "message": "Questo nodo non ha ancora un laboratorio browser dedicato: consulta i capitoli sopra e il relativo codice di progetto."
+  },
+  "hub.skillTree.chapterDone": {
+    "message": "Completato"
+  },
+  "hub.skillTree.chapterTodo": {
+    "message": "Da studiare"
+  },
+  "hub.skillTree.labDone": {
+    "message": "Esplorato"
+  },
+  "hub.skillTree.labTodo": {
+    "message": "Da provare"
+  },
+  "hub.skillTree.openChapterLab": {
+    "message": "Lab nel capitolo"
+  },
+  "hub.skillTree.openLabsArcade": {
+    "message": "Arcade"
+  },
+  "hub.skillTree.openStandalone": {
+    "message": "Pagina dedicata"
+  },
+  "hub.skillTree.syncHint": {
+    "message": "L'avanzamento si sincronizza automaticamente dai salvataggi locali del browser dopo aver segnato i capitoli o provato i laboratori su /labs."
+  },
+  "hub.skillTree.nodeRatioChapters": {
+    "message": "{done}/{total} cap."
+  },
+  "hub.skillTree.nodeRatioLabs": {
+    "message": "{done}/{total} lab"
+  },
+  "hub.skillTree.stepBadge": {
+    "message": "Tappa {step}"
+  },
+  "hub.skillTree.jumpDetails": {
+    "message": "Vedi dettagli del nodo"
+  },
+  "hub.skillTree.viewCategoryCards": {
+    "message": "Torna alla vista a schede per questa sezione"
+  },
+  "hub.skillTree.route.beginner.title": {
+    "message": "Percorso per principianti"
+  },
+  "hub.skillTree.route.beginner.desc": {
+    "message": "Introduzione → Controllo / Simulazione → Apprendimento per rinforzo → Ciclo di andatura quadrupede: esegui la prima curva in browser e su CPU senza hardware."
+  },
+  "hub.skillTree.route.vla.title": {
+    "message": "Percorso modelli VLA"
+  },
+  "hub.skillTree.route.vla.desc": {
+    "message": "Introduzione → Percezione e calibrazione → VLM multimodali → Action chunking VLA e deployment a tripla frequenza → Ciclo di manipolazione con braccio robotico."
+  },
+  "hub.skillTree.route.rua.title": {
+    "message": "Percorso agenti RUA"
+  },
+  "hub.skillTree.route.rua.desc": {
+    "message": "Introduzione → ROS 2 e interfacce hardware → Abilità VLA → RUA MCP e barriere CBF → Orchestrazione di bracci robotici e manipolazione mobile."
+  },
+  "hub.skillTree.route.humanoid.title": {
+    "message": "Percorso locomozione umanoide"
+  },
+  "hub.skillTree.route.humanoid.desc": {
+    "message": "Introduzione → Controllo ottimo / Simulazione fisica → Apprendimento per rinforzo e modelli del mondo → Equilibrio umanoide pratico con G1 / MicroDuck / LIPM."
+  },
+  "hub.skillTree.node.intro.title": {
+    "message": "Introduzione all'IA incarnata"
+  },
+  "hub.skillTree.node.intro.short": {
+    "message": "Concetti · Mappa · Debug"
+  },
+  "hub.skillTree.node.intro.desc": {
+    "message": "Sviluppa l'intuizione sul ciclo percezione–politica–azione–retroazione e pianifica lo studio con la roadmap completa e il manuale di diagnosi delle politiche."
+  },
+  "hub.skillTree.node.perception.title": {
+    "message": "Percezione e calibrazione"
+  },
+  "hub.skillTree.node.perception.short": {
+    "message": "Estrinseci · Clock · Visuo-tattile"
+  },
+  "hub.skillTree.node.perception.desc": {
+    "message": "Collega calibrazione estrinseca camera/LiDAR/IMU, allineamento dei timestamp e rappresentazioni visuo-tattili per osservazioni fisiche affidabili."
+  },
+  "hub.skillTree.node.control.title": {
+    "message": "Controllo del movimento"
+  },
+  "hub.skillTree.node.control.short": {
+    "message": "PID · LQR · MPC"
+  },
+  "hub.skillTree.node.control.desc": {
+    "message": "Padroneggia controllo in retroazione, ottimizzazione a orizzonte mobile, controllo di impedenza e lo stack Pinocchio/Crocoddyl/cuRobo."
+  },
+  "hub.skillTree.node.simulation.title": {
+    "message": "Motori di simulazione fisica"
+  },
+  "hub.skillTree.node.simulation.short": {
+    "message": "MuJoCo · Gym · Newton"
+  },
+  "hub.skillTree.node.simulation.desc": {
+    "message": "Confronta MuJoCo, Isaac Sim, Gymnasium e il motore differenziabile Newton per costruire ambienti di addestramento veloci e riproducibili."
+  },
+  "hub.skillTree.node.ros2.title": {
+    "message": "ROS 2 e comunicazione"
+  },
+  "hub.skillTree.node.ros2.short": {
+    "message": "tf2 · MoveIt 2 · CAN"
+  },
+  "hub.skillTree.node.ros2.desc": {
+    "message": "Comprendi l'albero dei frame tf2, le interfacce di pianificazione MoveIt 2 e i protocolli CAN/MCU per trasformare gli algoritmi in sistemi affidabili."
+  },
+  "hub.skillTree.node.rl.title": {
+    "message": "Apprendimento per rinforzo e imitazione"
+  },
+  "hub.skillTree.node.rl.short": {
+    "message": "PPO · SAC · HIL-SERL"
+  },
+  "hub.skillTree.node.rl.desc": {
+    "message": "Dall'iterazione del valore e dai gradienti di politica PPO all'apprendimento per imitazione e al fine-tuning online con intervento umano (HIL-SERL)."
+  },
+  "hub.skillTree.node.vlm.title": {
+    "message": "Vision-Language Model (VLM)"
+  },
+  "hub.skillTree.node.vlm.short": {
+    "message": "ViT · Allineamento · Fusione"
+  },
+  "hub.skillTree.node.vlm.desc": {
+    "message": "Analizza codificatori visivi, allineamento cross-modale e ragionamento multimodale per collegare i VLM alle politiche d'azione."
+  },
+  "hub.skillTree.node.vla.title": {
+    "message": "Modelli Vision-Language-Action (VLA)"
+  },
+  "hub.skillTree.node.vla.short": {
+    "message": "π₀ · RTC · Tripla frequenza"
+  },
+  "hub.skillTree.node.vla.desc": {
+    "message": "Copre action chunking, modelli fondazionali flow-matching, correzione in tempo reale RTC e deployment asincrono edge a 1 / 50 / 500 Hz."
+  },
+  "hub.skillTree.node.worldModel.title": {
+    "message": "Modelli del mondo"
+  },
+  "hub.skillTree.node.worldModel.short": {
+    "message": "Dreamer · WAM · Simulatori"
+  },
+  "hub.skillTree.node.worldModel.desc": {
+    "message": "Copre pianificazione nello spazio latente, modelli video del mondo Real2Sim, V-JEPA 2-AC e modelli del mondo come simulatori RL."
+  },
+  "hub.skillTree.node.rua.title": {
+    "message": "Robot-Use Agent (RUA) e barriere di sicurezza"
+  },
+  "hub.skillTree.node.rua.short": {
+    "message": "MCP · Harness · CBF"
+  },
+  "hub.skillTree.node.rua.desc": {
+    "message": "Runtime agentico a doppia scala temporale, contratti MCP nativi ROS 2, verificatore temporale e garanzie di sicurezza tramite funzioni barriera di controllo (CBF)."
+  },
+  "hub.skillTree.node.quadruped.title": {
+    "message": "Ciclo completo quadrupedi"
+  },
+  "hub.skillTree.node.quadruped.short": {
+    "message": "CS123 · Quaddle · Go2"
+  },
+  "hub.skillTree.node.quadruped.desc": {
+    "message": "Collega attuatori PD, catena chiusa e 46 abilità di Quaddle, addestramento MJX e calibrazione degli attuatori SysID."
+  },
+  "hub.skillTree.node.robotArm.title": {
+    "message": "Ciclo completo bracci robotici"
+  },
+  "hub.skillTree.node.robotArm.short": {
+    "message": "ACT · MCP · SO-101"
+  },
+  "hub.skillTree.node.robotArm.desc": {
+    "message": "Dalla macchina a stati pick-and-place in MuJoCo e dall'addestramento bimanuale ACT alla sandbox guasti RUA MCP fino alla teleoperazione reale SO-101."
+  },
+  "hub.skillTree.node.mobileManipulation.title": {
+    "message": "Manipolazione mobile pratica"
+  },
+  "hub.skillTree.node.mobileManipulation.short": {
+    "message": "MPC · VLN · IK whole-body"
+  },
+  "hub.skillTree.node.mobileManipulation.desc": {
+    "message": "Integra evitamento ostacoli MPC a orizzonte mobile, modelli fondazionali VLN in streaming, topologia semantica anti-loop e IK cooperativa nello spazio nullo."
+  },
+  "hub.skillTree.node.humanoid.title": {
+    "message": "Locomozione umanoide pratica"
+  },
+  "hub.skillTree.node.humanoid.short": {
+    "message": "G1 · MicroDuck · LIPM"
+  },
+  "hub.skillTree.node.humanoid.desc": {
+    "message": "Copre la camminata di Unitree G1, il salto dell'ostacolo con MicroDuck, il recupero da spinte LIPM e i modelli fondazionali whole-body HOVER/SONIC."
+  },
+  "hub.skillTree.ch.whatIsEmbodiedAi": {
+    "message": "1. Che cos'è l'IA incarnata"
+  },
+  "hub.skillTree.ch.roadmap": {
+    "message": "Roadmap tecnologica completa dell'IA incarnata"
+  },
+  "hub.skillTree.ch.debuggingPlaybook": {
+    "message": "Manuale di debug e diagnosi dei guasti per politiche incarnate"
+  },
+  "hub.skillTree.ch.foundationsIntro": {
+    "message": "Panoramica dell'albero teorico delle competenze"
+  },
+  "hub.skillTree.ch.perceptionOverview": {
+    "message": "Panoramica su localizzazione, tatto e percezione"
+  },
+  "hub.skillTree.ch.sensorCalib": {
+    "message": "Calibrazione dei sensori e Sim2Real"
+  },
+  "hub.skillTree.ch.odoTimestamps": {
+    "message": "Odometria, timestamp e stima dello stato"
+  },
+  "hub.skillTree.ch.tactile": {
+    "message": "Percezione visuo-tattile e manipolazione destrezza"
+  },
+  "hub.skillTree.ch.controllersIntro": {
+    "message": "0. Guida introduttiva ai controllori"
+  },
+  "hub.skillTree.ch.feedbackPid": {
+    "message": "1. Anello chiuso e controllo PID"
+  },
+  "hub.skillTree.ch.mpc": {
+    "message": "5. Controllo predittivo basato su modello (MPC)"
+  },
+  "hub.skillTree.ch.optimalControl": {
+    "message": "9. Stack di controllo ottimo e generazione del movimento"
+  },
+  "hub.skillTree.ch.simulationIntro": {
+    "message": "1. Introduzione agli strumenti di simulazione"
+  },
+  "hub.skillTree.ch.mujoco": {
+    "message": "3. Guida rapida a MuJoCo"
+  },
+  "hub.skillTree.ch.gymnasium": {
+    "message": "4. Guida rapida a Gymnasium"
+  },
+  "hub.skillTree.ch.newton": {
+    "message": "7. Fisica differenziabile Newton e benchmark di nuova generazione"
+  },
+  "hub.skillTree.ch.ros2Intro": {
+    "message": "Guida introduttiva a ROS 2"
+  },
+  "hub.skillTree.ch.tf2": {
+    "message": "8. Gestione delle trasformazioni di coordinate con tf2"
+  },
+  "hub.skillTree.ch.moveit2": {
+    "message": "10. Fondamenti di MoveIt 2 e pianificazione del movimento"
+  },
+  "hub.skillTree.ch.canMcu": {
+    "message": "Comunicazione CAN e MCU"
+  },
+  "hub.skillTree.ch.rlIntro": {
+    "message": "1. Introduzione all'apprendimento per rinforzo"
+  },
+  "hub.skillTree.ch.ppo": {
+    "message": "10. Algoritmo PPO"
+  },
+  "hub.skillTree.ch.imitation": {
+    "message": "12. Apprendimento per imitazione"
+  },
+  "hub.skillTree.ch.hilSerl": {
+    "message": "13. RL online su robot reali: HIL-SERL / RLPD"
+  },
+  "hub.skillTree.ch.vlmIntro": {
+    "message": "Guida introduttiva ai modelli multimodali"
+  },
+  "hub.skillTree.ch.vit": {
+    "message": "3. ViT e rappresentazioni visive"
+  },
+  "hub.skillTree.ch.vlmFusion": {
+    "message": "5. Fusione multimodale e VLM"
+  },
+  "hub.skillTree.ch.vlmToVla": {
+    "message": "6. Dai VLM ai VLA"
+  },
+  "hub.skillTree.ch.vlaIntro": {
+    "message": "Guida alla serie VLA"
+  },
+  "hub.skillTree.ch.pi0": {
+    "message": "8. π₀: architettura e ricetta di addestramento"
+  },
+  "hub.skillTree.ch.rtc": {
+    "message": "10. Esecuzione in tempo reale RTC e consegna di sistema"
+  },
+  "hub.skillTree.ch.triRate": {
+    "message": "13. Bassa latenza edge e architettura asincrona a tripla frequenza"
+  },
+  "hub.skillTree.ch.wmIntro": {
+    "message": "Guida alla serie sui modelli del mondo"
+  },
+  "hub.skillTree.ch.dreamerv3": {
+    "message": "Esperimento di raggiungimento con DreamerV3"
+  },
+  "hub.skillTree.ch.wam": {
+    "message": "Modelli mondo-azione e V-JEPA 2-AC"
+  },
+  "hub.skillTree.ch.wmSim": {
+    "message": "Modelli del mondo come simulatori RL"
+  },
+  "hub.skillTree.ch.ruaIntro": {
+    "message": "Guida introduttiva RUA e mappa di studio"
+  },
+  "hub.skillTree.ch.ruaRuntime": {
+    "message": "2. Runtime a bassa latenza, MCP e barriere di sicurezza"
+  },
+  "hub.skillTree.ch.ros2Mcp": {
+    "message": "4. Bridge MCP nativo per ROS 2"
+  },
+  "hub.skillTree.ch.ruaSafety": {
+    "message": "8. Allineamento di sicurezza e barriere CBF"
+  },
+  "hub.skillTree.ch.cs123Pid": {
+    "message": "CS123 · 1. Attuatori e controllo PD"
+  },
+  "hub.skillTree.ch.quaddle": {
+    "message": "Serie Petoi Quaddle da zero a uno"
+  },
+  "hub.skillTree.ch.go2Mjx": {
+    "message": "Locomozione Go2 · MJX (ROCm / CUDA)"
+  },
+  "hub.skillTree.ch.sysidSandbox": {
+    "message": "Sandbox SysID di identificazione e calibrazione degli attuatori"
+  },
+  "hub.skillTree.ch.mujocoArm": {
+    "message": "Pick-and-place con braccio robotico in MuJoCo"
+  },
+  "hub.skillTree.ch.act": {
+    "message": "Addestramento bimanuale con ACT"
+  },
+  "hub.skillTree.ch.ruaMcpSandbox": {
+    "message": "Sandbox MCP per RUA su bracci robotici"
+  },
+  "hub.skillTree.ch.so101": {
+    "message": "SO-101 + LeRobot su hardware reale"
+  },
+  "hub.skillTree.ch.mpcSandbox": {
+    "message": "Sandbox di inseguimento ed evitamento ostacoli MPC / MPPI"
+  },
+  "hub.skillTree.ch.vlnFoundation": {
+    "message": "Frontiera dei modelli fondazionali VLN"
+  },
+  "hub.skillTree.ch.vlnTopo": {
+    "message": "Sandbox di pianificazione topologica anti-loop VLN"
+  },
+  "hub.skillTree.ch.wholeBodyIk": {
+    "message": "Sandbox IK whole-body cooperativa nello spazio nullo"
+  },
+  "hub.skillTree.ch.g1": {
+    "message": "Locomozione umanoide Unitree G1"
+  },
+  "hub.skillTree.ch.microduck": {
+    "message": "Corso interattivo MicroDuck RL"
+  },
+  "hub.skillTree.ch.lipmSandbox": {
+    "message": "Sandbox anti-spinta LIPM + Capture Point"
+  },
+  "hub.skillTree.ch.wbcFoundation": {
+    "message": "Frontiera dei modelli fondazionali WBC per umanoidi"
   }
 }
