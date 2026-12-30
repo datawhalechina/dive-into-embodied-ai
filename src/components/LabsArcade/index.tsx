@@ -6,6 +6,7 @@ import {
   ArrowUpRight,
   Award,
   BookOpen,
+  BookmarkCheck,
   CheckCircle2,
   Circle,
   Clock,
@@ -14,11 +15,13 @@ import {
   Flame,
   Gamepad2,
   Play,
+  Rocket,
   RotateCcw,
   Search,
   ShieldCheck,
   Shuffle,
   Sparkles,
+  Trash2,
   Trophy,
   X,
 } from 'lucide-react';
@@ -42,6 +45,14 @@ import {
   toggleExplored,
   type BadgeId,
 } from './progress';
+import {
+  computeReaderBadges,
+  loadLearnedChapterIds,
+  resetLearnedChapterIds,
+  stringArraysEqual,
+  subscribeLearningProgress,
+  type ReaderBadgeId,
+} from '@site/src/utils/learningProgress';
 import {LabPreview} from './LabPreviews';
 import {LabRunner} from './LabRunner';
 import styles from './styles.module.css';
@@ -71,11 +82,24 @@ function BadgeGlyph({id}: {id: BadgeId}) {
   }
 }
 
+function ReaderBadgeGlyph({id}: {id: ReaderBadgeId}) {
+  switch (id) {
+    case 'chapter-starter':
+      return <BookOpen size={18} aria-hidden="true" />;
+    case 'chapter-scholar':
+      return <BookmarkCheck size={18} aria-hidden="true" />;
+    case 'chapter-trailblazer':
+      return <Rocket size={18} aria-hidden="true" />;
+  }
+}
+
 export default function LabsArcade(): React.JSX.Element {
   const text = useMemo(() => labsText(), []);
   const [exploredIds, setExploredIds] = useState<LabId[]>([]);
+  const [learnedChapterIds, setLearnedChapterIds] = useState<string[]>([]);
   const [storageOk, setStorageOk] = useState(true);
   const [confirmReset, setConfirmReset] = useState(false);
+  const [confirmClearChapters, setConfirmClearChapters] = useState(false);
 
   const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>('all');
   const [localeFilter, setLocaleFilter] = useState<LocaleFilter>('all');
@@ -84,7 +108,15 @@ export default function LabsArcade(): React.JSX.Element {
   const [activeLabId, setActiveLabId] = useState<LabId | null>(null);
 
   useEffect(() => {
-    setExploredIds(loadExploredIds());
+    const syncProgress = () => {
+      const nextExplored = loadExploredIds();
+      const nextLearned = loadLearnedChapterIds();
+      setExploredIds((prev) => (stringArraysEqual(prev, nextExplored) ? prev : nextExplored));
+      setLearnedChapterIds((prev) => (stringArraysEqual(prev, nextLearned) ? prev : nextLearned));
+    };
+
+    syncProgress();
+    return subscribeLearningProgress(syncProgress);
   }, []);
 
   const exploredSet = useMemo(() => new Set<LabId>(exploredIds), [exploredIds]);
@@ -105,6 +137,12 @@ export default function LabsArcade(): React.JSX.Element {
 
   const badges = useMemo(() => computeBadges(exploredIds, LABS), [exploredIds]);
   const unlockedBadgesCount = useMemo(() => badges.filter((badge) => badge.unlocked).length, [badges]);
+  const learnedCount = learnedChapterIds.length;
+  const readerBadges = useMemo(() => computeReaderBadges(learnedCount), [learnedCount]);
+  const unlockedReaderCount = useMemo(
+    () => readerBadges.filter((badge) => badge.unlocked).length,
+    [readerBadges],
+  );
   const totalLabs = LABS.length;
   const exploredCount = exploredIds.length;
   const progressPercent = totalLabs > 0 ? Math.round((exploredCount / totalLabs) * 100) : 0;
@@ -138,6 +176,11 @@ export default function LabsArcade(): React.JSX.Element {
   const handleResetProgress = useCallback(() => {
     setExploredIds(resetStoredProgress());
     setConfirmReset(false);
+  }, []);
+
+  const handleClearChapters = useCallback(() => {
+    setLearnedChapterIds(resetLearnedChapterIds());
+    setConfirmClearChapters(false);
   }, []);
 
   const handleRandomLaunch = useCallback(() => {
@@ -253,6 +296,10 @@ export default function LabsArcade(): React.JSX.Element {
                         {formatTemplate(text.telemetryRatio, {done: unlockedBadgesCount, total: badges.length})}
                       </strong>
                     </div>
+                    <div className={styles.telemetryMetric}>
+                      <span>{text.telemetryChaptersLearned}</span>
+                      <strong>{learnedCount}</strong>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -347,6 +394,92 @@ export default function LabsArcade(): React.JSX.Element {
               );
             })}
           </ul>
+
+          <div className={styles.readerMilestonesWrap}>
+            <div className={styles.readerMilestonesHead}>
+              <div className={styles.readerMilestonesIntro}>
+                <h3 id="labs-reader-milestones" className={styles.readerMilestonesTitle}>
+                  {text.readerMilestonesTitle}
+                </h3>
+                <p className={styles.readerMilestonesSubtitle}>{text.readerMilestonesSubtitle}</p>
+              </div>
+              <div className={styles.readerMilestonesActions}>
+                <span className={styles.readerSummaryPill}>
+                  {formatTemplate(text.readerMilestonesSummary, {
+                    count: learnedCount,
+                    done: unlockedReaderCount,
+                    total: readerBadges.length,
+                  })}
+                </span>
+                <Link to="/docs/introduction/intro" className={styles.readerStartLink}>
+                  <span>{text.readerStartReading}</span>
+                  <ArrowUpRight size={15} aria-hidden="true" />
+                </Link>
+                {confirmClearChapters ? (
+                  <div className={styles.resetConfirmGroup}>
+                    <button
+                      type="button"
+                      className={styles.resetConfirmBtn}
+                      onClick={handleClearChapters}
+                    >
+                      {text.readerClearConfirm}
+                    </button>
+                    <button
+                      type="button"
+                      className={styles.resetCancelBtn}
+                      onClick={() => setConfirmClearChapters(false)}
+                    >
+                      {text.readerClearCancel}
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    className={styles.resetBtn}
+                    onClick={() => setConfirmClearChapters(true)}
+                    disabled={learnedCount === 0}
+                  >
+                    <Trash2 size={14} aria-hidden="true" />
+                    <span>{text.readerClear}</span>
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <ul className={styles.readerMilestoneGrid}>
+              {readerBadges.map((badge) => {
+                const copy = text.readerBadges[badge.id];
+                const pct = badge.target > 0 ? Math.min(100, Math.round((badge.current / badge.target) * 100)) : 0;
+                return (
+                  <li
+                    key={badge.id}
+                    className={clsx(styles.readerMilestoneCard, badge.unlocked && styles.readerMilestoneUnlocked)}
+                    data-reader-badge={badge.id}
+                    style={{'--badge-accent': badge.accent} as React.CSSProperties}
+                  >
+                    <div className={styles.badgeTop}>
+                      <span className={styles.readerIconWrap}>
+                        <ReaderBadgeGlyph id={badge.id} />
+                      </span>
+                      <span className={styles.badgeStatus}>
+                        {badge.unlocked ? text.badgeUnlocked : text.badgeLocked}
+                      </span>
+                    </div>
+                    <h4 className={styles.badgeTitle}>{copy.title}</h4>
+                    <p className={styles.badgeDesc}>{copy.desc}</p>
+                    <div className={styles.badgeMeterRow}>
+                      <div className={styles.badgeMeterTrack} aria-hidden="true">
+                        <div className={styles.readerMeterFill} style={{width: `${pct}%`}} />
+                      </div>
+                      <span className={styles.badgeCount}>
+                        {formatTemplate(text.badgeProgress, {current: badge.current, target: badge.target})}
+                      </span>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
         </section>
 
         {/* Bento Catalog */}

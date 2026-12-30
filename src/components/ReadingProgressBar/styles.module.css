@@ -1,0 +1,42 @@
+.track {
+  position: fixed;
+  top: var(--ifm-navbar-height);
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: calc(var(--ifm-z-index-fixed, 200) - 1);
+  pointer-events: none;
+  background: rgba(0, 87, 194, 0.09);
+  overflow: hidden;
+}
+
+:global([data-theme='dark']) .track {
+  background: rgba(96, 180, 255, 0.12);
+}
+
+.fill {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+  background: linear-gradient(90deg, #0057c2 0%, #0e7490 52%, #d97706 100%);
+  border-radius: 0 2px 2px 0;
+}
+
+:global([data-theme='dark']) .fill {
+  background: linear-gradient(90deg, #60b4ff 0%, #38bdf8 52%, #fbbf24 100%);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fill {
+    will-change: auto;
+  }
+}
+
+@media print {
+  .track {
+    display: none !important;
+  }
+}

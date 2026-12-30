@@ -1,6 +1,11 @@
 import {VALID_LAB_IDS, type LabId, type LabMeta} from './data';
+import {
+  LABS_PROGRESS_EVENT,
+  LABS_PROGRESS_STORAGE_KEY,
+  emitProgressEvent,
+} from '../../utils/learningProgress';
 
-export const PROGRESS_STORAGE_KEY = 'embodied-ai.labs-progress.v1';
+export const PROGRESS_STORAGE_KEY = LABS_PROGRESS_STORAGE_KEY;
 
 export type BadgeId =
   | 'first-spark'
@@ -60,6 +65,7 @@ export function saveExploredIds(ids: readonly LabId[]): boolean {
       exploredIds: sanitizeIds(ids),
     };
     window.localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(payload));
+    emitProgressEvent(LABS_PROGRESS_EVENT);
     return true;
   } catch {
     return false;
@@ -85,6 +91,7 @@ export function resetStoredProgress(): LabId[] {
     } catch {
       // Ignore storage failures in restricted browsing modes.
     }
+    emitProgressEvent(LABS_PROGRESS_EVENT);
   }
   return [];
 }

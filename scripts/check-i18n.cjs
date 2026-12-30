@@ -44,6 +44,8 @@ const sources = [
   'src/components/HomepageProjects/index.tsx',
   'src/components/PageMarkdown/index.tsx',
   'src/components/TranslationNotice/index.tsx',
+  'src/components/ReadingProgressBar/index.tsx',
+  'src/components/ChapterCheckIn/index.tsx',
   'src/components/SimulationLab/messages.ts',
   'src/components/QuaddleSimulator/messages.ts',
   'src/components/LearningHub/messages.ts',

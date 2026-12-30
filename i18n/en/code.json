@@ -7839,6 +7839,105 @@
   "heroStage.sim.note": {
     "message": "Recorded MuJoCo / MuJoCo Warp (mjlab) simulation replays. Use the link above for zero-setup browser simulation or full project guides."
   },
+  "readingProgress.label": {
+    "message": "Reading progress"
+  },
+  "chapterCheckIn.badgeStarter": {
+    "message": "First chapter"
+  },
+  "chapterCheckIn.badgeScholar": {
+    "message": "Steady reader"
+  },
+  "chapterCheckIn.badgeTrailblazer": {
+    "message": "Stack explorer"
+  },
+  "chapterCheckIn.metricRatio": {
+    "message": "{done} / {total}"
+  },
+  "chapterCheckIn.metricChaptersValue": {
+    "message": "{count} ch."
+  },
+  "chapterCheckIn.nextMilestone": {
+    "message": "{remaining} more to unlock \"{badge}\""
+  },
+  "chapterCheckIn.allMilestonesDone": {
+    "message": "All 3 reading milestones unlocked"
+  },
+  "chapterCheckIn.regionLabel": {
+    "message": "Chapter learning check-in and badge progress"
+  },
+  "chapterCheckIn.eyebrow": {
+    "message": "Progress Sync"
+  },
+  "chapterCheckIn.statusDone": {
+    "message": "Learned"
+  },
+  "chapterCheckIn.statusTodo": {
+    "message": "Not yet learned"
+  },
+  "chapterCheckIn.actionDone": {
+    "message": "Learned · Undo"
+  },
+  "chapterCheckIn.actionMark": {
+    "message": "Mark as learned"
+  },
+  "chapterCheckIn.metricChapters": {
+    "message": "Chapters learned"
+  },
+  "chapterCheckIn.metricLabBadges": {
+    "message": "Arcade badges"
+  },
+  "chapterCheckIn.metricReaderBadges": {
+    "message": "Reading milestones"
+  },
+  "chapterCheckIn.viewLabsLink": {
+    "message": "View badge wall & labs"
+  },
+  "chapterCheckIn.storageFallback": {
+    "message": "Local storage is unavailable here, so check-in progress may not persist after a refresh."
+  },
+  "labs.telemetry.chaptersLearned": {
+    "message": "Chapters learned"
+  },
+  "labs.reader.title": {
+    "message": "Reading milestones"
+  },
+  "labs.reader.subtitle": {
+    "message": "Click \"Mark as learned\" at the bottom of any chapter to sync here in real time. Clearing only resets chapter check-ins and keeps your lab records above."
+  },
+  "labs.reader.summary": {
+    "message": "{count} checked in · {done} / {total} unlocked"
+  },
+  "labs.reader.startReading": {
+    "message": "Go to chapters"
+  },
+  "labs.reader.clear": {
+    "message": "Clear check-ins"
+  },
+  "labs.reader.clearConfirm": {
+    "message": "Confirm clear check-ins"
+  },
+  "labs.reader.clearCancel": {
+    "message": "Cancel"
+  },
+  "labs.reader.starter.title": {
+    "message": "First chapter"
+  },
+  "labs.reader.starter.desc": {
+    "message": "Check in on any 1 tutorial chapter"
+  },
+  "labs.reader.scholar.title": {
+    "message": "Steady reader"
+  },
+  "labs.reader.scholar.desc": {
+    "message": "Check in on 5 tutorial chapters total"
+  },
+  "labs.reader.trailblazer.title": {
+    "message": "Stack explorer"
+  },
+  "labs.reader.trailblazer.desc": {
+    "message": "Check in on 15 tutorial chapters total"
+  },
   "quiz.kicker": {
     "message": "30-Second Embodied Path Quiz"
   },

@@ -13,6 +13,7 @@ export interface LabsMessages {
   telemetrySubtitle: string;
   telemetryExplored: string;
   telemetryBadges: string;
+  telemetryChaptersLearned: string;
   telemetryRatio: string;
   telemetryReset: string;
   telemetryResetConfirm: string;
@@ -27,6 +28,17 @@ export interface LabsMessages {
   badgeUnlocked: string;
   badgeLocked: string;
   badgeProgress: string;
+  readerMilestonesTitle: string;
+  readerMilestonesSubtitle: string;
+  readerMilestonesSummary: string;
+  readerStartReading: string;
+  readerClear: string;
+  readerClearConfirm: string;
+  readerClearCancel: string;
+  readerBadges: Record<
+    'chapter-starter' | 'chapter-scholar' | 'chapter-trailblazer',
+    {title: string; desc: string}
+  >;
   catalogTitle: string;
   catalogSubtitle: string;
   searchLabel: string;
@@ -130,6 +142,7 @@ export function labsText(): LabsMessages {
     }),
     telemetryExplored: translate({id: 'labs.telemetry.explored', message: '已探索实验'}),
     telemetryBadges: translate({id: 'labs.telemetry.badges', message: '解锁徽章'}),
+    telemetryChaptersLearned: translate({id: 'labs.telemetry.chaptersLearned', message: '已学章节'}),
     telemetryRatio: translate({id: 'labs.telemetry.ratio', message: '{done} / {total}'}),
     telemetryReset: translate({id: 'labs.telemetry.reset', message: '重置进度'}),
     telemetryResetConfirm: translate({id: 'labs.telemetry.resetConfirm', message: '确认清空'}),
@@ -153,6 +166,33 @@ export function labsText(): LabsMessages {
     badgeUnlocked: translate({id: 'labs.badges.unlocked', message: '已解锁'}),
     badgeLocked: translate({id: 'labs.badges.locked', message: '未解锁'}),
     badgeProgress: translate({id: 'labs.badges.progress', message: '{current} / {target}'}),
+    readerMilestonesTitle: translate({id: 'labs.reader.title', message: '阅读打卡里程碑'}),
+    readerMilestonesSubtitle: translate({
+      id: 'labs.reader.subtitle',
+      message: '在任意教程章节底部点击「我学完这章了」即可实时同步；清空仅重置章节打卡，保留上方实验探索记录。',
+    }),
+    readerMilestonesSummary: translate({
+      id: 'labs.reader.summary',
+      message: '已打卡 {count} 章 · 已点亮 {done} / {total}',
+    }),
+    readerStartReading: translate({id: 'labs.reader.startReading', message: '前往教程章节打卡'}),
+    readerClear: translate({id: 'labs.reader.clear', message: '清空打卡'}),
+    readerClearConfirm: translate({id: 'labs.reader.clearConfirm', message: '确认清空章节打卡'}),
+    readerClearCancel: translate({id: 'labs.reader.clearCancel', message: '取消'}),
+    readerBadges: {
+      'chapter-starter': {
+        title: translate({id: 'labs.reader.starter.title', message: '初章启航'}),
+        desc: translate({id: 'labs.reader.starter.desc', message: '完成任意 1 篇教程章节打卡'}),
+      },
+      'chapter-scholar': {
+        title: translate({id: 'labs.reader.scholar.title', message: '研读达人'}),
+        desc: translate({id: 'labs.reader.scholar.desc', message: '累计完成 5 篇教程章节打卡'}),
+      },
+      'chapter-trailblazer': {
+        title: translate({id: 'labs.reader.trailblazer.title', message: '具身行者'}),
+        desc: translate({id: 'labs.reader.trailblazer.desc', message: '累计完成 15 篇教程章节打卡'}),
+      },
+    },
     catalogTitle: translate({id: 'labs.catalog.title', message: 'Bento 实验展厅'}),
     catalogSubtitle: translate({
       id: 'labs.catalog.subtitle',

@@ -7976,6 +7976,105 @@
   "heroStage.sim.note": {
     "message": "Replay registrati da MuJoCo / MuJoCo Warp (mjlab): usa il link in alto a destra per avviare la simulazione nel browser o aprire il tutorial completo."
   },
+  "readingProgress.label": {
+    "message": "Avanzamento di lettura"
+  },
+  "chapterCheckIn.badgeStarter": {
+    "message": "Primo capitolo"
+  },
+  "chapterCheckIn.badgeScholar": {
+    "message": "Lettore costante"
+  },
+  "chapterCheckIn.badgeTrailblazer": {
+    "message": "Esploratore completo"
+  },
+  "chapterCheckIn.metricRatio": {
+    "message": "{done} / {total}"
+  },
+  "chapterCheckIn.metricChaptersValue": {
+    "message": "{count} cap."
+  },
+  "chapterCheckIn.nextMilestone": {
+    "message": "Ancora {remaining} cap. al traguardo «{badge}»"
+  },
+  "chapterCheckIn.allMilestonesDone": {
+    "message": "Tutti e 3 i traguardi di lettura sono sbloccati"
+  },
+  "chapterCheckIn.regionLabel": {
+    "message": "Registrazione del capitolo e avanzamento dei badge"
+  },
+  "chapterCheckIn.eyebrow": {
+    "message": "Avanzamento sincronizzato"
+  },
+  "chapterCheckIn.statusDone": {
+    "message": "Capitolo completato"
+  },
+  "chapterCheckIn.statusTodo": {
+    "message": "Da completare"
+  },
+  "chapterCheckIn.actionDone": {
+    "message": "Completato · Annulla"
+  },
+  "chapterCheckIn.actionMark": {
+    "message": "Segna come completato"
+  },
+  "chapterCheckIn.metricChapters": {
+    "message": "Capitoli completati"
+  },
+  "chapterCheckIn.metricLabBadges": {
+    "message": "Badge dei laboratori"
+  },
+  "chapterCheckIn.metricReaderBadges": {
+    "message": "Traguardi di lettura"
+  },
+  "chapterCheckIn.viewLabsLink": {
+    "message": "Vedi bacheca badge e laboratori"
+  },
+  "chapterCheckIn.storageFallback": {
+    "message": "Impossibile salvare nell'archiviazione locale in questo ambiente: lo stato di completamento potrebbe non essere conservato dopo il ricaricamento."
+  },
+  "labs.telemetry.chaptersLearned": {
+    "message": "Capitoli completati"
+  },
+  "labs.reader.title": {
+    "message": "Traguardi di lettura"
+  },
+  "labs.reader.subtitle": {
+    "message": "Fai clic su «Segna come completato» in fondo a qualsiasi capitolo del tutorial per sincronizzare in tempo reale; l'azzeramento reimposta solo i capitoli completati, conservando i laboratori esplorati qui sopra."
+  },
+  "labs.reader.summary": {
+    "message": "{count} cap. completati · {done} / {total} sbloccati"
+  },
+  "labs.reader.startReading": {
+    "message": "Vai ai capitoli del tutorial"
+  },
+  "labs.reader.clear": {
+    "message": "Azzera capitoli"
+  },
+  "labs.reader.clearConfirm": {
+    "message": "Conferma azzeramento capitoli"
+  },
+  "labs.reader.clearCancel": {
+    "message": "Annulla"
+  },
+  "labs.reader.starter.title": {
+    "message": "Primo capitolo"
+  },
+  "labs.reader.starter.desc": {
+    "message": "Completa 1 capitolo qualsiasi del tutorial"
+  },
+  "labs.reader.scholar.title": {
+    "message": "Lettore costante"
+  },
+  "labs.reader.scholar.desc": {
+    "message": "Completa in totale 5 capitoli del tutorial"
+  },
+  "labs.reader.trailblazer.title": {
+    "message": "Esploratore completo"
+  },
+  "labs.reader.trailblazer.desc": {
+    "message": "Completa in totale 15 capitoli del tutorial"
+  },
   "quiz.kicker": {
     "message": "Quiz di 30 secondi sul percorso embodied"
   },
