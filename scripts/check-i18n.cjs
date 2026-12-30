@@ -57,6 +57,7 @@ const sources = [
   ...walk('src/components/docs/practices/LipmBalancePlayground').filter(file => /\.tsx?$/.test(file)),
   ...walk('src/components/docs/practices/VlnTopoPlayground').filter(file => /\.tsx?$/.test(file)),
   ...walk('src/components/docs/practices/MpcNavPlayground').filter(file => /\.tsx?$/.test(file)),
+  ...walk('src/components/docs/practices/WholeBodyIkPlayground').filter(file => /\.tsx?$/.test(file)),
   ...walk('src/components/docs/practices/RekepConstraintPlayground').filter(file => /\.tsx?$/.test(file)),
   ...walk('src/components/docs/practices/SafetyEnvelopePlayground').filter(file => /\.tsx?$/.test(file)),
   ...walk('src/components/docs/practices/CbfSafetyFilterPlayground').filter(file => /\.tsx?$/.test(file)),

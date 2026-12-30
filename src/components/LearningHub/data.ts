@@ -54,6 +54,7 @@ export type FoundationGroup = {id: string; title: string; lead: string; descript
 //   src/components/docs/practices/BimanualImpedancePlayground,
 //   src/components/docs/practices/VlnTopoPlayground,
 //   src/components/docs/practices/MpcNavPlayground,
+//   src/components/docs/practices/WholeBodyIkPlayground,
 //   src/components/docs/practices/RekepConstraintPlayground,
 //   src/components/docs/practices/SafetyEnvelopePlayground,
 //   src/components/docs/practices/CbfSafetyFilterPlayground,
@@ -145,7 +146,7 @@ export function planningCourses(): Course[] {
     {title: t.vlnTopoSandbox, to: '/docs/practices/mobile-manipulation/vision-language-nav/topo-sandbox', meta: t.metaBrowser, tone: 'free', hardware: ['browser', 'cpu'], topics: ['mobile-manipulation', 'rua'], interactive: true, hasCode: true},
     {title: t.sensorSyncCalibSandbox, to: '/docs/practices/mobile-manipulation/sensor-sync-calib-sandbox', description: t.sensorSyncCalibSandboxDescription, meta: t.metaIntroCpu, tone: 'free', hardware: ['cpu'], topics: ['mobile-manipulation', 'quadruped', 'arm'], hasCode: true},
     {title: t.mobileDemo, to: '/docs/practices/mobile-manipulation/mobile-manip-demo/placeholder', meta: t.metaGuide, tone: 'free', hardware: ['cpu', 'gpu'], topics: ['mobile-manipulation', 'arm']},
-    {title: t.wholeBodyIkSandbox, to: '/docs/practices/mobile-manipulation/mobile-manip-demo/whole-body-ik-sandbox', description: t.wholeBodyIkSandboxDescription, tags: 'Whole-Body IK · DLS · 13 Tests', meta: t.metaIntroCpu, tone: 'free', hardware: ['cpu'], topics: ['mobile-manipulation', 'arm'], hasCode: true},
+    {title: t.wholeBodyIkSandbox, to: '/docs/practices/mobile-manipulation/mobile-manip-demo/whole-body-ik-sandbox', description: t.wholeBodyIkSandboxDescription, tags: 'Whole-Body IK · DLS · 13 Tests', meta: t.metaBrowser, tone: 'free', hardware: ['browser', 'cpu'], topics: ['mobile-manipulation', 'arm'], interactive: true, hasCode: true},
   ];
 }
 

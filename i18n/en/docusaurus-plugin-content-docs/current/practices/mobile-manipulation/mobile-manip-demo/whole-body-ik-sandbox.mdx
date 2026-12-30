@@ -3,8 +3,10 @@ title: "Base-Arm Null-Space Whole-Body IK Coordination Sandbox"
 sidebar_label: "Whole-Body IK Sandbox"
 sidebar_position: 5
 displayed_sidebar: practicesMobileManipulationSidebar
-description: "Pure Python 3 standard-library teaching sandbox for planar omnidirectional base (m_b=3) + 3-link arm (n_a=3, 6-DoF tracking SE(2) pose) whole-body IK coordination: analytical FK/Jacobian, 3x3 partial-pivoting Gaussian elimination and Jacobi EVD, Yoshikawa manipulability, weighted damped least-squares (DLS) pseudoinverse, nullspace joint-limit centering with task-leakage quantification, adaptive damping protection, and 13 deterministic unit tests."
+description: "Pure Python 3 standard-library teaching sandbox for planar omnidirectional base (m_b=3) + 3-link arm (n_a=3, 6-DoF tracking SE(2) pose) whole-body IK coordination, paired with a pure-TypeScript interactive browser playground (WholeBodyIkPlayground): analytical FK/Jacobian, 3x3 partial-pivoting Gaussian elimination and Jacobi EVD, Yoshikawa manipulability, weighted damped least-squares (DLS) pseudoinverse, nullspace joint-limit centering with task-leakage quantification, adaptive damping protection, and 13 deterministic unit tests."
 ---
+
+import WholeBodyIkPlayground from '@site/src/components/docs/practices/WholeBodyIkPlayground';
 
 # Base-Arm Null-Space Whole-Body IK Coordination Sandbox
 
@@ -15,12 +17,12 @@ In [Mobile Base + Robot Arm Coordinated Manipulation Lab §4](/docs/practices/mo
 3. **Near a collinear singularity, why does tiny damping trigger a several-hundred-fold velocity spike?** How does the DLS singular gain bound $1/(2\lambda)$ protect the closed loop, and what tuning trap lurks around the critical threshold $\sigma_{\text{thr}}$ of smooth adaptive damping?
 4. **Why must Yoshikawa manipulability watch out for mixed linear/angular units?** When computing singular values from the Gram matrix $\mathbf{J}\mathbf{J}^\top$ in pure standard-library code, why does the floating-point rounding floor settle at $O(\sqrt{\varepsilon_{\text{mach}}}) \approx 1.5 \times 10^{-8}$?
 
-To answer these concretely, this lab delivers a **pure Python 3 standard-library** planar 6-DoF whole-body IK coordination teaching sandbox (zero third-party dependencies; no GPU, MuJoCo, Pinocchio, or ROS 2 required) in [`codes/practices/mobile-manipulation/whole-body-ik-sandbox/`](https://github.com/datawhalechina/dive-into-embodied-ai/tree/master/codes/practices/mobile-manipulation/whole-body-ik-sandbox), accompanied by four comparison experiments, UTF-8 JSONL per-step trace export, and 13 deterministic `unittest` tests.
+To answer these concretely, this lab delivers a **pure Python 3 standard-library** planar 6-DoF whole-body IK coordination teaching sandbox (zero third-party dependencies; no GPU, MuJoCo, Pinocchio, or ROS 2 required) in [`codes/practices/mobile-manipulation/whole-body-ik-sandbox/`](https://github.com/datawhalechina/dive-into-embodied-ai/tree/master/codes/practices/mobile-manipulation/whole-body-ik-sandbox), paired with a browser-based interactive playground (`WholeBodyIkPlayground`), four comparison experiments, UTF-8 JSONL per-step trace export, and 13 deterministic `unittest` tests.
 
 :::danger[Teaching Disclaimer & Scope Boundaries]
 - **Synthetic deterministic kinematics-only teaching benchmark**: This sandbox models only a planar omnidirectional mobile base ($n_b = m_b = 3$) plus a 3-link planar revolute arm ($n_a = 3$) tracking $\mathrm{SE}(2)$ pose $[x_{ee}, y_{ee}, \phi_{ee}]^\top$. It **excludes** rigid-body dynamics, center-of-mass tip-over constraints, signed distance fields (SDF) for collision avoidance, contact force/impedance, and actuator/brake lag.
 - **No benchmarking claim**: This sandbox does **not** constitute a performance comparison against Pinocchio, Crocoddyl, NVIDIA cuRobo, MoveIt 2, or NEO (Haviland et al., 2022), nor does it correspond to any physical robot or GPU benchmark result.
-- **No web playground & no safety substitution**: This sandbox provides local CLI and Python unit tests only (no browser-based interactive playground is paired with it). Software velocity scaling and joint-limit clamping **must never replace** 3D QP whole-body controllers, collision checking, ISO 10218-1/2:2025 risk assessment, or hardwired E-Stop / Safe Torque Off (STO) circuits.
+- **No safety substitution**: Both this sandbox and the interactive browser playground are strictly for kinematic teaching verification. Software velocity scaling and joint-limit clamping **must never replace** 3D QP whole-body controllers, collision checking, ISO 10218-1/2:2025 risk assessment, or hardwired E-Stop / Safe Torque Off (STO) circuits.
 - **Honest verification scope**: All unit-test and CLI numbers reported in this guide are taken verbatim from actual local **Python 3.14.5** runs (pure CPU, zero third-party dependencies).
 :::
 
@@ -58,6 +60,17 @@ The default synthetic teaching model constructs the following parameters (all cu
 | `q_a_min` / `q_a_max` | `(-2.2, -2.4, -2.2)` / `(2.2, 2.4, 2.2)` rad | Symmetric hard position limits for the three arm joints (enforces `q_a_min[i] < q_a_max[i]`) |
 | `xi_max` | `(0.50, 0.50, 1.00, 1.50, 1.80, 2.00)` | Independent actuated velocity limits (`m/s`, `m/s`, `rad/s`, `rad/s`, `rad/s`, `rad/s`) |
 | `pos_tol_m` / `ori_tol_rad` | `0.005` m / `0.01` rad | Closed-loop convergence criteria |
+
+### 1.2 Interactive Browser Playground: Base-Arm Null-Space Whole-Body IK Playground \{#interactive-playground}
+
+The interactive playground below ports all analytical kinematics, 3×3 partial-pivoting Gaussian elimination, symmetric Jacobi eigenvalue decomposition, weighted DLS pseudoinverse, nullspace projection, smooth adaptive damping, and direction-preserving uniform velocity saturation from `kinematics.py` and `simulator.py` 1:1 into zero-dependency pure TypeScript. Switch directly among the four standard comparison experiments and their sub-variants, drag the target pose $(x_{\text{des}}, y_{\text{des}}, \phi_{\text{des}})$ on the 2D top-down canvas, toggle fixed-base vs. 6-DoF whole-body coordination, nullspace projection and high-damping attenuation, and fixed vs. adaptive damping (including quick-select chips for $\lambda \in \{0, 10^{-4}, 0.10, 0.15\}$), while inspecting the $2\times 2$ translational manipulability ellipse, three joint-limit margin gauges, and dual-axis `pos_err_m` / $\sigma_{\min}$ / $w_{\text{raw}}$ time series in real time.
+
+<WholeBodyIkPlayground />
+
+:::note[Browser Mirror Precision Verification & Safety Boundaries]
+- **Per-field numerical parity verification**: Comparing `node --experimental-strip-types` directly against `python3 run_sandbox.py --experiment all --json --trace-out` across all 4 experiments and 8 sub-variants (**280** summary fields, **40,200** non-condition-number trace fields across **1,340** trace rows, and **1,147** well-conditioned $\sigma_{\min} \ge 10^{-3}$ condition-number fields) gives a maximum absolute formatted difference of **`0.00e+0`** (unrounded secondary-task leakage difference $\le 8.93 \times 10^{-17}$; closed-form leakage identity residual in Eq. $\eqref{eq:wbik-nullspace-leak}$ measured at **`1.52e-17`**). Only in the fully stretched collinear singularity tail of `fixed_base_fail` ($\sigma_{\min} \sim 10^{-8}$ floating-point floor), the reciprocal $\kappa = \sigma_{\max}/\sigma_{\min}$ amplifies 1-ULP `sin/cos` cross-runtime rounding differences as explained in §2.2.
+- **Teaching scope boundaries**: Both the interactive browser playground and the Python sandbox are kinematics-only 2D teaching prototypes without dynamics, collision distance fields, or actuator lag, and must never replace 3D QP whole-body controllers, collision checking, ISO 10218-1/2:2025 risk assessment, or hardwired E-Stop / STO circuits. For the complete 13-test `unittest` security and numerical audit, refer to the §3 Python CLI.
+:::
 
 ## 2. Mathematical Model and Notation \{#math-model}
 
@@ -117,7 +130,7 @@ $$
 
 :::warning[Mixed-Units Caution and Gram-Matrix Precision Floor]
 1. **Mixed-units caution**: When unscaled ($L_c$ omitted), task space mixes translation (`m/s`) and rotation (`rad/s`), so raw manipulability `w_raw` depends on the chosen reference length scale (`m` and `rad`) and should not be compared directly in absolute terms across arms of different lengths. Passing `char_length_m = L_c` scales the angular row proportionally by $L_c$ (verified in unit tests: `w(L_c=2.0) == 2 * w(L_c=1.0)`).
-2. **Gram-matrix rounding floor**: The pure-stdlib implementation obtains $\sigma_i$ by running cyclic Jacobi eigenvalue decomposition on the symmetric $3\times 3$ matrix $\mathbf{J}\mathbf{J}^\top$ and taking square roots. At an exact collinear singularity ($q_a = \mathbf{0}$), when unrotated ($\theta_b = 0$) row 0 of the Jacobian is identically zero and $\sigma_3$ resolves to `< 1e-12`; however, once rotated to $\theta_b = 0.4\ \text{rad}$, forming $\mathbf{J}\mathbf{J}^\top$ squares the singular values so floating-point roundoff sits at $O(\varepsilon_{\text{mach}})$, yielding $\sigma_3 \approx O(\sqrt{\varepsilon_{\text{mach}}}) \approx 7.45 \times 10^{-9}$ after taking the square root. This is a classic numerical property of the Gram eigenvalue method rather than a kinematic model error.
+2. **Gram-matrix rounding floor**: The pure-stdlib implementation obtains $\sigma_i$ by running cyclic Jacobi eigenvalue decomposition on the symmetric $3\times 3$ matrix $\mathbf{J}\mathbf{J}^\top$ and taking square roots. At an exact collinear singularity ($q_a = \mathbf{0}$), when unrotated ($\theta_b = 0$) row 0 of the Jacobian is identically zero and $\sigma_3$ resolves to `< 1e-12`; however, once rotated to $\theta_b = 0.4\ \text{rad}$, forming $\mathbf{J}\mathbf{J}^\top$ squares the singular values so floating-point roundoff sits at $O(\varepsilon_{\text{mach}})$, yielding $\sigma_3$ on the order of $O(\sqrt{\varepsilon_{\text{mach}}}) \approx 1.5 \times 10^{-8}$ after taking the square root (measured $\sigma_3 \approx 7.45 \times 10^{-9}$ at $\theta_b = 0.4\ \text{rad}$ in this example). This is a classic numerical property of the Gram eigenvalue method rather than a kinematic model error.
 :::
 
 ### 2.3 Weighted DLS Pseudoinverse, Singular Gain Bound, and Closed-Form Task-Leakage Identity \{#dls-and-leakage}

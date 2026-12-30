@@ -390,7 +390,7 @@ export const SKILL_NODES: readonly SkillNodeMeta[] = [
         to: '/docs/practices/mobile-manipulation/mobile-manip-demo/whole-body-ik-sandbox',
       },
     ],
-    labs: ['mpc-nav', 'vln-topo', 'sensor-calibration'],
+    labs: ['mpc-nav', 'vln-topo', 'whole-body-ik', 'sensor-calibration'],
   },
   {
     id: 'humanoid',

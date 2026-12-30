@@ -21,6 +21,7 @@ export type LabId =
   | 'cs123-ik'
   | 'mpc-nav'
   | 'vln-topo'
+  | 'whole-body-ik'
   | 'sensor-calibration'
   | 'dqn-viz'
   | 'cartpole-pyodide'
@@ -76,7 +77,7 @@ export const SIM_ROBOT_SUMMARIES: readonly SimRobotSummary[] = [
 ];
 
 // Ordered for symmetric 12-column Bento rows:
-// 1 (SimulationLab 12) + 4 (Safety 6×2×2) + 3 (VLA 4×3) + 6 (Physics 4×3×2) + 3 (Navigation 4×3) + 3 (RL 4×3) = 20.
+// 1 (SimulationLab 12) + 4 (Safety 6×2×2) + 3 (VLA 4×3) + 6 (Physics 4×3×2) + 4 (Navigation 6×2×2) + 3 (RL 4×3) = 21.
 export const LABS: readonly LabMeta[] = [
   {
     id: 'simulation-lab',
@@ -229,7 +230,7 @@ export const LABS: readonly LabMeta[] = [
     darkStage: true,
     accent: '#1d4ed8',
   },
-  // Navigation & Perception (3)
+  // Navigation & Perception (4)
   {
     id: 'mpc-nav',
     componentKey: 'MpcNavPlayground',
@@ -249,6 +250,16 @@ export const LABS: readonly LabMeta[] = [
     minutes: 6,
     docHref: '/docs/practices/mobile-manipulation/vision-language-nav/topo-sandbox#interactive-playground',
     accent: '#0f766e',
+  },
+  {
+    id: 'whole-body-ik',
+    componentKey: 'WholeBodyIkPlayground',
+    category: 'navigation',
+    localeSupport: 'trilingual',
+    difficulty: 'intermediate',
+    minutes: 7,
+    docHref: '/docs/practices/mobile-manipulation/mobile-manip-demo/whole-body-ik-sandbox#interactive-playground',
+    accent: '#0891b2',
   },
   {
     id: 'sensor-calibration',

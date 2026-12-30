@@ -373,6 +373,38 @@ export function LabPreview({id}: PreviewProps): React.JSX.Element {
         </svg>
       );
 
+    case 'whole-body-ik':
+      return (
+        <svg {...FRAME}>
+          <GridBg />
+          {/* Arm max-reach circle centered at mobile base mount */}
+          <circle cx="96" cy="78" r="56" fill="var(--lab-soft-blue)" stroke="var(--lab-teal)" strokeWidth="1.3" strokeDasharray="4 3" opacity="0.6" />
+          {/* Base self-motion trail */}
+          <path d="M 38 86 Q 64 84 82 78" fill="none" stroke="var(--lab-teal)" strokeWidth="2.2" strokeDasharray="4 3" strokeLinecap="round" />
+          {/* Omnidirectional mobile base chassis */}
+          <rect x="66" y="64" width="32" height="28" rx="6" fill="var(--lab-soft-blue)" stroke="var(--lab-blue)" strokeWidth="2" />
+          <circle cx="72" cy="64" r="2.6" fill="var(--lab-ink)" />
+          <circle cx="92" cy="64" r="2.6" fill="var(--lab-ink)" />
+          <circle cx="72" cy="92" r="2.6" fill="var(--lab-ink)" />
+          <circle cx="92" cy="92" r="2.6" fill="var(--lab-ink)" />
+          {/* 3-link planar revolute arm */}
+          <polyline points="98,78 128,48 158,54 182,42" fill="none" stroke="var(--lab-blue)" strokeWidth="4.2" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="98" cy="78" r="4.5" fill="var(--lab-green)" stroke="var(--lab-panel)" strokeWidth="1.4" />
+          <circle cx="128" cy="48" r="4.2" fill="var(--lab-green)" stroke="var(--lab-panel)" strokeWidth="1.4" />
+          <circle cx="158" cy="54" r="4" fill="var(--lab-amber)" stroke="var(--lab-panel)" strokeWidth="1.4" />
+          {/* 2x2 translational manipulability ellipse at EE */}
+          <ellipse cx="182" cy="42" rx="18" ry="11" transform="rotate(-24 182 42)" fill="var(--lab-soft-green)" stroke="var(--lab-green)" strokeWidth="1.5" opacity="0.85" />
+          <circle cx="182" cy="42" r="4" fill="var(--lab-blue)" />
+          {/* Target crosshair */}
+          <g stroke="var(--lab-danger)" strokeWidth="1.8">
+            <circle cx="196" cy="36" r="7" fill="none" />
+            <line x1="187" y1="36" x2="205" y2="36" />
+            <line x1="196" y1="27" x2="196" y2="45" />
+          </g>
+          <text x="152" y="114" fontSize="9.5" fontWeight="700" fill="var(--lab-teal)" fontFamily="monospace">6-DoF IK</text>
+        </svg>
+      );
+
     case 'sensor-calibration':
       return (
         <svg {...FRAME}>

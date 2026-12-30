@@ -113,6 +113,7 @@ export interface LabsMessages {
     | 'cs123-ik'
     | 'mpc-nav'
     | 'vln-topo'
+    | 'whole-body-ik'
     | 'sensor-calibration'
     | 'dqn-viz'
     | 'cartpole-pyodide'
@@ -126,9 +127,9 @@ export function labsText(): LabsMessages {
     pageTitle: translate({id: 'labs.page.title', message: '交互实验室游乐场'}),
     pageDescription: translate({
       id: 'labs.page.description',
-      message: '汇集 20 个零配置具身智能浏览器实验：安全闯关、VLA 大脑、物理与平衡、导航感知与强化学习，即点即玩并支持探索打卡。',
+      message: '汇集 21 个零配置具身智能浏览器实验：安全闯关、VLA 大脑、物理与平衡、导航感知与强化学习，即点即玩并支持探索打卡。',
     }),
-    heroEyebrow: translate({id: 'labs.hero.eyebrow', message: '浏览器零配置 · 20 个交互实验'}),
+    heroEyebrow: translate({id: 'labs.hero.eyebrow', message: '浏览器零配置 · 21 个交互实验'}),
     heroTitle: translate({id: 'labs.hero.title', message: '打开即玩的具身智能游乐场'}),
     heroSubtitle: translate({
       id: 'labs.hero.subtitle',
@@ -156,7 +157,7 @@ export function labsText(): LabsMessages {
     quaddleTipLabel: translate({id: 'labs.quaddleTip.label', message: '延伸互动课'}),
     quaddleTipBody: translate({
       id: 'labs.quaddleTip.body',
-      message: '本页主列表汇集 20 个浏览器实验室组件（不虚报总数）；想继续体验 Quaddle 46 项手柄技能与闭链 MJCF 实时控制，可直达配套互动课。',
+      message: '本页主列表汇集 21 个浏览器实验室组件（不虚报总数）；想继续体验 Quaddle 46 项手柄技能与闭链 MJCF 实时控制，可直达配套互动课。',
     }),
     quaddleTipCta: translate({id: 'labs.quaddleTip.cta', message: '体验 Quaddle 46 技能互动课'}),
     quaddleTipMeta: translate({id: 'labs.quaddleTip.meta', message: '另附 · 浏览器 WASM 仿真'}),
@@ -216,7 +217,7 @@ export function labsText(): LabsMessages {
     filterResultCount: translate({id: 'labs.filter.resultCount', message: '显示 {shown} / {total} 个实验室'}),
     emptyTitle: translate({id: 'labs.empty.title', message: '没有找到匹配的实验室'}),
     emptyBody: translate({id: 'labs.empty.body', message: '试着清空关键词或放宽语言与状态筛选条件。'}),
-    emptyReset: translate({id: 'labs.empty.reset', message: '显示全部 20 个实验'}),
+    emptyReset: translate({id: 'labs.empty.reset', message: '显示全部 21 个实验'}),
     difficultyBeginner: translate({id: 'labs.difficulty.beginner', message: '入门'}),
     difficultyIntermediate: translate({id: 'labs.difficulty.intermediate', message: '进阶'}),
     difficultyAdvanced: translate({id: 'labs.difficulty.advanced', message: '深入'}),
@@ -274,7 +275,7 @@ export function labsText(): LabsMessages {
       },
       navigation: {
         label: translate({id: 'labs.category.navigation.label', message: '导航感知'}),
-        desc: translate({id: 'labs.category.navigation.desc', message: '滚动时域 MPC/MPPI 避障、语义拓扑防死循环与传感器外参标定'}),
+        desc: translate({id: 'labs.category.navigation.desc', message: '滚动时域 MPC/MPPI 避障、语义拓扑防死循环、全身协同 IK 与传感器外参标定'}),
       },
       rl: {
         label: translate({id: 'labs.category.rl.label', message: '强化学习'}),
@@ -300,11 +301,11 @@ export function labsText(): LabsMessages {
       },
       pathfinder: {
         title: translate({id: 'labs.badge.pathfinder.title', message: '寻路先锋'}),
-        desc: translate({id: 'labs.badge.pathfinder.desc', message: '集齐「导航感知」全部 3 个实验'}),
+        desc: translate({id: 'labs.badge.pathfinder.desc', message: '集齐「导航感知」全部 4 个实验'}),
       },
       'arcade-clear': {
         title: translate({id: 'labs.badge.arcadeClear.title', message: '游乐场全通'}),
-        desc: translate({id: 'labs.badge.arcadeClear.desc', message: '完成全站全部 20 个交互实验室打卡'}),
+        desc: translate({id: 'labs.badge.arcadeClear.desc', message: '完成全站全部 21 个交互实验室打卡'}),
       },
     },
     labs: {
@@ -435,6 +436,14 @@ export function labsText(): LabsMessages {
           message: '在 5 组室内图中实时封路或解封走廊，对比 Dijkstra 绕行、候选隔离与诚实停机判据。',
         }),
         tags: translate({id: 'labs.item.vlnTopo.tags', message: 'Dijkstra · 前沿打分 · 周期守卫'}),
+      },
+      'whole-body-ik': {
+        title: translate({id: 'labs.item.wholeBodyIk.title', message: '底盘-机械臂零空间全身 IK 演示台'}),
+        tagline: translate({
+          id: 'labs.item.wholeBodyIk.tagline',
+          message: '拖拽目标位姿对比固定底盘 vs 6-DoF 全身协同，直观观察可操作度椭圆、零空间限位回避、任务泄漏与自适应阻尼保护。',
+        }),
+        tags: translate({id: 'labs.item.wholeBodyIk.tags', message: '6-DoF IK · DLS 阻尼 · 零空间'}),
       },
       'sensor-calibration': {
         title: translate({id: 'labs.item.sensorCalibration.title', message: '传感器外参在线标定实验'}),

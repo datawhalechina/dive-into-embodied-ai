@@ -1857,7 +1857,7 @@
     "message": "Mobile manipulation & navigation"
   },
   "hub.planningDescription": {
-    "message": "9 complete guides live: SLAM + Nav2 autonomous navigation, a CPU-only MPC / MPPI obstacle-avoidance sandbox (14 unit tests + MpcNavPlayground interactive lab), vision-language navigation (VLN) & streaming VLN foundation models (NaVILA / Uni-NaVid / StreamVLN / InternVLA-N1), a topological loop-guard sandbox (12 unit tests + VlnTopoPlayground interactive lab), a sensor time synchronization & extrinsic projection verification sandbox (15 unit tests), mobile-base + arm coordination, and a null-space whole-body IK sandbox (13 unit tests)."
+    "message": "9 complete guides live: SLAM + Nav2 autonomous navigation, a CPU-only MPC / MPPI obstacle-avoidance sandbox (14 unit tests + MpcNavPlayground interactive lab), vision-language navigation (VLN) & streaming VLN foundation models (NaVILA / Uni-NaVid / StreamVLN / InternVLA-N1), a topological loop-guard sandbox (12 unit tests + VlnTopoPlayground interactive lab), a sensor time synchronization & extrinsic projection verification sandbox (15 unit tests), mobile-base + arm coordination, and a null-space whole-body IK sandbox (13 unit tests + WholeBodyIkPlayground interactive lab)."
   },
   "hub.mobile": {
     "message": "Mobile manipulation overview"
@@ -2301,7 +2301,7 @@
     "message": "Mobile manipulation & navigation (SLAM / VLN)"
   },
   "home.more.mobileDesc": {
-    "message": "Connect SLAM + Nav2, CPU-only MPC / MPPI obstacle avoidance (14 unit tests), VLN & streaming VLN foundation models (NaVILA / Uni-NaVid / StreamVLN / InternVLA-N1), topological loop-guard (12 unit tests), sensor sync & calibration (15 unit tests), whole-body coordinated IK (13 unit tests), and RUA orchestration."
+    "message": "Connect SLAM + Nav2, CPU-only MPC / MPPI obstacle avoidance (14 unit tests), VLN & streaming VLN foundation models (NaVILA / Uni-NaVid / StreamVLN / InternVLA-N1), topological loop-guard (12 unit tests), sensor sync & calibration (15 unit tests), whole-body coordinated IK (13 unit tests + playground), and RUA orchestration."
   },
   "home.more.mobileBadge": {
     "message": "Mobile manip"
@@ -2340,7 +2340,7 @@
     "message": "Whole-body coordinated IK null-space sandbox (13 tests)"
   },
   "hub.wholeBodyIkSandboxDescription": {
-    "message": "Pure-stdlib Python planar 6-DoF whole-body Jacobian sandbox: 13 unit tests, Gaussian elimination & Jacobi SVD manipulability, weighted DLS damping protection, joint-limit avoidance, and the λ > 0 task-leakage identity."
+    "message": "Pure-stdlib Python planar 6-DoF whole-body Jacobian sandbox & browser playground (WholeBodyIkPlayground): 13 unit tests, Gaussian elimination & Jacobi SVD manipulability, weighted DLS damping protection, joint-limit avoidance, and the λ > 0 task-leakage identity."
   },
   "hub.sim2sim": {
     "message": "Sim2Sim validation guide"
@@ -2760,7 +2760,7 @@
     "message": "Whole-Body Coordinated IK Null-Space Sandbox"
   },
   "home.more.wholeBodyIkShort": {
-    "message": "Pure-stdlib planar 6-DoF whole-body Jacobian with 13 unit tests verifying weighted DLS damping protection, Jacobi SVD manipulability, joint-limit avoidance, and the λ > 0 task-leakage identity."
+    "message": "Pure-stdlib planar 6-DoF whole-body Jacobian, 13 unit tests + WholeBodyIkPlayground verifying weighted DLS damping protection, Jacobi SVD manipulability, joint-limit avoidance, and the λ > 0 task-leakage identity."
   },
   "home.more.sysidTitle": {
     "message": "Actuator System Identification (SysID) & Calibration Sandbox"
@@ -7320,10 +7320,10 @@
     "message": "Interactive Labs Arcade"
   },
   "labs.page.description": {
-    "message": "Explore 20 zero-setup browser labs for embodied AI: safety challenges, VLA brain, physics & balance, navigation & perception, and reinforcement learning, with instant launch and progress badges."
+    "message": "Explore 21 zero-setup browser labs for embodied AI: safety challenges, VLA brain, physics & balance, navigation & perception, and reinforcement learning, with instant launch and progress badges."
   },
   "labs.hero.eyebrow": {
-    "message": "Zero-Setup Browser Arcade · 20 Interactive Labs"
+    "message": "Zero-Setup Browser Arcade · 21 Interactive Labs"
   },
   "labs.hero.title": {
     "message": "Playable Embodied AI Labs, Right in Your Browser"
@@ -7371,7 +7371,7 @@
     "message": "Companion Lesson"
   },
   "labs.quaddleTip.body": {
-    "message": "The main arcade gathers 20 standalone browser lab components (no inflated counts). Want to try Quaddle’s 46 controller skills and closed-chain MJCF control? Jump straight to the companion interactive lesson."
+    "message": "The main arcade gathers 21 standalone browser lab components (no inflated counts). Want to try Quaddle’s 46 controller skills and closed-chain MJCF control? Jump straight to the companion interactive lesson."
   },
   "labs.quaddleTip.cta": {
     "message": "Try Quaddle 46-Skill Lesson"
@@ -7449,7 +7449,7 @@
     "message": "Try clearing your search query or relaxing the language and status filters."
   },
   "labs.empty.reset": {
-    "message": "Show All 20 Labs"
+    "message": "Show All 21 Labs"
   },
   "labs.difficulty.beginner": {
     "message": "Beginner"
@@ -7572,7 +7572,7 @@
     "message": "Navigation & Perception"
   },
   "labs.category.navigation.desc": {
-    "message": "Receding-horizon MPC/MPPI obstacle avoidance, anti-loop semantic topological planning, and online extrinsic sensor calibration"
+    "message": "Receding-horizon MPC/MPPI obstacle avoidance, anti-loop semantic topological planning, whole-body IK coordination, and online extrinsic sensor calibration"
   },
   "labs.category.rl.label": {
     "message": "Reinforcement Learning"
@@ -7608,13 +7608,13 @@
     "message": "Pathfinder"
   },
   "labs.badge.pathfinder.desc": {
-    "message": "Complete all 3 Navigation & Perception labs"
+    "message": "Complete all 4 Navigation & Perception labs"
   },
   "labs.badge.arcadeClear.title": {
     "message": "Arcade Master"
   },
   "labs.badge.arcadeClear.desc": {
-    "message": "Explore all 20 interactive labs across the arcade"
+    "message": "Explore all 21 interactive labs across the arcade"
   },
   "labs.item.ruaSafety.title": {
     "message": "RUA Safety Guardrails Sandbox"
@@ -8337,13 +8337,13 @@
     "message": "Labs Arcade · /labs"
   },
   "home.bento.labsTitle": {
-    "message": "20 Interactive Labs Arcade"
+    "message": "21 Interactive Labs Arcade"
   },
   "home.bento.labsDesc": {
-    "message": "All-in-one hub for safety drills, VLA action chunking & tri-rate timing, LIPM push recovery, SysID calibration, VLN topological planning, and RL micro-sandboxes—instant play with local progress tracking."
+    "message": "All-in-one hub for safety drills, VLA action chunking & tri-rate timing, LIPM push recovery, SysID calibration, MPC / VLN / Whole-Body IK, and RL micro-sandboxes—instant play with local progress tracking."
   },
   "home.bento.labsTag": {
-    "message": "20 interactive widgets · Zero-setup play"
+    "message": "21 interactive widgets · Zero-setup play"
   },
   "home.bento.simKicker": {
     "message": "WebGL 3D · MuJoCo WASM"
@@ -9685,5 +9685,407 @@
   },
   "mpcNav.fmt.wheelPair": {
     "message": "{vl} / {vr} m/s"
+  },
+  "labs.item.wholeBodyIk.title": {
+    "message": "Base-Arm Null-Space Whole-Body IK Playground"
+  },
+  "labs.item.wholeBodyIk.tagline": {
+    "message": "Drag target poses to compare a fixed base against 6-DoF whole-body coordination, observing manipulability ellipsoids, nullspace limit avoidance, task leakage, and adaptive damping."
+  },
+  "labs.item.wholeBodyIk.tags": {
+    "message": "6-DoF IK · DLS Damping · Nullspace"
+  },
+  "wbik.eyebrow": {
+    "message": "Interactive Whole-Body IK Playground · Deterministic Pure-TypeScript Mirror"
+  },
+  "wbik.title": {
+    "message": "Base-Arm Null-Space Whole-Body IK Coordination Playground"
+  },
+  "wbik.disclaimer": {
+    "message": "Pedagogical Simplification & Safety Boundary: This playground mirrors the pure-Python 3 planar 6-DoF kinematic sandbox 1:1 in the browser (omnidirectional base m_b=3 + 3-link arm n_a=3, zero external dependencies). It excludes rigid-body dynamics, collision distance fields, tip-over constraints, and actuator lag; it does not benchmark Pinocchio / Crocoddyl / cuRobo / MoveIt 2 / NEO, and must never replace 3D QP whole-body controllers, collision checking, ISO 10218-1/2:2025 risk assessment, or hardwired E-Stop / STO circuits."
+  },
+  "wbik.controlsRegionLabel": {
+    "message": "Whole-body IK preset experiments, target pose, coordination mode, nullspace, and damping controls"
+  },
+  "wbik.presetsLabel": {
+    "message": "4 Standard Comparison Presets"
+  },
+  "wbik.resetPreset": {
+    "message": "Reset Preset"
+  },
+  "wbik.preset.fixedBaseFail": {
+    "message": "Fixed Base Unreachable (fixed_base_fail)"
+  },
+  "wbik.preset.coordinatedReach": {
+    "message": "6-DoF Coordination (coordinated_reach)"
+  },
+  "wbik.preset.jointLimitNullspace": {
+    "message": "Nullspace Limit Avoidance (joint_limit_nullspace)"
+  },
+  "wbik.preset.singularityDamping": {
+    "message": "Singularity Damping (singularity_damping)"
+  },
+  "wbik.presetHint.fixedBaseFail": {
+    "message": "Target (1.95, 0.35) is 1.7847 m from the arm mount, far beyond max reach R_max = 1.10 m: the fixed base stretches the 3-link arm into a collinear singularity (w_raw → 0) and stalls at 0.6847 m. Switch in one click to compare 6-DoF whole-body coordination."
+  },
+  "wbik.presetHint.coordinatedReach": {
+    "message": "Same initial configuration and target (1.95, 0.35, 0.20): enabling 6-DoF whole-body coordination moves the base smoothly by 0.7255 m, converges to 0.000006 m at step 112, and maintains high manipulability (min w_raw = 2.5464) and healthy joint margins throughout."
+  },
+  "wbik.presetHint.jointLimitNullspace": {
+    "message": "The end effector stays fixed at its initial pose while the arm starts near a joint limit (margin_min = 0.0795): toggle no-nullspace / λ=0 exact orthogonality / λ=0.15 damped leakage and high-damping attenuation to quantify nullspace self-motion and the closed-form task-leakage identity."
+  },
+  "wbik.presetHint.singularityDamping": {
+    "message": "Launching near a collinear singularity q_a = [0, 0.005, -0.005]: compare tiny damping λ=1e-4 (645.4× gain spike, 279.5× saturation ratio), fixed damping λ=0.10 (peak capped by 1/(2λ)=5.0), and quadratic smooth adaptive damping."
+  },
+  "wbik.subVariantsLabel": {
+    "message": "Sub-Variant Quick Switch"
+  },
+  "wbik.variant.noNullspace": {
+    "message": "No Nullspace (k₀=0)"
+  },
+  "wbik.variant.nullspaceExactLambda0": {
+    "message": "Exact Orthogonal (λ=0, k₀=4)"
+  },
+  "wbik.variant.nullspaceDamped015": {
+    "message": "Damped Leakage (λ=0.15, k₀=4)"
+  },
+  "wbik.variant.nullspaceDampedAtten": {
+    "message": "Attenuated (λ=0.15 + Atten.)"
+  },
+  "wbik.variant.tinyDamping1e4": {
+    "message": "Tiny Damping (λ=1e-4)"
+  },
+  "wbik.variant.fixedDamping010": {
+    "message": "Fixed Damping (λ=0.10)"
+  },
+  "wbik.variant.adaptiveDamping": {
+    "message": "Adaptive Damping (λ_max=0.25)"
+  },
+  "wbik.quick.compareToWholeBody": {
+    "message": "Switch Same Target to 6-DoF Whole-Body"
+  },
+  "wbik.quick.compareToFixedBase": {
+    "message": "Switch Same Target Back to Fixed Base"
+  },
+  "wbik.overlayCounterpartLabel": {
+    "message": "Overlay Counterpart EE Trail"
+  },
+  "wbik.badge.convergedFmt": {
+    "message": "CONVERGED · Step {step}"
+  },
+  "wbik.badge.notConverged": {
+    "message": "NOT CONVERGED"
+  },
+  "wbik.badge.singularStop": {
+    "message": "SINGULAR STOP (λ=0)"
+  },
+  "wbik.badge.modeWholeBody": {
+    "message": "6-DoF WHOLE-BODY"
+  },
+  "wbik.badge.modeFixedBase": {
+    "message": "FIXED BASE (3-DoF)"
+  },
+  "wbik.badge.adaptiveDamping": {
+    "message": "ADAPTIVE λ(σ_min)"
+  },
+  "wbik.badge.fixedDampingFmt": {
+    "message": "FIXED λ={val}"
+  },
+  "wbik.badge.satCountFmt": {
+    "message": "SAT ×{count}"
+  },
+  "wbik.singularAlertBanner": {
+    "message": "Undamped singular abort: the current configuration triggered 3×3 Gaussian elimination singular rejection (pivot ≤ 1e-15). Increase fixed damping λ > 0, enable smooth adaptive damping, or switch to 6-DoF whole-body coordination."
+  },
+  "wbik.transport.play": {
+    "message": "Play"
+  },
+  "wbik.transport.pause": {
+    "message": "Pause"
+  },
+  "wbik.transport.stepBack": {
+    "message": "Prev Step"
+  },
+  "wbik.transport.stepForward": {
+    "message": "Next Step"
+  },
+  "wbik.transport.timelineLabel": {
+    "message": "Closed-loop timeline"
+  },
+  "wbik.transport.timelineReadoutFmt": {
+    "message": "Step {step} / {total} · t = {t} s"
+  },
+  "wbik.transport.jumpStart": {
+    "message": "Initial (Step 0)"
+  },
+  "wbik.transport.jumpConvergeFmt": {
+    "message": "Converged (Step {step})"
+  },
+  "wbik.transport.jumpPeakSatFmt": {
+    "message": "Peak Sat. (Step {step})"
+  },
+  "wbik.transport.jumpEnd": {
+    "message": "Final"
+  },
+  "wbik.paramsTitle": {
+    "message": "Target Pose & Whole-Body Control Parameters"
+  },
+  "wbik.target.sectionLabel": {
+    "message": "Desired end-effector pose x_des (canvas drag & keyboard trim)"
+  },
+  "wbik.target.xLabel": {
+    "message": "Target x_des"
+  },
+  "wbik.target.yLabel": {
+    "message": "Target y_des"
+  },
+  "wbik.target.phiLabel": {
+    "message": "Target Yaw φ_des"
+  },
+  "wbik.target.dragHint": {
+    "message": "Click or drag the red crosshair directly on the 2D canvas; once the handle is focused, use Arrow keys (±0.05 m, Shift ±0.01 m) and [ / ] to adjust orientation."
+  },
+  "wbik.mode.label": {
+    "message": "Base-Arm Coordination Mode"
+  },
+  "wbik.mode.fixedBase": {
+    "message": "Fixed Base (3-DoF)"
+  },
+  "wbik.mode.wholeBody": {
+    "message": "6-DoF Whole-Body"
+  },
+  "wbik.nullspace.sectionLabel": {
+    "message": "Nullspace Secondary Task (Joint-Limit Centering H_lim)"
+  },
+  "wbik.nullspace.toggleLabel": {
+    "message": "Enable Nullspace Projection (I − J^{#,W,λ} J) ξ₀"
+  },
+  "wbik.nullspace.gainLabel": {
+    "message": "Nullspace Gain k₀"
+  },
+  "wbik.nullspace.attenLabel": {
+    "message": "Damping Attenuation 1 / (1 + (λ/λ_ref)²)"
+  },
+  "wbik.nullspace.fixedBaseHint": {
+    "message": "Under a fixed base, the arm Jacobian is a square 3×3 matrix with no redundant nullspace (projection is identically zero when full-rank and λ=0)."
+  },
+  "wbik.nullspace.oneStepFmt": {
+    "message": "Step task leakage ‖J ξ_null‖ = {leak} · Closed-form residual = {err}"
+  },
+  "wbik.damping.sectionLabel": {
+    "message": "Damped Least-Squares (DLS) Strategy"
+  },
+  "wbik.damping.modeFixed": {
+    "message": "Fixed Damping λ"
+  },
+  "wbik.damping.modeAdaptive": {
+    "message": "Adaptive Damping λ(σ_min)"
+  },
+  "wbik.damping.fixedLabel": {
+    "message": "Fixed Damping λ"
+  },
+  "wbik.damping.quickLabel": {
+    "message": "λ Quick-Select Chips (switches to Fixed Damping)"
+  },
+  "wbik.damping.lambdaMaxLabel": {
+    "message": "Adaptive Cap λ_max"
+  },
+  "wbik.damping.sigmaThrLabel": {
+    "message": "Singularity Threshold σ_thr"
+  },
+  "wbik.damping.gainBoundFmt": {
+    "message": "Current λ = {lam} · Singular gain bound 1/(2λ) = {bound}"
+  },
+  "wbik.damping.gainUnbounded": {
+    "message": "Current λ = 0 (undamped: exact orthogonality, but unbounded singular gain ∞)"
+  },
+  "wbik.ws.title": {
+    "message": "Top-Down 2D Whole-Body Workspace & 2×2 Translational Manipulability Ellipse"
+  },
+  "wbik.ws.ariaLabel": {
+    "message": "2D top-down workspace canvas showing the omnidirectional base and 3-link arm configuration, initial and current arm max-reach circles, base and end-effector trails, 2×2 translational manipulability ellipse, and draggable target pose."
+  },
+  "wbik.ws.tagFmt": {
+    "message": "R_max = {reach} m · Mount dist {dist} m"
+  },
+  "wbik.ws.targetHandleAriaFmt": {
+    "message": "Draggable target pose handle at x={x} m, y={y} m, yaw {phi} rad; use Arrow keys to fine-tune"
+  },
+  "wbik.ws.pillBaseStart": {
+    "message": "Start"
+  },
+  "wbik.ws.pillTarget": {
+    "message": "Target x_des"
+  },
+  "wbik.ws.pillOutOfReach": {
+    "message": "Out of reach"
+  },
+  "wbik.ws.pillNearSingular": {
+    "message": "Near singular"
+  },
+  "wbik.legend.baseTrail": {
+    "message": "Base trail"
+  },
+  "wbik.legend.eeTrail": {
+    "message": "EE trail"
+  },
+  "wbik.legend.counterpart": {
+    "message": "Counterpart EE trail"
+  },
+  "wbik.legend.reachNow": {
+    "message": "Current arm reach (R_max=1.10 m)"
+  },
+  "wbik.legend.reachInit": {
+    "message": "Initial reach ref."
+  },
+  "wbik.legend.ellipse": {
+    "message": "2×2 translational manipulability ellipse (scaled)"
+  },
+  "wbik.legend.jointHealth": {
+    "message": "Joint color: Green ≥20% · Amber 10–20% · Red <10% margin"
+  },
+  "wbik.ws.footnoteFmt": {
+    "message": "Base q_b = ({xb} m, {yb} m, {thb} rad) · EE x_ee = ({xee} m, {yee} m, {phiee} rad) · 2×2 semi-axes ({a}, {b})"
+  },
+  "wbik.joints.title": {
+    "message": "3-Joint Limit Margin Tracks & Uniform Velocity Saturation"
+  },
+  "wbik.joints.ariaLabel": {
+    "message": "Arm joint limit and velocity saturation panel displaying q1, q2, q3 within hard bounds, preferred midpoints, margin percentages, and uniform velocity saturation ratio."
+  },
+  "wbik.joints.tagFmt": {
+    "message": "H_lim = {h} · Min margin {margin}%"
+  },
+  "wbik.joints.trackSatLabel": {
+    "message": "Sat. ratio max|ξ|/ξ_max"
+  },
+  "wbik.joints.satOkTag": {
+    "message": "OK"
+  },
+  "wbik.joints.satActiveTag": {
+    "message": "SAT"
+  },
+  "wbik.joints.legendPref": {
+    "message": "Tick = preferred center q_pref"
+  },
+  "wbik.joints.legendDanger": {
+    "message": "End bands = 10% near-limit caution zone"
+  },
+  "wbik.joints.legendSatLine": {
+    "message": "1.0× dashed = uniform velocity scaling threshold (direction-preserving)"
+  },
+  "wbik.joints.footnoteFmt": {
+    "message": "Cmd ξ_cmd = [vx={vx}, vy={vy} m/s, ωz={wz} | q̇=({dq1}, {dq2}, {dq3}) rad/s] · Sat. steps {sat}/{tot}"
+  },
+  "wbik.curve.title": {
+    "message": "End-Effector Tracking Error & σ_min / Manipulability Dual-Axis Curves"
+  },
+  "wbik.curve.ariaLabel": {
+    "message": "Dual-axis time-series chart: left axis shows end-effector position error pos_err_m and 0.005 m convergence threshold; right axis shows σ_min or Yoshikawa manipulability w_raw with σ_thr damping activation zone. Click to jump to a step."
+  },
+  "wbik.curve.metricSigma": {
+    "message": "Right axis: σ_min"
+  },
+  "wbik.curve.metricManip": {
+    "message": "Right axis: w_raw"
+  },
+  "wbik.curve.legendPosErr": {
+    "message": "Position error pos_err_m (left axis)"
+  },
+  "wbik.curve.legendTolLine": {
+    "message": "0.005 m convergence threshold"
+  },
+  "wbik.curve.legendRightSigma": {
+    "message": "Min singular value σ_min (right axis)"
+  },
+  "wbik.curve.legendRightManip": {
+    "message": "Yoshikawa manipulability w_raw (right axis)"
+  },
+  "wbik.curve.legendDampZone": {
+    "message": "σ_min < σ_thr damping activation zone"
+  },
+  "wbik.curve.footnoteFmt": {
+    "message": "Step {step}: pos_err = {pos} m · ori_err = {ori} rad · σ_min = {sig} · w_raw = {wraw} · λ = {lam} (click curve to jump)"
+  },
+  "wbik.kpi.errTitle": {
+    "message": "Current EE Position / Yaw Error"
+  },
+  "wbik.kpi.errSubFmt": {
+    "message": "Final {fpos} m · Yaw {ori} rad · Conv. step {cstep}"
+  },
+  "wbik.kpi.singTitle": {
+    "message": "Min Singular Value σ_min / w_raw"
+  },
+  "wbik.kpi.singSubFmt": {
+    "message": "w_scaled = {wsc} · Cond. κ = {cond}"
+  },
+  "wbik.kpi.dampTitle": {
+    "message": "Active Damping λ / Task Leakage"
+  },
+  "wbik.kpi.dampSubFmt": {
+    "message": "Peak gain {pgain}× · Max leak {mleak}"
+  },
+  "wbik.kpi.marginTitle": {
+    "message": "Min Joint Margin / Base Travel"
+  },
+  "wbik.kpi.marginSubFmt": {
+    "message": "H_lim = {h} · Base travel {travel} m"
+  },
+  "wbik.table.title": {
+    "message": "Four-Preset Live Comparison Table (Computed in Browser Kernel; Click Row to Switch)"
+  },
+  "wbik.table.colExp": {
+    "message": "Experiment / Variant"
+  },
+  "wbik.table.colMode": {
+    "message": "DoFs"
+  },
+  "wbik.table.colConv": {
+    "message": "Conv."
+  },
+  "wbik.table.colPosErr": {
+    "message": "Final Err (m)"
+  },
+  "wbik.table.colWRaw": {
+    "message": "Final w_raw"
+  },
+  "wbik.table.colMargin": {
+    "message": "Final Margin"
+  },
+  "wbik.table.colGain": {
+    "message": "Peak Gain"
+  },
+  "wbik.table.colLeak": {
+    "message": "Max Leak"
+  },
+  "wbik.table.colTravel": {
+    "message": "Base Travel (m)"
+  },
+  "wbik.table.convYesFmt": {
+    "message": "Step {step}"
+  },
+  "wbik.table.convNo": {
+    "message": "No"
+  },
+  "wbik.table.activeTag": {
+    "message": "Active"
+  },
+  "wbik.table.orthSummaryFmt": {
+    "message": "One-step nullspace orthogonality & leakage (joint_limit_nullspace): λ=0 → {l0} · λ=0.15 → {l15} · λ=0.15+atten → {l15a}; exact collinear w_raw = {wcol}"
+  },
+  "wbik.fmt.meters": {
+    "message": "{val} m"
+  },
+  "wbik.fmt.rad": {
+    "message": "{val} rad"
+  },
+  "wbik.fmt.pct": {
+    "message": "{val}%"
+  },
+  "wbik.fmt.times": {
+    "message": "{val}×"
+  },
+  "wbik.fmt.notConvergedDash": {
+    "message": "—"
   }
 }

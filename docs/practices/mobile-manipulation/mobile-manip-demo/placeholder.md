@@ -192,7 +192,7 @@ $$
 :::warning[阻尼项 $\lambda > 0$ 导致的轻微任务泄漏边界]
 当 $\lambda = 0$ 且 $\mathbf{J}_{\text{wb}}$ 满行秩时，$\mathbf{J}_{\text{wb}}\mathbf{J}_{\text{wb}}^{\#,\mathbf{W},0} = \mathbf{I}_6$，第二项满足严格的零空间正交性 $\mathbf{J}_{\text{wb}}(\mathbf{I} - \mathbf{J}_{\text{wb}}^{\#,\mathbf{W},0}\mathbf{J}_{\text{wb}})\boldsymbol{\xi}_0 = \mathbf{0}$，次级任务完全不会扰动末端速度。然而一旦启用 $\lambda > 0$（生产中为防奇异几乎必须启用），$\mathbf{J}_{\text{wb}}\mathbf{J}_{\text{wb}}^{\#,\mathbf{W},\lambda} \ne \mathbf{I}_6$，导致**次级任务 $\boldsymbol{\xi}_0$ 会向主任务空间产生轻微泄漏**——在奇异点附近尤其明显。工程上应在远离奇异区使用极小阻尼或自适应阻尼，并在接近奇异或高阻尼激活时同步衰减 $k_0$，防止底座自发“顶偏”末端对准。
 
-想亲手在纯 CPU 上对比固定底盘不可达 vs 6-DoF 全身协同可达、量化 $\lambda = 0$ 正交误差与 $\lambda > 0$ 任务泄漏闭式恒等式以及奇异阻尼增益保护，可直接运行配套的 [移动操作底盘-机械臂零空间全身协同（Whole-Body IK）沙盒](/docs/practices/mobile-manipulation/mobile-manip-demo/whole-body-ik-sandbox)（纯 Python 3 标准库、13 项确定性单测，仅教学运动学验证，不含动力学/碰撞场或网页交互台）。
+想亲手在浏览器或纯 CPU 上对比固定底盘不可达 vs 6-DoF 全身协同可达、量化 $\lambda = 0$ 正交误差与 $\lambda > 0$ 任务泄漏闭式恒等式以及奇异阻尼增益保护，可直接体验配套的 [移动操作底盘-机械臂零空间全身协同（Whole-Body IK）沙盒与交互演示台](/docs/practices/mobile-manipulation/mobile-manip-demo/whole-body-ik-sandbox#interactive-playground)（内置纯 TypeScript 浏览器交互台与纯 Python 3 标准库 13 项确定性单测，仅教学运动学验证，不含动力学或碰撞场）。
 :::
 
 ### 4.2 典型次级任务、QP 硬约束与双时间尺度闭环 \{#qp-constraints-and-loop}

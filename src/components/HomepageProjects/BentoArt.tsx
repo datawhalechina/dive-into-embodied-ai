@@ -11,7 +11,7 @@ interface BentoArtProps {
 export function BentoArt({variant}: BentoArtProps): React.JSX.Element {
   switch (variant) {
     case 'labs': {
-      // Exact 7+7+6 = 20 component matrix colored by LabsArcade category taxonomy.
+      // Exact 7×3 = 21 symmetric component matrix colored by LabsArcade category taxonomy.
       const tiles: Array<{row: number; col: number; colsInRow: number; tone: string; glyph: string}> = [
         {row: 0, col: 0, colsInRow: 7, tone: 'blue', glyph: 'cube'},
         {row: 0, col: 1, colsInRow: 7, tone: 'orange', glyph: 'shield'},
@@ -27,12 +27,13 @@ export function BentoArt({variant}: BentoArtProps): React.JSX.Element {
         {row: 1, col: 4, colsInRow: 7, tone: 'blue', glyph: 'curve'},
         {row: 1, col: 5, colsInRow: 7, tone: 'blue', glyph: 'arm'},
         {row: 1, col: 6, colsInRow: 7, tone: 'blue', glyph: 'target'},
-        {row: 2, col: 0, colsInRow: 6, tone: 'teal', glyph: 'detour'},
-        {row: 2, col: 1, colsInRow: 6, tone: 'teal', glyph: 'graph'},
-        {row: 2, col: 2, colsInRow: 6, tone: 'teal', glyph: 'cone'},
-        {row: 2, col: 3, colsInRow: 6, tone: 'amber', glyph: 'grid'},
-        {row: 2, col: 4, colsInRow: 6, tone: 'amber', glyph: 'pole'},
-        {row: 2, col: 5, colsInRow: 6, tone: 'amber', glyph: 'bars'},
+        {row: 2, col: 0, colsInRow: 7, tone: 'teal', glyph: 'detour'},
+        {row: 2, col: 1, colsInRow: 7, tone: 'teal', glyph: 'graph'},
+        {row: 2, col: 2, colsInRow: 7, tone: 'teal', glyph: 'wbik'},
+        {row: 2, col: 3, colsInRow: 7, tone: 'teal', glyph: 'cone'},
+        {row: 2, col: 4, colsInRow: 7, tone: 'amber', glyph: 'grid'},
+        {row: 2, col: 5, colsInRow: 7, tone: 'amber', glyph: 'pole'},
+        {row: 2, col: 6, colsInRow: 7, tone: 'amber', glyph: 'bars'},
       ];
 
       return (
@@ -73,7 +74,7 @@ export function BentoArt({variant}: BentoArtProps): React.JSX.Element {
             fontFamily="monospace"
             fill="var(--bento-muted)"
           >
-            /labs · 20-LAB CONSOLE
+            /labs · 21-LAB CONSOLE
           </text>
           <text
             x="388"
@@ -84,10 +85,10 @@ export function BentoArt({variant}: BentoArtProps): React.JSX.Element {
             fontFamily="monospace"
             fill="var(--bento-blue)"
           >
-            20 ACTIVE
+            21 ACTIVE
           </text>
 
-          {/* 20 module cells */}
+          {/* 21 module cells (7×3 symmetric matrix) */}
           {tiles.map((tile, i) => {
             const gap = tile.colsInRow === 7 ? 6 : 7;
             const totalW = 356;
@@ -218,6 +219,13 @@ export function BentoArt({variant}: BentoArtProps): React.JSX.Element {
                     <circle cx={cx - 14} cy={y + 18} r="2.4" />
                     <circle cx={cx} cy={y + 9} r="2.4" />
                     <circle cx={cx + 13} cy={y + 18} r="2.4" />
+                  </g>
+                )}
+                {tile.glyph === 'wbik' && (
+                  <g fill="none" stroke={stroke} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x={cx - 14} y={y + 13} width="9" height="8" rx="2" fill={stroke} opacity="0.45" />
+                    <polyline points={`${cx - 5},${y + 17} ${cx + 2},${y + 9} ${cx + 12},${y + 10}`} />
+                    <circle cx={cx + 12} cy={y + 10} r="2.2" fill={stroke} />
                   </g>
                 )}
                 {tile.glyph === 'cone' && (

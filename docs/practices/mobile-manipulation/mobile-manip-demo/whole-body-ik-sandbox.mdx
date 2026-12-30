@@ -3,8 +3,10 @@ title: "移动操作底盘-机械臂零空间全身协同（Whole-Body IK）沙�
 sidebar_label: "全身协同 IK 沙盒"
 sidebar_position: 5
 displayed_sidebar: practicesMobileManipulationSidebar
-description: "纯 Python 3 标准库实现平面全向底盘（m_b=3）+ 三连杆机械臂（n_a=3，6-DoF 追踪 SE(2) 位姿）全身协调逆运动学（Whole-Body IK）教学沙盒：解析 FK/雅可比、3×3 部分主元高斯消元与 Jacobi 奇异值分解、Yoshikawa 可操作度、加权阻尼最小二乘伪逆（DLS）、零空间关节限位回避与任务泄漏量化、自适应阻尼保护与 13 项确定性单测。"
+description: "纯 Python 3 标准库实现平面全向底盘（m_b=3）+ 三连杆机械臂（n_a=3，6-DoF 追踪 SE(2) 位姿）全身协调逆运动学（Whole-Body IK）教学沙盒，配套纯 TypeScript 浏览器交互演示台（WholeBodyIkPlayground）：解析 FK/雅可比、3×3 部分主元高斯消元与 Jacobi 奇异值分解、Yoshikawa 可操作度、加权阻尼最小二乘伪逆（DLS）、零空间关节限位回避与任务泄漏量化、自适应阻尼保护与 13 项确定性单测。"
 ---
+
+import WholeBodyIkPlayground from '@site/src/components/docs/practices/WholeBodyIkPlayground';
 
 # 移动操作底盘-机械臂零空间全身协同（Whole-Body IK）沙盒
 
@@ -15,12 +17,12 @@ description: "纯 Python 3 标准库实现平面全向底盘（m_b=3）+ 三连�
 3. **靠近共线奇异点时，为什么极小阻尼会炸出数百倍速度尖峰？** DLS 奇异增益上界 $1/(2\lambda)$ 在闭环里如何发挥保护作用，平滑自适应阻尼在临界阈值 $\sigma_{\text{thr}}$ 附近又有什么调参陷阱？
 4. **为什么混合了线速度与角速度的 Yoshikawa 可操作度要警惕量纲？** 用纯标准库通过 Gram 矩阵 $\mathbf{J}\mathbf{J}^\top$ 求奇异值时，浮点舍入地板为何会落在 $O(\sqrt{\varepsilon_{\text{mach}}}) \approx 1.5 \times 10^{-8}$？
 
-为此，本实战在 [`codes/practices/mobile-manipulation/whole-body-ik-sandbox/`](https://github.com/datawhalechina/dive-into-embodied-ai/tree/master/codes/practices/mobile-manipulation/whole-body-ik-sandbox) 交付一套**纯 Python 3 标准库**（零第三方依赖、无需 GPU、MuJoCo、Pinocchio 或 ROS 2）的平面 6-DoF 全身协调逆运动学教学沙盒，配套四组对照实验、UTF-8 JSONL 逐拍轨迹导出与 13 项确定性 `unittest` 单元测试。
+为此，本实战在 [`codes/practices/mobile-manipulation/whole-body-ik-sandbox/`](https://github.com/datawhalechina/dive-into-embodied-ai/tree/master/codes/practices/mobile-manipulation/whole-body-ik-sandbox) 交付一套**纯 Python 3 标准库**（零第三方依赖、无需 GPU、MuJoCo、Pinocchio 或 ROS 2）的平面 6-DoF 全身协调逆运动学教学沙盒，配套浏览器交互演示台（`WholeBodyIkPlayground`）、四组对照实验、UTF-8 JSONL 逐拍轨迹导出与 13 项确定性 `unittest` 单元测试。
 
 :::danger[教学免责声明与适用边界]
 - **合成确定性纯运动学教学基准**：本沙盒仅建模平面全向底盘（$n_b = m_b = 3$）+ 三连杆平面旋转臂（$n_a = 3$），追踪 $\mathrm{SE}(2)$ 位姿 $[x_{ee}, y_{ee}, \phi_{ee}]^\top$，**不包含**刚体动力学、质心倾翻约束、碰撞距离场（SDF）、接触力/阻抗或电机/制动器滞后。
 - **零冒充基准声明**：本沙盒**不构成**对 Pinocchio、Crocoddyl、NVIDIA cuRobo、MoveIt 2 或 NEO（Haviland et al., 2022）的性能对比，也不对应任何真机或 GPU 评测成绩。
-- **无网页交互台与安全替代声明**：本沙盒仅提供本地命令行与 Python 单元测试（当前不配套浏览器交互演示台）。软件层速度缩放与限位夹紧**绝不可替代**三维 QP 全身控制器、碰撞检测、ISO 10218-1/2:2025 风险评估或硬接线急停 / 安全转矩关断（STO）回路。
+- **安全替代声明**：本沙盒与浏览器交互演示台均仅作教学运动学验证。软件层速度缩放与限位夹紧**绝不可替代**三维 QP 全身控制器、碰撞检测、ISO 10218-1/2:2025 风险评估或硬接线急停 / 安全转矩关断（STO）回路。
 - **验证口径诚实声明**：正文全部单测与 CLI 数值均逐字取自本地 **Python 3.14.5**（纯 CPU，零第三方依赖）真实运行结果。
 :::
 
@@ -58,6 +60,17 @@ flowchart LR
 | `q_a_min` / `q_a_max` | `(-2.2, -2.4, -2.2)` / `(2.2, 2.4, 2.2)` rad | 三关节对称位置硬限位（强制 `q_a_min[i] < q_a_max[i]`） |
 | `xi_max` | `(0.50, 0.50, 1.00, 1.50, 1.80, 2.00)` | 独立驱动速度上限（`m/s`、`m/s`、`rad/s`、`rad/s`、`rad/s`、`rad/s`） |
 | `pos_tol_m` / `ori_tol_rad` | `0.005` m / `0.01` rad | 闭环收敛判据 |
+
+### 1.2 交互式浏览器演示台：底盘-机械臂零空间全身协同（Whole-Body IK）演示台 \{#interactive-playground}
+
+下方演示台采用零外部依赖纯 TypeScript，1:1 移植本沙盒 `kinematics.py` 与 `simulator.py` 中的全部解析运动学、3×3 部分主元高斯消元、对称 Jacobi 特征值分解、加权 DLS 伪逆、零空间投影、平滑自适应阻尼与统一比例速度饱和逻辑。可直接切换 4 组标准对照实验及子变体，在俯视 2D 画布上直接拖拽目标位姿 $(x_{\text{des}}, y_{\text{des}}, \phi_{\text{des}})$，实时切换固定底盘 vs 6-DoF 全身协同、零空间开关与高阻尼衰减开关、固定阻尼 vs 自适应阻尼（含 $\lambda \in \{0, 10^{-4}, 0.10, 0.15\}$ 快选），同屏联动观察 $2\times 2$ 平移可操作度椭圆、三关节限位裕度条与 `pos_err_m` / $\sigma_{\min}$ / $w_{\text{raw}}$ 双轴时间曲线。
+
+<WholeBodyIkPlayground />
+
+:::note[浏览器镜像精度校验与安全边界说明]
+- **逐项数值一致性核验**：使用 `node --experimental-strip-types` 直接对照 `python3 run_sandbox.py --experiment all --json --trace-out` 校验全部 4 组实验共 8 个子变体（**280** 个汇总字段与 **1,340** 行逐拍轨迹中的 **40,200** 个非条件数数值字段及 **1,147** 个良态 $\sigma_{\min} \ge 10^{-3}$ 条件数字段），格式化输出最大绝对误差均为 **`0.00e+0`**（未舍入零空间泄漏差值 $\le 8.93 \times 10^{-17}$，式 $\eqref{eq:wbik-nullspace-leak}$ 闭式泄漏恒等式残差实测 **`1.52e-17`**）。仅在 `fixed_base_fail` 彻底拉直共线奇异尾部（$\sigma_{\min} \sim 10^{-8}$ 的浮点地板区），倒数 $\kappa = \sigma_{\max}/\sigma_{\min}$ 按 §2.2 机制放大跨运行时 `sin/cos` 的 1-ULP 舍入差异。
+- **教学适用范围**：浏览器交互台与 Python 沙盒均为纯运动学 2D 教学原型，不含动力学、碰撞距离场或执行器滞后，绝不可替代三维 QP 全身控制器、碰撞检测、ISO 10218-1/2:2025 风险评估或硬接线急停 / STO 回路。完整 13 项 `unittest` 安全与数值审计仍以 §3 Python CLI 为准。
+:::
 
 ## 2. 数学模型与符号定义 \{#math-model}
 
@@ -117,7 +130,7 @@ $$
 
 :::warning[混合量纲与 Gram 矩阵精度边界]
 1. **混合量纲提醒**：未缩放时（$L_c$ 缺省），任务空间同时包含平移（`m/s`）与旋转（`rad/s`），因此原始可操作度 `w_raw` 受参考长度尺度影响，不宜跨不同臂长平台直接比较绝对值；显式传入 `char_length_m = L_c` 后，角速度行按 $L_c$ 等比例放大（单测已校验 `w(L_c=2.0) == 2 * w(L_c=1.0)`）。
-2. **Gram 矩阵舍入地板**：纯标准库实现通过对对称 $3\times 3$ 矩阵 $\mathbf{J}\mathbf{J}^\top$ 执行循环 Jacobi 特征值分解再开方求 $\sigma_i$。在严格共线奇异（$q_a = \mathbf{0}$）下，未旋转时（$\theta_b = 0$）雅可比第 0 行恒零、$\sigma_3$ 精确到 `< 1e-12`；但旋转至 $\theta_b = 0.4\ \text{rad}$ 后，$\mathbf{J}\mathbf{J}^\top$ 将奇异值平方，浮点舍入误差落在 $O(\varepsilon_{\text{mach}})$，开方后给出 $O(\sqrt{\varepsilon_{\text{mach}}}) \approx 7.45 \times 10^{-9}$。这是 Gram 特征值方法的经典数值特征，而非运动学模型误差。
+2. **Gram 矩阵舍入地板**：纯标准库实现通过对对称 $3\times 3$ 矩阵 $\mathbf{J}\mathbf{J}^\top$ 执行循环 Jacobi 特征值分解再开方求 $\sigma_i$。在严格共线奇异（$q_a = \mathbf{0}$）下，未旋转时（$\theta_b = 0$）雅可比第 0 行恒零、$\sigma_3$ 精确到 `< 1e-12`；但旋转至 $\theta_b = 0.4\ \text{rad}$ 后，$\mathbf{J}\mathbf{J}^\top$ 将奇异值平方，浮点舍入误差落在 $O(\varepsilon_{\text{mach}})$，开方后落在 $O(\sqrt{\varepsilon_{\text{mach}}}) \approx 1.5 \times 10^{-8}$ 量级（本例 $\theta_b = 0.4\ \text{rad}$ 实测 $\sigma_3 \approx 7.45 \times 10^{-9}$）。这是 Gram 特征值方法的经典数值特征，而非运动学模型误差。
 :::
 
 ### 2.3 加权 DLS 伪逆、奇异增益上界与任务泄漏闭式恒等式 \{#dls-and-leakage}

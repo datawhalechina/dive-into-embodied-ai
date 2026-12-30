@@ -76,6 +76,9 @@ const LAZY_LABS: Partial<Record<LabId, React.LazyExoticComponent<AnyComponent>>>
   'vln-topo': React.lazy(
     () => import('@site/src/components/docs/practices/VlnTopoPlayground') as Promise<{default: AnyComponent}>,
   ),
+  'whole-body-ik': React.lazy(
+    () => import('@site/src/components/docs/practices/WholeBodyIkPlayground') as Promise<{default: AnyComponent}>,
+  ),
   'sensor-calibration': React.lazy(
     () =>
       import('@site/src/components/docs/foundations/perception/SensorCalibrationPlayground') as Promise<{

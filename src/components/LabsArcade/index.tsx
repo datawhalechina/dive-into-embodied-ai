@@ -627,8 +627,10 @@ export default function LabsArcade(): React.JSX.Element {
                 const isWide =
                   !isFeatured &&
                   symmetricBento &&
-                  lab.category === 'safety' &&
-                  (categoryFilter === 'all' || categoryFilter === 'safety');
+                  ((lab.category === 'safety' &&
+                    (categoryFilter === 'all' || categoryFilter === 'safety')) ||
+                    (lab.category === 'navigation' &&
+                      (categoryFilter === 'all' || categoryFilter === 'navigation')));
                 const spanMode = isFeatured ? '12' : isWide ? '6' : '4';
 
                 return (

@@ -147,12 +147,12 @@ export default function HomepageProjects(): React.JSX.Element {
       span: 7,
       tone: 'blue',
       kicker: translate({id: 'home.bento.labsKicker', message: '游乐场入口 · /labs'}),
-      title: translate({id: 'home.bento.labsTitle', message: '20 个交互实验室游乐场'}),
+      title: translate({id: 'home.bento.labsTitle', message: '21 个交互实验室游乐场'}),
       description: translate({
         id: 'home.bento.labsDesc',
-        message: '一站汇集安全闯关、VLA 动作分块与三频时序、LIPM 抗推平衡、SysID 标定、VLN 拓扑规划与强化学习微沙盒，即点即玩并支持本地探索打卡。',
+        message: '一站汇集安全闯关、VLA 动作分块与三频时序、LIPM 抗推平衡、SysID 标定、MPC/VLN/全身协同 IK 与强化学习微沙盒，即点即玩并支持本地探索打卡。',
       }),
-      tag: translate({id: 'home.bento.labsTag', message: '20 个交互组件 · 零配置即玩'}),
+      tag: translate({id: 'home.bento.labsTag', message: '21 个交互组件 · 零配置即玩'}),
       to: '/labs',
       icon: LayoutGrid,
       tiers: ['browser'],
@@ -260,11 +260,11 @@ export default function HomepageProjects(): React.JSX.Element {
       title: translate({id: 'home.more.mobileTitle', message: '移动操作与自主导航（SLAM / VLN）'}),
       description: translate({
         id: 'home.more.mobileDesc',
-        message: '串联 SLAM + Nav2、纯 CPU MPC / MPPI 避障（14 项单测）、VLN 与基础模型前沿（NaVILA / Uni-NaVid / StreamVLN / InternVLA-N1）、拓扑防死循环（12 项单测）、传感器同步标定（15 项单测）、全身协同 IK（13 项单测）与 RUA 编排。',
+        message: '串联 SLAM + Nav2、纯 CPU MPC / MPPI 避障（14 项单测）、VLN 与基础模型前沿（NaVILA / Uni-NaVid / StreamVLN / InternVLA-N1）、拓扑防死循环（12 项单测）、传感器同步标定（15 项单测）、全身协同 IK（13 项单测 + 交互台）与 RUA 编排。',
       }),
       to: '/docs/practices/mobile-manipulation/placeholder',
       icon: Compass,
-      tiers: ['cpu', 'gpu'],
+      tiers: ['browser', 'cpu', 'gpu'],
     },
     {
       title: translate({id: 'home.more.bimanualTitle', message: '双臂协同阻抗与内力沙盒'}),
@@ -350,11 +350,11 @@ export default function HomepageProjects(): React.JSX.Element {
       title: translate({id: 'home.more.wholeBodyIkTitle', message: '全身协同 IK 零空间沙盒'}),
       description: translate({
         id: 'home.more.wholeBodyIkShort',
-        message: '纯标准库平面 6-DoF 全身雅可比与 13 项单测，验证加权 DLS 阻尼保护、Jacobi 奇异值可操作度、关节限位回避与 λ > 0 任务泄漏恒等式。',
+        message: '纯标准库平面 6-DoF 全身雅可比、13 项单测 + WholeBodyIkPlayground 交互台，验证加权 DLS 阻尼保护、Jacobi 奇异值可操作度、关节限位回避与 λ > 0 任务泄漏恒等式。',
       }),
       to: '/docs/practices/mobile-manipulation/mobile-manip-demo/whole-body-ik-sandbox',
       icon: Move3d,
-      tiers: ['cpu'],
+      tiers: ['browser', 'cpu'],
     },
     {
       title: translate({id: 'home.more.sysidTitle', message: 'SysID 执行器辨识与校准沙盒'}),
