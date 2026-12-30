@@ -73,21 +73,22 @@ Osservazioni visive + Istruzioni linguistiche
 | 19 | VLA con ragionamento spaziale e nuovi modelli open source | Ragionamento su profondità/traiettorie, Flow Matching KV per livello, allineamento implicito FLARE e co-addestramento con ponte di gradiente in MolmoAct / MolmoAct2, InternVLA-M1, GR00T N1.5/N1.6 e WALL-OSS-0.5 |
 | 20 | Frontiere del post-addestramento RL per VLA | Come SimpleVLA-RL, RLinf / RLinf-VLA e GRPO spingono il post-addestramento RL in simulazione su larga scala con ricompense sparse di esito, campionamento dinamico e pipeline GPU eterogenee |
 | 21 | VLA con rappresentazione spaziale 3D, diffusione cross-embodiment e memoria a lungo orizzonte | Iniezione geometrica, allineamento tramite heatmap ortografiche, scaling su oltre 10.000 ore di dati UMI e meccanismi di memoria a lungo orizzonte in SpatialVLA, PointVLA, BridgeVLA / BridgeVLA++, RDT2 (VQ / FM / UltraFast) e MemoryVLA / MemoryVLA++ / SimpleMemVLA |
+| 22 | VLA con chunking adattivo delle azioni e correzione asincrona in tempo reale | Correzione residua per passo, troncamento adattivo su entropia dell'azione/attenzione e geometria di denoising, consenso sulle conseguenze con modello del mondo, riutilizzo della coda e budget adattivo di denoising in A2C2, AAC, Knowing When to Stop, GeoAAC, CA³C e VLA-Rolling |
 
 ## 5. Consigli di lettura \{#5-阅读建议}
 
-- Ordine consigliato: `1 -> 2 -> 3 -> ... -> 20 -> 21`
-- Se sei orientato al deployment ingegneristico: leggi prima `5 -> 10 -> 13 -> 14 -> 15 -> 16 -> 17 -> 18 -> 19 -> 20 -> 21 -> 11`
-- Se sei orientato alla selezione open source: leggi prima `5 -> 8 -> 14 -> 19 -> 20 -> 21 -> 15 -> 16 -> 17 -> 18 -> 13`
-- Se sei orientato alla modellazione dell'azione: leggi prima `6 -> 7 -> 8 -> 9 -> 15 -> 16 -> 17 -> 18 -> 19 -> 20 -> 21`
+- Ordine consigliato: `1 -> 2 -> 3 -> ... -> 21 -> 22`
+- Se sei orientato al deployment ingegneristico: leggi prima `5 -> 10 -> 13 -> 14 -> 15 -> 16 -> 17 -> 18 -> 19 -> 20 -> 21 -> 22 -> 11`
+- Se sei orientato alla selezione open source: leggi prima `5 -> 8 -> 14 -> 19 -> 20 -> 21 -> 22 -> 15 -> 16 -> 17 -> 18 -> 13`
+- Se sei orientato alla modellazione dell'azione: leggi prima `6 -> 7 -> 8 -> 9 -> 15 -> 16 -> 17 -> 18 -> 19 -> 20 -> 21 -> 22`
 - Se sei orientato a contatto e manipolazione forza/tatto: leggi prima `6 -> 7 -> 8 -> 13 -> 15 -> 17 -> 18`
 - Se sei orientato ai dati e allo scaling: leggi prima `4 -> 8 -> 9 -> 16 -> 19 -> 21 -> 18 -> 11 -> 20`
 - Se sei orientato al post-addestramento con apprendimento per rinforzo: leggi prima `5 -> 8 -> 11 -> 14 -> 20`
-- Se sei orientato alle tendenze di frontiera: leggi prima `1 -> 9 -> 11 -> 12 -> 15 -> 16 -> 17 -> 18 -> 19 -> 20 -> 21`
+- Se sei orientato alle tendenze di frontiera: leggi prima `1 -> 9 -> 11 -> 12 -> 15 -> 16 -> 17 -> 18 -> 19 -> 20 -> 21 -> 22`
 
 ## 6. Indice dei capitoli \{#6-章节目录}
 
-Questa guida introduttiva e tutti i capitoli della serie (capitoli 1–21) sono tradotti in italiano.
+Questa guida introduttiva e tutti i capitoli della serie (capitoli 1–22) sono tradotti in italiano.
 
 - [1. Una linea dal linguaggio all'azione](/docs/foundations/vla/vla_landscape)
 - [2. RT-1: perché 3 Hz e perché 256 bin](/docs/foundations/vla/rt1_architecture)
@@ -110,6 +111,7 @@ Questa guida introduttiva e tutti i capitoli della serie (capitoli 1–21) sono 
 - [19. VLA con ragionamento spaziale ed evoluzione della nuova generazione di modelli open source: MolmoAct / MolmoAct2, InternVLA-M1, GR00T N1.5/N1.6 e WALL-OSS-0.5](/docs/foundations/vla/action-reasoning-and-nextgen-open-vlas)
 - [20. Frontiere del post-addestramento RL per VLA: SimpleVLA-RL, RLinf / RLinf-VLA e scalabilità con GRPO](/docs/foundations/vla/vla-rl-post-training)
 - [21. VLA con rappresentazione spaziale 3D, diffusione cross-embodiment e memoria a lungo orizzonte: SpatialVLA, PointVLA, BridgeVLA, RDT2 e MemoryVLA](/docs/foundations/vla/spatial-3d-and-memory-vlas)
+- [22. VLA con chunking adattivo delle azioni e correzione asincrona in tempo reale: A2C2, AAC, GeoAAC, CA³C e VLA-Rolling](/docs/foundations/vla/adaptive-action-chunking-and-correction)
 
 ## 7. Lettura coordinata con il filone dei modelli del mondo (WAM) \{#world-model-bridge}
 

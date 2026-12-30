@@ -73,17 +73,18 @@ displayed_sidebar: foundationsVlaSidebar
 | 19 | 空间推理型 VLA 与新一代开源基座 | MolmoAct / MolmoAct2、InternVLA-M1、GR00T N1.5/N1.6 与 WALL-OSS-0.5 的深度/轨迹推理、逐层 KV 流匹配、FLARE 隐式对齐与梯度桥接共训 |
 | 20 | VLA 强化学习后训练前沿 | SimpleVLA-RL、RLinf / RLinf-VLA 与 GRPO 如何以稀疏结果奖励、动态采样与异构 GPU 流水线推进规模化仿真 RL 后训练 |
 | 21 | 3D 空间表征、跨本体扩散与长程记忆 VLA | SpatialVLA、PointVLA、BridgeVLA / BridgeVLA++、RDT2（VQ / FM / UltraFast）与 MemoryVLA / MemoryVLA++ / SimpleMemVLA 的几何注入、正交热图对齐、万小时 UMI 规模化与长程记忆机制 |
+| 22 | 自适应动作分块与异步实时纠偏 VLA | A2C2、AAC、Knowing When to Stop、GeoAAC、CA³C 与 VLA-Rolling 的逐拍残差纠偏、动作/注意力熵与去噪几何自适应截断、世界模型后果共识及尾段复用与置信度引导去噪预算 |
 
 ## 5. 阅读建议
 
-- 推荐顺序:`1 -> 2 -> 3 -> ... -> 20 -> 21`
-- 若偏工程部署:优先读 `5 -> 10 -> 13 -> 14 -> 15 -> 16 -> 17 -> 18 -> 19 -> 20 -> 21 -> 11`
-- 若偏开源选型:优先读 `5 -> 8 -> 14 -> 19 -> 20 -> 21 -> 15 -> 16 -> 17 -> 18 -> 13`
-- 若偏动作建模:优先读 `6 -> 7 -> 8 -> 9 -> 15 -> 16 -> 17 -> 18 -> 19 -> 20 -> 21`
+- 推荐顺序:`1 -> 2 -> 3 -> ... -> 21 -> 22`
+- 若偏工程部署:优先读 `5 -> 10 -> 13 -> 14 -> 15 -> 16 -> 17 -> 18 -> 19 -> 20 -> 21 -> 22 -> 11`
+- 若偏开源选型:优先读 `5 -> 8 -> 14 -> 19 -> 20 -> 21 -> 22 -> 15 -> 16 -> 17 -> 18 -> 13`
+- 若偏动作建模:优先读 `6 -> 7 -> 8 -> 9 -> 15 -> 16 -> 17 -> 18 -> 19 -> 20 -> 21 -> 22`
 - 若偏接触与力/触觉操作:优先读 `6 -> 7 -> 8 -> 13 -> 15 -> 17 -> 18`
 - 若偏数据与扩规模:优先读 `4 -> 8 -> 9 -> 16 -> 19 -> 21 -> 18 -> 11 -> 20`
 - 若偏强化学习后训练:优先读 `5 -> 8 -> 11 -> 14 -> 20`
-- 若偏前沿趋势:优先读 `1 -> 9 -> 11 -> 12 -> 15 -> 16 -> 17 -> 18 -> 19 -> 20 -> 21`
+- 若偏前沿趋势:优先读 `1 -> 9 -> 11 -> 12 -> 15 -> 16 -> 17 -> 18 -> 19 -> 20 -> 21 -> 22`
 
 ## 6. 章节目录
 
@@ -108,6 +109,7 @@ displayed_sidebar: foundationsVlaSidebar
 - [19. 空间推理型 VLA 与新一代开源基座演进：MolmoAct / MolmoAct2、InternVLA-M1、GR00T N1.5/N1.6 与 WALL-OSS-0.5](/docs/foundations/vla/action-reasoning-and-nextgen-open-vlas)
 - [20. VLA 强化学习后训练前沿：SimpleVLA-RL、RLinf / RLinf-VLA 与 GRPO 规模化](/docs/foundations/vla/vla-rl-post-training)
 - [21. 3D 空间表征、跨本体扩散与长程记忆 VLA：SpatialVLA、PointVLA、BridgeVLA、RDT2 与 MemoryVLA](/docs/foundations/vla/spatial-3d-and-memory-vlas)
+- [22. 自适应动作分块与异步实时纠偏 VLA：A2C2、AAC、GeoAAC、CA³C 与 VLA-Rolling](/docs/foundations/vla/adaptive-action-chunking-and-correction)
 
 ## 7. 与世界模型（WAM）主线的协同阅读 \{#world-model-bridge}
 
