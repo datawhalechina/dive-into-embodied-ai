@@ -313,7 +313,7 @@ export const SKILL_NODES: readonly SkillNodeMeta[] = [
         to: '/docs/foundations/agentic-robotics/safety-alignment-and-cbf-guardrails',
       },
     ],
-    labs: ['rua-safety', 'cbf-safety-filter', 'safety-envelope', 'rekep-constraint'],
+    labs: ['rua-safety', 'cbf-safety-filter', 'safety-envelope', 'async-rua-latency', 'rekep-constraint'],
   },
   // Layer 4: Four End-to-End Robot Practices
   {
@@ -360,7 +360,7 @@ export const SKILL_NODES: readonly SkillNodeMeta[] = [
         to: '/docs/practices/robot-arm/data-collection/so101-lerobot-real',
       },
     ],
-    labs: ['rua-safety', 'bimanual-impedance', 'rekep-constraint', 'cbf-safety-filter', 'safety-envelope'],
+    labs: ['rua-safety', 'bimanual-impedance', 'rekep-constraint', 'cbf-safety-filter', 'safety-envelope', 'async-rua-latency'],
   },
   {
     id: 'mobile-manipulation',

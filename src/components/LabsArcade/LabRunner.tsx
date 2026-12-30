@@ -37,6 +37,12 @@ const LAZY_LABS: Partial<Record<LabId, React.LazyExoticComponent<AnyComponent>>>
   'safety-envelope': React.lazy(
     () => import('@site/src/components/docs/practices/SafetyEnvelopePlayground') as Promise<{default: AnyComponent}>,
   ),
+  'async-rua-latency': React.lazy(
+    () =>
+      import('@site/src/components/docs/practices/AsyncRuaLatencyPlayground') as Promise<{
+        default: AnyComponent;
+      }>,
+  ),
   'action-chunking': React.lazy(
     () => import('@site/src/components/docs/foundations/vla/ActionChunkingPlayground') as Promise<{default: AnyComponent}>,
   ),

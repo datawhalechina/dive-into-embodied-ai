@@ -644,6 +644,10 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.moreProjects[data-cols='2'] > .moreCard:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .moreProjects[data-cols='1'] {
   grid-template-columns: 1fr;
 }
@@ -784,6 +788,10 @@
   .moreProjects[data-cols='2'],
   .moreProjects[data-cols='3'] {
     grid-template-columns: 1fr;
+  }
+
+  .moreProjects[data-cols='2'] > .moreCard:last-child:nth-child(odd) {
+    grid-column: auto;
   }
 
   .grid[data-count='1'] .card {

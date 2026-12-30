@@ -3,8 +3,10 @@ title: "异步 Action-Stop 解耦 RUA 调度与时延评测沙盒"
 sidebar_label: "异步 RUA 时延沙盒"
 sidebar_position: 5
 displayed_sidebar: practicesRobotArmSidebar
-description: "纯 Python 3 标准库实现 100 Hz 教学级异步 Action-Stop 解耦 RUA 调度与时延敏感任务评测沙盒：对比串行阻塞、3D 感知卸载与 FlashRUA 风格异步解耦（QuickSpotter）在四档时钟推进倍率 gamma、移动目标拦截、突发危险急停、慢规划器尾部抖动与传感帧过期场景下的延迟、超调与制动距离，含 12 项确定性单测与 AST 安全审计。"
+description: "纯 Python 3 标准库实现 100 Hz 教学级异步 Action-Stop 解耦 RUA 调度与时延敏感任务评测沙盒，配套纯 TypeScript 浏览器交互演示台（AsyncRuaLatencyPlayground）：对比串行阻塞、3D 感知卸载与 FlashRUA 风格异步解耦（QuickSpotter）在四档时钟推进倍率 gamma、移动目标拦截、突发危险急停、慢规划器尾部抖动与传感帧过期场景下的延迟、超调与制动距离，含 12 项确定性单测与 AST 安全审计。"
 ---
+
+import AsyncRuaLatencyPlayground from '@site/src/components/docs/practices/AsyncRuaLatencyPlayground';
 
 # 异步 Action-Stop 解耦 RUA 调度与时延评测沙盒
 
@@ -92,6 +94,18 @@ sequenceDiagram
 | [`safety-envelope-sandbox`](/docs/practices/robot-arm/safety-envelope-sandbox) | `100 Hz` 1D 人机碰撞与包络 | SSM 保护性分离距离、PFL 碰撞力/压强与夹挤、反射惯量、减速度违背与抱闸滞后 | 给出**物理能量与包络预算**；本沙盒量化**调度结构造成的反应延迟与超调差异** |
 | [`cbf-safety-filter-sandbox`](/docs/practices/robot-arm/cbf-safety-filter-sandbox) | `100 Hz` 2D 点质量 CBF-QP | 圆盘/盒边界前向不变性、对称鞍点死锁、漂移饱和不可行 `fail-closed` | 负责**逐拍控制向量安全滤波**；本沙盒验证**上层 RUA 动作-停止异步解耦** |
 | **本沙盒 `async-rua-latency-sandbox`** | **`100 Hz` 1D 移动目标 / 突发危险** | **三代架构时延对比、`gamma` 时钟漂移消融、尾部抖动隔离、帧龄/监测超时 `fail-closed`** | **把 [RUA 第 7 章](/docs/foundations/agentic-robotics/realtime-rua-harnesses-and-benchmarks) 与 [VLA 第 13 章](/docs/foundations/vla/edge-deployment-and-tri-rate-architecture) 的快慢解耦落为纯 CPU 可验证实验** |
+
+### 1.3 交互式浏览器演示台：异步 Action-Stop 解耦 RUA 时延与急停制动演示台 \{#interactive-playground}
+
+下方演示台在浏览器端以纯 TypeScript（零外部依赖）1:1 镜像本沙盒的 `models.py`、`simulator.py` 与 `run_sandbox.py`。支持一键切换 4 组预设实验（`serial_vs_async`、`sudden_hazard_stop`、`jitter_spike`、`stale_observation`），切换四档时钟推进倍率 $\gamma \in \{0,\, 1/8,\, 1/4,\, 1\}$，实时调节慢规划推理周期倍率（`0.50×–2.00×`）、尾部抖动突增 `T_jitter`（`0.00–2.00 s`）、帧龄上限 `max_frame_age`（`0.05–0.50 s`）与注入帧龄 `a_spot`（`0.00–0.45 s`），并可播放/单步/快进或拖曳时间轴，同屏观测三代架构并发时间轴与联动 1D 轨道、急停反应滑行 `d_react` 与机械制动 `d_brake` 越界超调对比条、带 `time_budget_ok` / `space_budget_ok` 细项的诚实 `preempt_margin_all_ok` 判定卡，以及 `4+1` 传感故障矩阵和 `SafetyInterlock` 接触隔离与严格布尔防重放复位微演练。
+
+<AsyncRuaLatencyPlayground />
+
+:::note[浏览器镜像 vs Python CLI 对照边界与免责声明]
+- **严格数值对齐的核心内核**：三代合成架构配置（`serial_blocking` / `offloaded_serial` / `flash_async_decoupled`）、同步回合延迟分解、`compute_idle_sim_drift`、闭式停机距离、`check_preempt_margin`（对同步耦合架构诚实传入真实 `agent_wait_s + jitter_s` 与 `tau_act_s`）、Python 风格 round-half-to-even 量化拍数、单拍精确常减速度制动积分、`check_spotter_gate` 帧龄/监测延迟 `fail-closed` 门禁及 `SafetyInterlock` 严格 `operator_ack === true` 与幂等防重放账本均逐项镜像 Python 源码。使用 `node --experimental-strip-types` 直接对照 `python3 run_sandbox.py --experiment all --json` 校验全部 4 组默认预设（共 **455** 个字段），最大绝对误差实测为 **`0.00e+0`**（严格低于 $10^{-10}$ 门禁阈值）。
+- **交互参数范围说明**：`1.00×` 推理倍率与各预设默认参数（`T_jitter = 0.00 s / 1.20 s`、`max_frame_age = 0.25 s`、`a_spot = 0.02 s / 0.30 s`）与 Python CLI 完全比特级一致；拖动滑块调节慢规划推理倍率或注入帧龄后，可实时检验快慢解耦边界与门禁翻转行为。
+- **合成教学参数与安全红线**：本演示台全部时延、速度、减速度与场景几何均为合成教学占位参数，**不等价、亦绝不冒充**官方 `RUABench` 榜单或论文实测数据，更**绝不可替代**认证安全控制器、安全 PLC、硬接线 `STO / SS1` 功能安全回路或 ISO 10218-1/2:2025 风险评估。全部 12 项确定性 `unittest` 单测（含 AST 纯标准库审计）及本地 UTF-8 JSONL 导出仍以第 3、4 节 Python CLI 为准。
+:::
 
 ## 2. 数学模型与合成参数说明 \{#math-model}
 

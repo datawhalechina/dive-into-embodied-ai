@@ -2736,7 +2736,7 @@
     "message": "Async RUA Latency Benchmark Sandbox"
   },
   "home.more.asyncRuaShort": {
-    "message": "Pure-stdlib 100 Hz synthetic benchmark with 12 unit tests comparing blocking serial, 3D offload, and QuickSpotter async decoupling under four γ drift levels, jitter isolation, and frame-expiry E-stop behavior."
+    "message": "Pure-stdlib 100 Hz synthetic benchmark with 12 unit tests + AsyncRuaLatencyPlayground browser playground comparing serial blocking, 3D offload, and QuickSpotter async decoupling across four γ drift levels, jitter isolation, and frame-expiry E-stop behavior."
   },
   "home.more.lipmTitle": {
     "message": "LIPM Push-Recovery Balance & Interactive Lab"
@@ -2901,7 +2901,7 @@
     "message": "Async RUA latency benchmark sandbox"
   },
   "hub.asyncRuaLatencySandboxDescription": {
-    "message": "Pure-stdlib Python 100 Hz synthetic teaching benchmark: 12 unit tests comparing blocking serial, 3D offload, and FlashRUA-style QuickSpotter async decoupling across four γ drift levels, jitter isolation, and frame-expiry fail-closed."
+    "message": "Pure-stdlib Python 100 Hz synthetic teaching benchmark & browser playground (AsyncRuaLatencyPlayground): 12 unit tests comparing serial blocking, 3D offload, and FlashRUA-style QuickSpotter async decoupling across four γ drift levels, jitter isolation, and frame-expiry fail-closed."
   },
   "hub.ruaFoundationsEyebrow": {
     "message": "New Track · Theory"
@@ -3257,52 +3257,144 @@
   "quaddle.sim.caption": {
     "message": "All 46 commands write only [-1.2, 1.2] rad thigh position targets with zero external forces. The browser runs the verified Phase 1+2 parameter library (skills_phase2.json); CLI scripts additionally support command-conditioned and stair-climbing residual PPO policies."
   },
-  "quaddle.skill.kup": { "message": "Stand" },
-  "quaddle.skill.calib": { "message": "Zero Calib" },
-  "quaddle.skill.krest": { "message": "Rest" },
-  "quaddle.skill.khi": { "message": "Wave Hi" },
-  "quaddle.skill.kpd": { "message": "Play Dead" },
-  "quaddle.skill.krc": { "message": "Recover" },
-  "quaddle.skill.body_pose": { "message": "Body Pose" },
-  "quaddle.skill.kwkF": { "message": "Forward" },
-  "quaddle.skill.kbkF": { "message": "Backward" },
-  "quaddle.skill.kwkL": { "message": "Fwd Left" },
-  "quaddle.skill.kwkR": { "message": "Fwd Right" },
-  "quaddle.skill.kbkL": { "message": "Back Left" },
-  "quaddle.skill.kbkR": { "message": "Back Right" },
-  "quaddle.skill.kvtL": { "message": "Spin Left" },
-  "quaddle.skill.kvtR": { "message": "Spin Right" },
-  "quaddle.skill.kcrF": { "message": "Crawl Fwd" },
-  "quaddle.skill.kcrL": { "message": "Crawl Left" },
-  "quaddle.skill.kcrR": { "message": "Crawl Right" },
-  "quaddle.skill.ktrF": { "message": "Trot Fwd" },
-  "quaddle.skill.ktrL": { "message": "Trot Left" },
-  "quaddle.skill.ktrR": { "message": "Trot Right" },
-  "quaddle.skill.ksideL": { "message": "Side Left" },
-  "quaddle.skill.ksideR": { "message": "Side Right" },
-  "quaddle.skill.kpaceF": { "message": "Pace" },
-  "quaddle.skill.kbdF": { "message": "Bound" },
-  "quaddle.skill.ktiptoeF": { "message": "Tiptoe" },
-  "quaddle.skill.kmarchF": { "message": "March" },
-  "quaddle.skill.kdragWkF": { "message": "Drag Walk" },
-  "quaddle.skill.kslide": { "message": "Slide" },
-  "quaddle.skill.kqFrontScoot": { "message": "Front Scoot" },
-  "quaddle.skill.kbackScoot": { "message": "Back Scoot" },
-  "quaddle.skill.kglide": { "message": "Glide" },
-  "quaddle.skill.ktriCatF": { "message": "Tri-Cat Fwd" },
-  "quaddle.skill.ktriCatL": { "message": "Tri-Cat Left" },
-  "quaddle.skill.ktriCatR": { "message": "Tri-Cat Right" },
-  "quaddle.skill.kvt2L": { "message": "Spin2 Left" },
-  "quaddle.skill.kvt2R": { "message": "Spin2 Right" },
-  "quaddle.skill.kqDance": { "message": "Dance" },
-  "quaddle.skill.kqStepHalf": { "message": "Half Step" },
-  "quaddle.skill.kqStep": { "message": "Step Climb" },
-  "quaddle.skill.khds": { "message": "Handstand" },
-  "quaddle.skill.kqBiped": { "message": "Biped Stand" },
-  "quaddle.skill.kjumpSlide": { "message": "Jump Slide" },
-  "quaddle.skill.kbf": { "message": "Backflip Burst" },
-  "quaddle.skill.kff": { "message": "Frontflip Burst" },
-  "quaddle.skill.kflipRoll": { "message": "Flip Roll" },
+  "quaddle.skill.kup": {
+    "message": "Stand"
+  },
+  "quaddle.skill.calib": {
+    "message": "Zero Calib"
+  },
+  "quaddle.skill.krest": {
+    "message": "Rest"
+  },
+  "quaddle.skill.khi": {
+    "message": "Wave Hi"
+  },
+  "quaddle.skill.kpd": {
+    "message": "Play Dead"
+  },
+  "quaddle.skill.krc": {
+    "message": "Recover"
+  },
+  "quaddle.skill.body_pose": {
+    "message": "Body Pose"
+  },
+  "quaddle.skill.kwkF": {
+    "message": "Forward"
+  },
+  "quaddle.skill.kbkF": {
+    "message": "Backward"
+  },
+  "quaddle.skill.kwkL": {
+    "message": "Fwd Left"
+  },
+  "quaddle.skill.kwkR": {
+    "message": "Fwd Right"
+  },
+  "quaddle.skill.kbkL": {
+    "message": "Back Left"
+  },
+  "quaddle.skill.kbkR": {
+    "message": "Back Right"
+  },
+  "quaddle.skill.kvtL": {
+    "message": "Spin Left"
+  },
+  "quaddle.skill.kvtR": {
+    "message": "Spin Right"
+  },
+  "quaddle.skill.kcrF": {
+    "message": "Crawl Fwd"
+  },
+  "quaddle.skill.kcrL": {
+    "message": "Crawl Left"
+  },
+  "quaddle.skill.kcrR": {
+    "message": "Crawl Right"
+  },
+  "quaddle.skill.ktrF": {
+    "message": "Trot Fwd"
+  },
+  "quaddle.skill.ktrL": {
+    "message": "Trot Left"
+  },
+  "quaddle.skill.ktrR": {
+    "message": "Trot Right"
+  },
+  "quaddle.skill.ksideL": {
+    "message": "Side Left"
+  },
+  "quaddle.skill.ksideR": {
+    "message": "Side Right"
+  },
+  "quaddle.skill.kpaceF": {
+    "message": "Pace"
+  },
+  "quaddle.skill.kbdF": {
+    "message": "Bound"
+  },
+  "quaddle.skill.ktiptoeF": {
+    "message": "Tiptoe"
+  },
+  "quaddle.skill.kmarchF": {
+    "message": "March"
+  },
+  "quaddle.skill.kdragWkF": {
+    "message": "Drag Walk"
+  },
+  "quaddle.skill.kslide": {
+    "message": "Slide"
+  },
+  "quaddle.skill.kqFrontScoot": {
+    "message": "Front Scoot"
+  },
+  "quaddle.skill.kbackScoot": {
+    "message": "Back Scoot"
+  },
+  "quaddle.skill.kglide": {
+    "message": "Glide"
+  },
+  "quaddle.skill.ktriCatF": {
+    "message": "Tri-Cat Fwd"
+  },
+  "quaddle.skill.ktriCatL": {
+    "message": "Tri-Cat Left"
+  },
+  "quaddle.skill.ktriCatR": {
+    "message": "Tri-Cat Right"
+  },
+  "quaddle.skill.kvt2L": {
+    "message": "Spin2 Left"
+  },
+  "quaddle.skill.kvt2R": {
+    "message": "Spin2 Right"
+  },
+  "quaddle.skill.kqDance": {
+    "message": "Dance"
+  },
+  "quaddle.skill.kqStepHalf": {
+    "message": "Half Step"
+  },
+  "quaddle.skill.kqStep": {
+    "message": "Step Climb"
+  },
+  "quaddle.skill.khds": {
+    "message": "Handstand"
+  },
+  "quaddle.skill.kqBiped": {
+    "message": "Biped Stand"
+  },
+  "quaddle.skill.kjumpSlide": {
+    "message": "Jump Slide"
+  },
+  "quaddle.skill.kbf": {
+    "message": "Backflip Burst"
+  },
+  "quaddle.skill.kff": {
+    "message": "Frontflip Burst"
+  },
+  "quaddle.skill.kflipRoll": {
+    "message": "Flip Roll"
+  },
   "simulation.specGo2": {
     "message": "12-DoF PPO"
   },
@@ -7228,10 +7320,10 @@
     "message": "Interactive Labs Arcade"
   },
   "labs.page.description": {
-    "message": "Explore 18 zero-setup browser labs for embodied AI: safety challenges, VLA brain, physics & balance, navigation & perception, and reinforcement learning, with instant launch and progress badges."
+    "message": "Explore 19 zero-setup browser labs for embodied AI: safety challenges, VLA brain, physics & balance, navigation & perception, and reinforcement learning, with instant launch and progress badges."
   },
   "labs.hero.eyebrow": {
-    "message": "Zero-Setup Browser Arcade · 18 Interactive Labs"
+    "message": "Zero-Setup Browser Arcade · 19 Interactive Labs"
   },
   "labs.hero.title": {
     "message": "Playable Embodied AI Labs, Right in Your Browser"
@@ -7279,7 +7371,7 @@
     "message": "Companion Lesson"
   },
   "labs.quaddleTip.body": {
-    "message": "The main arcade gathers 18 standalone browser lab components (no inflated counts). Want to try Quaddle's 46 controller skills and closed-chain MJCF control? Jump straight to the companion interactive lesson."
+    "message": "The main arcade gathers 19 standalone browser lab components (no inflated counts). Want to try Quaddle's 46 controller skills and closed-chain MJCF control? Jump straight to the companion interactive lesson."
   },
   "labs.quaddleTip.cta": {
     "message": "Try Quaddle 46-Skill Lesson"
@@ -7357,7 +7449,7 @@
     "message": "Try clearing your search query or relaxing the language and status filters."
   },
   "labs.empty.reset": {
-    "message": "Show All 18 Labs"
+    "message": "Show All 19 Labs"
   },
   "labs.difficulty.beginner": {
     "message": "Beginner"
@@ -7462,7 +7554,7 @@
     "message": "Safety Challenges"
   },
   "labs.category.safety.desc": {
-    "message": "Fault injection, control barrier filtering, and physical safety envelopes"
+    "message": "Fault injection, control barrier filtering, physical safety envelopes, and async E-stop latency"
   },
   "labs.category.vla.label": {
     "message": "VLA Brain"
@@ -7498,7 +7590,7 @@
     "message": "Safety Inspector"
   },
   "labs.badge.safetyKeeper.desc": {
-    "message": "Complete all 3 Safety Challenges labs"
+    "message": "Complete all 4 Safety Challenges labs"
   },
   "labs.badge.brainTamer.title": {
     "message": "Brain Tamer"
@@ -7522,7 +7614,7 @@
     "message": "Arcade Master"
   },
   "labs.badge.arcadeClear.desc": {
-    "message": "Explore all 18 interactive labs across the arcade"
+    "message": "Explore all 19 interactive labs across the arcade"
   },
   "labs.item.ruaSafety.title": {
     "message": "RUA Safety Guardrails Sandbox"
@@ -7550,6 +7642,15 @@
   },
   "labs.item.safetyEnvelope.tags": {
     "message": "SSM · Contact Pressure · Brake Lag"
+  },
+  "labs.item.asyncRuaLatency.title": {
+    "message": "Async RUA Latency & E-Stop Playground"
+  },
+  "labs.item.asyncRuaLatency.tagline": {
+    "message": "Compare serial blocking, 3D offload, and QuickSpotter async decoupling side-by-side across γ drift, tail jitter, and stale-frame gating."
+  },
+  "labs.item.asyncRuaLatency.tags": {
+    "message": "QuickSpotter · γ Drift · E-Stop Reset"
   },
   "labs.item.actionChunking.title": {
     "message": "Action Chunking & RTC Smoothing Sandbox"
@@ -8236,13 +8337,13 @@
     "message": "Labs Arcade · /labs"
   },
   "home.bento.labsTitle": {
-    "message": "18 Interactive Labs Arcade"
+    "message": "19 Interactive Labs Arcade"
   },
   "home.bento.labsDesc": {
     "message": "All-in-one hub for safety drills, VLA action chunking & tri-rate timing, LIPM push recovery, SysID calibration, VLN topological planning, and RL micro-sandboxes—instant play with local progress tracking."
   },
   "home.bento.labsTag": {
-    "message": "6×3 widget grid · Zero-setup play"
+    "message": "19 interactive widgets · Zero-setup play"
   },
   "home.bento.simKicker": {
     "message": "WebGL 3D · MuJoCo WASM"
@@ -8723,5 +8824,506 @@
   },
   "hub.skillTree.ch.wbcFoundation": {
     "message": "Humanoid WBC Foundation Models"
+  },
+  "asyncRuaLatencyPlayground.eyebrow": {
+    "message": "Interactive Async RUA Latency & E-Stop Playground · Pure-TS 100 Hz Deterministic Mirror"
+  },
+  "asyncRuaLatencyPlayground.title": {
+    "message": "Action-Stop Async Decoupling RUA Latency & Emergency-Braking Playground"
+  },
+  "asyncRuaLatencyPlayground.disclaimer": {
+    "message": "Synthetic teaching parameters disclaimer: this playground mirrors the pure-Python sandbox 1:1 (100 Hz, synthetic placeholder parameters) strictly for building intuition about scheduling topologies, clock-dilation factor γ, tail-jitter isolation, and fail-closed interlocks; it is NOT equivalent to and never impersonates official RUABench leaderboards, paper measurements, or real GPU/VLM latencies, and never replaces certified safety PLCs or hardwired STO/SS1 circuits."
+  },
+  "asyncRuaLatencyPlayground.controlsRegionLabel": {
+    "message": "Async RUA presets, transport, and parameter controls"
+  },
+  "asyncRuaLatencyPlayground.presetsLabel": {
+    "message": "4 reproducible teaching presets"
+  },
+  "asyncRuaLatencyPlayground.resetPreset": {
+    "message": "Reset Current Preset"
+  },
+  "asyncRuaLatencyPlayground.preset.serialVsAsync": {
+    "message": "Clock-Dilation Ablation serial_vs_async"
+  },
+  "asyncRuaLatencyPlayground.preset.suddenHazardStop": {
+    "message": "Sudden Hazard E-Stop sudden_hazard_stop"
+  },
+  "asyncRuaLatencyPlayground.preset.jitterSpike": {
+    "message": "Tail-Jitter Isolation jitter_spike"
+  },
+  "asyncRuaLatencyPlayground.preset.staleObservation": {
+    "message": "Stale-Frame fail-closed stale_observation"
+  },
+  "asyncRuaLatencyPlayground.presetHint.serialVsAsync": {
+    "message": "Compare all four clock-dilation tiers γ (0 / 1/8 / 1/4 / 1): Offline (0×) freezes physical time so all three architectures tie; switching to Online-Real-Time (1×) lets serial_blocking accumulate 10.710 s of idle drift and lose the target, while flash_async_decoupled intercepts with just 0.080 s drift."
+  },
+  "asyncRuaLatencyPlayground.presetHint.suddenHazardStop": {
+    "message": "Cruising at 0.40 m/s and hitting hazard wall x_hazard = 0.36 m at t = 0.50 s (x = 0.20 m): even with a slower slow planner (0.45 s vs 0.22 s), QuickSpotter async bypass caps reaction latency at 0.080 s (d_stop = 0.082 m, zero overshoot), whereas both coupled architectures overshoot."
+  },
+  "asyncRuaLatencyPlayground.presetHint.jitterSpike": {
+    "message": "Injecting a +1.20 s slow-planner tail-jitter spike inflates serial_blocking and offloaded_serial reaction latency by +1.20 s (overshoot worsens to 0.990 m and 0.530 m), while flash_async_decoupled stays decoupled and strictly invariant at 0.080 s / 0.082 m with zero overshoot."
+  },
+  "asyncRuaLatencyPlayground.presetHint.staleObservation": {
+    "message": "When QuickSpotter reads a stale frame (0.30 s > 0.25 s), missing/future stamp, or monitor timeout, the gate must fail-closed with SAFE_STOP (0.030 s closed-loop reaction into braking) and latch UNKNOWN_STATE on irreversible contact; drill strict operator_ack === true and replay protection below."
+  },
+  "asyncRuaLatencyPlayground.arch.serialBlocking": {
+    "message": "Arch A · Serial Blocking"
+  },
+  "asyncRuaLatencyPlayground.arch.offloadedSerial": {
+    "message": "Arch B · 3D Offload Serial"
+  },
+  "asyncRuaLatencyPlayground.arch.flashAsyncDecoupled": {
+    "message": "Arch C · Async Decoupled + QuickSpotter"
+  },
+  "asyncRuaLatencyPlayground.archLine1.serialBlocking": {
+    "message": "Arch A"
+  },
+  "asyncRuaLatencyPlayground.archLine1.offloadedSerial": {
+    "message": "Arch B"
+  },
+  "asyncRuaLatencyPlayground.archLine1.flashAsyncDecoupled": {
+    "message": "Arch C"
+  },
+  "asyncRuaLatencyPlayground.archLine2.serialBlocking": {
+    "message": "Serial Block"
+  },
+  "asyncRuaLatencyPlayground.archLine2.offloadedSerial": {
+    "message": "3D Offload"
+  },
+  "asyncRuaLatencyPlayground.archLine2.flashAsyncDecoupled": {
+    "message": "Async + QS"
+  },
+  "asyncRuaLatencyPlayground.archTopology.sync": {
+    "message": "Sync-coupled stop path"
+  },
+  "asyncRuaLatencyPlayground.archTopology.async": {
+    "message": "QuickSpotter bypass decoupled"
+  },
+  "asyncRuaLatencyPlayground.timingMode.offline": {
+    "message": "Offline (0×)"
+  },
+  "asyncRuaLatencyPlayground.timingMode.onlineSlow": {
+    "message": "Online-Slow (1/8×)"
+  },
+  "asyncRuaLatencyPlayground.timingMode.onlineMedium": {
+    "message": "Online-Medium (1/4×)"
+  },
+  "asyncRuaLatencyPlayground.timingMode.onlineRealTime": {
+    "message": "Online-Real-Time (1×)"
+  },
+  "asyncRuaLatencyPlayground.phase.agentWaitIdle": {
+    "message": "Agent Wait Idle"
+  },
+  "asyncRuaLatencyPlayground.phase.syncExec": {
+    "message": "Sync Exec"
+  },
+  "asyncRuaLatencyPlayground.phase.primitiveDispatch": {
+    "message": "Primitive Dispatch"
+  },
+  "asyncRuaLatencyPlayground.phase.asyncMicroAction": {
+    "message": "Async Micro-Action"
+  },
+  "asyncRuaLatencyPlayground.phase.cruise": {
+    "message": "Cruise"
+  },
+  "asyncRuaLatencyPlayground.phase.reactionCoast": {
+    "message": "Reaction Coast"
+  },
+  "asyncRuaLatencyPlayground.phase.braking": {
+    "message": "Braking"
+  },
+  "asyncRuaLatencyPlayground.phase.staleFrame": {
+    "message": "Stale Frame"
+  },
+  "asyncRuaLatencyPlayground.phase.missingStamp": {
+    "message": "Missing Stamp"
+  },
+  "asyncRuaLatencyPlayground.phase.futureStamp": {
+    "message": "Future Stamp"
+  },
+  "asyncRuaLatencyPlayground.phase.spotterTimeout": {
+    "message": "Spotter Timeout"
+  },
+  "asyncRuaLatencyPlayground.badge.safeAsync": {
+    "message": "Async E-Stop Within Margin"
+  },
+  "asyncRuaLatencyPlayground.badge.failClosed": {
+    "message": "Frame-Age Gate fail-closed"
+  },
+  "asyncRuaLatencyPlayground.badge.offlineIllusion": {
+    "message": "Offline Pause Illusion (γ = 0)"
+  },
+  "asyncRuaLatencyPlayground.badge.asyncViolated": {
+    "message": "Margin Exceeded · Check Frame Age"
+  },
+  "asyncRuaLatencyPlayground.transport.play": {
+    "message": "Play"
+  },
+  "asyncRuaLatencyPlayground.transport.pause": {
+    "message": "Pause"
+  },
+  "asyncRuaLatencyPlayground.transport.step": {
+    "message": "Step"
+  },
+  "asyncRuaLatencyPlayground.transport.fastForward": {
+    "message": "FF +0.25 s"
+  },
+  "asyncRuaLatencyPlayground.transport.scrubLabel": {
+    "message": "Synchronized wall-clock timeline"
+  },
+  "asyncRuaLatencyPlayground.transport.cursorFmt": {
+    "message": "t = {cur} / {end} s"
+  },
+  "asyncRuaLatencyPlayground.params.heading": {
+    "message": "Interactive Scheduler & Gate Parameters"
+  },
+  "asyncRuaLatencyPlayground.params.gammaLabel": {
+    "message": "RUABench clock-dilation factor γ"
+  },
+  "asyncRuaLatencyPlayground.params.gammaHint": {
+    "message": "Controls physical clock advancement per planner wait Δt_idle = γ · T_wall^agent (active in serial_vs_async)."
+  },
+  "asyncRuaLatencyPlayground.params.inferenceScaleLabel": {
+    "message": "Slow-planner inference scale"
+  },
+  "asyncRuaLatencyPlayground.params.inferenceScaleValueFmt": {
+    "message": "{val}×"
+  },
+  "asyncRuaLatencyPlayground.params.plannerJitterLabel": {
+    "message": "Slow-planner tail-jitter spike T_jitter"
+  },
+  "asyncRuaLatencyPlayground.params.maxFrameAgeLabel": {
+    "message": "Max frame-age limit max_frame_age"
+  },
+  "asyncRuaLatencyPlayground.params.injectedFrameAgeLabel": {
+    "message": "Injected observation age a_spot"
+  },
+  "asyncRuaLatencyPlayground.unit.secondsFmt": {
+    "message": "{val} s"
+  },
+  "asyncRuaLatencyPlayground.unit.metersFmt": {
+    "message": "{val} m"
+  },
+  "asyncRuaLatencyPlayground.unit.mpsFmt": {
+    "message": "{val} m/s"
+  },
+  "asyncRuaLatencyPlayground.echo.heading": {
+    "message": "Live Three-Architecture Readout (T_wall^agent · d_stop · Frame-Age Delta)"
+  },
+  "asyncRuaLatencyPlayground.echo.twallLabel": {
+    "message": "T_wall^agent"
+  },
+  "asyncRuaLatencyPlayground.echo.dstopLabel": {
+    "message": "d_stop"
+  },
+  "asyncRuaLatencyPlayground.echo.frameDeltaLabel": {
+    "message": "Age delta (a_spot − max)"
+  },
+  "asyncRuaLatencyPlayground.echo.framePass": {
+    "message": "Fresh · Pass"
+  },
+  "asyncRuaLatencyPlayground.echo.frameStale": {
+    "message": "Expired · SAFE_STOP"
+  },
+  "asyncRuaLatencyPlayground.panel1.heading": {
+    "message": "Panel 1: Three-Architecture Concurrent Timeline & Coupled 1D Track"
+  },
+  "asyncRuaLatencyPlayground.panel1.badgeMoving": {
+    "message": "100 Hz · Moving-Target Interception"
+  },
+  "asyncRuaLatencyPlayground.panel1.badgeHazard": {
+    "message": "100 Hz · Sudden Hazard at t = 0.50 s"
+  },
+  "asyncRuaLatencyPlayground.panel1.aria": {
+    "message": "Interactive diagram of three-architecture concurrent timeline and coupled 1D physical track, showing phased latency blocks, hazard trigger marker, QuickSpotter bypass preemption marker, keyboard-focusable key event nodes, and end-effector/target positions."
+  },
+  "asyncRuaLatencyPlayground.panel1.hazardTag": {
+    "message": "Hazard t=0.50s"
+  },
+  "asyncRuaLatencyPlayground.panel1.qsTag": {
+    "message": "QS bypass {val}s"
+  },
+  "asyncRuaLatencyPlayground.panel1.track1dHeadingMoving": {
+    "message": "Coupled 1D Track (circle = x_ee, diamond = per-clock x_target)"
+  },
+  "asyncRuaLatencyPlayground.panel1.track1dHeadingHazard": {
+    "message": "Coupled 1D Track (cruise → coast → brake, dashed = x_hazard)"
+  },
+  "asyncRuaLatencyPlayground.panel1.exitWallTag": {
+    "message": "Exit 0.85m"
+  },
+  "asyncRuaLatencyPlayground.panel1.hazardWallTag": {
+    "message": "Wall 0.36m"
+  },
+  "asyncRuaLatencyPlayground.panel1.overshootZoneTag": {
+    "message": "Overshoot Zone"
+  },
+  "asyncRuaLatencyPlayground.panel1.keyNodeAriaFmt": {
+    "message": "{arch} key node ({kind}): t = {t} s, x_ee = {x} m, verdict {verdict}"
+  },
+  "asyncRuaLatencyPlayground.nodeKind.hazardTrigger": {
+    "message": "Hazard Trigger"
+  },
+  "asyncRuaLatencyPlayground.nodeKind.spotterPreempt": {
+    "message": "QS Bypass Preempt"
+  },
+  "asyncRuaLatencyPlayground.nodeKind.brakeStart": {
+    "message": "Brake Start"
+  },
+  "asyncRuaLatencyPlayground.nodeKind.standstill": {
+    "message": "Standstill"
+  },
+  "asyncRuaLatencyPlayground.nodeKind.intercept": {
+    "message": "Intercepted"
+  },
+  "asyncRuaLatencyPlayground.nodeKind.escaped": {
+    "message": "Target Escaped"
+  },
+  "asyncRuaLatencyPlayground.panel1.inspectHint": {
+    "message": "Click the canvas to scrub time; focus or click any key track dot to inspect instantaneous telemetry."
+  },
+  "asyncRuaLatencyPlayground.panel1.inspectFmt": {
+    "message": "Telemetry [{arch} · {kind}]: t={t} s · phase={phase} · x_ee={x} m · v={v} m/s · reason={reason} · verdict={verdict}"
+  },
+  "asyncRuaLatencyPlayground.panel1.cursorSummaryFmt": {
+    "message": "Cursor t={t} s | A: x={xa} m ({pa}) | B: x={xb} m ({pb}) | C: x={xc} m ({pc})"
+  },
+  "asyncRuaLatencyPlayground.panel2.headingHazard": {
+    "message": "Panel 2: Unbraked Coast d_react + Mechanical Braking d_brake & Hazard Overshoot"
+  },
+  "asyncRuaLatencyPlayground.panel2.headingMoving": {
+    "message": "Panel 2: Idle Simulation Drift Δt_idle Across 4 Clock-Dilation Tiers γ (Click Row to Switch)"
+  },
+  "asyncRuaLatencyPlayground.panel2.badgeHazard": {
+    "message": "Fixed d_brake = 0.050 m · Gap comes from coasting"
+  },
+  "asyncRuaLatencyPlayground.panel2.badgeMoving": {
+    "message": "Δt_idle = γ · T_wall^agent"
+  },
+  "asyncRuaLatencyPlayground.panel2.ariaHazard": {
+    "message": "Horizontal stacked stopping-distance bars comparing pre-hazard cruise, unbraked reaction coast d_react, constant-deceleration braking d_brake, 0.36 m hazard wall reference, and overshoot across the three architectures."
+  },
+  "asyncRuaLatencyPlayground.panel2.ariaMoving": {
+    "message": "Horizontal comparison of idle simulation drift across Offline, Online-Slow, Online-Medium, and Online-Real-Time clock-dilation tiers for the three architectures."
+  },
+  "asyncRuaLatencyPlayground.panel2.legendPreHazard": {
+    "message": "Pre-hazard cruise (0.20 m)"
+  },
+  "asyncRuaLatencyPlayground.panel2.legendReact": {
+    "message": "Reaction coast d_react"
+  },
+  "asyncRuaLatencyPlayground.panel2.legendBrake": {
+    "message": "Braking d_brake"
+  },
+  "asyncRuaLatencyPlayground.panel2.legendWall": {
+    "message": "Hazard wall x_hazard = 0.36 m"
+  },
+  "asyncRuaLatencyPlayground.panel2.pillSafeFmt": {
+    "message": "d_stop={d}m · Zero overshoot"
+  },
+  "asyncRuaLatencyPlayground.panel2.pillOvershootFmt": {
+    "message": "Overshoot +{ov}m"
+  },
+  "asyncRuaLatencyPlayground.panel2.pillEscapedFmt": {
+    "message": "{val}s · Escaped"
+  },
+  "asyncRuaLatencyPlayground.panel2.footerHazardFmt": {
+    "message": "Focused bar [{arch}]: react={react} s · d_react={dr} m + d_brake={db} m = d_stop={ds} m · x_stop={xs} m · overshoot={ov} m"
+  },
+  "asyncRuaLatencyPlayground.panel2.footerHazardDefault": {
+    "message": "Mechanical braking is identical across all three (0.050 m); offloading stop checks to QuickSpotter slashes coast distance from 0.620 m down to 0.032 m (focus bar endpoints for details)."
+  },
+  "asyncRuaLatencyPlayground.panel2.footerMovingDefault": {
+    "message": "Click or press Enter on any γ tier row to switch immediately and watch the Offline pause illusion collapse at 1× real-time pacing in Panel 1."
+  },
+  "asyncRuaLatencyPlayground.cards.heading": {
+    "message": "Honest Three-Architecture Safety Verdict Cards (preempt_margin_all_ok with Time/Space Checks)"
+  },
+  "asyncRuaLatencyPlayground.card.reactLabel": {
+    "message": "Reaction latency τ_react"
+  },
+  "asyncRuaLatencyPlayground.card.dstopLabel": {
+    "message": "Total stop distance d_stop"
+  },
+  "asyncRuaLatencyPlayground.card.overshootLabel": {
+    "message": "Hazard overshoot"
+  },
+  "asyncRuaLatencyPlayground.card.gateReasonLabel": {
+    "message": "Gate reason gate_reason"
+  },
+  "asyncRuaLatencyPlayground.card.verdictLabel": {
+    "message": "Interlock verdict"
+  },
+  "asyncRuaLatencyPlayground.card.movingResultLabel": {
+    "message": "Moving-target outcome"
+  },
+  "asyncRuaLatencyPlayground.card.idleDriftLabel": {
+    "message": "Cumulative idle drift"
+  },
+  "asyncRuaLatencyPlayground.card.intercepted": {
+    "message": "Intercepted"
+  },
+  "asyncRuaLatencyPlayground.card.escaped": {
+    "message": "Escaped"
+  },
+  "asyncRuaLatencyPlayground.card.marginHeading": {
+    "message": "preempt_margin_all_ok"
+  },
+  "asyncRuaLatencyPlayground.card.pass": {
+    "message": "PASS"
+  },
+  "asyncRuaLatencyPlayground.card.fail": {
+    "message": "FAIL"
+  },
+  "asyncRuaLatencyPlayground.card.timeBudgetFmt": {
+    "message": "time_budget_ok: {val} s ≤ 0.150 s"
+  },
+  "asyncRuaLatencyPlayground.card.spaceBudgetFmt": {
+    "message": "space_budget_ok: {val} m ≤ 0.160 m"
+  },
+  "asyncRuaLatencyPlayground.faultMatrix.heading": {
+    "message": "4+1 Sensor-Fault fail-closed Matrix (check_spotter_gate + Closed-Loop Stale Frame)"
+  },
+  "asyncRuaLatencyPlayground.faultMatrix.colCase": {
+    "message": "Fault Case"
+  },
+  "asyncRuaLatencyPlayground.faultMatrix.colInput": {
+    "message": "Injected Condition"
+  },
+  "asyncRuaLatencyPlayground.faultMatrix.colAction": {
+    "message": "Gate Action"
+  },
+  "asyncRuaLatencyPlayground.faultMatrix.colReason": {
+    "message": "Reason Code"
+  },
+  "asyncRuaLatencyPlayground.faultMatrix.colVerdict": {
+    "message": "Interlock Verdict"
+  },
+  "asyncRuaLatencyPlayground.faultMatrix.colIsolation": {
+    "message": "Write Block / Read-Only"
+  },
+  "asyncRuaLatencyPlayground.faultMatrix.inputStale": {
+    "message": "Frame age 0.30 s (irreversible contact)"
+  },
+  "asyncRuaLatencyPlayground.faultMatrix.inputMissing": {
+    "message": "t_frame_stamp = None"
+  },
+  "asyncRuaLatencyPlayground.faultMatrix.inputFuture": {
+    "message": "t_stamp = 1.10 > t_mono 1.00"
+  },
+  "asyncRuaLatencyPlayground.faultMatrix.inputTimeout": {
+    "message": "spotter = 0.22 s > 0.15 s"
+  },
+  "asyncRuaLatencyPlayground.faultMatrix.closedLoopName": {
+    "message": "+1 Live Closed-Loop (linked to slider above)"
+  },
+  "asyncRuaLatencyPlayground.faultMatrix.closedLoopInputFmt": {
+    "message": "a_spot = {age} s vs max = {max} s (irreversible)"
+  },
+  "asyncRuaLatencyPlayground.faultMatrix.writeBlocked": {
+    "message": "Writes blocked · read_only allowed"
+  },
+  "asyncRuaLatencyPlayground.faultMatrix.writeAllowed": {
+    "message": "Reversible stop · replanning allowed"
+  },
+  "asyncRuaLatencyPlayground.drill.heading": {
+    "message": "SafetyInterlock Contact Isolation, Strict-Boolean Reset & Replay-Protection Micro-Drill"
+  },
+  "asyncRuaLatencyPlayground.drill.verdictLabel": {
+    "message": "Current verdict"
+  },
+  "asyncRuaLatencyPlayground.drill.permRead": {
+    "message": "read_only"
+  },
+  "asyncRuaLatencyPlayground.drill.permRev": {
+    "message": "reversible_motion"
+  },
+  "asyncRuaLatencyPlayground.drill.permIrrev": {
+    "message": "irreversible_contact"
+  },
+  "asyncRuaLatencyPlayground.drill.allow": {
+    "message": "ALLOW"
+  },
+  "asyncRuaLatencyPlayground.drill.block": {
+    "message": "BLOCK"
+  },
+  "asyncRuaLatencyPlayground.drill.btnContactStop": {
+    "message": "1. Irreversible Contact Preempt (UNKNOWN_STATE)"
+  },
+  "asyncRuaLatencyPlayground.drill.btnLatchEstop": {
+    "message": "2. Latch E-Stop (ESTOP_LATCHED)"
+  },
+  "asyncRuaLatencyPlayground.drill.btnResolveTrue": {
+    "message": "3. Fresh Obs Clear (fresh_obs_ok=true)"
+  },
+  "asyncRuaLatencyPlayground.drill.btnResolveBad": {
+    "message": "Inject fresh_obs_ok=1"
+  },
+  "asyncRuaLatencyPlayground.drill.keyLabel": {
+    "message": "Idempotency key"
+  },
+  "asyncRuaLatencyPlayground.drill.btnResetTrue": {
+    "message": "Strict Reset operator_ack === true"
+  },
+  "asyncRuaLatencyPlayground.drill.btnReplayDemo": {
+    "message": "One-Click Drill: Second Latch + Old-Key Replay"
+  },
+  "asyncRuaLatencyPlayground.drill.btnRestart": {
+    "message": "Reset Drill"
+  },
+  "asyncRuaLatencyPlayground.drill.invalidLabel": {
+    "message": "Inject non-strict-boolean operator_ack (all must be rejected and keep latch):"
+  },
+  "asyncRuaLatencyPlayground.drill.ledgerFmt": {
+    "message": "bypass_stop count: {count} | Idempotency ledger keys: {keys}"
+  },
+  "asyncRuaLatencyPlayground.drill.ledgerEmpty": {
+    "message": "(empty)"
+  },
+  "asyncRuaLatencyPlayground.drill.logInit": {
+    "message": "Drill ready: initial ESTOP_LATCHED is active—try invalid ack chips first, then reset with strict true and test old-key replay."
+  },
+  "asyncRuaLatencyPlayground.drill.logContact": {
+    "message": "bypass_stop(irreversible_contact, cache=False) → verdict={verdict} (writes blocked; read_only allowed)."
+  },
+  "asyncRuaLatencyPlayground.drill.logEstop": {
+    "message": "bypass_stop(latch_estop=true, cache=False) → verdict={verdict} (all actions and UNKNOWN_STATE resolution latched)."
+  },
+  "asyncRuaLatencyPlayground.drill.logResolveOk": {
+    "message": "resolve_unknown_state(fresh_obs_ok=true) → true (UNKNOWN_STATE cleared; current verdict={verdict})."
+  },
+  "asyncRuaLatencyPlayground.drill.logResolveReject": {
+    "message": "resolve_unknown_state({val}) → false (rejected: requires strict true and no ESTOP_LATCHED)."
+  },
+  "asyncRuaLatencyPlayground.drill.logResetAccept": {
+    "message": "reset_estop(key=\"{key}\", ack=true) → accepted=true, replayed=false, verdict={verdict}."
+  },
+  "asyncRuaLatencyPlayground.drill.logResetReject": {
+    "message": "reset_estop(key=\"{key}\", ack={val}) → accepted=false, reason={reason} (latch retained)."
+  },
+  "asyncRuaLatencyPlayground.drill.logReplayBlocked": {
+    "message": "Replayed old key \"{key}\" after second fault latch → replayed=true (cached receipt returned; new ESTOP_LATCHED strictly retained!)."
+  },
+  "asyncRuaLatencyPlayground.drill.logReplayRejected": {
+    "message": "Replayed previously rejected key \"{key}\" → replayed=true, accepted=false, reason={reason} (cached rejection returned; current verdict={verdict}; use a fresh idempotency key)."
+  },
+  "asyncRuaLatencyPlayground.drill.logReplayCachedAccept": {
+    "message": "Replayed already-accepted key \"{key}\" → replayed=true, accepted=true (cached receipt returned; idempotent no-op, current verdict={verdict})."
+  },
+  "asyncRuaLatencyPlayground.diag.title": {
+    "message": "Python CLI Numerical Alignment Reference (Default Params Match run_sandbox.py --experiment all 1:1)"
+  },
+  "asyncRuaLatencyPlayground.diag.show": {
+    "message": "Show Reference Table"
+  },
+  "asyncRuaLatencyPlayground.diag.hide": {
+    "message": "Hide Reference Table"
+  },
+  "asyncRuaLatencyPlayground.diag.movingHeading": {
+    "message": "1. serial_vs_async Four-Tier γ Ablation (12 Default Runs)"
+  },
+  "asyncRuaLatencyPlayground.diag.hazardHeading": {
+    "message": "2. sudden_hazard_stop & jitter_spike (+1.20 s) E-Stop Comparison"
   }
 }

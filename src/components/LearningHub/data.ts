@@ -56,6 +56,7 @@ export type FoundationGroup = {id: string; title: string; lead: string; descript
 //   src/components/docs/practices/RekepConstraintPlayground,
 //   src/components/docs/practices/SafetyEnvelopePlayground,
 //   src/components/docs/practices/CbfSafetyFilterPlayground,
+//   src/components/docs/practices/AsyncRuaLatencyPlayground,
 //   src/components/docs/practices/SysidActuatorPlayground,
 //   src/components/docs/foundations/vla/ActionChunkingPlayground,
 //   src/components/docs/foundations/vla/TriRateTimelinePlayground,
@@ -108,7 +109,7 @@ export function practiceGroups(): PracticeGroup[] {
         {title: t.rekepSandbox, to: '/docs/practices/robot-arm/rekep-constraint-sandbox', description: t.rekepSandboxDescription, tags: 'SE(2) · LM · 13 Tests', meta: t.metaBrowser, tone: 'free', hardware: ['browser', 'cpu'], topics: ['arm', 'rua'], interactive: true, hasCode: true},
         {title: t.safetyEnvelopeSandbox, to: '/docs/practices/robot-arm/safety-envelope-sandbox', description: t.safetyEnvelopeSandboxDescription, tags: 'SSM · PFL · 16 Tests', meta: t.metaBrowser, tone: 'free', hardware: ['browser', 'cpu'], topics: ['arm', 'rua'], interactive: true, hasCode: true},
         {title: t.cbfSafetyFilterSandbox, to: '/docs/practices/robot-arm/cbf-safety-filter-sandbox', description: t.cbfSafetyFilterSandboxDescription, tags: 'CBF-QP · Fail-Closed · 12 Tests', meta: t.metaBrowser, tone: 'free', hardware: ['browser', 'cpu'], topics: ['arm', 'rua'], interactive: true, hasCode: true},
-        {title: t.asyncRuaLatencySandbox, to: '/docs/practices/robot-arm/async-rua-latency-sandbox', description: t.asyncRuaLatencySandboxDescription, tags: 'QuickSpotter · γ · 12 Tests', meta: t.metaIntroCpu, tone: 'free', hardware: ['cpu'], topics: ['arm', 'rua'], hasCode: true},
+        {title: t.asyncRuaLatencySandbox, to: '/docs/practices/robot-arm/async-rua-latency-sandbox', description: t.asyncRuaLatencySandboxDescription, tags: 'QuickSpotter · γ · 12 Tests', meta: t.metaBrowser, tone: 'free', hardware: ['browser', 'cpu'], topics: ['arm', 'rua'], interactive: true, hasCode: true},
         {title: t.ddpg, to: '/docs/practices/robot-arm/ddpg-mujoco/reacher-v5', meta: t.metaIntroCpu, tone: 'free', hardware: ['cpu'], topics: ['arm', 'rl'], children: [
           {title: 'InvertedPendulum', to: '/docs/practices/robot-arm/ddpg-mujoco/invertedpendulum-v5'},
           {title: 'Reacher', to: '/docs/practices/robot-arm/ddpg-mujoco/reacher-v5'},

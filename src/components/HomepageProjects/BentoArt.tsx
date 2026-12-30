@@ -11,26 +11,27 @@ interface BentoArtProps {
 export function BentoArt({variant}: BentoArtProps): React.JSX.Element {
   switch (variant) {
     case 'labs': {
-      // Exact 6x3 = 18 component matrix colored by LabsArcade category taxonomy.
-      const tiles: Array<{row: number; col: number; tone: string; glyph: string}> = [
-        {row: 0, col: 0, tone: 'blue', glyph: 'cube'},
-        {row: 0, col: 1, tone: 'orange', glyph: 'shield'},
-        {row: 0, col: 2, tone: 'orange', glyph: 'curve'},
-        {row: 0, col: 3, tone: 'orange', glyph: 'bars'},
-        {row: 0, col: 4, tone: 'violet', glyph: 'wave'},
-        {row: 0, col: 5, tone: 'violet', glyph: 'clock'},
-        {row: 1, col: 0, tone: 'violet', glyph: 'nodes'},
-        {row: 1, col: 1, tone: 'blue', glyph: 'pendulum'},
-        {row: 1, col: 2, tone: 'blue', glyph: 'gauge'},
-        {row: 1, col: 3, tone: 'blue', glyph: 'dual'},
-        {row: 1, col: 4, tone: 'blue', glyph: 'curve'},
-        {row: 1, col: 5, tone: 'blue', glyph: 'arm'},
-        {row: 2, col: 0, tone: 'blue', glyph: 'target'},
-        {row: 2, col: 1, tone: 'teal', glyph: 'graph'},
-        {row: 2, col: 2, tone: 'teal', glyph: 'cone'},
-        {row: 2, col: 3, tone: 'amber', glyph: 'grid'},
-        {row: 2, col: 4, tone: 'amber', glyph: 'pole'},
-        {row: 2, col: 5, tone: 'amber', glyph: 'bars'},
+      // Exact 7+6+6 = 19 component matrix colored by LabsArcade category taxonomy.
+      const tiles: Array<{row: number; col: number; colsInRow: number; tone: string; glyph: string}> = [
+        {row: 0, col: 0, colsInRow: 7, tone: 'blue', glyph: 'cube'},
+        {row: 0, col: 1, colsInRow: 7, tone: 'orange', glyph: 'shield'},
+        {row: 0, col: 2, colsInRow: 7, tone: 'orange', glyph: 'curve'},
+        {row: 0, col: 3, colsInRow: 7, tone: 'orange', glyph: 'bars'},
+        {row: 0, col: 4, colsInRow: 7, tone: 'orange', glyph: 'timer'},
+        {row: 0, col: 5, colsInRow: 7, tone: 'violet', glyph: 'wave'},
+        {row: 0, col: 6, colsInRow: 7, tone: 'violet', glyph: 'clock'},
+        {row: 1, col: 0, colsInRow: 6, tone: 'violet', glyph: 'nodes'},
+        {row: 1, col: 1, colsInRow: 6, tone: 'blue', glyph: 'pendulum'},
+        {row: 1, col: 2, colsInRow: 6, tone: 'blue', glyph: 'gauge'},
+        {row: 1, col: 3, colsInRow: 6, tone: 'blue', glyph: 'dual'},
+        {row: 1, col: 4, colsInRow: 6, tone: 'blue', glyph: 'curve'},
+        {row: 1, col: 5, colsInRow: 6, tone: 'blue', glyph: 'arm'},
+        {row: 2, col: 0, colsInRow: 6, tone: 'blue', glyph: 'target'},
+        {row: 2, col: 1, colsInRow: 6, tone: 'teal', glyph: 'graph'},
+        {row: 2, col: 2, colsInRow: 6, tone: 'teal', glyph: 'cone'},
+        {row: 2, col: 3, colsInRow: 6, tone: 'amber', glyph: 'grid'},
+        {row: 2, col: 4, colsInRow: 6, tone: 'amber', glyph: 'pole'},
+        {row: 2, col: 5, colsInRow: 6, tone: 'amber', glyph: 'bars'},
       ];
 
       return (
@@ -71,7 +72,7 @@ export function BentoArt({variant}: BentoArtProps): React.JSX.Element {
             fontFamily="monospace"
             fill="var(--bento-muted)"
           >
-            /labs · 6×3 CONSOLE
+            /labs · 19-LAB CONSOLE
           </text>
           <text
             x="388"
@@ -82,12 +83,16 @@ export function BentoArt({variant}: BentoArtProps): React.JSX.Element {
             fontFamily="monospace"
             fill="var(--bento-blue)"
           >
-            18 ACTIVE
+            19 ACTIVE
           </text>
 
-          {/* 18 module cells */}
+          {/* 19 module cells */}
           {tiles.map((tile, i) => {
-            const x = 32 + tile.col * 60;
+            const gap = tile.colsInRow === 7 ? 6 : 7;
+            const totalW = 356;
+            const w = (totalW - gap * (tile.colsInRow - 1)) / tile.colsInRow;
+            const x = 32 + tile.col * (w + gap);
+            const cx = x + w * 0.5;
             const y = 48 + tile.row * 35;
             const stroke = `var(--bento-${tile.tone})`;
             const soft = `var(--bento-soft-${tile.tone})`;
@@ -96,7 +101,7 @@ export function BentoArt({variant}: BentoArtProps): React.JSX.Element {
                 <rect
                   x={x}
                   y={y}
-                  width="52"
+                  width={w}
                   height="27"
                   rx="6"
                   fill={soft}
@@ -105,22 +110,29 @@ export function BentoArt({variant}: BentoArtProps): React.JSX.Element {
                 />
                 {tile.glyph === 'cube' && (
                   <polygon
-                    points={`${x + 26},${y + 6} ${x + 36},${y + 11} ${x + 26},${y + 17} ${x + 16},${y + 11}`}
+                    points={`${cx},${y + 6} ${cx + 10},${y + 11} ${cx},${y + 17} ${cx - 10},${y + 11}`}
                     fill={stroke}
                     opacity="0.85"
                   />
                 )}
                 {tile.glyph === 'shield' && (
                   <path
-                    d={`M${x + 26} ${y + 6} L${x + 33} ${y + 9} V${y + 15} C${x + 33} ${y + 18.5} ${x + 29} ${y + 21} ${x + 26} ${y + 22} C${x + 23} ${y + 21} ${x + 19} ${y + 18.5} ${x + 19} ${y + 15} V${y + 9} Z`}
+                    d={`M${cx} ${y + 6} L${cx + 7} ${y + 9} V${y + 15} C${cx + 7} ${y + 18.5} ${cx + 3} ${y + 21} ${cx} ${y + 22} C${cx - 3} ${y + 21} ${cx - 7} ${y + 18.5} ${cx - 7} ${y + 15} V${y + 9} Z`}
                     fill="none"
                     stroke={stroke}
                     strokeWidth="1.7"
                   />
                 )}
+                {tile.glyph === 'timer' && (
+                  <g fill="none" stroke={stroke} strokeWidth="1.6" strokeLinecap="round">
+                    <circle cx={cx} cy={y + 14.5} r="6.5" />
+                    <line x1={cx - 3} y1={y + 6} x2={cx + 3} y2={y + 6} />
+                    <line x1={cx} y1={y + 14.5} x2={cx + 3.5} y2={y + 11} />
+                  </g>
+                )}
                 {tile.glyph === 'curve' && (
                   <path
-                    d={`M${x + 9} ${y + 19} C${x + 18} ${y + 7}, ${x + 28} ${y + 21}, ${x + 43} ${y + 9}`}
+                    d={`M${cx - 15} ${y + 19} C${cx - 6} ${y + 7}, ${cx + 4} ${y + 21}, ${cx + 15} ${y + 9}`}
                     fill="none"
                     stroke={stroke}
                     strokeWidth="2"
@@ -129,14 +141,14 @@ export function BentoArt({variant}: BentoArtProps): React.JSX.Element {
                 )}
                 {tile.glyph === 'bars' && (
                   <g fill={stroke}>
-                    <rect x={x + 12} y={y + 14} width="6" height="8" rx="1.5" />
-                    <rect x={x + 23} y={y + 8} width="6" height="14" rx="1.5" />
-                    <rect x={x + 34} y={y + 11} width="6" height="11" rx="1.5" />
+                    <rect x={cx - 13} y={y + 14} width="6" height="8" rx="1.5" />
+                    <rect x={cx - 3} y={y + 8} width="6" height="14" rx="1.5" />
+                    <rect x={cx + 7} y={y + 11} width="6" height="11" rx="1.5" />
                   </g>
                 )}
                 {tile.glyph === 'wave' && (
                   <path
-                    d={`M${x + 8} ${y + 14} Q${x + 17} ${y + 5} ${x + 26} ${y + 14} T${x + 44} ${y + 14}`}
+                    d={`M${cx - 15} ${y + 14} Q${cx - 7.5} ${y + 5} ${cx} ${y + 14} T${cx + 15} ${y + 14}`}
                     fill="none"
                     stroke={stroke}
                     strokeWidth="2"
@@ -145,65 +157,65 @@ export function BentoArt({variant}: BentoArtProps): React.JSX.Element {
                 )}
                 {tile.glyph === 'clock' && (
                   <g stroke={stroke} strokeWidth="1.8" strokeLinecap="round">
-                    <line x1={x + 10} y1={y + 9} x2={x + 42} y2={y + 9} />
-                    <line x1={x + 10} y1={y + 14} x2={x + 32} y2={y + 14} />
-                    <line x1={x + 10} y1={y + 19} x2={x + 42} y2={y + 19} />
+                    <line x1={cx - 13} y1={y + 9} x2={cx + 13} y2={y + 9} />
+                    <line x1={cx - 13} y1={y + 14} x2={cx + 5} y2={y + 14} />
+                    <line x1={cx - 13} y1={y + 19} x2={cx + 13} y2={y + 19} />
                   </g>
                 )}
                 {tile.glyph === 'nodes' && (
                   <g stroke={stroke} strokeWidth="1.4" fill={stroke}>
-                    <line x1={x + 13} y1={y + 18} x2={x + 26} y2={y + 8} />
-                    <line x1={x + 26} y1={y + 8} x2={x + 39} y2={y + 17} />
-                    <circle cx={x + 13} cy={y + 18} r="2.6" />
-                    <circle cx={x + 26} cy={y + 8} r="2.6" />
-                    <circle cx={x + 39} cy={y + 17} r="2.6" />
+                    <line x1={cx - 13} y1={y + 18} x2={cx} y2={y + 8} />
+                    <line x1={cx} y1={y + 8} x2={cx + 13} y2={y + 17} />
+                    <circle cx={cx - 13} cy={y + 18} r="2.6" />
+                    <circle cx={cx} cy={y + 8} r="2.6" />
+                    <circle cx={cx + 13} cy={y + 17} r="2.6" />
                   </g>
                 )}
                 {tile.glyph === 'pendulum' && (
                   <g stroke={stroke} strokeWidth="1.8" strokeLinecap="round">
-                    <line x1={x + 18} y1={y + 21} x2={x + 34} y2={y + 21} />
-                    <line x1={x + 26} y1={y + 21} x2={x + 31} y2={y + 9} />
-                    <circle cx={x + 31} cy={y + 9} r="3" fill={stroke} />
+                    <line x1={cx - 8} y1={y + 21} x2={cx + 8} y2={y + 21} />
+                    <line x1={cx} y1={y + 21} x2={cx + 5} y2={y + 9} />
+                    <circle cx={cx + 5} cy={y + 9} r="3" fill={stroke} />
                   </g>
                 )}
                 {tile.glyph === 'gauge' && (
                   <g fill="none" stroke={stroke} strokeWidth="1.8" strokeLinecap="round">
-                    <path d={`M${x + 14} ${y + 19} A12 12 0 0 1 ${x + 38} ${y + 19}`} />
-                    <line x1={x + 26} y1={y + 19} x2={x + 33} y2={y + 11} />
+                    <path d={`M${cx - 12} ${y + 19} A12 12 0 0 1 ${cx + 12} ${y + 19}`} />
+                    <line x1={cx} y1={y + 19} x2={cx + 7} y2={y + 11} />
                   </g>
                 )}
                 {tile.glyph === 'dual' && (
                   <g fill="none" stroke={stroke} strokeWidth="1.8" strokeLinecap="round">
-                    <polyline points={`${x + 10},${y + 20} ${x + 15},${y + 11} ${x + 22},${y + 14}`} />
-                    <polyline points={`${x + 42},${y + 20} ${x + 37},${y + 11} ${x + 30},${y + 14}`} />
-                    <rect x={x + 22} y={y + 10} width="8" height="8" rx="1.5" fill={stroke} opacity="0.6" />
+                    <polyline points={`${cx - 16},${y + 20} ${cx - 11},${y + 11} ${cx - 4},${y + 14}`} />
+                    <polyline points={`${cx + 16},${y + 20} ${cx + 11},${y + 11} ${cx + 4},${y + 14}`} />
+                    <rect x={cx - 4} y={y + 10} width="8" height="8" rx="1.5" fill={stroke} opacity="0.6" />
                   </g>
                 )}
                 {tile.glyph === 'arm' && (
                   <g fill="none" stroke={stroke} strokeWidth="2" strokeLinecap="round">
-                    <polyline points={`${x + 13},${y + 20} ${x + 24},${y + 11} ${x + 37},${y + 9}`} />
-                    <circle cx={x + 37} cy={y + 9} r="2.2" fill={stroke} />
+                    <polyline points={`${cx - 13},${y + 20} ${cx - 2},${y + 11} ${cx + 11},${y + 9}`} />
+                    <circle cx={cx + 11} cy={y + 9} r="2.2" fill={stroke} />
                   </g>
                 )}
                 {tile.glyph === 'target' && (
                   <g fill="none" stroke={stroke} strokeWidth="1.6">
-                    <circle cx={x + 26} cy={y + 13.5} r="7" />
-                    <circle cx={x + 26} cy={y + 13.5} r="2.5" fill={stroke} />
+                    <circle cx={cx} cy={y + 13.5} r="7" />
+                    <circle cx={cx} cy={y + 13.5} r="2.5" fill={stroke} />
                   </g>
                 )}
                 {tile.glyph === 'graph' && (
                   <g stroke={stroke} strokeWidth="1.5" fill={stroke}>
-                    <line x1={x + 12} y1={y + 18} x2={x + 26} y2={y + 9} />
-                    <line x1={x + 12} y1={y + 18} x2={x + 39} y2={y + 18} />
-                    <line x1={x + 26} y1={y + 9} x2={x + 39} y2={y + 18} />
-                    <circle cx={x + 12} cy={y + 18} r="2.4" />
-                    <circle cx={x + 26} cy={y + 9} r="2.4" />
-                    <circle cx={x + 39} cy={y + 18} r="2.4" />
+                    <line x1={cx - 14} y1={y + 18} x2={cx} y2={y + 9} />
+                    <line x1={cx - 14} y1={y + 18} x2={cx + 13} y2={y + 18} />
+                    <line x1={cx} y1={y + 9} x2={cx + 13} y2={y + 18} />
+                    <circle cx={cx - 14} cy={y + 18} r="2.4" />
+                    <circle cx={cx} cy={y + 9} r="2.4" />
+                    <circle cx={cx + 13} cy={y + 18} r="2.4" />
                   </g>
                 )}
                 {tile.glyph === 'cone' && (
                   <polygon
-                    points={`${x + 14},${y + 13.5} ${x + 38},${y + 6} ${x + 38},${y + 21}`}
+                    points={`${cx - 12},${y + 13.5} ${cx + 12},${y + 6} ${cx + 12},${y + 21}`}
                     fill={stroke}
                     opacity="0.45"
                     stroke={stroke}
@@ -212,19 +224,19 @@ export function BentoArt({variant}: BentoArtProps): React.JSX.Element {
                 )}
                 {tile.glyph === 'grid' && (
                   <g fill={stroke}>
-                    <rect x={x + 15} y={y + 7} width="6" height="5" rx="1" opacity="0.45" />
-                    <rect x={x + 23} y={y + 7} width="6" height="5" rx="1" opacity="0.7" />
-                    <rect x={x + 31} y={y + 7} width="6" height="5" rx="1" />
-                    <rect x={x + 15} y={y + 14} width="6" height="5" rx="1" opacity="0.7" />
-                    <rect x={x + 23} y={y + 14} width="6" height="5" rx="1" />
-                    <rect x={x + 31} y={y + 14} width="6" height="5" rx="1" opacity="0.55" />
+                    <rect x={cx - 11} y={y + 7} width="6" height="5" rx="1" opacity="0.45" />
+                    <rect x={cx - 3} y={y + 7} width="6" height="5" rx="1" opacity="0.7" />
+                    <rect x={cx + 5} y={y + 7} width="6" height="5" rx="1" />
+                    <rect x={cx - 11} y={y + 14} width="6" height="5" rx="1" opacity="0.7" />
+                    <rect x={cx - 3} y={y + 14} width="6" height="5" rx="1" />
+                    <rect x={cx + 5} y={y + 14} width="6" height="5" rx="1" opacity="0.55" />
                   </g>
                 )}
                 {tile.glyph === 'pole' && (
                   <g stroke={stroke} strokeWidth="2" strokeLinecap="round">
-                    <line x1={x + 14} y1={y + 20} x2={x + 38} y2={y + 20} />
-                    <rect x={x + 20} y={y + 15} width="12" height="5" rx="1.5" fill={stroke} />
-                    <line x1={x + 26} y1={y + 15} x2={x + 31} y2={y + 6} />
+                    <line x1={cx - 12} y1={y + 20} x2={cx + 12} y2={y + 20} />
+                    <rect x={cx - 6} y={y + 15} width="12" height="5" rx="1.5" fill={stroke} />
+                    <line x1={cx} y1={y + 15} x2={cx + 5} y2={y + 6} />
                   </g>
                 )}
               </g>

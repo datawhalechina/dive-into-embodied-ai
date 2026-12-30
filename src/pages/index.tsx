@@ -54,7 +54,7 @@ function HomepageHeader() {
               <span>{translate({id: 'home.stat.chapters', message: '篇中文章节'})}</span>
             </li>
             <li>
-              <strong>18+</strong>
+              <strong>19+</strong>
               <span>{translate({id: 'home.stat.labs', message: '交互实验室'})}</span>
             </li>
             <li>

@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="https://datawhalechina.github.io/dive-into-embodied-ai/it/"><img alt="Sito online" src="https://img.shields.io/badge/Sito%20Online-Apri%20Corso-0066cc" /></a>
-  <a href="https://datawhalechina.github.io/dive-into-embodied-ai/it/labs"><img alt="Laboratori interattivi" src="https://img.shields.io/badge/Laboratori-18%20Labs-7c3aed" /></a>
+  <a href="https://datawhalechina.github.io/dive-into-embodied-ai/it/labs"><img alt="Laboratori interattivi" src="https://img.shields.io/badge/Laboratori-19%20Labs-7c3aed" /></a>
   <a href="https://datawhalechina.github.io/dive-into-embodied-ai/it/simulation"><img alt="Simulazione 3D" src="https://img.shields.io/badge/Simulazione%203D-7%20Robot-059669" /></a>
   <a href="http://creativecommons.org/licenses/by-nc-sa/4.0/"><img alt="Licenza" src="https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-lightgrey" /></a>
 </p>
@@ -27,13 +27,13 @@
 </p>
 
 > [!TIP]
-> **📖 Lettura online: [Apri il sito interattivo →](https://datawhalechina.github.io/dive-into-embodied-ai/it/)** · **[18 Laboratori nel browser →](https://datawhalechina.github.io/dive-into-embodied-ai/it/labs)** · **[Simulazione 3D →](https://datawhalechina.github.io/dive-into-embodied-ai/it/simulation)**
+> **📖 Lettura online: [Apri il sito interattivo →](https://datawhalechina.github.io/dive-into-embodied-ai/it/)** · **[19 Laboratori nel browser →](https://datawhalechina.github.io/dive-into-embodied-ai/it/labs)** · **[Simulazione 3D →](https://datawhalechina.github.io/dive-into-embodied-ai/it/simulation)**
 >
-> I moduli fondamentali (RL, VLA, World Model, RUA, Controllori, Percezione, Hardware) e i progetti principali sono in 中文, English e Italiano; le pagine non tradotte mostrano un avviso.
+> Gran parte dei fondamenti (RL, VLA, World Model, RUA, Controllori, Percezione, Hardware) e dei progetti chiave è disponibile in 中文, English e Italiano; le pagine non tradotte mostrano un avviso.
 
 ## 🎯 Panoramica del progetto
 
-Corso open source dai concetti base all'ingegneria dell'IA incarnata: lungo il ciclo **percezione–decisione–controllo**, collega percezione e tatto, RL / VLA / World Model / RUA, controllo del moto, simulazione e deploy, con laboratori nel browser, sandbox CPU, simulazione GPU e robot reali.
+Corso open source dai concetti base all'ingegneria dell'IA incarnata: lungo il ciclo **percezione–decisione–controllo**, collega percezione e tatto, RL / VLA / World Model / RUA, pianificazione e controllo, simulazione e deploy, con laboratori nel browser, sandbox CPU, simulazione GPU e robot reali.
 
 ## 🧭 Come iniziare
 
@@ -117,7 +117,7 @@ Il corso è organizzato in cinque sezioni principali sul sito web, con ricerca f
 | **🧭 Introduzione** | All'inizio, per la mappa globale | Cos'è l'IA incarnata, storia, abilità e robot, sfide, stack tecnologico, carriere e risorse | [Inizia qui](https://datawhalechina.github.io/dive-into-embodied-ai/it/docs/introduction/intro) · [File locali](docs/introduction/intro.md) |
 | **📐 Fondamenti** | Per approfondire la teoria al bisogno | Cervello (RL / VLA / World Model / **RUA &amp; Agentic**), Cervelletto (Controllo / Pianificazione), Sensi (VLM / Calibrazione / Tattile), Ingegneria (Simulazione / ROS 2 / Hardware e Sicurezza / CAN) | [Albero Competenze](https://datawhalechina.github.io/dive-into-embodied-ai/it/foundations) · [File locali](docs/foundations/intro.md) |
 | **🛠️ Progetti** | Per codice eseguibile end-to-end | **Unitree G1**, Quadrupedi (CS123 / Go2 MJX / Quaddle), Bipedi (MicroDuck / Flamingo), **Manipolazione Mobile (Nav2 / VLN)**, Bracci &amp; VLA, **Sandbox solo CPU**, AMD ROCm | [Progetti](https://datawhalechina.github.io/dive-into-embodied-ai/it/practices) · [File locali](docs/practices/intro.md) |
-| **🧪 Laboratori** | Per imparare interagendo subito | 18 laboratori zero-setup nel browser: guardrail RUA, filtro CBF-QP, jitter tri-rate, equilibrio LIPM, ReKep, Action Chunking vs RTC, impedenza bimanuale, VLN, PD/FK/IK | [Apri Laboratori](https://datawhalechina.github.io/dive-into-embodied-ai/it/labs) |
+| **🧪 Laboratori** | Per imparare interagendo subito | 19 laboratori zero-setup nel browser: guardrail RUA, latenza RUA asincrona, filtro CBF-QP, jitter tri-rate, equilibrio LIPM, ReKep, Action Chunking vs RTC, impedenza bimanuale, VLN, PD/FK/IK | [Apri Laboratori](https://datawhalechina.github.io/dive-into-embodied-ai/it/labs) |
 | **🎮 Simulazione 3D** | Per testare 7 robot 3D nel browser | Camminata RL, confronto andature e test di recupero da spinta in tempo reale (vedi [libreria modelli](simulation/README.md)) | [Avvia Sim](https://datawhalechina.github.io/dive-into-embodied-ai/it/simulation) |
 
 <details>
@@ -127,16 +127,16 @@ Il corso è organizzato in cinque sezioni principali sul sito web, con ricerca f
 - **Fondamenti**: [RL per la robotica](docs/foundations/rl-for-robotics/1.intro.md) · [Modelli VLA](docs/foundations/vla/vla-intro.md) · [World Model](docs/foundations/world-model/0.intro.md) · [RUA &amp; Agentic Robotics](docs/foundations/agentic-robotics/0.intro.md) · [Controllori](docs/foundations/controllers/intro.md) · [VLM](docs/foundations/vlm/0.intro.md) · [Percezione e tatto](docs/foundations/perception/placeholder.md) · [Calibrazione sensori](docs/foundations/perception/1.sensor-calibration-sim2real.md) · [Simulazione](docs/foundations/simulation/1.intro.md) · [ROS 2](docs/foundations/robotics-and-ros2/0.intro.md) · [Hardware e sicurezza](docs/foundations/hardware/placeholder.md) · [CAN e MCU](docs/foundations/communication/can-mcu.md)
 - **Umanoidi e bipedi**: [Unitree G1](docs/practices/humanoid/unitree-g1/index.md) · [MicroDuck RL](docs/practices/humanoid/microduck-rl/index.md) · [Flamingo Isaac Lab](docs/practices/humanoid/flamingo-isaaclab/0.intro.md) · [Equilibrio e LIPM](docs/practices/humanoid/balance-control/placeholder.md) · [Motion Tracking](docs/practices/humanoid/motion-tracking/placeholder.md) · [Parkour percettivo e interazione cedevole](docs/practices/humanoid/motion-tracking/agile-parkour-and-compliance.md) · [Pianificazione compiti](docs/practices/humanoid/task-planning-demo/placeholder.md)
 - **Quadrupedi e manipolazione mobile**: [Quadrupede CS123](docs/practices/quadruped/cs123/0.intro.md) · [Ricerca andatura CPU](docs/practices/quadruped/servo-gait-cmaes/index.md) · [Go2 MJX](docs/practices/amd/unitree-rl-mjx/index.md) · [Quaddle VLA Nav](docs/practices/quadruped/quaddle-mujoco/index.md) · [Petoi AT](docs/practices/quadruped/petoi-at-family/index.md) · [Sim2Sim](docs/practices/quadruped/sim2sim/placeholder.md) · [Sim2Real](docs/practices/quadruped/sim2real-guide/placeholder.md) · [Manipolazione mobile](docs/practices/mobile-manipulation/placeholder.md)
-- **Bracci, sandbox RUA e AMD**: [π₀.₅ + RECAP](docs/practices/vla/recap/index.md) · [ACT Bimanuale](docs/practices/vla/act/index.md) · [Sandbox RUA MCP](docs/practices/robot-arm/rua-mcp-sandbox/index.md) · [Sandbox CBF-QP](docs/practices/robot-arm/cbf-safety-filter-sandbox/index.mdx) · [Sandbox impedenza bimanuale](docs/practices/robot-arm/bimanual-impedance-sandbox/index.md) · [Controllo braccio ROS 2](docs/practices/robot-arm/ros2-arm-control/placeholder.md) · [Data Flywheel e benchmark](docs/practices/robot-arm/imitation-learning/placeholder.md) · [SO-101 + LeRobot](docs/practices/robot-arm/data-collection/so101-lerobot-real/index.md) · [Sezione AMD ROCm](docs/practices/amd/intro.md)
+- **Bracci, sandbox RUA e AMD**: [π₀.₅ + RECAP](docs/practices/vla/recap/index.md) · [ACT Bimanuale](docs/practices/vla/act/index.md) · [Sandbox RUA MCP](docs/practices/robot-arm/rua-mcp-sandbox/index.md) · [Sandbox latenza RUA asincrona](docs/practices/robot-arm/async-rua-latency-sandbox/index.mdx) · [Sandbox CBF-QP](docs/practices/robot-arm/cbf-safety-filter-sandbox/index.mdx) · [Sandbox impedenza bimanuale](docs/practices/robot-arm/bimanual-impedance-sandbox/index.md) · [Controllo braccio ROS 2](docs/practices/robot-arm/ros2-arm-control/placeholder.md) · [Data Flywheel e benchmark](docs/practices/robot-arm/imitation-learning/placeholder.md) · [SO-101 + LeRobot](docs/practices/robot-arm/data-collection/so101-lerobot-real/index.md) · [Sezione AMD ROCm](docs/practices/amd/intro.md)
 
 </details>
 
 ## 👥 Gruppi di studio
 
-Datawhale organizza periodicamente gruppi di studio aperti attorno a questo corso, raccogliendo nel repository percorsi, guide ai capitoli e materiali man mano che vengono avviati.
+Datawhale organizza periodicamente gruppi di studio aperti su questo corso, pubblicando percorsi e guide nel repository.
 
-- **Resta aggiornato**: aggiungi **Star / Watch** a questo repository oppure segui **Datawhale su WeChat** in fondo alla pagina per le prossime iscrizioni.
-- **Inizia subito in autonomia**: segui il percorso in tre passi qui sopra e apri una [Issue su GitHub](https://github.com/datawhalechina/dive-into-embodied-ai/issues) per domande o proposte di nuovi temi.
+- **Resta aggiornato**: aggiungi **Star / Watch** al repository o segui **Datawhale su WeChat** in fondo alla pagina.
+- **Inizia in autonomia**: segui i tre passi sopra o apri una [Issue](https://github.com/datawhalechina/dive-into-embodied-ai/issues) per domande e proposte.
 
 ## 💻 Anteprima locale
 
@@ -155,7 +155,7 @@ Apri l'URL stampato nel terminale; premi `Ctrl+C` per fermare. Vedi la [guida ai
 Qualsiasi contributo è benvenuto, sia da chi sta iniziando sia da chi lavora su simulazione, algoritmi o hardware:
 
 - **Correzioni e suggerimenti**: se trovi errori in formule, codice, link o testo, apri una [Issue](https://github.com/datawhalechina/dive-into-embodied-ai/issues) o una PR.
-- **Tutorial e progetti**: completa capitoli in preparazione o proponi nuovi esperimenti di simulazione, riproduzioni di articoli, guide su robot reali o modelli per la simulazione online.
+- **Tutorial e progetti**: completa capitoli o proponi simulazioni, riproduzioni, guide su robot reali o modelli 3D.
 - **Traduzioni**: aiuta a mantenere allineate le versioni inglese (`i18n/en/`) e italiana (`i18n/it/`).
 
 ### Procedura di invio

@@ -147,12 +147,12 @@ export default function HomepageProjects(): React.JSX.Element {
       span: 7,
       tone: 'blue',
       kicker: translate({id: 'home.bento.labsKicker', message: '游乐场入口 · /labs'}),
-      title: translate({id: 'home.bento.labsTitle', message: '18 个交互实验室游乐场'}),
+      title: translate({id: 'home.bento.labsTitle', message: '19 个交互实验室游乐场'}),
       description: translate({
         id: 'home.bento.labsDesc',
         message: '一站汇集安全闯关、VLA 动作分块与三频时序、LIPM 抗推平衡、SysID 标定、VLN 拓扑规划与强化学习微沙盒，即点即玩并支持本地探索打卡。',
       }),
-      tag: translate({id: 'home.bento.labsTag', message: '6×3 组件矩阵 · 零配置即玩'}),
+      tag: translate({id: 'home.bento.labsTag', message: '19 个交互组件 · 零配置即玩'}),
       to: '/labs',
       icon: LayoutGrid,
       tiers: ['browser'],
@@ -310,11 +310,11 @@ export default function HomepageProjects(): React.JSX.Element {
       title: translate({id: 'home.more.asyncRuaTitle', message: '异步 RUA 时延评测沙盒'}),
       description: translate({
         id: 'home.more.asyncRuaShort',
-        message: '纯标准库 100 Hz 合成基准与 12 项单测，对比串行阻塞、3D 卸载与 QuickSpotter 异步解耦在四档 γ 漂移、抖动隔离与帧过期下的急停表现。',
+        message: '纯标准库 100 Hz 合成基准、12 项单测 + AsyncRuaLatencyPlayground 交互台，对比串行阻塞、3D 卸载与 QuickSpotter 异步解耦在四档 γ 漂移、抖动隔离与帧过期下的急停表现。',
       }),
       to: '/docs/practices/robot-arm/async-rua-latency-sandbox',
       icon: Timer,
-      tiers: ['cpu'],
+      tiers: ['browser', 'cpu'],
     },
     {
       title: translate({id: 'home.more.lipmTitle', message: 'LIPM 抗推平衡与交互实验室'}),

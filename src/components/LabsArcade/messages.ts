@@ -100,6 +100,7 @@ export interface LabsMessages {
     | 'rua-safety'
     | 'cbf-safety-filter'
     | 'safety-envelope'
+    | 'async-rua-latency'
     | 'action-chunking'
     | 'tri-rate-timeline'
     | 'rekep-constraint'
@@ -124,9 +125,9 @@ export function labsText(): LabsMessages {
     pageTitle: translate({id: 'labs.page.title', message: '交互实验室游乐场'}),
     pageDescription: translate({
       id: 'labs.page.description',
-      message: '汇集 18 个零配置具身智能浏览器实验：安全闯关、VLA 大脑、物理与平衡、导航感知与强化学习，即点即玩并支持探索打卡。',
+      message: '汇集 19 个零配置具身智能浏览器实验：安全闯关、VLA 大脑、物理与平衡、导航感知与强化学习，即点即玩并支持探索打卡。',
     }),
-    heroEyebrow: translate({id: 'labs.hero.eyebrow', message: '浏览器零配置 · 18 个交互实验'}),
+    heroEyebrow: translate({id: 'labs.hero.eyebrow', message: '浏览器零配置 · 19 个交互实验'}),
     heroTitle: translate({id: 'labs.hero.title', message: '打开即玩的具身智能游乐场'}),
     heroSubtitle: translate({
       id: 'labs.hero.subtitle',
@@ -154,7 +155,7 @@ export function labsText(): LabsMessages {
     quaddleTipLabel: translate({id: 'labs.quaddleTip.label', message: '延伸互动课'}),
     quaddleTipBody: translate({
       id: 'labs.quaddleTip.body',
-      message: '本页主列表汇集 18 个浏览器实验室组件（不虚报总数）；想继续体验 Quaddle 46 项手柄技能与闭链 MJCF 实时控制，可直达配套互动课。',
+      message: '本页主列表汇集 19 个浏览器实验室组件（不虚报总数）；想继续体验 Quaddle 46 项手柄技能与闭链 MJCF 实时控制，可直达配套互动课。',
     }),
     quaddleTipCta: translate({id: 'labs.quaddleTip.cta', message: '体验 Quaddle 46 技能互动课'}),
     quaddleTipMeta: translate({id: 'labs.quaddleTip.meta', message: '另附 · 浏览器 WASM 仿真'}),
@@ -214,7 +215,7 @@ export function labsText(): LabsMessages {
     filterResultCount: translate({id: 'labs.filter.resultCount', message: '显示 {shown} / {total} 个实验室'}),
     emptyTitle: translate({id: 'labs.empty.title', message: '没有找到匹配的实验室'}),
     emptyBody: translate({id: 'labs.empty.body', message: '试着清空关键词或放宽语言与状态筛选条件。'}),
-    emptyReset: translate({id: 'labs.empty.reset', message: '显示全部 18 个实验'}),
+    emptyReset: translate({id: 'labs.empty.reset', message: '显示全部 19 个实验'}),
     difficultyBeginner: translate({id: 'labs.difficulty.beginner', message: '入门'}),
     difficultyIntermediate: translate({id: 'labs.difficulty.intermediate', message: '进阶'}),
     difficultyAdvanced: translate({id: 'labs.difficulty.advanced', message: '深入'}),
@@ -260,7 +261,7 @@ export function labsText(): LabsMessages {
     categories: {
       safety: {
         label: translate({id: 'labs.category.safety.label', message: '安全闯关'}),
-        desc: translate({id: 'labs.category.safety.desc', message: '故障注入、控制屏障滤波与物理安全包络边界'}),
+        desc: translate({id: 'labs.category.safety.desc', message: '故障注入、控制屏障滤波、物理安全包络与异步急停时延'}),
       },
       vla: {
         label: translate({id: 'labs.category.vla.label', message: 'VLA 大脑'}),
@@ -286,7 +287,7 @@ export function labsText(): LabsMessages {
       },
       'safety-keeper': {
         title: translate({id: 'labs.badge.safetyKeeper.title', message: '安全守门员'}),
-        desc: translate({id: 'labs.badge.safetyKeeper.desc', message: '集齐「安全闯关」全部 3 个实验'}),
+        desc: translate({id: 'labs.badge.safetyKeeper.desc', message: '集齐「安全闯关」全部 4 个实验'}),
       },
       'brain-tamer': {
         title: translate({id: 'labs.badge.brainTamer.title', message: '大脑驯兽师'}),
@@ -302,7 +303,7 @@ export function labsText(): LabsMessages {
       },
       'arcade-clear': {
         title: translate({id: 'labs.badge.arcadeClear.title', message: '游乐场全通'}),
-        desc: translate({id: 'labs.badge.arcadeClear.desc', message: '完成全站全部 18 个交互实验室打卡'}),
+        desc: translate({id: 'labs.badge.arcadeClear.desc', message: '完成全站全部 19 个交互实验室打卡'}),
       },
     },
     labs: {
@@ -329,6 +330,14 @@ export function labsText(): LabsMessages {
           message: '联动速度、质量与接触面积，对比夹挤压强越界、SSM 分解与 40 ms 抱闸滞后曲线。',
         }),
         tags: translate({id: 'labs.item.safetyEnvelope.tags', message: 'SSM · 碰撞压强 · 抱闸滞后'}),
+      },
+      'async-rua-latency': {
+        title: translate({id: 'labs.item.asyncRuaLatency.title', message: '异步 RUA 时延与急停演示台'}),
+        tagline: translate({
+          id: 'labs.item.asyncRuaLatency.tagline',
+          message: '同轴对比串行阻塞、3D 卸载与 QuickSpotter 异步解耦，调节 γ 漂移、尾部抖动与过期帧门禁。',
+        }),
+        tags: translate({id: 'labs.item.asyncRuaLatency.tags', message: 'QuickSpotter · γ 漂移 · 急停复位'}),
       },
       'action-chunking': {
         title: translate({id: 'labs.item.actionChunking.title', message: 'Action Chunking 与 RTC 平滑台'}),

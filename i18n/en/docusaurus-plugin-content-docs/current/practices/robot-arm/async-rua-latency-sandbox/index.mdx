@@ -3,8 +3,10 @@ title: "Asynchronous Action-Stop Decoupled RUA Scheduling and Latency Benchmark 
 sidebar_label: "Async RUA latency sandbox"
 sidebar_position: 5
 displayed_sidebar: practicesRobotArmSidebar
-description: "Pure Python 3 standard-library 100 Hz teaching sandbox for asynchronous Action-Stop decoupled RUA scheduling and latency-sensitive task evaluation: compares serial blocking, 3D perception offloading, and FlashRUA-style async decoupling (QuickSpotter) across four clock-dilation gamma tiers, moving-target interception, sudden-hazard emergency stops, slow-planner tail-jitter spikes, and stale sensor frames, with 12 deterministic unit tests and AST security audits."
+description: "Pure Python 3 standard-library 100 Hz teaching sandbox for asynchronous Action-Stop decoupled RUA scheduling and latency-sensitive task evaluation, paired with a pure-TypeScript interactive browser playground (AsyncRuaLatencyPlayground): compares serial blocking, 3D perception offloading, and FlashRUA-style async decoupling (QuickSpotter) across four clock-dilation gamma tiers, moving-target interception, sudden-hazard emergency stops, slow-planner tail-jitter spikes, and stale sensor frames, with 12 deterministic unit tests and AST security audits."
 ---
+
+import AsyncRuaLatencyPlayground from '@site/src/components/docs/practices/AsyncRuaLatencyPlayground';
 
 # Asynchronous Action-Stop Decoupled RUA Scheduling and Latency Benchmark Sandbox
 
@@ -12,7 +14,7 @@ In [RUA Theory Chapter 7: Real-Time RUA Architectures, Open-Source Unified Harne
 
 1. **Why does "offline paused-clock" evaluation systematically mask latency collapse?** When switching from $\gamma = 0$ (`Offline`) to $\gamma \in \{1/8,\, 1/4,\, 1\}$, how does slow-reasoning wait time turn into physical drift that eats up a moving target's grasp window?
 2. **Is 3D perception offloading plus concise reasoning alone** (Architecture B) **enough?** When a sudden hazard appears mid-motion, what happens to reaction latency and stopping distance as long as "deciding when to stop" remains coupled to the slow planner on the same turn channel?
-3. **Even when the slow planner itself is slower and hits a tail-jitter spike, can action–stop async decoupling** (Architecture C) **still hold the emergency braking boundary?** Once a lightweight `QuickSpotter` stop checker and rate-limit-exempt bypass preemption are separated out, how strongly is stopping distance isolated from planner jitter?
+3. **Even when the slow planner itself is slower and hits a tail-jitter spike, can Action-Stop async decoupling** (Architecture C) **still hold the emergency braking boundary?** Once a lightweight `QuickSpotter` stop checker and rate-limit-exempt bypass preemption are separated out, how strongly is stopping distance isolated from planner jitter?
 4. **What if the `QuickSpotter` responsible for preemption itself receives stale frames, missing timestamps, or stalls past its latency budget?** Why must it pair with `fail-closed` gating, `UNKNOWN_STATE` contact isolation, and strict `operator_ack is True` E-stop reset rather than silently continuing execution?
 
 To answer these questions directly, this lab delivers a **pure Python 3 standard-library** (zero third-party dependencies; no GPU, VLM, Isaac Sim, or MuJoCo required) `100 Hz` (`dt_s = 0.01 s`) pedagogical scheduling comparison sandbox in [`codes/practices/robot-arm/async-rua-latency-sandbox/`](https://github.com/datawhalechina/dive-into-embodied-ai/tree/master/codes/practices/robot-arm/async-rua-latency-sandbox). Reusing the strict numeric validation, AST security audit, and pedagogical disclaimer conventions of [`safety-envelope-sandbox`](/docs/practices/robot-arm/safety-envelope-sandbox) and [`cbf-safety-filter-sandbox`](/docs/practices/robot-arm/cbf-safety-filter-sandbox), it provides 4 reproducible experiments, per-tick UTF-8 JSONL trace exports, and 12 deterministic `unittest` cases.
@@ -44,7 +46,7 @@ flowchart TB
         B3 --> B1
     end
 
-    subgraph C["Architecture C: flash_async_decoupled (action–stop async decoupling)"]
+    subgraph C["Architecture C: flash_async_decoupled (Action-Stop async decoupling)"]
         direction TB
         C1["Slow Planner (allowed to be slower and suffer tail jitter)"] --> C2["Reusable micro-action primitive stream"]
         C2 --> C3["100 Hz physical actuator"]
@@ -90,8 +92,20 @@ sequenceDiagram
 | :--- | :---: | :--- | :--- |
 | [`rua-mcp-sandbox`](/docs/practices/robot-arm/rua-mcp-sandbox) | `20 Hz` 3D tabletop pick-and-place MCP service | JSON-RPC tool contracts, persistent idempotency ledger, `UNKNOWN_STATE`, Policy Graph rollback edges & single-channel braking speed cap | Focuses on **protocol and tool-execution contracts**; this sandbox focuses on **slow-planning vs. fast-stop async topology and $\gamma$ clock coupling** |
 | [`safety-envelope-sandbox`](/docs/practices/robot-arm/safety-envelope-sandbox) | `100 Hz` 1D human–robot collision & envelope | SSM protective separation distance, PFL collision force/pressure & clamping, reflected inertia, deceleration violation & brake-release lag | Provides **physical energy and envelope budgets**; this sandbox quantifies **reaction latency and overshoot caused by scheduler topology** |
-| [`cbf-safety-filter-sandbox`](/docs/practices/robot-arm/cbf-safety-filter-sandbox) | `100 Hz` 2D point-mass CBF-QP | Disk/box forward invariance, symmetric saddle deadlock & drift-saturation infeasible `fail-closed` | Performs **tick-by-tick control-vector safety filtering**; this sandbox verifies **upper-layer RUA action–stop async decoupling** |
+| [`cbf-safety-filter-sandbox`](/docs/practices/robot-arm/cbf-safety-filter-sandbox) | `100 Hz` 2D point-mass CBF-QP | Disk/box forward invariance, symmetric saddle deadlock & drift-saturation infeasible `fail-closed` | Performs **tick-by-tick control-vector safety filtering**; this sandbox verifies **upper-layer RUA Action-Stop async decoupling** |
 | **This sandbox `async-rua-latency-sandbox`** | **`100 Hz` 1D moving target / sudden hazard** | **Three-generation latency comparison, `gamma` clock-drift ablation, tail-jitter isolation, frame-age/monitor-timeout `fail-closed`** | **Turns fast–slow decoupling from [RUA Chapter 7](/docs/foundations/agentic-robotics/realtime-rua-harnesses-and-benchmarks) and [VLA Chapter 13](/docs/foundations/vla/edge-deployment-and-tri-rate-architecture) into CPU-verifiable experiments** |
+
+### 1.3 Interactive Browser Playground: Action-Stop Async Decoupling RUA Latency & E-Stop Playground \{#interactive-playground}
+
+The playground below mirrors `models.py`, `simulator.py`, and `run_sandbox.py` 1:1 in pure TypeScript (zero external dependencies) directly in the browser. Switch among all 4 preset experiments (`serial_vs_async`, `sudden_hazard_stop`, `jitter_spike`, `stale_observation`), toggle the four clock-dilation tiers $\gamma \in \{0,\, 1/8,\, 1/4,\, 1\}$, adjust the slow-planner inference scale (`0.50×–2.00×`), tail-jitter spike `T_jitter` (`0.00–2.00 s`), max frame-age limit `max_frame_age` (`0.05–0.50 s`), and injected frame age `a_spot` (`0.00–0.45 s`), and play/step/fast-forward or scrub the synchronized timeline. On a single screen you can inspect the three-generation concurrent timeline and coupled 1D physical track, unbraked reaction coast distance `d_react` plus constant-deceleration braking distance `d_brake` overshoot bars, honest `preempt_margin_all_ok` verdict cards with `time_budget_ok` / `space_budget_ok` sub-checks, the `4+1` sensor-fault matrix, and the `SafetyInterlock` contact-isolation and strict-boolean replay-protection reset micro-drill.
+
+<AsyncRuaLatencyPlayground />
+
+:::note[Browser Mirror vs. Python CLI Alignment Boundaries & Disclaimer]
+- **Strictly aligned numerical core**: The three synthetic architecture profiles (`serial_blocking` / `offloaded_serial` / `flash_async_decoupled`), synchronous turn latency decomposition, `compute_idle_sim_drift`, closed-form stopping distance, `check_preempt_margin` (honestly passing actual `agent_wait_s + jitter_s` and `tau_act_s` for coupled synchronous architectures), Python-style round-half-to-even tick quantization, exact per-tick constant-deceleration braking integration, `check_spotter_gate` frame-age / monitor-latency `fail-closed` gating, and `SafetyInterlock` strict `operator_ack === true` with idempotency replay-protection ledger all mirror the Python source item by item. Direct verification via `node --experimental-strip-types` against `python3 run_sandbox.py --experiment all --json` across all 4 default presets (**455** fields total) measured a maximum absolute error of **`0.00e+0`** (strictly below the $10^{-10}$ gate threshold).
+- **Interactive parameter scope**: At `1.00×` inference scale and each preset's default parameters (`T_jitter = 0.00 s / 1.20 s`, `max_frame_age = 0.25 s`, `a_spot = 0.02 s / 0.30 s`), outputs match the Python CLI bit-for-bit; dragging the sliders for slow-planner inference scale or injected frame age lets you probe fast–slow decoupling margins and gate-flip thresholds in real time.
+- **Synthetic teaching parameters & safety boundary**: All latencies, speeds, decelerations, and scene geometries in this playground are synthetic teaching placeholders—they are **NOT equivalent to and never impersonate** official `RUABench` leaderboards or published paper measurements, and **never replace** certified safety controllers, safety PLCs, hardwired `STO / SS1` functional-safety circuits, or ISO 10218-1/2:2025 risk assessments. All 12 deterministic `unittest` cases (including the AST pure-stdlib audit) and local UTF-8 JSONL trace exports remain anchored to the Python CLI in Sections 3 and 4.
+:::
 
 ## 2. Mathematical Model and Synthetic Parameters \{#math-model}
 
@@ -107,7 +121,7 @@ T_{\text{turn}} = \underbrace{T_{\text{cap}} + T_{\text{geom}} + T_{\text{think}
 \end{equation}
 $$
 
-where $T_{\text{wall}}^{\text{agent}}$ is the blocking wall-clock duration during which the actuator waits for reasoning output. Under dynamic evaluation with physical clock advancement multiplier $\gamma \in \{0,\, 1/8,\, 1/4,\, 1\}$ (matching the four-tier timing specification of public `RUABench`), the equivalent idle simulation duration that elapses in the physical world per synchronous wait is:
+where $T_{\text{wall}}^{\text{agent}}$ is the blocking wall-clock duration during which the actuator waits for reasoning output. Under dynamic evaluation with physical clock-dilation factor $\gamma \in \{0,\, 1/8,\, 1/4,\, 1\}$ (matching the four-tier timing specification of public `RUABench`), the equivalent idle simulation drift duration that elapses in the physical world per synchronous wait is:
 
 $$
 \begin{equation}\label{eq:async-rua-clock-dilation}
@@ -119,7 +133,7 @@ When $\gamma = 0$ (`Offline`), $\Delta t_{\text{sim}}^{\text{idle}} \equiv 0$, s
 
 ### 2.2 Closed-Form Emergency Stopping Distance and Async Preemption Braking Margin \{#stopping-and-margin}
 
-Let $v \ge 0$ be the end-effector cruise speed when a hazard appears, $\tau_{\text{react}} \ge 0$ be the total reaction latency before the braking command acts on the actuator, and $a_{\text{brake}} > 0$ be the maximum constant deceleration. The closed-form total stopping distance consists of the **unbraked coast distance** $d_{\text{react}}$ plus the **constant-deceleration braking distance** $d_{\text{brake}}$:
+Let $v \ge 0$ be the end-effector cruise speed when a hazard appears, $\tau_{\text{react}} \ge 0$ be the total reaction latency before the braking command acts on the actuator, and $a_{\text{brake}} > 0$ be the maximum constant deceleration. The closed-form total stopping distance consists of the **unbraked reaction coast distance** $d_{\text{react}}$ plus the **constant-deceleration braking distance** $d_{\text{brake}}$:
 
 $$
 \begin{equation}\label{eq:async-rua-stopping-distance}

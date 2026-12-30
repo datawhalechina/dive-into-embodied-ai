@@ -8,6 +8,7 @@ export type LabId =
   | 'rua-safety'
   | 'cbf-safety-filter'
   | 'safety-envelope'
+  | 'async-rua-latency'
   | 'action-chunking'
   | 'tri-rate-timeline'
   | 'rekep-constraint'
@@ -74,7 +75,7 @@ export const SIM_ROBOT_SUMMARIES: readonly SimRobotSummary[] = [
 ];
 
 // Ordered for symmetric 12-column Bento rows:
-// 1 (SimulationLab 12) + 3 (Safety 4×3) + 3 (VLA 4×3) + 6 (Physics 4×3×2) + 2 (Navigation 6×2) + 3 (RL 4×3) = 18.
+// 1 (SimulationLab 12) + 4 (Safety 6×2×2) + 3 (VLA 4×3) + 6 (Physics 4×3×2) + 2 (Navigation 6×2) + 3 (RL 4×3) = 19.
 export const LABS: readonly LabMeta[] = [
   {
     id: 'simulation-lab',
@@ -88,7 +89,7 @@ export const LABS: readonly LabMeta[] = [
     featured: true,
     accent: '#0066cc',
   },
-  // Safety (3)
+  // Safety (4)
   {
     id: 'rua-safety',
     componentKey: 'RuaSafetyPlayground',
@@ -118,6 +119,16 @@ export const LABS: readonly LabMeta[] = [
     minutes: 6,
     docHref: '/docs/practices/robot-arm/safety-envelope-sandbox#interactive-playground',
     accent: '#b45309',
+  },
+  {
+    id: 'async-rua-latency',
+    componentKey: 'AsyncRuaLatencyPlayground',
+    category: 'safety',
+    localeSupport: 'trilingual',
+    difficulty: 'intermediate',
+    minutes: 6,
+    docHref: '/docs/practices/robot-arm/async-rua-latency-sandbox#interactive-playground',
+    accent: '#ea580c',
   },
   // VLA (3)
   {

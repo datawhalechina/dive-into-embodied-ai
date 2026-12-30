@@ -180,7 +180,7 @@ export function hubText() {
     cbfSafetyFilterSandbox: translate({id: "hub.cbfSafetyFilterSandbox", message: "CBF-QP 实时安全滤波沙盒"}),
     cbfSafetyFilterSandboxDescription: translate({id: "hub.cbfSafetyFilterSandboxDescription", message: "纯 Python 标准库 100 Hz 2D 速度级 CBF-QP 安全滤波沙盒与网页交互台（CbfSafetyFilterPlayground）：12 项单测、闭式与有效集 KKT、对称鞍点死锁、浏览器绕行逃逸对照与不可行 fail-closed 制动。"}),
     asyncRuaLatencySandbox: translate({id: "hub.asyncRuaLatencySandbox", message: "异步 RUA 时延评测沙盒"}),
-    asyncRuaLatencySandboxDescription: translate({id: "hub.asyncRuaLatencySandboxDescription", message: "纯 Python 标准库 100 Hz 合成教学基准：12 项单测、串行阻塞 / 3D 卸载 / FlashRUA 风格 QuickSpotter 异步解耦对比，覆盖四档 γ 漂移、抖动隔离与帧过期 fail-closed。"}),
+    asyncRuaLatencySandboxDescription: translate({id: "hub.asyncRuaLatencySandboxDescription", message: "纯 Python 标准库 100 Hz 合成教学基准与网页交互台（AsyncRuaLatencyPlayground）：12 项单测、串行阻塞 / 3D 卸载 / FlashRUA 风格 QuickSpotter 异步解耦对比，覆盖四档 γ 漂移、抖动隔离与帧过期 fail-closed。"}),
     ruaFoundationsEyebrow: translate({id: "hub.ruaFoundationsEyebrow", message: "新专题 · 理论主线"}),
     ruaFoundationsTitle: translate({id: "hub.ruaFoundationsTitle", message: "RUA & Agentic Robotics：从 VLA 到安全可控的具身智能体"}),
     ruaFoundationsDescription: translate({id: "hub.ruaFoundationsDescription", message: "9 章完整上线（0–8）：厘清 RUA 与 VLA、世界模型的分工，拆解 Acting / Building / Evolving、低延迟运行时、ROS 2 原生 MCP 桥接、多机协同、CaP/MOKA/ReKep 约束规划、实时 Harness/RUABench 与安全对齐/CBF 护栏。"}),

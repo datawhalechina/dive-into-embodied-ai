@@ -118,6 +118,34 @@ export function LabPreview({id}: PreviewProps): React.JSX.Element {
         </svg>
       );
 
+    case 'async-rua-latency':
+      return (
+        <svg {...FRAME}>
+          <GridBg />
+          {/* Hazard trigger & wall reference line */}
+          <line x1="92" y1="16" x2="92" y2="112" stroke="var(--lab-danger)" strokeWidth="1.6" strokeDasharray="4 3" />
+          {/* Lane A: Serial blocking long coast + overshoot */}
+          <rect x="26" y="24" width="188" height="18" rx="4" fill="var(--lab-soft-danger)" stroke="var(--lab-danger)" strokeWidth="1" opacity="0.5" />
+          <rect x="28" y="27" width="64" height="12" rx="2.5" fill="var(--lab-blue)" />
+          <rect x="92" y="27" width="96" height="12" rx="2" fill="var(--lab-danger)" />
+          <rect x="188" y="27" width="20" height="12" rx="2" fill="var(--lab-amber)" />
+          {/* Lane B: Offloaded serial medium coast */}
+          <rect x="26" y="55" width="188" height="18" rx="4" fill="var(--lab-soft-blue)" stroke="var(--lab-blue)" strokeWidth="1" opacity="0.5" />
+          <rect x="28" y="58" width="64" height="12" rx="2.5" fill="var(--lab-blue)" />
+          <rect x="92" y="58" width="42" height="12" rx="2" fill="var(--lab-orange)" />
+          <rect x="134" y="58" width="20" height="12" rx="2" fill="var(--lab-amber)" />
+          {/* Lane C: Flash async QuickSpotter bypass stop */}
+          <rect x="26" y="86" width="188" height="18" rx="4" fill="var(--lab-soft-green)" stroke="var(--lab-green)" strokeWidth="1.2" />
+          <rect x="28" y="89" width="64" height="12" rx="2.5" fill="var(--lab-blue)" />
+          <rect x="92" y="89" width="10" height="12" rx="2" fill="var(--lab-green)" />
+          <rect x="102" y="89" width="20" height="12" rx="2" fill="var(--lab-amber)" />
+          <circle cx="102" cy="95" r="4.5" fill="var(--lab-green)" stroke="var(--lab-panel)" strokeWidth="1.4" />
+          {/* Pure ASCII telemetry tags */}
+          <text x="132" y="99" fontSize="9.5" fontWeight="700" fill="var(--lab-green)" fontFamily="monospace">QS 0.08s</text>
+          <text x="96" y="20" fontSize="9" fontWeight="700" fill="var(--lab-danger)" fontFamily="monospace">t=0.5s</text>
+        </svg>
+      );
+
     case 'action-chunking':
       return (
         <svg {...FRAME}>
