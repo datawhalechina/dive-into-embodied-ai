@@ -483,4 +483,4 @@ flowchart TB
 - **ROS 2 与坐标底座**：[ROS 2 教程总览](/docs/foundations/robotics-and-ros2/intro) · [tf2 坐标变换管理](/docs/foundations/robotics-and-ros2/tf2)
 - **感知标定与状态估计（四章连读）**：[定位、触觉与感知系统总览](/docs/foundations/perception/placeholder) · [1. 传感器标定与 sim2real](/docs/foundations/perception/sensor-calibration-sim2real) · [2. ODO、时间戳与状态估计](/docs/foundations/perception/odo-timestamps-state-estimation) · [3. 相机、LiDAR 与 IMU 的外参与投影](/docs/foundations/perception/sensor-projection) · [4. 在线标定、评测与故障诊断](/docs/foundations/perception/online-calibration-diagnosis)
 - **控制理论衔接**：[5. MPC 控制器原理](/docs/foundations/controllers/mpc)
-- **移动操作后续实战**：[视觉语言导航（VLN）实战 →](/docs/practices/mobile-manipulation/vision-language-nav/placeholder) · [移动底盘 + 机械臂协同操作实战 →](/docs/practices/mobile-manipulation/mobile-manip-demo/placeholder)
+- **移动操作后续实战**：[视觉语言导航（VLN）实战 →](/docs/practices/mobile-manipulation/vision-language-nav/placeholder) · [VLN 基础模型前沿指南（NaVILA / Uni-NaVid / StreamVLN / InternVLA-N1）→](/docs/practices/mobile-manipulation/vision-language-nav/vln-foundation-models) · [移动底盘 + 机械臂协同操作实战 →](/docs/practices/mobile-manipulation/mobile-manip-demo/placeholder)

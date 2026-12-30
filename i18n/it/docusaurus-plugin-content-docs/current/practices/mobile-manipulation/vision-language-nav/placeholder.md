@@ -131,6 +131,8 @@ Quando la scena cambia rapidamente, quando si vuole evitare il peso di una pipel
 | **Uni-NaVid** | RSS 2025 · [arXiv:2412.06224](https://arxiv.org/abs/2412.06224) | Flusso video RGB monoculare online + istruzioni multi-compito → azioni di navigazione unificate di basso livello | **Nessuna mappa, nessuna profondità, nessun waypoint predefinito** | Applica unione online dei token per comprimere feature video spazio-temporali ridondanti, unificando in un solo modello VLN, ObjectNav, EQA e inseguimento di persone |
 | **OK-Robot** | RSS 2024 · [arXiv:2401.12202](https://arxiv.org/abs/2401.12202) | Query oggettuale in linguaggio naturale + scansione/osservazione RGB-D → primitive di navigazione + presa e posa a insieme aperto | Memoria spaziale leggera a vocabolario aperto | Rappresentante dell'approccio **Systems-first**: senza riaddestramento end-to-end sul compito, compone modularmente rilevatori a vocabolario aperto/VLM, navigazione e primitive di presa per pick-and-place zero-shot domestico |
 
+> **Approfondimento dedicato alle frontiere**: per gli autori verificati e la separazione delle licenze di codice/dati/modelli di **NaVILA**, **Uni-NaVid**, **StreamVLN** e **InternVLA-N1 / DualVLN**, le formule concettuali di complessità del contesto e cache KV, la matrice di compromesso tra le tre generazioni di navigazione e i fallback di sicurezza a lungo orizzonte, si veda il nuovo capitolo dedicato [Modelli fondazionali VLA e VLN in streaming per la navigazione incarnata](/docs/practices/mobile-manipulation/vision-language-nav/vln-foundation-models).
+
 **Tabella rapida per la scelta ingegneristica**:
 
 | Vincolo ingegneristico / Scenario target | Linea tecnologica prioritaria | Motivazione principale |
@@ -245,6 +247,7 @@ La tabella seguente organizza le sette classi di guasto più ricorrenti nella VL
 
 - **Navigazione e pratica Harness riproducibili nel sito**:
   - [Sandbox di pianificazione VLN su grafo topologico semantico ed esplorazione anti-ciclo (sola CPU · 12 test unitari)](/docs/practices/mobile-manipulation/vision-language-nav/topo-sandbox)
+  - [Modelli fondazionali VLA e VLN in streaming per la navigazione incarnata: NaVILA, Uni-NaVid, StreamVLN e InternVLA-N1](/docs/practices/mobile-manipulation/vision-language-nav/vln-foundation-models)
   - [Petoi Quaddle Capitolo 6: Architettura gerarchica VLA e ingegneria dei dati](/docs/practices/quadruped/quaddle-mujoco/vla-data) (attualmente in cinese)
   - [Petoi Quaddle Capitolo 7: Fine-tuning SmolVLA, accelerazione 8.2× e Temporal Ensembling](/docs/practices/quadruped/quaddle-mujoco/vla-training) (attualmente in cinese)
   - [Petoi Quaddle Capitolo 8: Limite end-to-end dei VLA e scomposizione dei compiti (L3/L4)](/docs/practices/quadruped/quaddle-mujoco/vla-decomposition) (attualmente in cinese)

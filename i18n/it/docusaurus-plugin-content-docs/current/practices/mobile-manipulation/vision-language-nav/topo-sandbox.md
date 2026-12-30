@@ -297,6 +297,7 @@ Questa sandbox astrae deliberatamente la percezione geometrica, la deriva odomet
 :::
 
 - [Capitolo principale: Navigazione visione-linguaggio (VLN) in pratica](/docs/practices/mobile-manipulation/vision-language-nav/placeholder) ([§3.1 Grafi di scena semantici e formula di frontiera](/docs/practices/mobile-manipulation/vision-language-nav/placeholder#scene-graphs-frontier) · [§5 Matrice delle modalità di guasto](/docs/practices/mobile-manipulation/vision-language-nav/placeholder#failure-modes))
+- [Modelli fondazionali VLA e VLN in streaming per la navigazione incarnata: NaVILA, Uni-NaVid, StreamVLN e InternVLA-N1](/docs/practices/mobile-manipulation/vision-language-nav/vln-foundation-models) (si confronti [Modalità di guasto a lungo orizzonte e fallback deterministico di sicurezza](/docs/practices/mobile-manipulation/vision-language-nav/vln-foundation-models#long-horizon-failures-and-fallbacks))
 - [Mappatura e navigazione autonoma in pratica (SLAM + Nav2)](/docs/practices/mobile-manipulation/navigation-basics/placeholder)
 - [Manipolazione coordinata base mobile + braccio robotico](/docs/practices/mobile-manipulation/mobile-manip-demo/placeholder)
 - Involucri deterministici e sandbox nello stesso stile presenti nel sito: [Quaddle Capitolo 9: Architettura Harness incarnata](/docs/practices/quadruped/quaddle-mujoco/robot-harness) (attualmente in cinese) · [Sandbox MCP RUA per bracci robotici](/docs/practices/robot-arm/rua-mcp-sandbox)

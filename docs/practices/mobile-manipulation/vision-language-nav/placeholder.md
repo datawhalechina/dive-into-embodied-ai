@@ -131,6 +131,8 @@ $$
 | **Uni-NaVid** | RSS 2025 · [arXiv:2412.06224](https://arxiv.org/abs/2412.06224) | 在线单目 RGB 视频流 + 多任务语言指令 → 低层统一导航动作 | **无地图、无深度、无预置路点** | 采用在线 Token 合并压缩冗余时空视频特征，在单一模型内统一 VLN、ObjectNav、EQA 与人体跟随四类任务 |
 | **OK-Robot** | RSS 2024 · [arXiv:2401.12202](https://arxiv.org/abs/2401.12202) | 自然语言物体查询 + RGB-D 扫描/观测 → 导航原语 + 开放集抓取与放置 | 轻量开放词汇空间记忆 | **系统优先**（Systems-first）代表：无需任务端到端重训，模块化组装现成开放词表检测/VLM、导航与抓取原语实现家庭零样本取放 |
 
+> **前沿专题深度拆解**：关于 **NaVILA**、**Uni-NaVid**、**StreamVLN** 与 **InternVLA-N1 / DualVLN** 的已核实论文作者与代码/数据/模型许可区分、上下文与 KV 缓存概念复杂度公式、三代导航权衡矩阵及长程失效安全回退，详见新增专章 [具身导航 VLA 与流式 VLN 基础模型前沿指南](/docs/practices/mobile-manipulation/vision-language-nav/vln-foundation-models)。
+
 **工程选型速查表**：
 
 | 工程约束 / 目标场景 | 优先考虑的技术路线 | 核心理由 |
@@ -245,6 +247,7 @@ flowchart TB
 
 - **站内可复现导航与 Harness 实战**：
   - [语义拓扑图 VLN 规划与防死循环探索沙盒（纯 CPU · 12 项单测）](/docs/practices/mobile-manipulation/vision-language-nav/topo-sandbox)
+  - [具身导航 VLA 与流式 VLN 基础模型前沿指南：NaVILA、Uni-NaVid、StreamVLN 与 InternVLA-N1](/docs/practices/mobile-manipulation/vision-language-nav/vln-foundation-models)
   - [Petoi Quaddle 第 6 章：VLA 分层架构与数据工程](/docs/practices/quadruped/quaddle-mujoco/vla-data)
   - [Petoi Quaddle 第 7 章：SmolVLA 微调、8.2× 加速与 Temporal Ensembling](/docs/practices/quadruped/quaddle-mujoco/vla-training)
   - [Petoi Quaddle 第 8 章：端到端 VLA 天花板与任务分解（L3/L4）](/docs/practices/quadruped/quaddle-mujoco/vla-decomposition)

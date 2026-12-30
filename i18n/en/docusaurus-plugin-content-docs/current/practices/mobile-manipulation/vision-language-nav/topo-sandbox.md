@@ -297,6 +297,7 @@ This sandbox intentionally abstracts away geometric perception, odometry drift, 
 :::
 
 - [Vision-Language Navigation (VLN) Lab (Main Chapter)](/docs/practices/mobile-manipulation/vision-language-nav/placeholder) ([§3.1 Semantic Scene Graphs & Frontier Formula](/docs/practices/mobile-manipulation/vision-language-nav/placeholder#scene-graphs-frontier) · [§5 Failure Mode Matrix](/docs/practices/mobile-manipulation/vision-language-nav/placeholder#failure-modes))
+- [Embodied Navigation VLA and Streaming VLN Foundation Models Frontier Guide: NaVILA, Uni-NaVid, StreamVLN, and InternVLA-N1](/docs/practices/mobile-manipulation/vision-language-nav/vln-foundation-models) (compare with [Long-Horizon Failure Modes and Deterministic Safety Fallbacks](/docs/practices/mobile-manipulation/vision-language-nav/vln-foundation-models#long-horizon-failures-and-fallbacks))
 - [Mapping & Autonomous Navigation Lab (SLAM + Nav2)](/docs/practices/mobile-manipulation/navigation-basics/placeholder)
 - [Mobile Base + Robot Arm Coordinated Manipulation Lab](/docs/practices/mobile-manipulation/mobile-manip-demo/placeholder)
 - Companion deterministic harnesses & sandboxes in this repo: [Quaddle Ch. 9: Embodied Harness Architecture](/docs/practices/quadruped/quaddle-mujoco/robot-harness) · [RUA Robot-Arm MCP Sandbox](/docs/practices/robot-arm/rua-mcp-sandbox)

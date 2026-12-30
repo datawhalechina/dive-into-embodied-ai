@@ -297,6 +297,7 @@ python3 run_sandbox.py --scenario semantic_trap_antiloop --strategy visit_penalt
 :::
 
 - [视觉语言导航（VLN）实战主章](/docs/practices/mobile-manipulation/vision-language-nav/placeholder)（[§3.1 语义场景图与前沿公式](/docs/practices/mobile-manipulation/vision-language-nav/placeholder#scene-graphs-frontier) · [§5 失效模式矩阵](/docs/practices/mobile-manipulation/vision-language-nav/placeholder#failure-modes)）
+- [具身导航 VLA 与流式 VLN 基础模型前沿指南：NaVILA、Uni-NaVid、StreamVLN 与 InternVLA-N1](/docs/practices/mobile-manipulation/vision-language-nav/vln-foundation-models)（对照 [长程失效模式与确定性安全回退](/docs/practices/mobile-manipulation/vision-language-nav/vln-foundation-models#long-horizon-failures-and-fallbacks)）
 - [建图与自主导航实战（SLAM + Nav2）](/docs/practices/mobile-manipulation/navigation-basics/placeholder)
 - [移动底盘 + 机械臂协同操作实战](/docs/practices/mobile-manipulation/mobile-manip-demo/placeholder)
 - 站内同风格确定性外壳与沙盒：[Quaddle 第 9 章：具身 Harness 架构](/docs/practices/quadruped/quaddle-mujoco/robot-harness) · [RUA 机械臂 MCP 沙盒](/docs/practices/robot-arm/rua-mcp-sandbox)

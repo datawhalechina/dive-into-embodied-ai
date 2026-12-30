@@ -131,6 +131,8 @@ When environments change rapidly, when heavy 3D reconstruction pipelines are und
 | **Uni-NaVid** | RSS 2025 · [arXiv:2412.06224](https://arxiv.org/abs/2412.06224) | Online monocular RGB video stream + multi-task instructions → unified low-level navigation actions | **No map, no depth, no preset waypoints** | Uses online token merging to compress redundant spatiotemporal video tokens, unifying VLN, ObjectNav, EQA, and human following in one model |
 | **OK-Robot** | RSS 2024 · [arXiv:2401.12202](https://arxiv.org/abs/2401.12202) | Natural-language object query + RGB-D scan/observations → navigation primitives + open-set grasping and placement | Lightweight open-vocabulary spatial memory | **Systems-first** exemplar: zero task-specific end-to-end retraining; composes off-the-shelf open-vocabulary detectors/VLMs, navigation, and manipulation primitives for zero-shot home pick-and-place |
 
+> **Frontier Deep Dive**: For verified paper authors and code/data/model license distinctions across **NaVILA**, **Uni-NaVid**, **StreamVLN**, and **InternVLA-N1 / DualVLN**, conceptual context and KV-cache complexity equations, a three-generation navigation trade-off matrix, and long-horizon failure modes with deterministic safety fallbacks, see the dedicated chapter [Embodied Navigation VLA and Streaming VLN Foundation Models Frontier Guide](/docs/practices/mobile-manipulation/vision-language-nav/vln-foundation-models).
+
 **Engineering Selection Quick-Reference Table**:
 
 | Engineering Constraint / Target Scenario | Preferred Technical Route | Core Rationale |
@@ -245,6 +247,7 @@ The table below catalogs seven recurring VLN and long-horizon semantic navigatio
 
 - **Reproducible Navigation & Harness Labs in This Repo**:
   - [Semantic Topological Graph VLN Planning & Anti-Loop Exploration Sandbox (Pure CPU · 12 Unit Tests)](/docs/practices/mobile-manipulation/vision-language-nav/topo-sandbox)
+  - [Embodied Navigation VLA and Streaming VLN Foundation Models Frontier Guide: NaVILA, Uni-NaVid, StreamVLN, and InternVLA-N1](/docs/practices/mobile-manipulation/vision-language-nav/vln-foundation-models)
   - [Petoi Quaddle Ch. 6: VLA Hierarchy & Data Engineering](/docs/practices/quadruped/quaddle-mujoco/vla-data)
   - [Petoi Quaddle Ch. 7: SmolVLA Fine-Tuning, 8.2× Speedup & Temporal Ensembling](/docs/practices/quadruped/quaddle-mujoco/vla-training)
   - [Petoi Quaddle Ch. 8: End-to-End VLA Ceilings & Task Decomposition (L3/L4)](/docs/practices/quadruped/quaddle-mujoco/vla-decomposition)
