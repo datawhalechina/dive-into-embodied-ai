@@ -358,5 +358,6 @@ OK
 - [双足与人形高层任务规划：Agentic 长程技能编排与异常恢复](/docs/practices/humanoid/task-planning-demo/placeholder)
 - [VLA 第 13 章：端侧低延迟部署与三频异步推理架构](/docs/foundations/vla/edge-deployment-and-tri-rate-architecture)
 - [在线仿真实验台（MuJoCo 浏览器物理仿真）](/simulation)：免安装体验 7 台腿足/人形机器人的实时 MuJoCo WASM 仿真、挑战场景与外力推撞恢复，直观对照本沙盒纯 CPU 运动学契约验证的边界
+- [异步 Action-Stop 解耦 RUA 调度与时延评测沙盒](/docs/practices/robot-arm/async-rua-latency-sandbox)：纯 Python 3 标准库 `100 Hz` 教学基准（12 项单测），定量对照串行阻塞、3D 感知卸载与 `QuickSpotter` 异步解耦在四档 $\gamma$、突发危险急停、尾部抖动突增与传感帧过期场景下的响应延迟与制动距离
 - [协作机器人物理安全包络与碰撞能量沙盒](/docs/practices/robot-arm/safety-envelope-sandbox)：纯 Python 3 标准库 100 Hz 物理安全包络沙盒（16 项单测），补充 SSM 分离距离闭式反解、两体碰撞力/压强与夹挤对比、减速度违背检出及严格 `operator_ack is True` 复位语义
 - [机械臂系列总览](/docs/practices/robot-arm/placeholder)

@@ -1,6 +1,6 @@
 ---
 title: "机械臂系列"
-description: "机械臂与桌面操作项目总览：MuJoCo 连续控制与 DDPG、ACT 双臂模仿学习、π₀.₅ + RECAP 长时程 VLA、LeRobot + SO-101 真机部署、纯 CPU RUA MCP / ReKep 2D / 物理安全包络 / CBF-QP 安全滤波沙盒，以及双臂协同阻抗控制与内力分配沙盒。"
+description: "机械臂与桌面操作项目总览：MuJoCo 连续控制与 DDPG、ACT 双臂模仿学习、π₀.₅ + RECAP 长时程 VLA、LeRobot + SO-101 真机部署、纯 CPU RUA MCP / ReKep 2D / 物理安全包络 / CBF-QP / 异步 RUA 时延沙盒，以及双臂协同阻抗控制与内力分配沙盒。"
 sidebar_position: 1
 displayed_sidebar: practicesRobotArmSidebar
 ---
@@ -21,9 +21,10 @@ displayed_sidebar: practicesRobotArmSidebar
 | 数据与算法讲义 | [LeRobot 中文课程讲义](./data-collection/lerobot-course) | 系统梳理经典机器人学瓶颈、`LeRobotDataset` 数据结构与端到端机器人学习工具链 |
 | 真机部署 | [SO-101 + LeRobot 真机教程](./data-collection/so101-lerobot-real) | 完成 SO-101 机械臂串口连通、低风险回零安全检查与首次真机动作回放 |
 | RUA 与安全执行 | [RUA 机械臂 MCP 沙盒实战](./rua-mcp-sandbox) | 纯 Python 3 标准库实现 20 Hz 桌面抓放沙盒、MCP JSON-RPC 2.0 契约、硬安全围栏、8 类故障注入与双帧时序自恢复 |
-| RUA 与安全执行 | [ReKep 风格 2D 约束优化沙盒](./rekep-constraint-sandbox) | 纯 Python 3 标准库实现 2D `SE(2)` 刚体附着、阻尼 LM 多起点与防隧穿路径优化、冲突拒收及有界回溯监控（11 项单测） |
+| RUA 与安全执行 | [ReKep 风格 2D 约束优化沙盒](./rekep-constraint-sandbox) | 纯 Python 3 标准库实现 2D `SE(2)` 刚体附着、阻尼 LM 多起点与防隧穿路径优化、冲突拒收及有界回溯监控（13 项单测） |
 | RUA 与安全执行 | [物理安全包络与碰撞能量沙盒](./safety-envelope-sandbox) | 纯 Python 3 标准库实现 100 Hz 物理安全包络（SSM 闭式反解、两体碰撞力/压强与夹挤、反射惯量、减速度违背与严格急停复位，16 项单测） |
 | RUA 与安全执行 | [控制屏障函数（CBF-QP）实时安全滤波沙盒](./cbf-safety-filter-sandbox) | 纯 Python 3 标准库实现 100 Hz 2D 点质量 CBF-QP 滤波（闭式单约束投影、精确 2D 有效集 KKT、双障碍对称死锁与漂移饱和不可行 `fail-closed`，12 项单测） |
+| RUA 与安全执行 | [异步 Action-Stop 解耦 RUA 时延沙盒](./async-rua-latency-sandbox) | 纯 Python 3 标准库实现 100 Hz 合成教学基准：对比串行阻塞、3D 卸载与异步 `QuickSpotter` 在四档 $\gamma$、突发危险急停、尾部抖动与帧过期下的表现（12 项单测） |
 | 双臂协同与柔顺力控 | [双臂协同阻抗控制与内力分配沙盒](./bimanual-impedance-sandbox) | 纯 Python 3 标准库实现 `500 Hz` 6-DoF 双臂搬运沙盒、加权伪逆与 `m/mm` 不变性、零空间钳位与摩擦锥防滑救援 |
 | 工程扩展 | [ROS 2 机械臂控制](./ros2-arm-control/placeholder) / [具身数据飞轮与评测基准](./imitation-learning/placeholder) / [自动化轨迹生成与 BEHAVIOR-1K](/docs/practices/robot-arm/imitation-learning/automated-data-and-behavior1k) | `ros2_control` + MoveIt 2 真机控制链路、LeRobot 数据飞轮与五大开源基准，以及 MimicGen / DexMimicGen 轨迹扩增与 BEHAVIOR-1K 长程家务评测 |
 
@@ -89,6 +90,7 @@ displayed_sidebar: practicesRobotArmSidebar
 | [ReKep 风格 2D 关系关键点约束优化沙盒](./rekep-constraint-sandbox) | 2D `SE(2)` 刚体附着传播、三类标量约束与 `fail-closed` 检查、阻尼 LM 活跃集雅可比与段中点防隧穿优化、四态冲突拒收及迟滞/熔断回溯监控 |
 | [协作机器人物理安全包络与碰撞能量沙盒](./safety-envelope-sandbox) | ISO/TS 15066 直觉教学沙盒：两体碰撞力/压强与夹挤、反射惯量折算、SSM 保护性分离距离与闭式反解、帧龄耗尽 `fail-closed`、减速度违背告警与严格 `operator_ack is True` 复位（16 项单测） |
 | [控制屏障函数（CBF-QP）实时安全滤波沙盒](./cbf-safety-filter-sandbox) | 2D 点质量速度级 CBF-QP 教学沙盒：圆盘与盒边界屏障、可选漂移与执行器饱和、闭式与精确 2D 有效集 KKT 求解、$\alpha$ 灵敏度、双障碍对称死锁检测与真实不可行 `fail-closed` 制动（12 项单测） |
+| [异步 Action-Stop 解耦 RUA 调度与时延评测沙盒](./async-rua-latency-sandbox) | `100 Hz` 合成教学基准：对照串行阻塞、3D 感知卸载与 FlashRUA 风格 `QuickSpotter` 异步解耦在四档 $\gamma$ 时钟漂移、移动目标拦截、突发危险急停、慢规划尾部抖动突增与传感帧过期下的响应延迟、超调与制动距离（12 项单测） |
 
 ### 5. 双臂协同与柔顺力控 \{#bimanual-impedance}
 

@@ -190,6 +190,7 @@ const translatedPages = [
   'build/docs/practices/robot-arm/rekep-constraint-sandbox.html',
   'build/docs/practices/robot-arm/safety-envelope-sandbox.html',
   'build/docs/practices/robot-arm/cbf-safety-filter-sandbox.html',
+  'build/docs/practices/robot-arm/async-rua-latency-sandbox.html',
   'build/docs/practices/robot-arm/bimanual-impedance-sandbox.html',
   'build/docs/practices/robot-arm/mujoco-arm-pick-place.html',
   'build/docs/practices/robot-arm/imitation-learning/placeholder.html',
