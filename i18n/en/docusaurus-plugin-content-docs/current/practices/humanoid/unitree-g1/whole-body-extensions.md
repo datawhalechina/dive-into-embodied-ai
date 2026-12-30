@@ -39,7 +39,7 @@ Because general walking combined with a single AMP clip rarely solves fall recov
 | **Multi-pose initial distribution** | Recovers only from one supine angle and gets stuck when lying on its side | Sample initializations uniformly across prone, supine, left/right side-lying, and random joint perturbations instead of relying on a single MoCap start frame |
 | **Pre-training code verification** | Copying paper hyperparameters only to miss an unimplemented built-in reward or mismatched body name | Before launching training, verify every reward function, sensor, `G1_ACTION_SCALE` (not a uniform `0.25` constant—it depends on joint torque/stiffness), and exact link name via `import` in a pinned `mjlab` version |
 
-For a complete curriculum combining bipedal forward rolls and ground recovery, you can also compare the **reverse curriculum breakthrough** (midroll initialization) in this site's [MicroDuck 12-Step Wall-Jump & Roll-Up Curriculum](/docs/practices/humanoid/microduck-rl/wall-curriculum) (currently in Chinese).
+For a complete curriculum combining bipedal forward rolls and ground recovery, you can also compare the **reverse curriculum breakthrough** (midroll initialization) in this site's [MicroDuck 12-Step Wall-Jump & Roll-Up Curriculum](/docs/practices/humanoid/microduck-rl/wall-curriculum).
 
 ## 3. Whole-Body Control Meets VLA: NVIDIA GR00T Whole-Body Control (SONIC) \{#groot-wbc}
 
@@ -62,7 +62,7 @@ flowchart LR
 
 - **Hands-on playground**: [Online Simulation Lab (Unitree G1 + Lateral Push)](/simulation)
 - **Balance & motion-tracking tracks**: [Bipedal Dynamic Balance & Disturbance Rejection](/docs/practices/humanoid/balance-control/placeholder) · [Whole-Body Humanoid Motion Tracking](/docs/practices/humanoid/motion-tracking/placeholder) · [High-Level Bipedal Task Planning](/docs/practices/humanoid/task-planning-demo/placeholder)
-- **Companion hands-on comparisons**: [Flamingo Wheeled Biped · 6-Chapter Isaac Lab Course](/docs/practices/humanoid/flamingo-isaaclab/intro) · [MicroDuck RL 12-Step Wall-Jump Curriculum](/docs/practices/humanoid/microduck-rl/wall-curriculum) (currently in Chinese)
+- **Companion hands-on comparisons**: [Flamingo Wheeled Biped · 6-Chapter Isaac Lab Course](/docs/practices/humanoid/flamingo-isaaclab/intro) · [MicroDuck RL 12-Step Wall-Jump Curriculum](/docs/practices/humanoid/microduck-rl/wall-curriculum)
 - **Upper-level VLA benchmarks & frontiers**: [VLA Chapter 14: SmolVLA, OpenVLA-OFT & GR00T N1 Comparison](/docs/foundations/vla/open-weights-vla-and-humanoid-models#groot-n1) (dual-system equations, data pyramid, licensing boundaries, and tri-rate edge mapping) · [VLA Chapter 15: Bimanual & Whole-Body Loco-Manipulation Frontier](/docs/foundations/vla/bimanual-and-loco-manipulation) (closed-chain grasp matrix, Helix 35-DoF upper-body boundary, and DexVLA plug-in diffusion experts)
 
 ---

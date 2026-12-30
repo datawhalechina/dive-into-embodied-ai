@@ -293,7 +293,7 @@ flowchart TD
 - **VLA frontier & onboard tri-rate stack (trilingual)**: [VLA Ch. 13: Onboard Low-Latency Deployment & Tri-Rate Async Inference](/docs/foundations/vla/edge-deployment-and-tri-rate-architecture) · [VLA Ch. 14: Open-Weights Lightweight VLAs & GR00T N1 Evolution](/docs/foundations/vla/open-weights-vla-and-humanoid-models#groot-n1-evolution) · [VLA Ch. 15: Bimanual Manipulation & Whole-Body Loco-Manipulation Frontier](/docs/foundations/vla/bimanual-and-loco-manipulation) · [VLA Ch. 16: Egocentric Human Video Transfer & Large-Scale Real-Robot Data](/docs/foundations/vla/human-video-and-cross-embodiment-data)
 - **Residual PPO comparison** (translated in EN; IT currently falls back to Chinese): [Petoi Quaddle Ch. 4: Residual PPO Foundations and Zero-Residual Baseline](/docs/practices/quadruped/quaddle-mujoco/residual-ppo)
 - **Unitree G1 advanced extensions (trilingual)**: [Unitree G1 Ch. 3: AMP, Get-Up & GR00T Whole-Body Control](/docs/practices/humanoid/unitree-g1/whole-body-extensions)
-- **MoCap-free curricula** (currently in Chinese; EN/IT fall back to the Chinese source): [MicroDuck 12-Step Wall-Jump Curriculum](/docs/practices/humanoid/microduck-rl/wall-curriculum) (currently in Chinese)
+- **MoCap-free curricula (trilingual)**: [MicroDuck 12-Step Wall-Jump Curriculum](/docs/practices/humanoid/microduck-rl/wall-curriculum)
 - **Zero-setup live sandbox**: Open the [Online Simulation Lab](/simulation) to test closed-loop push recovery on Unitree G1 / H1 / H1-2 / MicroDuck.
 
 ---

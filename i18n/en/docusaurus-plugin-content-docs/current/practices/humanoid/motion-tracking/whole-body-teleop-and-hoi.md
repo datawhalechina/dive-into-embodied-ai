@@ -264,7 +264,7 @@ Unlike small tabletop arms, full-size or mid-size humanoids during teleoperation
 - **Upper-level bimanual & human-video transfer frontier (trilingual)**: [VLA Ch. 15: Bimanual Manipulation and Whole-Body Loco-Manipulation Frontier](/docs/foundations/vla/bimanual-and-loco-manipulation) · [VLA Ch. 16: Egocentric Human Video Transfer and Cross-Embodiment Data](/docs/foundations/vla/human-video-and-cross-embodiment-data)
 - **Cross-engine Sim2Sim practice comparison (trilingual)**: [Flamingo ONNX Export & MuJoCo Sim2Sim](/docs/practices/humanoid/flamingo-isaaclab/onnx-and-sim2sim)
 - **In-repo humanoid hands-on track (trilingual)**: [Unitree G1 Ch. 3: AMP, Get-Up & GR00T Whole-Body Control](/docs/practices/humanoid/unitree-g1/whole-body-extensions)
-- **In-repo fallback page** (currently in Chinese; EN/IT pages automatically fall back to the Chinese source): [MicroDuck 12-Step Wall-Jump Curriculum](/docs/practices/humanoid/microduck-rl/wall-curriculum) (currently in Chinese)
+- **In-repo MoCap-free curriculum comparison (trilingual)**: [MicroDuck 12-Step Wall-Jump Curriculum](/docs/practices/humanoid/microduck-rl/wall-curriculum)
 - **Zero-setup live sandbox**: Open the [Online Simulation Lab](/simulation) to experience closed-loop push recovery directly on **Unitree G1 / H1 / H1-2 / MicroDuck**.
 
 ---

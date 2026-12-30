@@ -264,7 +264,7 @@ A differenza di un piccolo braccio da banco, durante la teleoperazione di un uma
 - **Frontiere superiori bimanuali e trasferimento da video umani** (tradotto in tre lingue): [VLA Capitolo 15: Frontiere della manipolazione bimanuale e della loco-manipolazione a corpo intero](/docs/foundations/vla/bimanual-and-loco-manipulation) · [VLA Capitolo 16: Trasferimento da video umani in prima persona e dati reali su larghissima scala](/docs/foundations/vla/human-video-and-cross-embodiment-data)
 - **Confronto Sim2Sim tra motori fisici** (tradotto in tre lingue): [Esportazione ONNX di Flamingo e MuJoCo Sim2Sim](/docs/practices/humanoid/flamingo-isaaclab/onnx-and-sim2sim)
 - **Esempi pratici su umanoidi nel repository** (tradotto in tre lingue): [Unitree G1 Capitolo 3: AMP, rialzata e controllo a corpo intero GR00T](/docs/practices/humanoid/unitree-g1/whole-body-extensions)
-- **Pagine di fallback sul curriculum senza MoCap** (attualmente disponibili solo in cinese; in EN/IT vengono mostrate in fallback nella pagina originale cinese): [Curriculum in 12 passi di salto dell'ostacolo MicroDuck](/docs/practices/humanoid/microduck-rl/wall-curriculum) (attualmente in cinese)
+- **Confronto interno con curriculum senza MoCap**: [Curriculum in 12 passi di salto dell'ostacolo MicroDuck](/docs/practices/humanoid/microduck-rl/wall-curriculum)
 - **Prova interattiva senza configurazione**: apri il [laboratorio di simulazione online](/simulation) per sperimentare direttamente il recupero da spinte ad anello chiuso su **Unitree G1 / H1 / H1-2 / MicroDuck**.
 
 ---

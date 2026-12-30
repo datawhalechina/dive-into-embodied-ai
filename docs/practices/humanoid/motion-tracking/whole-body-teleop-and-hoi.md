@@ -264,7 +264,7 @@ flowchart TD
 - **上层双臂与人类视频迁移前沿**（三语已译）：[VLA 第 15 章：双臂协同与全身移动操作前沿](/docs/foundations/vla/bimanual-and-loco-manipulation) · [VLA 第 16 章：人类第一视角视频迁移与跨本体数据](/docs/foundations/vla/human-video-and-cross-embodiment-data)
 - **跨引擎 Sim2Sim 实战对照**（三语已译）：[Flamingo ONNX 导出与 MuJoCo Sim2Sim](/docs/practices/humanoid/flamingo-isaaclab/onnx-and-sim2sim)
 - **仓内人形实操对照**（三语已译）：[Unitree G1 第 3 章：AMP / 起身与 GR00T 全身控制](/docs/practices/humanoid/unitree-g1/whole-body-extensions)
-- **仓内无动捕课程对照**（当前仅中文，EN/IT 页面会自动回退显示中文原页）：[MicroDuck 12 步跳墙课程](/docs/practices/humanoid/microduck-rl/wall-curriculum)
+- **仓内无动捕课程对照**（三语已译）：[MicroDuck 12 步跳墙课程](/docs/practices/humanoid/microduck-rl/wall-curriculum)
 - **零配置在线试玩**：打开[在线仿真实验室](/simulation)，直接在 **Unitree G1 / H1 / H1-2 / MicroDuck** 上体验闭环推撞恢复。
 
 ---

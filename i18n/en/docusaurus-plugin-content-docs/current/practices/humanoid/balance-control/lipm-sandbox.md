@@ -361,4 +361,4 @@ Each exported JSONL line records `tick`, `t`, `x`/`y`, `dx`/`dy`, `xi_x`/`xi_y`,
 - [Online Simulation Lab (Real-Time Browser MuJoCo Push Experiments)](/simulation): switch between Unitree G1, H1, H1-2, and MicroDuck to directly contrast multi-rigid-body contact dynamics with the boundaries of this pure-CPU LIPM sandbox
 - [Whole-Body Humanoid Motion Tracking](/docs/practices/humanoid/motion-tracking/placeholder)
 - [Controllers: PID → LQR → MPC](/docs/foundations/controllers/intro)
-- Related humanoid and wheeled-biped tracks in this repo: [Unitree G1 Humanoid Locomotion](/docs/practices/humanoid/unitree-g1/) (trilingual) · [Flamingo Wheeled-Biped Isaac Lab Course](/docs/practices/humanoid/flamingo-isaaclab/intro) (trilingual) · [MicroDuck RL Biped Series](/docs/practices/humanoid/microduck-rl/) (currently in Chinese)
+- Related humanoid and wheeled-biped tracks in this repo: [Unitree G1 Humanoid Locomotion](/docs/practices/humanoid/unitree-g1/) (trilingual) · [Flamingo Wheeled-Biped Isaac Lab Course](/docs/practices/humanoid/flamingo-isaaclab/intro) (trilingual) · [MicroDuck RL Biped Series](/docs/practices/humanoid/microduck-rl/) (trilingual)

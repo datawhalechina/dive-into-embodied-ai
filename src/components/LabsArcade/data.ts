@@ -300,7 +300,7 @@ export const LABS: readonly LabMeta[] = [
     id: 'microduck-lesson',
     componentKey: 'MicroDuckLesson',
     category: 'rl',
-    localeSupport: 'zh-ui',
+    localeSupport: 'trilingual',
     difficulty: 'beginner',
     minutes: 8,
     docHref: '/docs/practices/humanoid/microduck-rl',

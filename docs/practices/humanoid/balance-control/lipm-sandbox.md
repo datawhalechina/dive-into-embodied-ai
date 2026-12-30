@@ -361,4 +361,4 @@ python3 run_sandbox.py --experiment matrix --trace-out outputs/g1_step2.jsonl \
 - [在线仿真实验室（MuJoCo 浏览器实时推撞实验）](/simulation)：切换 Unitree G1、H1、H1-2 与 MicroDuck 直观对比多刚体接触动力学与本纯 CPU LIPM 沙盒的边界
 - [人形全身运动跟踪](/docs/practices/humanoid/motion-tracking/placeholder)
 - [控制器：PID → LQR → MPC](/docs/foundations/controllers/intro)
-- 仓内人形与轮足延伸专题：[Unitree G1 人形运控实战（三语已译）](/docs/practices/humanoid/unitree-g1/) · [两轮足 Flamingo · Isaac Lab 课程（三语已译）](/docs/practices/humanoid/flamingo-isaaclab/intro) · [MicroDuck RL 双足系列（中文原文）](/docs/practices/humanoid/microduck-rl/)
+- 仓内人形与轮足延伸专题：[Unitree G1 人形运控实战（三语已译）](/docs/practices/humanoid/unitree-g1/) · [两轮足 Flamingo · Isaac Lab 课程（三语已译）](/docs/practices/humanoid/flamingo-isaaclab/intro) · [MicroDuck RL 双足系列（三语已译）](/docs/practices/humanoid/microduck-rl/)

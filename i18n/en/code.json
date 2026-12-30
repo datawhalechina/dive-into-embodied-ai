@@ -10198,5 +10198,170 @@
   },
   "dqnViz.footer.body": {
     "message": "DQN uses a neural network (simplified here as a Q-table visualization) to approximate the Q-function. It uses Experience Replay to break sample correlations and the Target Network concept to stabilize training. Watch the heatmap above: as training progresses, cells along the path to the goal darken with higher Q-values, while cells around traps stay dark with lower Q-values."
+  },
+  "microduck.gallery.standup.title": {
+    "message": "Fall down, then stand back up"
+  },
+  "microduck.gallery.standup.text": {
+    "message": "The wheeled duck pushes up from a prone pose and holds its balance."
+  },
+  "microduck.gallery.standup.question": {
+    "message": "Is getting off the ground enough for a successful stand-up?"
+  },
+  "microduck.gallery.standup.answer": {
+    "message": "You also need to see whether it stays upright. Checking instantaneous height alone can miscount bouncing up and falling back down as a success."
+  },
+  "microduck.gallery.turn.title": {
+    "message": "Turn and head a new way"
+  },
+  "microduck.gallery.turn.text": {
+    "message": "The wheeled duck completes a turn while keeping its balance."
+  },
+  "microduck.gallery.turn.question": {
+    "message": "Is turning faster always better?"
+  },
+  "microduck.gallery.turn.answer": {
+    "message": "You need to check both whether it reaches the target heading and whether its body stays stable. Speed is only part of the goal."
+  },
+  "microduck.gallery.kick.title": {
+    "message": "Kick the ball, and stay standing"
+  },
+  "microduck.gallery.kick.text": {
+    "message": "The duck lifts its foot to strike the ball, then settles into recovery. The clip ends before the subsequent environment reset."
+  },
+  "microduck.gallery.kick.question": {
+    "message": "What happens if you only reward how far the ball moves?"
+  },
+  "microduck.gallery.kick.answer": {
+    "message": "The policy might discover shortcuts such as lunging into or crashing through the ball. Whether that happens must be tested in actual training; when designing rewards, account for the robot's state after completing the motion."
+  },
+  "microduck.gallery.videoFallback": {
+    "message": "Your browser does not support video playback. Please use the MP4 link below."
+  },
+  "microduck.gallery.openMp4": {
+    "message": "Open MP4"
+  },
+  "microduck.loop.step1.name": {
+    "message": "Read body state"
+  },
+  "microduck.loop.step1.desc": {
+    "message": "The policy receives joint angles, joint velocities, body-attitude observations, and target commands—like first assessing \"how am I standing right now, and where should I go?\""
+  },
+  "microduck.loop.step1.summary": {
+    "message": "Observation o → policy input"
+  },
+  "microduck.loop.step2.name": {
+    "message": "Try an action"
+  },
+  "microduck.loop.step2.desc": {
+    "message": "The policy network outputs target joint positions. At this step it is only running the current network, not retraining on every single step."
+  },
+  "microduck.loop.step2.summary": {
+    "message": "Policy π(o) → action a"
+  },
+  "microduck.loop.step3.name": {
+    "message": "Let physics respond"
+  },
+  "microduck.loop.step3.desc": {
+    "message": "The actuator model turns targets into motion while the simulator computes contacts, velocities, and the new pose. The attempt may fail, and the duck can lose balance."
+  },
+  "microduck.loop.step3.summary": {
+    "message": "Sim step → next state"
+  },
+  "microduck.loop.step4.name": {
+    "message": "Score the attempt"
+  },
+  "microduck.loop.step4.desc": {
+    "message": "The environment computes the task reward and checks whether the episode should terminate. Receiving reward does not guarantee the motion matches human expectations."
+  },
+  "microduck.loop.step4.summary": {
+    "message": "Store observations, actions, rewards, and transitions"
+  },
+  "microduck.loop.step5.name": {
+    "message": "Collect experience, then update"
+  },
+  "microduck.loop.step5.desc": {
+    "message": "Many environments repeat the steps above. After gathering a batch of experience, PPO runs several optimization epochs so actions yielding higher long-term returns become more likely, then sampling resumes."
+  },
+  "microduck.loop.step5.summary": {
+    "message": "Collect batch → PPO update → keep trying"
+  },
+  "microduck.loop.ariaLabel": {
+    "message": "Interactive training loop"
+  },
+  "microduck.loop.eyebrow": {
+    "message": "Click to step through one trial · conceptual demo"
+  },
+  "microduck.loop.nextRound": {
+    "message": "Start next round"
+  },
+  "microduck.loop.nextStep": {
+    "message": "Next step →"
+  },
+  "microduck.reward.candidate.standStill": {
+    "message": "Stand still"
+  },
+  "microduck.reward.candidate.kickStable": {
+    "message": "Kick and stay balanced"
+  },
+  "microduck.reward.candidate.diveFall": {
+    "message": "Lunge at ball and fall"
+  },
+  "microduck.reward.listSeparator": {
+    "message": ", "
+  },
+  "microduck.reward.ariaLabel": {
+    "message": "Reward design lab"
+  },
+  "microduck.reward.eyebrow": {
+    "message": "Be the reward designer · synthetic scoring only, no physics sim or PPO"
+  },
+  "microduck.reward.intro": {
+    "message": "Across three hypothetical outcomes, which scores highest? Start by rewarding only ball displacement, then gradually add balance reward and action cost."
+  },
+  "microduck.reward.balanceLabel": {
+    "message": "Balance reward weight: {value}"
+  },
+  "microduck.reward.balanceAriaLabel": {
+    "message": "Balance reward weight"
+  },
+  "microduck.reward.effortLabel": {
+    "message": "Action cost weight: {value}"
+  },
+  "microduck.reward.effortAriaLabel": {
+    "message": "Action cost weight"
+  },
+  "microduck.reward.formula": {
+    "message": "Score = progress + balance_weight × stability − effort_weight × action_cost"
+  },
+  "microduck.reward.tableCaption": {
+    "message": "Normalized scores for hypothetical outcomes (illustrative values, not rollouts)"
+  },
+  "microduck.reward.colOutcome": {
+    "message": "Outcome"
+  },
+  "microduck.reward.colProgress": {
+    "message": "Progress"
+  },
+  "microduck.reward.colStable": {
+    "message": "Stability"
+  },
+  "microduck.reward.colCost": {
+    "message": "Action cost"
+  },
+  "microduck.reward.colTotal": {
+    "message": "Total score"
+  },
+  "microduck.reward.status": {
+    "message": "Current top outcome: {winners}. This reflects scoring preference only and does not guarantee training will learn that behavior."
+  },
+  "microduck.reward.whyIdleSummary": {
+    "message": "Why might the duck prefer not to move when action cost is too high?"
+  },
+  "microduck.reward.whyIdleBody": {
+    "message": "When the reward gained from moving cannot offset the action penalty, standing still can score higher. Try setting balance weight to 1 and action cost to 3. Real tasks also depend on full-trajectory returns and termination conditions."
+  },
+  "microduck.reward.reset": {
+    "message": "Reset: reward ball displacement only"
   }
 }

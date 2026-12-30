@@ -39,7 +39,7 @@ Poiché una politica generica di camminata con una sola clip AMP fatica a gestir
 | **Distribuzione iniziale multi-postura** | Il robot si rialza solo da una specifica posa supina e si blocca se cade sul fianco | Campionare in modo uniforme posture prone, supine, laterali sinistra/destra e perturbazioni articolari casuali, invece di dipendere da un unico fotogramma MoCap iniziale |
 | **Verifica del codice prima dell'addestramento** | Copiare gli iperparametri di un articolo scoprendo solo tardi che nel framework mancano termini di ricompensa o nomi di link | Prima di lanciare il training, verificare con `import` espliciti nella versione bloccata di `mjlab` tutte le funzioni di ricompensa, i sensori, `G1_ACTION_SCALE` (non una costante uniforme `0.25`, ma funzione di coppia/rigidezza di ciascun giunto) e i nomi reali dei body |
 
-Per un esempio completo basato su curriculum di capovolta in avanti e rialzata bipede da terra, puoi confrontare direttamente la tecnica dello **sblocco tramite curriculum inverso** (inizializzazione midroll) nel [curriculum in 12 passi di salto dell'ostacolo MicroDuck](/docs/practices/humanoid/microduck-rl/wall-curriculum) (attualmente in cinese).
+Per un esempio completo basato su curriculum di capovolta in avanti e rialzata bipede da terra, puoi confrontare direttamente la tecnica dello **sblocco tramite curriculum inverso** (inizializzazione midroll) nel [curriculum in 12 passi di salto dell'ostacolo MicroDuck](/docs/practices/humanoid/microduck-rl/wall-curriculum).
 
 ## 3. Controllo a corpo intero e integrazione VLA: NVIDIA GR00T Whole-Body Control (SONIC) \{#groot-wbc}
 
@@ -62,7 +62,7 @@ flowchart LR
 
 - **Prova interattiva**: [Laboratorio di simulazione online (Unitree G1 + spinta laterale)](/simulation)
 - **Equilibrio di base e tracking**: [Equilibrio dinamico bipede e controllo anti-disturbo](/docs/practices/humanoid/balance-control/placeholder) · [Tracking del movimento a corpo intero per umanoidi](/docs/practices/humanoid/motion-tracking/placeholder) · [Pianificazione compiti ad alto livello per bipedi](/docs/practices/humanoid/task-planning-demo/placeholder)
-- **Confronti pratici della stessa serie**: [Bipede su ruote Flamingo · Corso completo in 6 capitoli su Isaac Lab](/docs/practices/humanoid/flamingo-isaaclab/intro) · [Curriculum in 12 passi di salto dell'ostacolo MicroDuck RL](/docs/practices/humanoid/microduck-rl/wall-curriculum) (attualmente in cinese)
+- **Confronti pratici della stessa serie**: [Bipede su ruote Flamingo · Corso completo in 6 capitoli su Isaac Lab](/docs/practices/humanoid/flamingo-isaaclab/intro) · [Curriculum in 12 passi di salto dell'ostacolo MicroDuck RL](/docs/practices/humanoid/microduck-rl/wall-curriculum)
 - **Confronto e frontiere VLA di livello superiore**: [Capitolo 14 VLA: confronto tra SmolVLA, OpenVLA-OFT e GR00T N1](/docs/foundations/vla/open-weights-vla-and-humanoid-models#groot-n1) (con formulazione a doppio sistema, piramide dei dati, limiti di licenza e mappatura edge a tre frequenze) · [Capitolo 15 VLA: manipolazione bimanuale e loco-manipolazione a corpo intero](/docs/foundations/vla/bimanual-and-loco-manipulation) (con matrice di presa a catena chiusa, confini degli arti superiori `35-DoF` di Helix ed expert di diffusione plug-in di DexVLA)
 
 ---

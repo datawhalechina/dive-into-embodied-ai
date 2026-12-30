@@ -10243,5 +10243,170 @@
   },
   "dqnViz.footer.body": {
     "message": "DQN utilizza una rete neurale (qui semplificata come Q-Table per la visualizzazione) per approssimare la funzione Q. Impiega l'Experience Replay per spezzare la correlazione tra i dati e l'idea di Target Network per stabilizzare l'addestramento. Osserva la «mappa di calore» sopra: man mano che l'addestramento procede, il percorso verso il traguardo diventa più intenso (valori Q più alti), mentre l'area intorno alle trappole si scurisce (valori Q più bassi)."
+  },
+  "microduck.gallery.standup.title": {
+    "message": "Caduto, rialzati di nuovo"
+  },
+  "microduck.gallery.standup.text": {
+    "message": "Il paperotto su ruote si rialza da posizione prona e poi mantiene l'equilibrio in piedi."
+  },
+  "microduck.gallery.standup.question": {
+    "message": "Per considerare riuscita la rialzata basta che il corpo si stacchi da terra?"
+  },
+  "microduck.gallery.standup.answer": {
+    "message": "Bisogna anche verificare se riesce a restare in piedi. Controllando solo l'altezza istantanea, si rischia di contare come successo un rimbalzo seguito da una nuova caduta."
+  },
+  "microduck.gallery.turn.title": {
+    "message": "Cambia direzione e riparti"
+  },
+  "microduck.gallery.turn.text": {
+    "message": "Il paperotto su ruote completa la sterzata mantenendo l'equilibrio."
+  },
+  "microduck.gallery.turn.question": {
+    "message": "Più gira velocemente, meglio è?"
+  },
+  "microduck.gallery.turn.answer": {
+    "message": "Occorre verificare sia il raggiungimento dell'orientamento sia la stabilità del corpo. La velocità è solo una parte dell'obiettivo."
+  },
+  "microduck.gallery.kick.title": {
+    "message": "Calcia la palla, ma resta in piedi"
+  },
+  "microduck.gallery.kick.text": {
+    "message": "Il paperotto solleva il piede per colpire la palla e poi recupera la postura. La clip termina prima del successivo reset dell'ambiente."
+  },
+  "microduck.gallery.kick.question": {
+    "message": "Cosa succede se si premia solo lo spostamento della palla?"
+  },
+  "microduck.gallery.kick.answer": {
+    "message": "La politica potrebbe trovare scorciatoie come speronare o tuffarsi sulla palla. Se accadrà va verificato con l'addestramento reale; nella progettazione della ricompensa conviene considerare anche lo stato finale dopo il gesto."
+  },
+  "microduck.gallery.videoFallback": {
+    "message": "Il tuo browser non supporta la riproduzione video; usa il link MP4 qui sotto."
+  },
+  "microduck.gallery.openMp4": {
+    "message": "Apri MP4"
+  },
+  "microduck.loop.step1.name": {
+    "message": "Leggi lo stato del corpo"
+  },
+  "microduck.loop.step1.desc": {
+    "message": "La politica riceve angoli articolari, velocità articolari, osservazioni sull'assetto del corpo e comandi obiettivo. È come valutare prima «come sto in piedi adesso e dove devo andare»."
+  },
+  "microduck.loop.step1.summary": {
+    "message": "Osservazione o → ingresso della politica"
+  },
+  "microduck.loop.step2.name": {
+    "message": "Prova un'azione"
+  },
+  "microduck.loop.step2.desc": {
+    "message": "La rete della politica produce le posizioni obiettivo dei giunti. In questa fase si usa la rete corrente, senza aggiornarla a ogni singolo passo."
+  },
+  "microduck.loop.step2.summary": {
+    "message": "Politica π(o) → azione a"
+  },
+  "microduck.loop.step3.name": {
+    "message": "Lascia rispondere la fisica"
+  },
+  "microduck.loop.step3.desc": {
+    "message": "Il modello degli attuatori trasforma i target in movimento; il simulatore calcola contatti, velocità e nuovo assetto. L'azione non è garantita: il paperotto può anche perdere l'equilibrio."
+  },
+  "microduck.loop.step3.summary": {
+    "message": "Avanzamento simulazione → nuovo stato"
+  },
+  "microduck.loop.step4.name": {
+    "message": "Valuta il tentativo"
+  },
+  "microduck.loop.step4.desc": {
+    "message": "L'ambiente calcola la ricompensa del compito e verifica se chiudere l'episodio. Ottenere una ricompensa non garantisce che il movimento corrisponda alle aspettative umane."
+  },
+  "microduck.loop.step4.summary": {
+    "message": "Salva osservazione, azione, ricompensa ed esperienza"
+  },
+  "microduck.loop.step5.name": {
+    "message": "Accumula esperienza, poi aggiorna"
+  },
+  "microduck.loop.step5.desc": {
+    "message": "Più ambienti ripetono i passi precedenti. Raccolto un batch di esperienza, PPO esegue alcune epoche di ottimizzazione per rendere più probabili le azioni con miglior ritorno a lungo termine, poi riprende il campionamento."
+  },
+  "microduck.loop.step5.summary": {
+    "message": "Campiona un batch → aggiornamento PPO → nuovo tentativo"
+  },
+  "microduck.loop.ariaLabel": {
+    "message": "Ciclo di addestramento interattivo"
+  },
+  "microduck.loop.eyebrow": {
+    "message": "Fai clic per seguire un tentativo passo dopo passo · Demo concettuale"
+  },
+  "microduck.loop.nextRound": {
+    "message": "Inizia un altro giro"
+  },
+  "microduck.loop.nextStep": {
+    "message": "Passo successivo →"
+  },
+  "microduck.reward.candidate.standStill": {
+    "message": "Restare fermo"
+  },
+  "microduck.reward.candidate.kickStable": {
+    "message": "Calciare e restare in equilibrio"
+  },
+  "microduck.reward.candidate.diveFall": {
+    "message": "Tuffarsi sulla palla e cadere"
+  },
+  "microduck.reward.listSeparator": {
+    "message": ", "
+  },
+  "microduck.reward.ariaLabel": {
+    "message": "Laboratorio di progettazione della ricompensa"
+  },
+  "microduck.reward.eyebrow": {
+    "message": "Progetta tu la ricompensa · Punteggi su dati sintetici, senza fisica né PPO"
+  },
+  "microduck.reward.intro": {
+    "message": "Tra tre esiti ipotetici, quale ottiene il punteggio più alto? Inizia premiando solo lo spostamento della palla, poi aggiungi gradualmente il premio di equilibrio e il costo d'azione."
+  },
+  "microduck.reward.balanceLabel": {
+    "message": "Peso ricompensa di equilibrio: {value}"
+  },
+  "microduck.reward.balanceAriaLabel": {
+    "message": "Peso ricompensa di equilibrio"
+  },
+  "microduck.reward.effortLabel": {
+    "message": "Peso costo d'azione: {value}"
+  },
+  "microduck.reward.effortAriaLabel": {
+    "message": "Peso costo d'azione"
+  },
+  "microduck.reward.formula": {
+    "message": "Punteggio = Avanzamento + Peso equilibrio × Stabilità − Peso costo × Costo d'azione"
+  },
+  "microduck.reward.tableCaption": {
+    "message": "Punteggi normalizzati di esiti ipotetici (impostati a scopo didattico, non misurati)"
+  },
+  "microduck.reward.colOutcome": {
+    "message": "Esito"
+  },
+  "microduck.reward.colProgress": {
+    "message": "Avanzamento"
+  },
+  "microduck.reward.colStable": {
+    "message": "Stabilità"
+  },
+  "microduck.reward.colCost": {
+    "message": "Costo d'azione"
+  },
+  "microduck.reward.colTotal": {
+    "message": "Totale"
+  },
+  "microduck.reward.status": {
+    "message": "Punteggio più alto attuale: {winners}. Indica una preferenza di punteggio, non garantisce che l'addestramento apprenda quel comportamento."
+  },
+  "microduck.reward.whyIdleSummary": {
+    "message": "Perché se il costo è troppo alto il paperotto potrebbe preferire non muoversi?"
+  },
+  "microduck.reward.whyIdleBody": {
+    "message": "Quando il guadagno del movimento non compensa la penalità, restare fermo può ottenere un punteggio maggiore. Prova a impostare il peso equilibrio a 1 e il costo d'azione a 3. Un compito reale tiene conto anche del ritorno sull'intera traiettoria e delle condizioni di terminazione."
+  },
+  "microduck.reward.reset": {
+    "message": "Ripristina: premia solo lo spostamento della palla"
   }
 }
