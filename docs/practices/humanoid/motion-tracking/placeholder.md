@@ -159,7 +159,7 @@ flowchart TB
 | **2. 解耦上下肢（Decoupled）** | 下肢 RL 走路 + 上肢独立 IK / 轨迹跟踪 | 工程模块化强，上肢可快速接入遥操作或 MoveIt；便于单边调试 | 把上肢动力学当成未建模扰动；大幅挥臂或重载时易失稳（缓解：将上肢关节/负载状态喂给下肢观测做 DR） |
 | **3. 分层 Latent WBC** | **NVIDIA GR00T WBC / GEAR-SONIC**（见 [Unitree G1 第 3 章](/docs/practices/humanoid/unitree-g1/whole-body-extensions#groot-wbc)） | 上层 VLA 专注“做什么”（低频 Latent Token），底层预训练解码器以 `50 Hz` 稳定协调 29-DoF“怎么做”，兼顾泛化与全身平衡 | 预训练与 3B 级 VLA 微调需多卡集群（4–64+ GPU）；单卡工作站更适合 MuJoCo 验证、C++20 + TensorRT / ONNX Runtime + SDK2 部署联调与客户端调试 |
 
-关于双臂闭链抓取矩阵、上肢连续控制（如 Figure Helix `35-DoF`）与双足全身移动操作（`GR00T N1.7 + GEAR-SONIC`）的边界对照，详见 [VLA 第 15 章：双臂协同与全身移动操作前沿](/docs/foundations/vla/bimanual-and-loco-manipulation)；关于 **HOVER、ExBody2、ASAP 与 SONIC / GEAR-SONIC** 四代通用全身控制架构的原理拆解、公式形式化与多维对比，详见 [新一代人形全身通用控制与物理对齐前沿](/docs/practices/humanoid/motion-tracking/wbc-foundation-models)。
+关于双臂闭链抓取矩阵、上肢连续控制（如 Figure Helix `35-DoF`）与双足全身移动操作（`GR00T N1.7 + GEAR-SONIC`）的边界对照，详见 [VLA 第 15 章：双臂协同与全身移动操作前沿](/docs/foundations/vla/bimanual-and-loco-manipulation)；关于 **HOVER、ExBody2、ASAP 与 SONIC / GEAR-SONIC** 四代通用全身控制架构的原理拆解、公式形式化与多维对比，详见 [新一代人形全身通用控制与物理对齐前沿](/docs/practices/humanoid/motion-tracking/wbc-foundation-models)；关于 **OmniH2O、TWIST/TWIST2、AMO、CLONE 与 HDMI** 从动捕棚到便携 VR/MR 闭环及单目视频免遥操作交互（HOI）的演进，详见 [人形全身遥操作、闭环纠偏与视频学交互前沿](/docs/practices/humanoid/motion-tracking/whole-body-teleop-and-hoi)。
 
 ---
 
@@ -215,6 +215,7 @@ $$
 ### 仓库内可直接延伸的实战入口
 
 - **通用 WBC 基座与物理对齐前沿**：[新一代人形全身通用控制与物理对齐前沿：HOVER、ExBody2、ASAP 与 GEAR-SONIC](/docs/practices/humanoid/motion-tracking/wbc-foundation-models)（多模式指令掩码蒸馏、关键点/速度解耦、仿真侧残差动作对齐与 FSQ 统一运动 token 空间）
+- **全身遥操作、闭环纠偏与视频学交互前沿**：[人形全身遥操作、闭环纠偏与视频学交互前沿：OmniH2O、TWIST/TWIST2、AMO、CLONE 与 HDMI](/docs/practices/humanoid/motion-tracking/whole-body-teleop-and-hoi)（动捕棚 → 便携 VR/MR 闭环与主动视角 → 单目人类视频免遥操作 HOI 演进、选型矩阵与漂移/失稳故障清单）
 - **周期相位简化跟踪**：[Unitree G1 人形运控总览](/docs/practices/humanoid/unitree-g1/)（12-DoF 47 维观测 + `T = 0.8 s` 相位编码 + 无状态 LSTM ONNX 部署） · [奖励函数拆解](/docs/practices/humanoid/unitree-g1/reward-and-training) · [AMP / Get-Up / GR00T WBC](/docs/practices/humanoid/unitree-g1/whole-body-extensions)
 - **无需动捕的课程学习路线**：[MicroDuck 12 步跳墙课程](/docs/practices/humanoid/microduck-rl/wall-curriculum)（串联跑跳滚翻与 `5 cm` 矮墙，含 `PPOWithSymmetry` 对称损失与突破 180°–220° 仰面势阱的 midroll 反向课程）
 - **动态平衡与残差对照**：[双足动态平衡与抗扰控制](/docs/practices/humanoid/balance-control/placeholder) · [Petoi Quaddle 残差 PPO 入门](/docs/practices/quadruped/quaddle-mujoco/residual-ppo)

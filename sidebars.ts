@@ -485,6 +485,7 @@ const sidebars: SidebarsConfig = {
         'practices/humanoid/balance-control/lipm-sandbox',
         'practices/humanoid/motion-tracking/placeholder',
         'practices/humanoid/motion-tracking/wbc-foundation-models',
+        'practices/humanoid/motion-tracking/whole-body-teleop-and-hoi',
         'practices/humanoid/task-planning-demo/placeholder',
       ],
     },
