@@ -46,7 +46,7 @@ Explore quadruped modeling, control, reinforcement learning, and multimodal deci
 
 ### 1. Build a quadruped from scratch (CS123 simulation) \{#cs123}
 
-A simulation course inspired by Stanford CS123, covering control, kinematics, modeling, gaits, reinforcement learning, language, and vision without requiring physical hardware. Chapters 0–5 are translated into English (Chapters 6–8 currently remain in Chinese), and the first three chapters also include browser experiments (currently with a Chinese UI).
+A simulation course inspired by Stanford CS123, covering control, kinematics, modeling, gaits, reinforcement learning, language, and vision without requiring physical hardware. All chapters (0–8) are translated into English, and the first three chapters also include browser experiments (currently with a Chinese UI).
 
 | Chapter | Topics | Browser experiment |
 | :--- | :--- | :--- |
@@ -56,9 +56,9 @@ A simulation course inspired by Stanford CS123, covering control, kinematics, mo
 | [3. Inverse kinematics](/docs/practices/quadruped/cs123/inverse-kinematics) | Geometric solutions, Jacobian iteration, and foot trajectory tracking | [IK experiment](/cs123/ik-playground) |
 | [4. Build a quadruped model](/docs/practices/quadruped/cs123/quadruped-mjcf) | Pupper v3 URDF/MJCF tree, floating base, and standing parameter sweeps | — |
 | [5. Gait control](/docs/practices/quadruped/cs123/gait-control) | Phase scheduling, swing and stance trajectories, and Trot / Walk / Pace / Bound / Gallop | — |
-| [6. Policy training](/docs/practices/quadruped/cs123/rl-gait) (currently in Chinese) | Gymnasium environments, exponential velocity rewards, and PPO gait training | — |
-| [7. Language control](/docs/practices/quadruped/cs123/llm-control) (currently in Chinese) | Tool APIs, function calling / ReAct loops, and voice commands | — |
-| [8. Visual perception](/docs/practices/quadruped/cs123/perception) (currently in Chinese) | Onboard cameras, HSV detection, pixel-to-direction mapping, and closed-loop ball tracking | — |
+| [6. Policy training](/docs/practices/quadruped/cs123/rl-gait) | Gymnasium environments, exponential velocity rewards, and PPO gait training | — |
+| [7. Language control](/docs/practices/quadruped/cs123/llm-control) | Tool APIs, function calling / ReAct loops, and voice commands | — |
+| [8. Visual perception](/docs/practices/quadruped/cs123/perception) | Onboard cameras, HSV detection, pixel-to-direction mapping, and closed-loop ball tracking | — |
 
 ### 2. Petoi Quaddle From Zero to One: Control, VLA & Harness \{#quaddle}
 

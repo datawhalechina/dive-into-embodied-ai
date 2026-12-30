@@ -34,7 +34,7 @@ Durante operazioni come inserimenti, svitamenti, presa di oggetti fragili o camm
 
 ## 4. Percorso di studio sulla percezione nel sito \{#learning-path}
 
-Questa sezione raccoglie 6 approfondimenti ingegneristici dedicati e 1 modulo sulla visione multimodale; si consiglia di leggerli seguendo un ordine guidato dai problemi (questa panoramica, i capitoli 1–6 e la guida VLM sono disponibili in cinese, inglese e italiano; tra i progetti pratici correlati in fondo alla pagina, il capitolo 8 di CS123 è disponibile solo in cinese, mentre Petoi Quaddle · VLA e localizzazione visiva è disponibile in cinese e inglese, quindi le pagine non ancora tradotte in italiano mostrano un avviso di fallback in cinese all'apertura):
+Questa sezione raccoglie 6 approfondimenti ingegneristici dedicati e 1 modulo sulla visione multimodale; si consiglia di leggerli seguendo un ordine guidato dai problemi (questa panoramica, i capitoli 1–6, la guida VLM e il capitolo 8 di CS123 in fondo alla pagina sono disponibili in cinese, inglese e italiano; tra i progetti pratici correlati, Petoi Quaddle · VLA e localizzazione visiva è disponibile in cinese e inglese, quindi le pagine non ancora tradotte in italiano mostrano un avviso di fallback in cinese all'apertura):
 
 | Modulo | Problema principale affrontato | Stato della traduzione | Esperimento / Approfondimento |
 | :--- | :--- | :--- | :--- |

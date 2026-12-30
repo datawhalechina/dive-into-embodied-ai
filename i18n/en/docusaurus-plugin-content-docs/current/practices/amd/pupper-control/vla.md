@@ -110,9 +110,9 @@ When a task fails, isolate across these 5 layers in order so perception or graph
 
 ## Reusing Existing Capabilities {#reuse}
 
-This track does not repeat Pupper assembly, kinematics, or low-level control. Before starting, complete [Build a Quadruped from Scratch](/docs/practices/quadruped/cs123/intro) (Ch. 0–5 translated; Ch. 6–8 currently in Chinese) or prepare equivalent models and skill interfaces:
+This track does not repeat Pupper assembly, kinematics, or low-level control. Before starting, complete [Build a Quadruped from Scratch](/docs/practices/quadruped/cs123/intro) or prepare equivalent models and skill interfaces:
 
-- Vision and language foundations: [CS123 Visual Perception](/docs/practices/quadruped/cs123/perception) (currently in Chinese) and [CS123 Language Control](/docs/practices/quadruped/cs123/llm-control) (currently in Chinese);
+- Vision and language foundations: [CS123 Visual Perception](/docs/practices/quadruped/cs123/perception) and [CS123 Language Control](/docs/practices/quadruped/cs123/llm-control);
 - Locomotion policy backend: [Pupper Locomotion](./locomotion) (currently in Chinese);
 - Skill-library design reference: [Quaddle Classical Gaits and 46-Skill Library](/docs/practices/quadruped/quaddle-mujoco/controller-skills).
 

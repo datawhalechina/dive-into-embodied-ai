@@ -34,7 +34,7 @@ During insertion, unscrewing caps, grasping fragile objects, or blind locomotion
 
 ## 4. Perception learning path on this site \{#learning-path}
 
-This section features 6 engineering deep-dive topics and 1 multimodal vision topic, recommended in problem-driven order (this overview, chapters 1–6, and the VLM guide—along with linked pages such as VLA foundation models, impedance and force control, and the mobile manipulation and navigation roadmap—are available in Chinese, English, and Italian; among the related projects below, Petoi Quaddle VLA and visual localization is available in Chinese and English, while CS123 Chapter 8 is currently in Chinese only and will display a Chinese fallback notice when opened on non-Chinese locales):
+This section features 6 engineering deep-dive topics and 1 multimodal vision topic, recommended in problem-driven order (this overview, chapters 1–6, the VLM guide, and CS123 Chapter 8 in the related projects below—along with linked pages such as VLA foundation models, impedance and force control, and the mobile manipulation and navigation roadmap—are available in Chinese, English, and Italian; Petoi Quaddle VLA and visual localization is available in Chinese and English, and will display a Chinese fallback notice when opened on the Italian site):
 
 | Topic | Core problem addressed | Translation status | Interactive / further reading |
 | :--- | :--- | :--- | :--- |

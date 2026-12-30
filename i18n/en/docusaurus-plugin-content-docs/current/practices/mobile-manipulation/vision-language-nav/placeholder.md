@@ -255,7 +255,7 @@ The table below catalogs seven recurring VLN and long-horizon semantic navigatio
   - [Petoi Quaddle Ch. 9: Embodied Harness Architecture & Five-Role Split](/docs/practices/quadruped/quaddle-mujoco/robot-harness)
   - [Petoi Quaddle Ch. 10: Fault Injection, Pluggable LLM & VLA-in-Harness](/docs/practices/quadruped/quaddle-mujoco/harness-vla-faults)
   - [Petoi Quaddle Ch. 11: OpenCat Protocol & Serial Bridge](/docs/practices/quadruped/quaddle-mujoco/sim2real-opencat) · [Ch. 12: System ID & Staged Acceptance](/docs/practices/quadruped/quaddle-mujoco/sim2real-acceptance)
-  - [CS123 Ch. 7: Language Control (LLM Tool-Calling Framework)](/docs/practices/quadruped/cs123/llm-control) (currently in Chinese) · [RUA Robot-Arm MCP Sandbox](/docs/practices/robot-arm/rua-mcp-sandbox)
+  - [CS123 Ch. 7: Language Control (LLM Tool-Calling Framework)](/docs/practices/quadruped/cs123/llm-control) · [RUA Robot-Arm MCP Sandbox](/docs/practices/robot-arm/rua-mcp-sandbox)
 - **Foundational Theory & Systems Infrastructure**:
   - [Multimodal Model Foundations (VLM Intro)](/docs/foundations/vlm/intro) · [VLA Series Guide](/docs/foundations/vla/vla-intro) · [Edge Low-Latency Deployment & Tri-Rate Async Architecture](/docs/foundations/vla/edge-deployment-and-tri-rate-architecture)
   - [RUA & Agentic Robotics Guide](/docs/foundations/agentic-robotics/intro) · [From VLA to RUA](/docs/foundations/agentic-robotics/from-vla-to-rua) · [Runtime, MCP Contracts & Safety Guardrails](/docs/foundations/agentic-robotics/rua-runtime-and-safety) · [Building & Evolving Agents](/docs/foundations/agentic-robotics/building-and-evolving-agents)
