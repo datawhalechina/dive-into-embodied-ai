@@ -299,6 +299,7 @@ const sidebars: SidebarsConfig = {
         'practices/robot-arm/safety-envelope-sandbox/index',
         'practices/robot-arm/cbf-safety-filter-sandbox/index',
         'practices/robot-arm/async-rua-latency-sandbox/index',
+        'practices/robot-arm/conformal-abstention-sandbox/index',
       ],
     },
     {
