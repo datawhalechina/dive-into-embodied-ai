@@ -137,6 +137,7 @@ const translatedPages = [
   'build/docs/foundations/controllers/optimal-control-and-motion-gen-stack.html',
   'build/docs/foundations/simulation/intro.html',
   'build/docs/foundations/simulation/gpu-simulators-and-world-models.html',
+  'build/docs/foundations/simulation/newton-physics-and-nextgen-benchmarks.html',
   'build/docs/foundations/vlm/intro.html',
   'build/docs/foundations/vlm/transformer.html',
   'build/docs/foundations/vlm/llm_and_generation.html',
