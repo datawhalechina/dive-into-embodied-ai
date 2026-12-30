@@ -259,6 +259,7 @@ The table below catalogs seven recurring VLN and long-horizon semantic navigatio
 - **Foundational Theory & Systems Infrastructure**:
   - [Multimodal Model Foundations (VLM Intro)](/docs/foundations/vlm/intro) · [VLA Series Guide](/docs/foundations/vla/vla-intro) · [Edge Low-Latency Deployment & Tri-Rate Async Architecture](/docs/foundations/vla/edge-deployment-and-tri-rate-architecture)
   - [RUA & Agentic Robotics Guide](/docs/foundations/agentic-robotics/intro) · [From VLA to RUA](/docs/foundations/agentic-robotics/from-vla-to-rua) · [Runtime, MCP Contracts & Safety Guardrails](/docs/foundations/agentic-robotics/rua-runtime-and-safety) · [Building & Evolving Agents](/docs/foundations/agentic-robotics/building-and-evolving-agents)
+  - [World Models Chapter 8: 3DGS Sim2Real Rendering Transfer and Open-Vocabulary 3D Scene Graphs (SplatSim / RoboSplat / ManiGaussian(++) / ConceptGraphs / Hydra)](/docs/foundations/world-model/gaussian-splatting-sim2real-and-scene-graphs)
   - [Odometry, Timestamps & State Estimation](/docs/foundations/perception/odo-timestamps-state-estimation) · [Cameras, LiDAR & IMU Extrinsics & Projection](/docs/foundations/perception/sensor-projection)
 - **Track Navigation**:
   - [← Mobile Manipulation Overview](/docs/practices/mobile-manipulation/placeholder) · [← Mapping & Autonomous Navigation Lab (SLAM + Nav2)](/docs/practices/mobile-manipulation/navigation-basics/placeholder) · [Mobile Base + Robot Arm Coordinated Manipulation Lab →](/docs/practices/mobile-manipulation/mobile-manip-demo/placeholder)

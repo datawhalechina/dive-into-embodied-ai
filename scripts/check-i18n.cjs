@@ -239,6 +239,7 @@ const translatedPages = [
   'build/docs/foundations/world-model/world-model-eval-and-physics.html',
   'build/docs/foundations/world-model/world-action-models-and-vjepa2.html',
   'build/docs/foundations/world-model/world-models-as-rl-simulators.html',
+  'build/docs/foundations/world-model/gaussian-splatting-sim2real-and-scene-graphs.html',
   'build/docs/practices/humanoid/placeholder.html',
   'build/docs/practices/humanoid/balance-control/placeholder.html',
   'build/docs/practices/humanoid/balance-control/lipm-sandbox.html',

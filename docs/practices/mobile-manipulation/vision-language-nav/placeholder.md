@@ -259,6 +259,7 @@ flowchart TB
 - **基础理论与系统支撑**：
   - [多模态大模型基础（VLM 导读）](/docs/foundations/vlm/intro) · [VLA 大模型演进导读](/docs/foundations/vla/vla-intro) · [端侧低延迟部署与三频异步推理架构](/docs/foundations/vla/edge-deployment-and-tri-rate-architecture)
   - [RUA 与 Agentic Robotics 导览](/docs/foundations/agentic-robotics/intro) · [从 VLA 到 RUA](/docs/foundations/agentic-robotics/from-vla-to-rua) · [低延迟运行时、MCP 契约与安全围栏](/docs/foundations/agentic-robotics/rua-runtime-and-safety) · [Building 与 Evolving](/docs/foundations/agentic-robotics/building-and-evolving-agents)
+  - [世界模型第 8 章：3DGS Sim2Real 渲染迁移与开放词表 3D 场景图（SplatSim / RoboSplat / ManiGaussian(++) / ConceptGraphs / Hydra）](/docs/foundations/world-model/gaussian-splatting-sim2real-and-scene-graphs)
   - [ODO、时间戳与状态估计](/docs/foundations/perception/odo-timestamps-state-estimation) · [相机、LiDAR 与 IMU 外参与投影](/docs/foundations/perception/sensor-projection)
 - **本方向前后衔接**：
   - [← 移动操作方向总览](/docs/practices/mobile-manipulation/placeholder) · [← 建图与自主导航实战（SLAM + Nav2）](/docs/practices/mobile-manipulation/navigation-basics/placeholder) · [移动底盘 + 机械臂协同操作实战 →](/docs/practices/mobile-manipulation/mobile-manip-demo/placeholder)
