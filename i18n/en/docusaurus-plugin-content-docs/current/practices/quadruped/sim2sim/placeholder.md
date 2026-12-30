@@ -271,7 +271,7 @@ The data below is cited from [CPU Gait Search & Actuator Perturbation Stress-Tes
 | **`ideal_cmaes` (ideal sprint `2.10 Hz`)** | `+8.73 m` (stable) | `+5.57 m` (stable) | **`+2.39 m` (collapsed at `3.90 s`)** |
 | **`robust_cmaes` (disturbance-aware `1.52 Hz`)** | `+4.68 m` (stable) | `+4.44 m` (stable) | **`+4.43 m` (stable)** |
 
-Just `2` frames (`40 ms`) of communication delay causes the aggressive `+8.73 m` zero-delay sprint gait to collapse early. Whenever measured hardware loop latency approaches or exceeds `20–40 ms` (see [Sim2Real Guide §4](/docs/practices/quadruped/sim2real-guide/placeholder#obs-frame-latency) for staged timestamp instrumentation), inject comparable FIFO delay randomization during training.
+Just `2` frames (`40 ms`) of communication delay causes the aggressive `+8.73 m` zero-delay sprint gait to collapse early. Whenever measured hardware loop latency approaches or exceeds `20–40 ms` (see [Sim2Real Guide §4](/docs/practices/quadruped/sim2real-guide/placeholder#obs-frame-latency) for staged timestamp instrumentation), inject comparable FIFO delay randomization during training; if you want hands-on practice identifying actuator inertia, damping, friction, and discrete pure control delay `d_ticks` on pure CPU first (including ZOH midpoint alignment and poor-excitation warnings), run the [Single-Joint Actuator System Identification (SysID) Sandbox](/docs/practices/quadruped/sim2real-guide/sysid-sandbox).
 
 Below is a pure-Python conceptual delay-queue helper patterned after `codes/practices/quadruped/servo-gait-cmaes/servo_model.py:277-321` (with defensive parameter validation):
 
@@ -432,7 +432,7 @@ npm run check:simulation
 
 ## 4. Next Steps and Related Repository Entry Points \{#next}
 
-- **Proceed to Hardware Deployment**: After passing cross-engine verification, continue to the [Quadruped Sim2Real Engineering Deployment Guide](/docs/practices/quadruped/sim2real-guide/placeholder) for joint-zero verification, latency instrumentation, and safe bring-up.
+- **Proceed to Hardware Deployment**: After passing cross-engine verification, continue to the [Quadruped Sim2Real Engineering Deployment Guide](/docs/practices/quadruped/sim2real-guide/placeholder) for joint-zero verification, latency instrumentation, and safe bring-up, or start with the pure-CPU, zero-dependency [SysID Actuator Sandbox](/docs/practices/quadruped/sim2real-guide/sysid-sandbox) to master inertia, damping, friction, and pure-delay identification.
 - **Single-Factor Actuator Perturbation Stress-Testing**: Run [CPU Gait Search & Actuator Perturbation Stress-Testing](/docs/practices/quadruped/servo-gait-cmaes/) without a GPU to test torque-speed droop, `0/20/40 ms` delay, backlash, and battery sag.
 - **End-to-End Cross-Engine Tutorials**: [Unitree Go2 MJX → Official Stack Sim2Sim](/docs/practices/amd/unitree-rl-mjx/sim2sim) (currently in Chinese) · [Flamingo Isaac Lab → MuJoCo Sim2Sim](/docs/practices/humanoid/flamingo-isaaclab/onnx-and-sim2sim) (currently in Chinese) · [Unitree G1 Sim2Sim & Browser LSTM Deployment](/docs/practices/humanoid/unitree-g1/sim2sim-and-web) (currently in Chinese).
 - **Closed-Chain & Hardware System Identification**: [Petoi Quaddle Digital Twin Modeling](/docs/practices/quadruped/quaddle-mujoco/modeling) · [Quaddle Physical Limits & Version Notes](/docs/practices/quadruped/quaddle-mujoco/physical-limits) · [Quaddle System ID & Four-Gate Acceptance](/docs/practices/quadruped/quaddle-mujoco/sim2real-acceptance).

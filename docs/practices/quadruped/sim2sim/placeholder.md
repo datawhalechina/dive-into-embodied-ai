@@ -271,7 +271,7 @@ $$
 | **`ideal_cmaes`（纯理想高速 `2.10 Hz`）** | `+8.73 m`（稳） | `+5.57 m`（稳） | **`+2.39 m`（`3.90 s` 摔倒）** |
 | **`robust_cmaes`（扰动感知 `1.52 Hz`）** | `+4.68 m`（稳） | `+4.44 m`（稳） | **`+4.43 m`（稳）** |
 
-仅 `2` 帧（`40 ms`）通信延迟就足以让零延迟环境下狂奔 `+8.73 m` 的激进步态提前摔倒。如果真机实测环路延迟逼近或超过 `20–40 ms`（分段打点法见 [Sim2Real 指南 §4](/docs/practices/quadruped/sim2real-guide/placeholder#obs-frame-latency)），应在训练阶段显式注入同量级 FIFO 延迟随机化。
+仅 `2` 帧（`40 ms`）通信延迟就足以让零延迟环境下狂奔 `+8.73 m` 的激进步态提前摔倒。如果真机实测环路延迟逼近或超过 `20–40 ms`（分段打点法见 [Sim2Real 指南 §4](/docs/practices/quadruped/sim2real-guide/placeholder#obs-frame-latency)），应在训练阶段显式注入同量级 FIFO 延迟随机化；如需先在纯 CPU 上动手辨识执行器惯量/阻尼/摩擦与离散纯滞后 `d_ticks`（含 ZOH 中点对齐与欠激励告警），可直接运行 [单关节执行器系统辨识（SysID）沙盒](/docs/practices/quadruped/sim2real-guide/sysid-sandbox)。
 
 下面是一个参照 `codes/practices/quadruped/servo-gait-cmaes/servo_model.py:277-321` 编写的纯 Python 概念性延迟队列辅助类（含防御性参数校验）：
 
@@ -432,7 +432,7 @@ npm run check:simulation
 
 ## 4. 下一步与站内关联入口 \{#next}
 
-- **进入真机部署**：完成跨引擎验证后，前往 [四足 Sim2Real 工程部署指南](/docs/practices/quadruped/sim2real-guide/placeholder) 执行关节零位核查、延迟打点与安全上机。
+- **进入真机部署**：完成跨引擎验证后，前往 [四足 Sim2Real 工程部署指南](/docs/practices/quadruped/sim2real-guide/placeholder) 执行关节零位核查、延迟打点与安全上机，或先用纯 CPU 零依赖的 [SysID 执行器辨识沙盒](/docs/practices/quadruped/sim2real-guide/sysid-sandbox) 掌握惯量/阻尼/摩擦与纯滞后辨识。
 - **单因素压测执行器缺陷**：无需 GPU，直接运行 [CPU 步态搜索与执行器扰动压测](/docs/practices/quadruped/servo-gait-cmaes/)，对照扭矩-转速衰减、0/20/40 ms 延迟、背隙与电池压降。
 - **端到端跨引擎实战教程**：[Unitree Go2 MJX → 官方栈 Sim2Sim](/docs/practices/amd/unitree-rl-mjx/sim2sim) · [Flamingo Isaac Lab → MuJoCo Sim2Sim](/docs/practices/humanoid/flamingo-isaaclab/onnx-and-sim2sim) · [Unitree G1 Sim2Sim 与浏览器 LSTM 部署](/docs/practices/humanoid/unitree-g1/sim2sim-and-web)。
 - **闭链与真机系统辨识专题**：[Petoi Quaddle 数字孪生建模](/docs/practices/quadruped/quaddle-mujoco/modeling) · [Quaddle 物理硬边界与版本差异](/docs/practices/quadruped/quaddle-mujoco/physical-limits) · [Quaddle 系统辨识与四级验收](/docs/practices/quadruped/quaddle-mujoco/sim2real-acceptance)。

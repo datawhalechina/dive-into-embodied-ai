@@ -323,6 +323,7 @@ const sidebars: SidebarsConfig = {
       items: [
         'practices/quadruped/sim2sim/placeholder',
         'practices/quadruped/sim2real-guide/placeholder',
+        'practices/quadruped/sim2real-guide/sysid-sandbox',
       ],
     },
   ],

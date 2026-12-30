@@ -17,8 +17,8 @@ Sim2Sim 验证通过后，策略与真实物理世界之间仍然存在 **Sim2Re
 
 | 差异来源 | 真机典型表现 | 训练期对策 | 部署期对策 | 仓库参照 |
 | :--- | :--- | :--- | :--- | :--- |
-| **执行器动力学** | 电机电流饱和、温升后扭矩下降、齿轮背隙与库仑摩擦 | 电机力矩限幅、PD 增益随机化、摩擦/转子惯量随机化、扭矩-转速衰减 | 标定真实 `kp / kd`、严格按实机峰值限制指令变化率与连续 RMS 热负载 | [CPU 步态搜索与扰动压测](/docs/practices/quadruped/servo-gait-cmaes/) |
-| **通信与推理延迟** | 从采样到力矩生效存在显著环路延迟，引起腿部震荡或相位滞后 | 对观测或动作引入 1–3 步延迟随机化（如 50 Hz 下 20–60 ms） | 固定实时推理线程优先级、拆解并监控端到端 P50/P95/P99 耗时 | 本页 [§4](#obs-frame-latency) · [Quaddle 第 12 章](/docs/practices/quadruped/quaddle-mujoco/sim2real-acceptance#system-id) |
+| **执行器动力学** | 电机电流饱和、温升后扭矩下降、齿轮背隙与库仑摩擦 | 电机力矩限幅、PD 增益随机化、摩擦/转子惯量随机化、扭矩-转速衰减 | 标定真实 `kp / kd`、严格按实机峰值限制指令变化率与连续 RMS 热负载 | [SysID 执行器辨识沙盒](/docs/practices/quadruped/sim2real-guide/sysid-sandbox) · [CPU 步态搜索与扰动压测](/docs/practices/quadruped/servo-gait-cmaes/) |
+| **通信与推理延迟** | 从采样到力矩生效存在显著环路延迟，引起腿部震荡或相位滞后 | 对观测或动作引入 1–3 步延迟随机化（如 50 Hz 下 20–60 ms） | 固定实时推理线程优先级、拆解并监控端到端 P50/P95/P99 耗时 | 本页 [§4](#obs-frame-latency) · [SysID 延迟扫描](/docs/practices/quadruped/sim2real-guide/sysid-sandbox#failure-diagnosis) · [Quaddle 第 12 章](/docs/practices/quadruped/quaddle-mujoco/sim2real-acceptance#system-id) |
 | **质量与质心偏差** | 加装电池、雷达或计算盒后重心前后/左右偏移 | 随机化机身与负载质量、惯量张量及 CoM 偏移 | 实测称重并更新 URDF/MJCF 惯性参数 | [CS123 第 4 章](/docs/practices/quadruped/cs123/quadruped-mjcf) |
 | **IMU 与编码器误差** | IMU 安装倾角偏置、陀螺仪零偏、关节零位与极性误差 | 观测注入噪声、IMU 安装角小幅随机旋转与编码器偏置 | 上电静态零偏标定、按名映射关节、单关节极性与机械限位校准 | 本页 [§3](#joint-zero-direction) · [传感器标定](/docs/foundations/perception/sensor-calibration-sim2real) |
 | **地面接触与摩擦** | 瓷砖打滑、地毯阻力大、碎石/门槛局部冲击 | 地面摩擦系数（如 `0.3–1.3`）与恢复系数随机化 + 随机外力推撞 | 防滑足垫维护、低摩擦地面下调最大指令速度 | [Quaddle 附录 C](/docs/practices/quadruped/quaddle-mujoco/physical-limits) |
@@ -336,5 +336,5 @@ flowchart TD
 - **前置理论与通信基础**：[物理安全工程与故障树分析](/docs/foundations/hardware/physical-safety-and-fault-trees) · [传感器标定与 sim2real](/docs/foundations/perception/sensor-calibration-sim2real) · [ODO、时间戳与状态估计](/docs/foundations/perception/odo-timestamps-state-estimation) · [CAN 与 MCU 通信](/docs/foundations/communication/can-mcu)
 - **CS123 四足核心章节**：[第 1 章：执行器与 PD 控制](/docs/practices/quadruped/cs123/pid-control) · [第 4 章：搭建四足机器人（MJCF 与关节链）](/docs/practices/quadruped/cs123/quadruped-mjcf) · [第 6 章：策略训练（PPO）](/docs/practices/quadruped/cs123/rl-gait) · [第 8 章：视觉感知](/docs/practices/quadruped/cs123/perception)
 - **Petoi Quaddle 真机迁移专题**：[第 11 章：OpenCat 协议与串口桥接](/docs/practices/quadruped/quaddle-mujoco/sim2real-opencat) · [第 12 章：系统辨识与四级分级验收](/docs/practices/quadruped/quaddle-mujoco/sim2real-acceptance) · [附录 C：物理硬边界与模型近似](/docs/practices/quadruped/quaddle-mujoco/physical-limits)
-- **跨仿真压测与兄弟平台**：[四足 Sim2Sim 验证实战指南](/docs/practices/quadruped/sim2sim/placeholder) · [CPU 步态搜索与执行器扰动压测](/docs/practices/quadruped/servo-gait-cmaes/) · [Unitree Go2 官方栈 Sim2Sim](/docs/practices/amd/unitree-rl-mjx/sim2sim) · [RUA 机械臂 MCP 沙盒（契约与急停复位）](/docs/practices/robot-arm/rua-mcp-sandbox) · [SO-101 真机安全测试](/docs/practices/robot-arm/data-collection/so101-lerobot-real)
+- **跨仿真压测与兄弟平台**：[四足 Sim2Sim 验证实战指南](/docs/practices/quadruped/sim2sim/placeholder) · [SysID 执行器辨识沙盒（纯 CPU 零依赖）](/docs/practices/quadruped/sim2real-guide/sysid-sandbox) · [CPU 步态搜索与执行器扰动压测](/docs/practices/quadruped/servo-gait-cmaes/) · [Unitree Go2 官方栈 Sim2Sim](/docs/practices/amd/unitree-rl-mjx/sim2sim) · [RUA 机械臂 MCP 沙盒（契约与急停复位）](/docs/practices/robot-arm/rua-mcp-sandbox) · [SO-101 真机安全测试](/docs/practices/robot-arm/data-collection/so101-lerobot-real)
 - **跨层排障总览**：[具身策略调试与失效诊断实战手册（Sim2Real 突然失稳与故障复盘卡）](/docs/overview/embodied-debugging-playbook#sim2real-instability)
