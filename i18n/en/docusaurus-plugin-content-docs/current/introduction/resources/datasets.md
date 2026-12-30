@@ -86,6 +86,6 @@ Whenever you log an evaluation run, archive it using the [Reproducible & Leakage
 | Statistics and splits | Whether normalization stats strictly exclude validation/test splits; data partitions, duplicate episodes, and benchmark protocol tracks |
 | Access and licensing | Format (e.g., `LeRobotDataset` / RLDS), footprint, download/streaming workflow, license, and citation requirements |
 
-To learn the three-layer disk layout and temporal-window loading of `LeRobotDataset`, see [Embodied Data Flywheel §2](/docs/practices/robot-arm/imitation-learning/placeholder#lerobot-dataset) and the [LeRobot Course Notes (in Chinese)](/docs/practices/robot-arm/data-collection/lerobot-course).
+To learn the three-layer disk layout and temporal-window loading of `LeRobotDataset`, see [Embodied Data Flywheel §2](/docs/practices/robot-arm/imitation-learning/placeholder#lerobot-dataset) and the [LeRobot Course Notes](/docs/practices/robot-arm/data-collection/lerobot-course).
 
 Compiled and sources checked: 2026-12-29.

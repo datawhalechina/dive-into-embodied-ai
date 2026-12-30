@@ -320,7 +320,7 @@ Per dataset pubblici già caricati su Hugging Face Hub è possibile controllare 
 
 ### 5.3 Ordine di controllo strutturale in 5 passi e checklist QA eseguibile \{#five-step-qa}
 
-Seguendo il principio top-down delle [Dispense del corso LeRobot in cinese](/docs/practices/robot-arm/data-collection/lerobot-course) (attualmente in cinese) e di [Data flywheel embodied §2.1](/docs/practices/robot-arm/imitation-learning/placeholder#lerobot-three-layers), quando si apre un `LeRobotDataset` nuovo o appena registrato **eseguire i controlli nel seguente ordine in cinque passi** (nota: `v2.1` e `v3.0` differiscono nei template di sharding e nei file ausiliari come `meta/episodes.jsonl`; fa sempre fede `meta/info.json`):
+Seguendo il principio top-down delle [Dispense del corso LeRobot](/docs/practices/robot-arm/data-collection/lerobot-course) e di [Data flywheel embodied §2.1](/docs/practices/robot-arm/imitation-learning/placeholder#lerobot-three-layers), quando si apre un `LeRobotDataset` nuovo o appena registrato **eseguire i controlli nel seguente ordine in cinque passi** (nota: `v2.1` e `v3.0` differiscono nei template di sharding e nei file ausiliari come `meta/episodes.jsonl`; fa sempre fede `meta/info.json`):
 
 ```text
 1. meta/info.json    -> verificare fps, total_episodes, chiavi e dimensioni di features, template data_path/video_path
@@ -528,7 +528,7 @@ Secondo la disciplina statistica di [Data flywheel embodied §8](/docs/practices
 
 - **Data flywheel e percorso didattico principale** (collegamento bidirezionale):
   - [Data flywheel embodied e panoramica dei benchmark open source](/docs/practices/robot-arm/imitation-learning/placeholder) (formato a tre livelli `LeRobotDataset`, suddivisione per gruppi, modello YAML anti-leakage e checklist contro l'overfitting)
-  - [Dispense del corso LeRobot in cinese](/docs/practices/robot-arm/data-collection/lerobot-course) (attualmente in cinese; introduzione concettuale alle Unità 0–2, cinematica e motivazione di `delta_timestamps`)
+  - [Dispense del corso LeRobot](/docs/practices/robot-arm/data-collection/lerobot-course) (introduzione concettuale alle Unità 0–2, cinematica e motivazione di `delta_timestamps`)
 - **Selezione hardware, sicurezza fisica e bus di basso livello**:
   - [Attuatori, teleoperazione e selezione dei bus](/docs/foundations/hardware/actuators-teleop-and-bus-architecture) (rapporti di riduzione misti e isolamento tensioni SO-101, confronto ALOHA / GELLO / UMI / VR)
   - [Ingegneria della sicurezza fisica e analisi ad albero dei guasti](/docs/foundations/hardware/physical-safety-and-fault-trees) (inviluppo collaborativo, arresto hardware STO/SS1 e FTA)

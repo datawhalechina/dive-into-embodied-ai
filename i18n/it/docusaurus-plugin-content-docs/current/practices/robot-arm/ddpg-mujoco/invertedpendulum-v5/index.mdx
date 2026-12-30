@@ -1,0 +1,265 @@
+---
+sidebar_position: 3
+title: DDPG InvertedPendulum-v5
+---
+
+import Figure from '@site/src/components/Figure';
+import SourceCodeCard from '@site/src/components/SourceCodeCard';
+export const trainSource = "import argparse\nimport random\nimport sys\nfrom collections import deque\nfrom dataclasses import dataclass\nfrom pathlib import Path\n\nimport gymnasium as gym\nimport imageio.v2 as imageio\nimport numpy as np\nimport torch\nimport torch.nn as nn\nimport torch.nn.functional as F\nfrom tqdm import trange\n\n\ndef set_seed(seed: int) -> None:\n    random.seed(seed)\n    np.random.seed(seed)\n    torch.manual_seed(seed)\n    if torch.cuda.is_available():\n        torch.cuda.manual_seed_all(seed)\n\n\nclass ReplayBuffer:\n    def __init__(self, obs_dim: int, action_dim: int, capacity: int) -> None:\n        self.capacity = capacity\n        self.obs = np.zeros((capacity, obs_dim), dtype=np.float32)\n        self.actions = np.zeros((capacity, action_dim), dtype=np.float32)\n        self.rewards = np.zeros((capacity, 1), dtype=np.float32)\n        self.next_obs = np.zeros((capacity, obs_dim), dtype=np.float32)\n        self.dones = np.zeros((capacity, 1), dtype=np.float32)\n        self.ptr = 0\n        self.size = 0\n\n    def add(\n        self,\n        obs: np.ndarray,\n        action: np.ndarray,\n        reward: float,\n        next_obs: np.ndarray,\n        done: float,\n    ) -> None:\n        self.obs[self.ptr] = obs\n        self.actions[self.ptr] = action\n        self.rewards[self.ptr] = reward\n        self.next_obs[self.ptr] = next_obs\n        self.dones[self.ptr] = done\n        self.ptr = (self.ptr + 1) % self.capacity\n        self.size = min(self.size + 1, self.capacity)\n\n    def sample(self, batch_size: int, device: torch.device) -> tuple[torch.Tensor, ...]:\n        idx = np.random.randint(0, self.size, size=batch_size)\n        return (\n            torch.as_tensor(self.obs[idx], device=device),\n            torch.as_tensor(self.actions[idx], device=device),\n            torch.as_tensor(self.rewards[idx], device=device),\n            torch.as_tensor(self.next_obs[idx], device=device),\n            torch.as_tensor(self.dones[idx], device=device),\n        )\n\n    def __len__(self) -> int:\n        return self.size\n\n\nclass MLP(nn.Module):\n    def __init__(self, in_dim: int, hidden_dim: int, out_dim: int) -> None:\n        super().__init__()\n        self.net = nn.Sequential(\n            nn.Linear(in_dim, hidden_dim),\n            nn.ReLU(),\n            nn.Linear(hidden_dim, hidden_dim),\n            nn.ReLU(),\n            nn.Linear(hidden_dim, out_dim),\n        )\n\n    def forward(self, x: torch.Tensor) -> torch.Tensor:\n        return self.net(x)\n\n\nclass Actor(nn.Module):\n    def __init__(\n        self,\n        obs_dim: int,\n        action_dim: int,\n        hidden_dim: int,\n        action_low: np.ndarray,\n        action_high: np.ndarray,\n    ) -> None:\n        super().__init__()\n        self.backbone = MLP(obs_dim, hidden_dim, action_dim)\n        action_scale = (action_high - action_low) / 2.0\n        action_bias = (action_high + action_low) / 2.0\n        self.register_buffer(\"action_scale\", torch.as_tensor(action_scale, dtype=torch.float32))\n        self.register_buffer(\"action_bias\", torch.as_tensor(action_bias, dtype=torch.float32))\n\n    def forward(self, obs: torch.Tensor) -> torch.Tensor:\n        raw_action = torch.tanh(self.backbone(obs))\n        return raw_action * self.action_scale + self.action_bias\n\n\nclass Critic(nn.Module):\n    def __init__(self, obs_dim: int, action_dim: int, hidden_dim: int) -> None:\n        super().__init__()\n        self.q = MLP(obs_dim + action_dim, hidden_dim, 1)\n\n    def forward(self, obs: torch.Tensor, action: torch.Tensor) -> torch.Tensor:\n        return self.q(torch.cat([obs, action], dim=-1))\n\n\n@dataclass\nclass DDPGConfig:\n    env_id: str\n    total_steps: int\n    start_steps: int\n    batch_size: int\n    buffer_size: int\n    gamma: float\n    tau: float\n    actor_lr: float\n    critic_lr: float\n    hidden_dim: int\n    exploration_noise: float\n    seed: int\n    eval_interval: int\n    eval_episodes: int\n    load_path: Path | None\n    skip_train: bool\n    record_path: Path | None\n    record_episodes: int\n    record_fps: int\n    record_frame_skip: int\n    save_path: Path\n    device: str\n\n\nclass DDPGAgent:\n    def __init__(\n        self,\n        obs_dim: int,\n        action_dim: int,\n        action_low: np.ndarray,\n        action_high: np.ndarray,\n        config: DDPGConfig,\n    ) -> None:\n        if config.device == \"auto\":\n            device_name = \"cuda\" if torch.cuda.is_available() else \"cpu\"\n        else:\n            device_name = config.device\n        self.device = torch.device(device_name)\n\n        self.actor = Actor(obs_dim, action_dim, config.hidden_dim, action_low, action_high).to(self.device)\n        self.actor_target = Actor(obs_dim, action_dim, config.hidden_dim, action_low, action_high).to(self.device)\n        self.critic = Critic(obs_dim, action_dim, config.hidden_dim).to(self.device)\n        self.critic_target = Critic(obs_dim, action_dim, config.hidden_dim).to(self.device)\n\n        self.actor_target.load_state_dict(self.actor.state_dict())\n        self.critic_target.load_state_dict(self.critic.state_dict())\n\n        self.actor_optim = torch.optim.Adam(self.actor.parameters(), lr=config.actor_lr)\n        self.critic_optim = torch.optim.Adam(self.critic.parameters(), lr=config.critic_lr)\n\n        self.gamma = config.gamma\n        self.tau = config.tau\n        self.action_low = action_low\n        self.action_high = action_high\n        self.action_scale_np = (action_high - action_low) / 2.0\n\n    @torch.no_grad()\n    def act(self, obs: np.ndarray, noise_scale: float = 0.0) -> np.ndarray:\n        obs_tensor = torch.as_tensor(obs, dtype=torch.float32, device=self.device).unsqueeze(0)\n        action = self.actor(obs_tensor).cpu().numpy()[0]\n        if noise_scale > 0.0:\n            noise = np.random.normal(0.0, self.action_scale_np * noise_scale, size=action.shape)\n            action = action + noise\n        return np.clip(action, self.action_low, self.action_high)\n\n    def update(self, replay_buffer: ReplayBuffer, batch_size: int) -> tuple[float, float]:\n        obs, actions, rewards, next_obs, dones = replay_buffer.sample(batch_size, self.device)\n\n        with torch.no_grad():\n            next_actions = self.actor_target(next_obs)\n            target_q = self.critic_target(next_obs, next_actions)\n            backup = rewards + self.gamma * (1.0 - dones) * target_q\n\n        current_q = self.critic(obs, actions)\n        critic_loss = F.mse_loss(current_q, backup)\n        self.critic_optim.zero_grad()\n        critic_loss.backward()\n        self.critic_optim.step()\n\n        actor_loss = -self.critic(obs, self.actor(obs)).mean()\n        self.actor_optim.zero_grad()\n        actor_loss.backward()\n        self.actor_optim.step()\n\n        self.soft_update(self.actor, self.actor_target)\n        self.soft_update(self.critic, self.critic_target)\n        return float(actor_loss.item()), float(critic_loss.item())\n\n    def soft_update(self, source: nn.Module, target: nn.Module) -> None:\n        for target_param, source_param in zip(target.parameters(), source.parameters()):\n            target_param.data.mul_(1.0 - self.tau).add_(source_param.data, alpha=self.tau)\n\n    def save_actor(self, save_path: Path) -> None:\n        save_path.parent.mkdir(parents=True, exist_ok=True)\n        torch.save(self.actor.state_dict(), save_path)\n\n    def load_actor(self, load_path: Path) -> None:\n        state_dict = torch.load(load_path, map_location=self.device)\n        self.actor.load_state_dict(state_dict)\n        self.actor_target.load_state_dict(self.actor.state_dict())\n\n\ndef get_env_specs(env: gym.Env) -> tuple[int, int, np.ndarray, np.ndarray]:\n    obs_dim = int(np.prod(env.observation_space.shape))\n    action_dim = int(np.prod(env.action_space.shape))\n    action_low = env.action_space.low.astype(np.float32)\n    action_high = env.action_space.high.astype(np.float32)\n    return obs_dim, action_dim, action_low, action_high\n\n\ndef evaluate_policy(\n    env_id: str,\n    agent: DDPGAgent,\n    episodes: int,\n    seed: int,\n) -> float:\n    eval_env = gym.make(env_id)\n    returns: list[float] = []\n    for episode_idx in range(episodes):\n        obs, _ = eval_env.reset(seed=seed + 10_000 + episode_idx)\n        done = False\n        episode_return = 0.0\n        while not done:\n            action = agent.act(obs, noise_scale=0.0)\n            obs, reward, terminated, truncated, _ = eval_env.step(action)\n            done = terminated or truncated\n            episode_return += reward\n        returns.append(episode_return)\n    eval_env.close()\n    return float(np.mean(returns))\n\n\ndef record_policy(\n    env_id: str,\n    agent: DDPGAgent,\n    episodes: int,\n    seed: int,\n    record_path: Path,\n    fps: int,\n    frame_skip: int,\n) -> None:\n    if record_path.suffix.lower() not in {\".gif\", \".mp4\"}:\n        raise ValueError(\"record_path must end with .gif or .mp4\")\n\n    record_path.parent.mkdir(parents=True, exist_ok=True)\n    record_env = gym.make(env_id, render_mode=\"rgb_array\")\n    frames: list[np.ndarray] = []\n\n    for episode_idx in range(episodes):\n        obs, _ = record_env.reset(seed=seed + 30_000 + episode_idx)\n        done = False\n        step_idx = 0\n\n        initial_frame = record_env.render()\n        if initial_frame is not None:\n            frames.append(initial_frame)\n\n        while not done:\n            action = agent.act(obs, noise_scale=0.0)\n            obs, _, terminated, truncated, _ = record_env.step(action)\n            done = terminated or truncated\n            step_idx += 1\n            if step_idx % frame_skip == 0:\n                frame = record_env.render()\n                if frame is not None:\n                    frames.append(frame)\n\n        final_frame = record_env.render()\n        if final_frame is not None:\n            frames.append(final_frame)\n\n    record_env.close()\n\n    if record_path.suffix.lower() == \".gif\":\n        imageio.mimsave(record_path, frames, fps=fps, loop=0)\n    else:\n        with imageio.get_writer(\n            record_path,\n            fps=fps,\n            codec=\"libx264\",\n            format=\"FFMPEG\",\n            macro_block_size=None,\n        ) as writer:\n            for frame in frames:\n                writer.append_data(frame)\n\n    print(f\"saved_recording={record_path}\")\n\n\ndef train(config: DDPGConfig, agent: DDPGAgent | None = None) -> DDPGAgent:\n    set_seed(config.seed)\n    env = gym.make(config.env_id)\n    env.action_space.seed(config.seed)\n\n    obs_dim, action_dim, action_low, action_high = get_env_specs(env)\n\n    if agent is None:\n        agent = DDPGAgent(obs_dim, action_dim, action_low, action_high, config)\n    replay_buffer = ReplayBuffer(obs_dim, action_dim, config.buffer_size)\n\n    obs, _ = env.reset(seed=config.seed)\n    episode_return = 0.0\n    episode_length = 0\n    recent_returns: deque[float] = deque(maxlen=10)\n\n    print(f\"device={agent.device} env={config.env_id}\", flush=True)\n    use_tqdm = sys.stderr.isatty()\n    progress = trange(1, config.total_steps + 1, desc=\"training\", leave=True, disable=not use_tqdm)\n    for step in progress:\n        if step <= config.start_steps:\n            action = env.action_space.sample()\n        else:\n            action = agent.act(obs, noise_scale=config.exploration_noise)\n\n        next_obs, reward, terminated, truncated, _ = env.step(action)\n        done = terminated or truncated\n\n        # Time-limit truncation should still bootstrap the target.\n        replay_done = float(terminated)\n        replay_buffer.add(obs, action, reward, next_obs, replay_done)\n\n        obs = next_obs\n        episode_return += reward\n        episode_length += 1\n\n        actor_loss = None\n        critic_loss = None\n        if step > config.start_steps and len(replay_buffer) >= config.batch_size:\n            actor_loss, critic_loss = agent.update(replay_buffer, config.batch_size)\n\n        if done:\n            recent_returns.append(episode_return)\n            if use_tqdm:\n                progress.set_postfix(\n                    episode_return=f\"{episode_return:.1f}\",\n                    episode_length=episode_length,\n                    avg10=f\"{np.mean(recent_returns):.1f}\",\n                    actor_loss=f\"{actor_loss:.3f}\" if actor_loss is not None else \"na\",\n                    critic_loss=f\"{critic_loss:.3f}\" if critic_loss is not None else \"na\",\n                )\n            obs, _ = env.reset()\n            episode_return = 0.0\n            episode_length = 0\n\n        if step % config.eval_interval == 0:\n            avg_eval_return = evaluate_policy(config.env_id, agent, config.eval_episodes, config.seed)\n            print(f\"[eval] step={step} avg_return={avg_eval_return:.2f}\")\n\n    env.close()\n    agent.save_actor(config.save_path)\n    final_eval_return = evaluate_policy(config.env_id, agent, config.eval_episodes, config.seed)\n    print(f\"saved_actor={config.save_path}\")\n    print(f\"final_eval_return={final_eval_return:.2f}\")\n    return agent\n\n\ndef build_agent(config: DDPGConfig) -> DDPGAgent:\n    env = gym.make(config.env_id)\n    obs_dim, action_dim, action_low, action_high = get_env_specs(env)\n    env.close()\n    return DDPGAgent(obs_dim, action_dim, action_low, action_high, config)\n\n\ndef parse_args() -> DDPGConfig:\n    parser = argparse.ArgumentParser(description=\"Train a pure PyTorch DDPG agent on InvertedPendulum-v5.\")\n    parser.add_argument(\"--env-id\", type=str, default=\"InvertedPendulum-v5\")\n    parser.add_argument(\"--total-steps\", type=int, default=20_000)\n    parser.add_argument(\"--start-steps\", type=int, default=1_000)\n    parser.add_argument(\"--batch-size\", type=int, default=256)\n    parser.add_argument(\"--buffer-size\", type=int, default=200_000)\n    parser.add_argument(\"--gamma\", type=float, default=0.99)\n    parser.add_argument(\"--tau\", type=float, default=0.005)\n    parser.add_argument(\"--actor-lr\", type=float, default=1e-3)\n    parser.add_argument(\"--critic-lr\", type=float, default=1e-3)\n    parser.add_argument(\"--hidden-dim\", type=int, default=256)\n    parser.add_argument(\"--exploration-noise\", type=float, default=0.1)\n    parser.add_argument(\"--seed\", type=int, default=42)\n    parser.add_argument(\"--eval-interval\", type=int, default=2_000)\n    parser.add_argument(\"--eval-episodes\", type=int, default=5)\n    parser.add_argument(\"--load-path\", type=Path, default=None)\n    parser.add_argument(\"--skip-train\", action=\"store_true\")\n    parser.add_argument(\"--record-path\", type=Path, default=None)\n    parser.add_argument(\"--record-episodes\", type=int, default=1)\n    parser.add_argument(\"--record-fps\", type=int, default=20)\n    parser.add_argument(\"--record-frame-skip\", type=int, default=8)\n    parser.add_argument(\"--save-path\", type=Path, default=Path(\"artifacts/ddpg_invertedpendulum_v5_actor.pt\"))\n    parser.add_argument(\"--device\", type=str, default=\"auto\", choices=[\"auto\", \"cpu\", \"cuda\"])\n    args = parser.parse_args()\n    return DDPGConfig(\n        env_id=args.env_id,\n        total_steps=args.total_steps,\n        start_steps=args.start_steps,\n        batch_size=args.batch_size,\n        buffer_size=args.buffer_size,\n        gamma=args.gamma,\n        tau=args.tau,\n        actor_lr=args.actor_lr,\n        critic_lr=args.critic_lr,\n        hidden_dim=args.hidden_dim,\n        exploration_noise=args.exploration_noise,\n        seed=args.seed,\n        eval_interval=args.eval_interval,\n        eval_episodes=args.eval_episodes,\n        load_path=args.load_path,\n        skip_train=args.skip_train,\n        record_path=args.record_path,\n        record_episodes=args.record_episodes,\n        record_fps=args.record_fps,\n        record_frame_skip=args.record_frame_skip,\n        save_path=args.save_path,\n        device=args.device,\n    )\n\n\nif __name__ == \"__main__\":\n    config = parse_args()\n\n    agent: DDPGAgent | None = None\n    if config.skip_train or config.load_path is not None:\n        agent = build_agent(config)\n\n    if config.load_path is not None:\n        agent.load_actor(config.load_path)\n        print(f\"loaded_actor={config.load_path}\")\n\n    if not config.skip_train:\n        agent = train(config, agent=agent)\n    elif agent is None:\n        raise ValueError(\"skip_train requires --load-path so there is a model to use\")\n\n    if config.record_path is not None:\n        record_policy(\n            config.env_id,\n            agent,\n            episodes=config.record_episodes,\n            seed=config.seed,\n            record_path=config.record_path,\n            fps=config.record_fps,\n            frame_skip=config.record_frame_skip,\n        )\n";
+
+# Demo DDPG InvertedPendulum-v5
+
+Implementazione del gradiente della politica deterministico profondo (DDPG) in puro PyTorch per addestrare un agente a controllo continuo nell'ambiente `InvertedPendulum-v5` di MuJoCo.
+
+## Panoramica del progetto \{#项目简介}
+
+DDPG (Deep Deterministic Policy Gradient) è un classico algoritmo di apprendimento per rinforzo profondo Attore-Critico progettato appositamente per lo **spazio d'azione continuo**. Questo progetto presenta come caso predefinito `InvertedPendulum-v5`, ideale come punto di partenza per imparare l'apprendimento per rinforzo per il controllo continuo in MuJoCo.
+
+Sebbene lo script supporti comunque il passaggio ad altri ambienti MuJoCo tramite `--env-id`, il caso d'uso predefinito di questa pagina è `InvertedPendulum-v5`. Rispetto a `ddpg-reacher-v5` e `ddpg-pusher-v5`, che sono stati separati e tarati in modo mirato sui rispettivi compiti, questa pagina rappresenta un esempio baseline di DDPG che parte da un compito semplice.
+
+## Principio dell'algoritmo \{#算法原理}
+
+DDPG combina le idee fondamentali di DPG (Deterministic Policy Gradient) e DQN:
+
+```text
+┌──────────────────────────────────────────────────────────┐
+│                    Architettura DDPG                     │
+│                                                          │
+│   Actor (rete di politica) ──→ azione deterministica     │
+│                                a = μ(s)                  │
+│   Critic (rete di valore)  ──→ valutazione Q(s, a)       │
+│   Reti Target ──→ stabilizzano i target di training      │
+│   Replay Buffer ──→ riduce la correlazione tra campioni  │
+└──────────────────────────────────────────────────────────┘
+```
+
+### Formule di aggiornamento principali \{#核心更新公式}
+
+**Aggiornamento del Critic** (minimizzazione dell'errore TD):
+
+$$
+\begin{equation}
+L = \frac{1}{N}\sum_i \left( Q(s_i, a_i) - \left( r_i + \gamma (1 - d_i) Q'(s_{i+1}, \mu'(s_{i+1})) \right) \right)^2
+\end{equation}
+$$
+
+**Aggiornamento dell'Actor** (massimizzazione del valore Q):
+
+$$
+\begin{equation}
+\nabla_\theta J \approx \frac{1}{N}\sum_i \nabla_a Q(s, a)\big|_{a=\mu(s_i)} \nabla_\theta \mu(s_i)
+\end{equation}
+$$
+
+**Aggiornamento soft della rete target**:
+
+$$
+\begin{equation}
+\theta' \leftarrow \tau \theta + (1 - \tau) \theta'
+\end{equation}
+$$
+
+## Struttura del codice \{#代码结构}
+
+```text
+ddpg-invertedpendulum-v5/
+├── figs/
+│   └── invertedpendulum-success.gif
+├── index.mdx
+└── train_ddpg_invertedpendulum_v5.py
+```
+
+Questo progetto concentra volutamente tutto il codice in un singolo file per renderne più immediata la lettura e la comprensione. Lo script di addestramento conta circa `333` righe e include i seguenti moduli principali:
+
+| Modulo | Descrizione |
+|------|------|
+| `ReplayBuffer` | Buffer di esperienza circolare (Replay Buffer) ad alta efficienza in NumPy |
+| `MLP` | Rete percettrone multistrato di base di uso generale |
+| `Actor` | Rete di politica: produce azioni deterministiche scalate nell'intervallo d'azione tramite `tanh` |
+| `Critic` | Rete di valore Q: riceve in ingresso il vettore concatenato `(state, action)` |
+| `DDPGConfig` | Gestisce tutti gli iperparametri tramite `dataclass` |
+| `DDPGAgent` | Incapsula la logica di addestramento: scelta dell'azione, aggiornamento delle reti e aggiornamento soft |
+| `train()` | Ciclo principale di addestramento, comprensivo di valutazione e salvataggio del modello |
+
+<SourceCodeCard
+  title="Codice sorgente completo"
+  description="Fai clic per espandere e consultare lo script completo di addestramento DDPG (circa 330 righe)"
+  language="python"
+  filename="train_ddpg_invertedpendulum_v5.py"
+>
+  {trainSource}
+</SourceCodeCard>
+
+## Analisi dettagliata del codice \{#代码详解}
+
+### Buffer di esperienza circolare (Replay Buffer) \{#经验回放缓冲区}
+
+Utilizza array NumPy preallocati per implementare un buffer circolare, evitando la frammentazione di memoria delle liste Python e il sovraccarico del garbage collector:
+
+```python
+class ReplayBuffer:
+    def __init__(self, obs_dim: int, action_dim: int, capacity: int) -> None:
+        self.capacity = capacity
+        self.obs = np.zeros((capacity, obs_dim), dtype=np.float32)
+        self.actions = np.zeros((capacity, action_dim), dtype=np.float32)
+        self.rewards = np.zeros((capacity, 1), dtype=np.float32)
+        self.next_obs = np.zeros((capacity, obs_dim), dtype=np.float32)
+        self.dones = np.zeros((capacity, 1), dtype=np.float32)
+        self.ptr = 0
+        self.size = 0
+```
+
+### Rete Actor \{#actor-网络}
+
+L'uscita dell'Actor attraversa l'attivazione `tanh` e viene quindi mappata tramite riscalamento lineare nell'intervallo reale delle azioni dell'ambiente `[low, high]`:
+
+```python
+class Actor(nn.Module):
+    def forward(self, obs: torch.Tensor) -> torch.Tensor:
+        raw_action = torch.tanh(self.backbone(obs))
+        return raw_action * self.action_scale + self.action_bias
+```
+
+### Strategia di esplorazione \{#探索策略}
+
+Nella fase iniziale dell'addestramento si usa il campionamento casuale (`start_steps`); in seguito si somma rumore gaussiano di esplorazione alle azioni deterministiche:
+
+```python
+if step <= config.start_steps:
+    action = env.action_space.sample()        # Esplorazione puramente casuale
+else:
+    action = agent.act(obs, noise_scale=0.1)  # Esplorazione con rumore gaussiano
+```
+
+### Gestione del troncamento (Truncation) \{#truncation-处理}
+
+Per un episodio interrotto per troncamento per limite di tempo (`truncated` vs `terminated`), occorre comunque eseguire il bootstrapping del valore target (cioè `done=False`), impostando `done=True` solo per gli stati realmente terminati:
+
+```python
+replay_done = float(terminated)  # Usa solo terminated, ignora truncated
+```
+
+## Requisiti dell'ambiente \{#环境要求}
+
+```bash
+pip install gymnasium[mujoco] torch numpy tqdm imageio
+```
+
+Se disponi già in locale dell'ambiente conda del repository, è consigliato attivarlo direttamente:
+
+```bash
+source /home/jj/anaconda3/etc/profile.d/conda.sh
+conda activate easy-robotics
+```
+
+:::tip[Nota sull'hardware]
+L'ambiente MuJoCo in sé non richiede una GPU, ma l'addestramento in PyTorch può sfruttare l'accelerazione CUDA. L'opzione predefinita `--device auto` rileva automaticamente la disponibilità.
+:::
+
+## Avvio rapido \{#快速开始}
+
+Il comando predefinito addestra su `InvertedPendulum-v5` e salva i pesi dell'actor in `artifacts/ddpg_invertedpendulum_v5_actor.pt`:
+
+```bash
+python projects/ddpg-invertedpendulum-v5/train_ddpg_invertedpendulum_v5.py
+```
+
+Se desideri adattare questa implementazione a un altro ambiente MuJoCo:
+
+```bash
+python projects/ddpg-invertedpendulum-v5/train_ddpg_invertedpendulum_v5.py \
+  --env-id HalfCheetah-v5 \
+  --total-steps 100000 \
+  --start-steps 5000 \
+  --hidden-dim 256 \
+  --batch-size 256 \
+  --gamma 0.99 \
+  --tau 0.005 \
+  --exploration-noise 0.1 \
+  --save-path artifacts/ddpg_halfcheetah_v5_actor.pt
+```
+
+Se preferisci procedere in due fasi, salvando prima il checkpoint e caricando poi il modello per registrare una GIF:
+
+```bash
+python projects/ddpg-invertedpendulum-v5/train_ddpg_invertedpendulum_v5.py \
+  --save-path artifacts/ddpg_invertedpendulum_v5_actor.pt
+```
+
+```bash
+python projects/ddpg-invertedpendulum-v5/train_ddpg_invertedpendulum_v5.py \
+  --skip-train \
+  --load-path artifacts/ddpg_invertedpendulum_v5_actor.pt \
+  --record-path projects/ddpg-invertedpendulum-v5/figs/invertedpendulum-success.gif
+```
+
+Per consultare i progetti già separati con parametri tarati ad hoc:
+
+- `Reacher-v5`: `/projects/ddpg-reacher-v5`
+- `Pusher-v5`: `/projects/ddpg-pusher-v5`
+
+## Parametri predefiniti \{#默认参数}
+
+| Parametro | Valore predefinito | Descrizione |
+|------|--------|------|
+| `--env-id` | `InvertedPendulum-v5` | ID dell'ambiente Gymnasium |
+| `--total-steps` | `20000` | Numero totale di passi di addestramento |
+| `--start-steps` | `1000` | Passi di esplorazione puramente casuale |
+| `--batch-size` | `256` | Dimensione del batch per ogni aggiornamento |
+| `--buffer-size` | `200000` | Capacità del buffer di esperienza circolare |
+| `--gamma` | `0.99` | Fattore di sconto |
+| `--tau` | `0.005` | Coefficiente di aggiornamento soft della rete target |
+| `--actor-lr` | `1e-3` | Learning rate dell'Actor |
+| `--critic-lr` | `1e-3` | Learning rate del Critic |
+| `--hidden-dim` | `256` | Dimensione degli strati nascosti |
+| `--exploration-noise` | `0.1` | Scala del rumore di esplorazione |
+| `--seed` | `42` | Seme casuale |
+| `--eval-interval` | `2000` | Intervallo di passi tra una valutazione e la successiva |
+| `--eval-episodes` | `5` | Numero di episodi per ogni valutazione |
+| `--load-path` | `None` | Carica un checkpoint actor già addestrato |
+| `--skip-train` | `False` | Carica soltanto il modello ed esegue la registrazione senza riaddestrare |
+| `--record-path` | `None` | Esporta un file GIF o MP4 |
+| `--record-episodes` | `1` | Numero di episodi da registrare |
+| `--record-fps` | `20` | Frame rate del file multimediale esportato |
+| `--record-frame-skip` | `8` | Ogni quanti passi dell'ambiente campionare un fotogramma |
+| `--save-path` | `artifacts/ddpg_invertedpendulum_v5_actor.pt` | Percorso di salvataggio del modello |
+| `--device` | `auto` | Scelta del dispositivo: `auto` / `cpu` / `cuda` |
+
+## Punti chiave dell'implementazione \{#实现要点}
+
+- L'uscita della rete Actor attraversa `tanh` per essere mappata nell'intervallo d'azione dell'ambiente
+- L'ingresso della rete Critic è il vettore concatenato `(obs, action)`
+- All'inizio si usa un'esplorazione puramente casuale, poi si sovrappone rumore gaussiano all'azione deterministica
+- Il troncamento per limite di tempo `truncated` non viene trattato come terminazione reale, quindi il valore target continua il bootstrapping
+- È possibile prima addestrare e salvare il checkpoint dell'actor, quindi registrare separatamente la GIF tramite `--load-path` + `--skip-train`
+- Questo progetto si concentra per impostazione predefinita su `InvertedPendulum-v5`, ma può essere usato come script iniziale per altri compiti MuJoCo
+
+## Risultato finale \{#最终效果}
+
+La GIF seguente è stata registrata caricando separatamente il checkpoint salvato dopo l'addestramento con il valore predefinito `seed=42`:
+
+<Figure caption="Risultato riuscito di DDPG InvertedPendulum-v5">
+
+![Risultato riuscito di DDPG InvertedPendulum-v5](@site/docs/practices/robot-arm/ddpg-mujoco/invertedpendulum-v5/figs/invertedpendulum-success.gif)
+
+</Figure>
+
+## Esempio di output di addestramento \{#训练输出示例}
+
+```text
+device=cuda env=InvertedPendulum-v5
+training:  10%|██        | 2000/20000 [00:12] episode_return=87.0 avg10=62.3 actor_loss=0.012 critic_loss=0.035
+[eval] step=2000 avg_return=78.40
+training:  20%|████      | 4000/20000 [00:24] episode_return=256.0 avg10=189.5 actor_loss=0.008 critic_loss=0.021
+[eval] step=4000 avg_return=312.60
+...
+saved_actor=artifacts/ddpg_invertedpendulum_v5_actor.pt
+final_eval_return=1000.00
+```
+
+## Direzioni di approfondimento consigliate \{#适合进一步尝试的方向}
+
+- **TD3**: aggiunge a DDPG clipped double-Q, aggiornamenti ritardati e target policy smoothing, migliorando nettamente la stabilità
+- **SAC**: introduce il framework a massima entropia regolando automaticamente il livello di esplorazione, rappresentando spesso la scelta predefinita nel controllo continuo
+- **Confronto su più ambienti**: provare ambienti più complessi come `Hopper-v5`, `Walker2d-v5` o `Ant-v5`
+- **Ricerca degli iperparametri**: eseguire grid search o ottimizzazione bayesiana su `hidden_dim`, learning rate e `tau`

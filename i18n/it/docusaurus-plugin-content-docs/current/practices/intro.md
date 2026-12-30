@@ -11,11 +11,11 @@ Scegli un compito e affronta ambiente, addestramento, controllo e valutazione co
 ## Da dove iniziare \{#getting-started}
 
 - Da zero: il [progetto sui quadrupedi](/docs/practices/quadruped/cs123/intro) ha otto capitoli su attuatori, cinematica, modellazione, andature e politiche. Serve Python di base; puoi imparare controllo e algebra lineare durante la pratica.
-- Dati e hardware dei bracci: [dispense LeRobot in cinese](/docs/practices/robot-arm/data-collection/lerobot-course), unità 0–2 e Python di base, poi [SO-101](/docs/practices/robot-arm/data-collection/so101-lerobot-real), che richiede un robot compatibile.
+- Dati e hardware dei bracci: [dispense del corso LeRobot](/docs/practices/robot-arm/data-collection/lerobot-course), unità 0–2 e Python di base, poi [SO-101](/docs/practices/robot-arm/data-collection/so101-lerobot-real), che richiede un robot compatibile.
 - Prima simulazione: [MicroDuck RL](/docs/practices/humanoid/microduck-rl) o [ACT bimanuale](/docs/practices/vla/act), configurando l'ambiente.
 - Equilibrio dei bipedi su ruote e validazione tra simulatori: il [corso Flamingo · Isaac Lab](/docs/practices/humanoid/flamingo-isaaclab/intro) guida in sei capitoli tra PPO parallelo, Constraints as Terminations (CaT), esportazione ONNX e test di robustezza in MuJoCo.
 
-Verifica ambiente e obiettivi prima di iniziare. Conserva codice, parametri e risultati e analizza valutazioni e guasti. I capitoli dei progetti sono attualmente in cinese; gli stati seguenti descrivono quel contenuto originale.
+Verifica ambiente e obiettivi prima di iniziare. Conserva codice, parametri e risultati e analizza valutazioni e guasti. Diversi altri capitoli dei progetti sono ancora in cinese (con avviso automatico di fallback all'apertura); gli stati seguenti descrivono i contenuti disponibili.
 
 ## Direzioni \{#directions}
 
@@ -70,7 +70,7 @@ LeRobot introduce dati e strumenti; SO-101 applica quanto appreso a un braccio r
 
 | Progetto | Percorso tecnico | Stato |
 | --- | --- | --- |
-| [LeRobot in cinese](/docs/practices/robot-arm/data-collection/lerobot-course) | Apprendimento robotico, dati, strumenti e robotica classica | Unità 0–2 raccolte |
+| [Dispense del corso LeRobot](/docs/practices/robot-arm/data-collection/lerobot-course) | Apprendimento robotico, dati, strumenti e robotica classica | Unità 0–2 raccolte |
 | [SO-101 + LeRobot](/docs/practices/robot-arm/data-collection/so101-lerobot-real) | Connettività, sicurezza e riproduzione delle azioni | Disponibile |
 | [Controllo bracci con ROS 2](/docs/practices/robot-arm/ros2-arm-control/placeholder) | `ros2_control`, pianificazione MoveIt 2 ed esecuzione sicura | Disponibile |
 | [Imitation learning per compiti personalizzati](/docs/practices/robot-arm/imitation-learning/placeholder) | Raccolta teleoperata, cura dei dati e ciclo ACT / Diffusion Policy | Disponibile |

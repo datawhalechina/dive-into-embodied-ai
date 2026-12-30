@@ -18,7 +18,7 @@ Centered on robot arms and bimanual tabletop manipulation, this track connects t
 | Imitation learning & bimanual manipulation | [ACT bimanual training](/docs/practices/vla/act) | Train ACT for 50k steps on ALOHA Transfer Cube demonstrations with Action Chunking prediction and 20-episode MuJoCo closed-loop evaluation |
 | AMD benchmark | [ACT bimanual training · AMD ROCm](/docs/practices/amd/vla-act) | Run fast BF16 ACT training, checkpoint resumption, closed-loop evaluation, and video replay export on Radeon GPUs |
 | Long-horizon VLA reproduction | [π₀.₅ + RECAP: LIBERO reproduction](/docs/practices/vla/recap) | Build on OpenPI and 4,096 LIBERO rollouts to run distributed value-head training, advantage annotation, and ACP (advantage-conditioned policy) fine-tuning |
-| Data & algorithm notes | [LeRobot course notes in Chinese](/docs/practices/robot-arm/data-collection/lerobot-course) | Systematically review classical robotics bottlenecks, the `LeRobotDataset` data structure, and the end-to-end robot learning toolchain |
+| Data & algorithm notes | [LeRobot course notes](/docs/practices/robot-arm/data-collection/lerobot-course) | Systematically review classical robotics bottlenecks, the `LeRobotDataset` data structure, and the end-to-end robot learning toolchain |
 | Real-robot deployment | [SO-101 + LeRobot hardware tutorial](/docs/practices/robot-arm/data-collection/so101-lerobot-real) | Complete SO-101 serial port verification, low-risk safe homing checks, and first real-arm trajectory playback |
 | RUA & safe execution | [RUA robot-arm MCP sandbox](/docs/practices/robot-arm/rua-mcp-sandbox) | Pure Python 3 standard-library 20 Hz tabletop pick-and-place sandbox, MCP JSON-RPC 2.0 contracts, hard safety guardrails, 8 fault-injection scenarios & dual-frame temporal self-recovery |
 | RUA & safe execution | [ReKep-style 2D constraint optimization sandbox](/docs/practices/robot-arm/rekep-constraint-sandbox) | Pure Python 3 standard-library 2D `SE(2)` rigid attachment, damped LM multi-start & anti-tunneling path optimization, conflict rejection, and bounded backtrack monitoring (13 unit tests) |
@@ -43,7 +43,7 @@ Centered on robot arms and bimanual tabletop manipulation, this track connects t
 
 ### LeRobot toolchain & real-robot quickstart preview \{#lerobot-demos}
 
-| [![LeRobot course notes cover](@site/docs/practices/robot-arm/data-collection/lerobot-course/figs/banner.webp)](/docs/practices/robot-arm/data-collection/lerobot-course)<br/>**[LeRobot course notes in Chinese](/docs/practices/robot-arm/data-collection/lerobot-course)**<br/>Units 0–2 complete curation: kinematics, dataset design & robot learning paradigms | [![Classical robotics vs. robot learning comparison](@site/docs/practices/robot-arm/data-collection/lerobot-course/figs/classical-vs-robot-learning.webp)](/docs/practices/robot-arm/data-collection/so101-lerobot-real)<br/>**[SO-101 + LeRobot hardware tutorial](/docs/practices/robot-arm/data-collection/so101-lerobot-real)**<br/>From serial-port verification and safe homing to real-arm trajectory playback |
+| [![LeRobot course notes cover](@site/docs/practices/robot-arm/data-collection/lerobot-course/figs/banner.webp)](/docs/practices/robot-arm/data-collection/lerobot-course)<br/>**[LeRobot course notes](/docs/practices/robot-arm/data-collection/lerobot-course)**<br/>Units 0–2 complete curation: kinematics, dataset design & robot learning paradigms | [![Classical robotics vs. robot learning comparison](@site/docs/practices/robot-arm/data-collection/lerobot-course/figs/classical-vs-robot-learning.webp)](/docs/practices/robot-arm/data-collection/so101-lerobot-real)<br/>**[SO-101 + LeRobot hardware tutorial](/docs/practices/robot-arm/data-collection/so101-lerobot-real)**<br/>From serial-port verification and safe homing to real-arm trajectory playback |
 | :---: | :---: |
 
 ## 🧭 Course outline \{#outline}
@@ -75,7 +75,7 @@ Bridge the final mile from understanding datasets and mastering toolchains to sa
 
 | Guide | Topics |
 | :--- | :--- |
-| [LeRobot course notes in Chinese](/docs/practices/robot-arm/data-collection/lerobot-course) | Curated notes for Hugging Face Robotics Course Units 0–2: planar arm kinematics, `LeRobotDataset` temporal structure, and the evolution of data-driven methods |
+| [LeRobot course notes](/docs/practices/robot-arm/data-collection/lerobot-course) | Curated notes for Hugging Face Robotics Course Units 0–2: planar arm kinematics, `LeRobotDataset` temporal structure, and the evolution of data-driven methods |
 | [SO-101 + LeRobot hardware tutorial](/docs/practices/robot-arm/data-collection/so101-lerobot-real) | Ubuntu setup, USB serial & power troubleshooting, safe homing tests, and real-arm motion playback checklist |
 | [ROS 2 arm control guide](/docs/practices/robot-arm/ros2-arm-control/placeholder) | `ros2_control` hardware interfaces, MoveIt 2 trajectory planning, and safe arm execution pipelines |
 | [Imitation Learning in Practice: Embodied Data Flywheel and Open Benchmarks](/docs/practices/robot-arm/imitation-learning/placeholder) | `LeRobotDataset` format and pitfalls, UMI vs. leader-follower teleoperation comparison, real/sim/human-video data-mixing recipes, five open benchmarks compared, and an anti-overfitting evaluation checklist |

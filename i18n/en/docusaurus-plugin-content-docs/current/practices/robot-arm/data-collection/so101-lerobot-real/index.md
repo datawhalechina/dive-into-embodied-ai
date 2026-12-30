@@ -320,7 +320,7 @@ Once a dataset is published to Hugging Face Hub, you can also inspect video fram
 
 ### 5.3 Five-step inspection order and actionable QA checklist \{#five-step-qa}
 
-Consistent with the top-down audit flow in the [LeRobot course notes](/docs/practices/robot-arm/data-collection/lerobot-course) (currently in Chinese) and [Embodied data flywheel §2.1](/docs/practices/robot-arm/imitation-learning/placeholder#lerobot-three-layers), always inspect any unfamiliar or freshly recorded `LeRobotDataset` in **this exact five-step order** (note that `v2.1` and `v3.0` differ in sharding templates and auxiliary metadata such as `meta/episodes.jsonl`—always treat `meta/info.json` as authoritative):
+Consistent with the top-down audit flow in the [LeRobot course notes](/docs/practices/robot-arm/data-collection/lerobot-course) and [Embodied data flywheel §2.1](/docs/practices/robot-arm/imitation-learning/placeholder#lerobot-three-layers), always inspect any unfamiliar or freshly recorded `LeRobotDataset` in **this exact five-step order** (note that `v2.1` and `v3.0` differ in sharding templates and auxiliary metadata such as `meta/episodes.jsonl`—always treat `meta/info.json` as authoritative):
 
 ```text
 1. meta/info.json    -> Check fps, total_episodes, feature keys/shapes, data_path/video_path templates
@@ -528,7 +528,7 @@ Following the statistical discipline in [Embodied data flywheel §8](/docs/pract
 
 - **Data flywheel & course spine** (bidirectional loop):
   - [Embodied data flywheel & open benchmarks](/docs/practices/robot-arm/imitation-learning/placeholder) (`LeRobotDataset` three-layer layout, group split, anti-leakage YAML eval template, and anti-overfitting checklist)
-  - [LeRobot course notes in Chinese](/docs/practices/robot-arm/data-collection/lerobot-course) (currently in Chinese; Units 0–2 fundamentals, kinematics, and `delta_timestamps` motivation)
+  - [LeRobot course notes](/docs/practices/robot-arm/data-collection/lerobot-course) (Units 0–2 fundamentals, kinematics, and `delta_timestamps` motivation)
 - **Hardware selection, physical safety & low-level buses**:
   - [Actuators, teleoperation & bus selection](/docs/foundations/hardware/actuators-teleop-and-bus-architecture) (SO-101 mixed gear ratios and voltage isolation, ALOHA / GELLO / UMI / VR trade-offs)
   - [Physical safety engineering & fault-tree analysis](/docs/foundations/hardware/physical-safety-and-fault-trees) (collaborative safety envelopes, hardwired STO/SS1, and FTA)

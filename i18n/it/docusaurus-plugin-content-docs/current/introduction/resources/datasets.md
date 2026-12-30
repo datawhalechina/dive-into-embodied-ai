@@ -86,6 +86,6 @@ In ogni salvataggio di valutazione è consigliabile archiviare contestualmente i
 | Statistiche e partizioni | Che le statistiche di normalizzazione escludano rigorosamente validation/test; split dei dati, traiettorie duplicate e traccia di protocollo |
 | Accesso e utilizzo | Formato (es. `LeRobotDataset` / RLDS), dimensioni, modalità di download o streaming, licenza e requisiti di citazione |
 
-Per studiare l'organizzazione su disco a tre livelli di `LeRobotDataset` e il campionamento a finestra temporale, consulta [Data flywheel embodied §2](/docs/practices/robot-arm/imitation-learning/placeholder#lerobot-dataset) e le [dispense LeRobot (attualmente in cinese)](/docs/practices/robot-arm/data-collection/lerobot-course).
+Per studiare l'organizzazione su disco a tre livelli di `LeRobotDataset` e il campionamento a finestra temporale, consulta [Data flywheel embodied §2](/docs/practices/robot-arm/imitation-learning/placeholder#lerobot-dataset) e le [dispense del corso LeRobot](/docs/practices/robot-arm/data-collection/lerobot-course).
 
 Aggiornamento e verifica delle fonti: 2026-12-29.

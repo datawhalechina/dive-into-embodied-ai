@@ -11,11 +11,11 @@ Choose a task and work through environment setup, training, control, and evaluat
 ## Where to start \{#getting-started}
 
 - To build a system from scratch: start with the [quadruped project](/docs/practices/quadruped/cs123/intro). Its eight chapters cover actuators, kinematics, modeling, gaits, and policy training. Basic Python is required; you can study control and linear algebra alongside the experiments.
-- To learn about arm datasets and hardware operation: read the [LeRobot course notes in Chinese](/docs/practices/robot-arm/data-collection/lerobot-course), then move on to the [SO-101 hardware tutorial](/docs/practices/robot-arm/data-collection/so101-lerobot-real). The notes cover Units 0–2 and require basic Python; the hardware tutorial requires a compatible robot.
+- To learn about arm datasets and hardware operation: read the [LeRobot course notes](/docs/practices/robot-arm/data-collection/lerobot-course), then move on to the [SO-101 hardware tutorial](/docs/practices/robot-arm/data-collection/so101-lerobot-real). The notes cover Units 0–2 and require basic Python; the hardware tutorial requires a compatible robot.
 - To try a simulation first: choose [MicroDuck RL](/docs/practices/humanoid/microduck-rl) or [ACT bimanual manipulation](/docs/practices/vla/act), and set up the required environment.
 - To master wheeled-biped balance and cross-simulator deployment: follow the [Flamingo wheeled biped · Isaac Lab course](/docs/practices/humanoid/flamingo-isaaclab/intro), whose six chapters cover parallel PPO, Constraints as Terminations (CaT), ONNX export, and MuJoCo robustness benchmarking.
 
-Before starting, check the environment and goals. Keep your code, parameters, and results as you work, then use evaluation and failure cases to check your understanding. The project chapters are currently in Chinese; the status labels below describe the available source content.
+Before starting, check the environment and goals. Keep your code, parameters, and results as you work, then use evaluation and failure cases to check your understanding. Several project tracks remain in Chinese; the status labels below describe the available source content.
 
 ## Directions \{#directions}
 
@@ -70,7 +70,7 @@ The LeRobot notes introduce data and toolchains; the SO-101 project then applies
 
 | Project | Technical path | Status |
 | --- | --- | --- |
-| [LeRobot course notes in Chinese](/docs/practices/robot-arm/data-collection/lerobot-course) | Robot learning, datasets, toolchains, and classical robotics | Units 0–2 compiled |
+| [LeRobot course notes](/docs/practices/robot-arm/data-collection/lerobot-course) | Robot learning, datasets, toolchains, and classical robotics | Units 0–2 compiled |
 | [SO-101 + LeRobot hardware tutorial](/docs/practices/robot-arm/data-collection/so101-lerobot-real) | Hardware connectivity, safety tests, and action playback | Available |
 | [ROS 2 arm control guide](/docs/practices/robot-arm/ros2-arm-control/placeholder) | `ros2_control`, MoveIt 2 planning, and safe execution | Available |
 | [Custom imitation learning workflow](/docs/practices/robot-arm/imitation-learning/placeholder) | Teleoperation collection, curation, and ACT / Diffusion Policy loops | Available |
