@@ -10,7 +10,7 @@ L'albero delle competenze teoriche segue ciò che serve ai progetti pratici succ
 
 Se non conosci ancora il quadro generale del settore, puoi iniziare da [Introduzione](/docs/introduction/intro): presenta i concetti fondamentali dell'IA incarnata, la sua evoluzione, le abilità dei robot, le piattaforme fisiche, le sfide principali, lo stack tecnologico e i profili professionali.
 
-Questa panoramica e la maggior parte dei moduli elencati di seguito (12 su 15 collegamenti, tra cui RL, VLA, modelli del mondo, RUA, controllori, VLM, percezione, simulazione, ROS2 e strutture meccaniche) sono tradotti in italiano; le restanti pagine solo in cinese (pianificazione del movimento / MoveIt 2, comunicazione CAN e MCU e apprendimento per imitazione) e i sottocapitoli non ancora tradotti mostrano un avviso di traduzione all'apertura.
+Questa panoramica e la maggior parte dei moduli elencati di seguito (13 su 15 collegamenti, tra cui RL e apprendimento per imitazione, VLA, modelli del mondo, RUA, controllori, VLM, percezione, simulazione, ROS2 e strutture meccaniche) sono tradotti in italiano; le restanti pagine solo in cinese (pianificazione del movimento / MoveIt 2 e comunicazione CAN e MCU) e i sottocapitoli non ancora tradotti mostrano un avviso di traduzione all'apertura.
 
 ## Moduli disponibili \{#当前可学习模块}
 

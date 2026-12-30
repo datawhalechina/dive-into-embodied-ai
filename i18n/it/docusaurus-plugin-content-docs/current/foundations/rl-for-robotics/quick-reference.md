@@ -7,7 +7,7 @@ description: Simboli, termini e formule comuni dell'apprendimento per rinforzo s
 
 # Guida rapida a termini e formule
 
-Quando leggi una formula, chiediti prima cosa calcola, poi identifica ogni simbolo e infine prova con numeri piccoli. Questa pagina spiega concetti comuni dei fondamenti di RL. I capitoli su [MDP](/docs/foundations/rl-for-robotics/mdp) e [differenza temporale](/docs/foundations/rl-for-robotics/temporal-difference) includono spiegazioni espandibili accanto alle formule principali. Segui il link di un termine e usa Indietro nel browser per riprendere la lettura. Questa guida è in italiano; i capitoli collegati possono essere ancora in cinese, come indicato dall'avviso nella pagina.
+Quando leggi una formula, chiediti prima cosa calcola, poi identifica ogni simbolo e infine prova con numeri piccoli. Questa pagina spiega concetti comuni dei fondamenti di RL. I capitoli su [MDP](/docs/foundations/rl-for-robotics/mdp) e [differenza temporale](/docs/foundations/rl-for-robotics/temporal-difference) includono spiegazioni espandibili accanto alle formule principali. Segui il link di un termine e usa Indietro nel browser per riprendere la lettura. Questa guida e tutti i capitoli collegati di questo modulo sono disponibili in italiano.
 
 ## Come leggere i simboli \{#notation}
 

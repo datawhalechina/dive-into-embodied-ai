@@ -10132,5 +10132,116 @@
   },
   "wbik.quick.compareToFixedBase": {
     "message": "Torna a base fissa sullo stesso target"
+  },
+  "dqnViz.network.hiddenLayers": {
+    "message": "Strati nascosti"
+  },
+  "dqnViz.network.outputLabel": {
+    "message": "Output: valori Q di ciascuna azione (Q-Values)"
+  },
+  "dqnViz.control.step": {
+    "message": "Passo singolo"
+  },
+  "dqnViz.control.reset": {
+    "message": "Reimposta"
+  },
+  "dqnViz.control.speed": {
+    "message": "Velocità:"
+  },
+  "dqnViz.header.title": {
+    "message": "Visualizzazione del funzionamento di DQN"
+  },
+  "dqnViz.header.subtitle": {
+    "message": "Deep Q-Network: combinare deep learning (percezione) e apprendimento per rinforzo (decisione)"
+  },
+  "dqnViz.legend.highValue": {
+    "message": "Area ad alto valore"
+  },
+  "dqnViz.legend.trap": {
+    "message": "Trappola"
+  },
+  "dqnViz.legend.goal": {
+    "message": "Traguardo"
+  },
+  "dqnViz.stats.episode": {
+    "message": "Episodio"
+  },
+  "dqnViz.stats.totalReward": {
+    "message": "Ricompensa totale"
+  },
+  "dqnViz.stats.epsilon": {
+    "message": "Epsilon (tasso di esplorazione)"
+  },
+  "dqnViz.stats.stepCount": {
+    "message": "Conteggio passi"
+  },
+  "dqnViz.control.pause": {
+    "message": "Pausa"
+  },
+  "dqnViz.control.train": {
+    "message": "Addestra"
+  },
+  "dqnViz.control.run": {
+    "message": "Esegui"
+  },
+  "dqnViz.mode.train": {
+    "message": "Modalità addestramento (Learn)"
+  },
+  "dqnViz.mode.eval": {
+    "message": "Modalità valutazione (Eval)"
+  },
+  "dqnViz.section.network": {
+    "message": "Rete neurale (Q-Network)"
+  },
+  "dqnViz.explain.title": {
+    "message": "Analisi della decisione corrente"
+  },
+  "dqnViz.explain.state": {
+    "message": "Stato (Input):"
+  },
+  "dqnViz.explain.policy": {
+    "message": "Politica (Policy):"
+  },
+  "dqnViz.explain.policyRandom": {
+    "message": "Epsilon-Greedy (esplorazione casuale)"
+  },
+  "dqnViz.explain.policyGreedy": {
+    "message": "Argmax Q (sfruttamento greedy)"
+  },
+  "dqnViz.explain.action": {
+    "message": "Azione (Output):"
+  },
+  "dqnViz.explain.lossUpdate": {
+    "message": "Aggiornamento della perdita:"
+  },
+  "dqnViz.explain.tdCorrection": {
+    "message": "La rete sta correggendo la previsione appena effettuata tramite l'errore TD."
+  },
+  "dqnViz.explain.waiting": {
+    "message": "In attesa di iniziare... Fai clic sul pulsante Addestra."
+  },
+  "dqnViz.section.replayBuffer": {
+    "message": "Experience Replay (Replay Buffer)"
+  },
+  "dqnViz.replay.header": {
+    "message": "Memorizza le tuple di esperienza recenti (s, a, r, s')"
+  },
+  "dqnViz.replay.empty": {
+    "message": "Buffer vuoto"
+  },
+  "dqnViz.section.loss": {
+    "message": "Perdita di addestramento (Loss)"
+  },
+  "dqnViz.loss.empty": {
+    "message": "Nessun dato di perdita disponibile"
+  },
+  "dqnViz.loss.label": {
+    "message": "Perdita (MSE)"
+  },
+  "dqnViz.footer.title": {
+    "message": "Spiegazione del principio:"
+  },
+  "dqnViz.footer.body": {
+    "message": "DQN utilizza una rete neurale (qui semplificata come Q-Table per la visualizzazione) per approssimare la funzione Q. Impiega l'Experience Replay per spezzare la correlazione tra i dati e l'idea di Target Network per stabilizzare l'addestramento. Osserva la «mappa di calore» sopra: man mano che l'addestramento procede, il percorso verso il traguardo diventa più intenso (valori Q più alti), mentre l'area intorno alle trappole si scurisce (valori Q più bassi)."
   }
 }

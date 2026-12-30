@@ -1,0 +1,180 @@
+---
+sidebar_position: 6
+title: "6. Algoritmo DQN"
+displayed_sidebar: foundationsRlForRoboticsSidebar
+---
+
+import Figure from '@site/src/components/Figure';
+import DqnVisualization from '@site/src/components/docs/tutorial/rl/dqn/DqnViz';
+
+# 6. Algoritmo DQN
+
+L'idea centrale dell'algoritmo $\text{DQN}$ (*Deep Q-Network*) consiste nell'estendere l'algoritmo $\text{Q-learning}$ introducendo una rete neurale profonda per approssimare la funzione di valore d'azione $Q(\boldsymbol{s},\boldsymbol{a})$, rendendo così trattabili spazi degli stati ad alta dimensionalità. Inoltre, $\text{DQN}$ introduce meccanismi chiave come l'experience replay e la rete obiettivo (*Target Network*) per migliorare stabilità ed efficacia dell'addestramento.
+
+> **Prospettiva dell'IA incarnata**: l'idea cardine di DQN — approssimare la funzione di valore tramite reti neurali — è alla base di numerosi algoritmi di controllo robotico successivi. Comprendere DQN facilita la transizione verso metodi più avanzati come DDPG e SAC.
+
+Questo capitolo adotta la [convenzione sugli indici della ricompensa dell'MDP](/docs/foundations/rl-for-robotics/mdp#21-智能体与环境交互): dopo aver eseguito $a_t$, si riceve la ricompensa immediata $r_{t+1}$ e si entra nello stato $s_{t+1}$. Ogni campione di interazione si scrive uniformemente come $(s_t,a_t,r_{t+1},s_{t+1})$.
+
+## 6.1 Rete Q \{#61-q-网络}
+
+Le reti neurali possono approssimare la funzione di valore di stato $V(\boldsymbol{s})$ e aggiornare i propri pesi mediante discesa del gradiente sull'errore TD. Allo stesso modo è possibile impiegare una rete neurale per approssimare la funzione di valore d'azione $Q(\boldsymbol{s},\boldsymbol{a})$. Richiamiamo la formula di aggiornamento di $\text{Q-learning}$:
+
+$$
+Q(s_t,a_t) \leftarrow Q(s_t,a_t)+\alpha[r_{t+1}+\gamma\max _{a}Q(s_{t+1},a)-Q(s_t,a_t)]
+$$
+
+dove $y_t = r_{t+1}+\gamma\max _{a}Q(s_{t+1},a)$ indica il valore $Q$ obiettivo, $Q(s_t,a_t)$ è la stima corrente e $\alpha$ è il tasso di apprendimento. Introducendo una rete neurale parametrizzata da $\theta$ per approssimare la funzione $Q$:
+
+$$
+Q_{\theta}(s_t,a_t) \leftarrow Q_{\theta}(s_t,a_t)+\alpha[y_t-Q_{\theta}(s_t,a_t)]
+$$
+
+I parametri $\theta$ della rete neurale possono essere ottimizzati tramite discesa del gradiente minimizzando lo scarto quadratico rispetto al valore $Q$ obiettivo:
+
+$$
+\begin{aligned}
+L(\theta) &= (y_t - Q_{\theta}(s_t,a_t))^2 \\
+\theta &\leftarrow \theta - \alpha \nabla_{\theta} L(\theta)
+\end{aligned}
+$$
+
+Trattandosi di un aggiornamento TD, occorre verificare se lo stato successivo $s_{t+1}$ raggiunto dopo l'azione sia terminale: una transizione terminale conserva la ricompensa immediata $r_{t+1}$ e azzera soltanto il valore futuro:
+
+$$
+y_t = \begin{cases}r_{t+1} & s_{t+1}\text{ è terminale} \\ r_{t+1}+\gamma \max _{a^{\prime}} Q_{\theta}(s_{t+1}, a^{\prime}) & s_{t+1}\text{ è non terminale}\end{cases}
+$$
+
+## 6.2 Experience Replay \{#62-经验回放}
+
+Nell'algoritmo $\text{Q-learning}$ tabellare, dopo aver eseguito un passo di interazione e ottenuto un nuovo campione, aggiorniamo immediatamente la funzione $Q$ con quel singolo campione:
+
+$$
+(s_t,a_t,r_{t+1},s_{t+1}) \rightarrow \text{update } Q(s_t,a_t)
+$$
+
+Applicata alle reti neurali, questa modalità presenta diversi problemi. In primo luogo, aggiornare i pesi della rete con un singolo campione alla volta provoca facilmente instabilità e ostacola la convergenza. In secondo luogo, i campioni raccolti in sequenza durante l'interazione sono temporalmente correlati, violando l'ipotesi di campioni indipendenti e identicamente distribuiti (i.i.d.) alla base della discesa del gradiente stocastica. Infine, usare ogni campione una sola volta e poi scartarlo spreca dati preziosi: nell'apprendimento per rinforzo interagire con l'ambiente ha spesso un costo elevato, e **un basso riutilizzo dei dati riduce drasticamente l'efficienza dell'addestramento**.
+
+Per risolvere questi problemi, $\text{DQN}$ introduce il meccanismo di **Experience Replay** (ripetizione dell'esperienza). Ogni transizione $(s_t,a_t,r_{t+1},s_{t+1})$ raccolta interagendo con l'ambiente viene memorizzata in un buffer di replay (*Replay Buffer*) $D$:
+
+$$
+(s_t,a_t,r_{t+1},s_{t+1}) \rightarrow D
+$$
+
+A ogni passo di aggiornamento della rete, si estrae casualmente dal buffer di replay un mini-batch di campioni per l'addestramento:
+
+$$
+D \rightarrow \{(s_i,a_i,r_i,s'_i)\}_{i=1}^{N}
+$$
+
+dove $i$ è l'indice del campione all'interno del mini-batch e **non è un indice temporale**; $r_i$ e $s'_i$ sono rispettivamente la ricompensa e lo stato successivo ottenuti eseguendo $a_i$ nell'$i$-esima transizione ($s'_i$ non indica lo stato del campione $i+1$). Se tale transizione proviene dal passo temporale $t$, si ha $(s_i,a_i,r_i,s'_i)=(s_t,a_t,r_{t+1},s_{t+1})$. $N$ è la dimensione del mini-batch. Calcolati i corrispondenti valori obiettivo $y_i$, si aggiornano i parametri $\theta$ per discesa del gradiente:
+
+$$
+\begin{aligned}
+L(\theta) &= \mathbb{E}_{(s_i,a_i,r_i,s'_i) \sim D} \left[ (y_i - Q_{\theta}(s_i,a_i))^2 \right] \\
+\theta &\leftarrow \theta - \alpha \nabla_{\theta} L(\theta)
+\end{aligned}
+$$
+
+Prima di introdurre la rete obiettivo, si pone $y_i=r_i+\gamma\max_{a'}Q_\theta(s'_i,a')$ oppure $y_i=r_i$ se $s'_i$ è terminale. Con la rete obiettivo, si sostituisce qui $Q_\theta$ con $Q_{\theta^-}$. Entrambe le versioni utilizzano la ricompensa e lo stato successivo propri dell'$i$-esimo campione.
+
+Come illustrato nella figura seguente, a differenza di $\text{Q-learning}$ che alimenta direttamente la rete con l'ultimo campione osservato, $\text{DQN}$ archivia le esperienze nel replay buffer ed estrae casualmente mini-batch di campioni per addestrare la rete.
+
+<Figure caption="Esempio di Experience Replay (etichette in cinese)" width={500}>
+
+![Esempio di Experience Replay (etichette in cinese)](@site/docs/foundations/rl-for-robotics/figs/replay.webp)
+
+</Figure>
+
+## 6.3 Rete obiettivo (Target Network) \{#63-目标网络}
+
+Si noti che nelle formule precedenti il valore obiettivo $y_t$ dipende dagli stessi parametri $\theta$ della rete corrente $Q_{\theta}$. Ciò significa che a ogni aggiornamento cambia anche il bersaglio da inseguire, come se si cercasse di colpire un bersaglio in continuo movimento — una dinamica che provoca facilmente instabilità o divergenza della funzione di perdita.
+
+Per evitare questo effetto, $\text{DQN}$ introduce una **rete obiettivo (*Target Network*)** $Q_{\theta^-}$ con la stessa architettura della rete corrente ma parametri distinti $\theta^-$, impiegata per calcolare il valore $Q$ obiettivo:
+
+$$
+y_t = \begin{cases}r_{t+1} & s_{t+1}\text{ è terminale} \\ r_{t+1}+\gamma \max _{a^{\prime}} Q_{\theta^-}(s_{t+1}, a^{\prime}) & s_{t+1}\text{ è non terminale}\end{cases}
+$$
+
+I parametri $\theta^-$ della rete obiettivo vengono copiati periodicamente dalla rete corrente $\theta$:
+
+$$
+\theta^- \leftarrow \theta \quad \text{ (aggiornata ogni } C \text{ passi)}
+$$
+
+dove $C$ è un iperparametro che stabilisce ogni quanti passi copiare i parametri. In questo modo $\theta^-$ rimane fisso per intervalli di $C$ passi, rendendo il target $Q$ molto più stabile e favorendo la convergenza dell'addestramento, come mostrato nella figura seguente.
+
+<Figure caption="Esempio di Target Network (etichette in cinese)" width={500}>
+
+![Esempio di Target Network (etichette in cinese)](@site/docs/foundations/rl-for-robotics/figs/target_q.webp)
+
+</Figure>
+
+Questa modalità di aggiornamento è detta **aggiornamento rigido (*Hard Update*)**, poiché copia direttamente i pesi correnti nella rete obiettivo ogni $C$ passi. Esiste anche l'**aggiornamento morbido (*Soft Update*)**, in cui a ogni passo di aggiornamento la rete obiettivo si sposta gradualmente verso la rete corrente:
+
+$$
+\theta^- \leftarrow \tau \theta + (1 - \tau) \theta^-
+$$
+
+dove $\tau$ è un iperparametro molto piccolo (ad esempio $0.001$) che controlla la frazione di aggiornamento per passo. In $\text{DQN}$ si impiega comunemente l'aggiornamento rigido, mentre l'aggiornamento morbido è ampiamente adottato in algoritmi successivi come $\text{DDPG}$ e $\text{TD3}$.
+
+## 6.4 Politica $\varepsilon$-greedy \{#64-varepsilon-贪婪策略}
+
+Per bilanciare **esplorazione** (*Exploration*) e **sfruttamento** (*Exploitation*), DQN adotta una politica $\varepsilon$-greedy:
+
+- con probabilità $\varepsilon$ seleziona un'azione casuale (esplorando aree poco note);
+- con probabilità $1 - \varepsilon$ seleziona l'azione con valore $Q$ massimo (sfruttando la conoscenza appresa).
+
+Man mano che l'addestramento avanza, $\varepsilon$ decade gradualmente, facendo passare l'agente da una fase di «intensa esplorazione» a una di «prevalente sfruttamento».
+
+## 6.5 Procedura dell'algoritmo \{#65-算法流程}
+
+La procedura completa dell'algoritmo $\text{DQN}$ è la seguente:
+
+1. Inizializza la rete corrente $Q_\theta$, la rete obiettivo $Q_{\theta^-}$ (con $\theta^-\leftarrow\theta$) e il buffer di replay $D$.
+2. A ogni episodio reimposta l'ambiente ottenendo $s_0$. A partire da $t=0$, seleziona ed esegui $a_t$ tramite politica $\varepsilon$-greedy, osserva $r_{t+1}$, $s_{t+1}$ e il flag di terminazione, e memorizza la transizione in $D$.
+3. Quando il buffer contiene un numero sufficiente di campioni, estrai casualmente un mini-batch $(s_i,a_i,r_i,s'_i)$ con i relativi flag di terminazione. Se l'$i$-esima transizione è terminale, poni $y_i=r_i$; altrimenti poni $y_i=r_i+\gamma\max_{a'}Q_{\theta^-}(s'_i,a')$.
+4. Minimizza l'errore quadratico medio sul mini-batch $\frac{1}{N}\sum_{i=1}^{N}(y_i-Q_\theta(s_i,a_i))^2$ per aggiornare $\theta$; ogni $C$ passi di interazione con l'ambiente copia $\theta^-\leftarrow\theta$.
+5. Se la transizione ha raggiunto uno stato terminale, termina l'episodio; altrimenti poni $t\leftarrow t+1$ e ripeti la selezione dell'azione e gli aggiornamenti dal passo 2.
+
+## 6.6 Dimostrazione interattiva \{#66-交互式演示}
+
+La visualizzazione interattiva sottostante mostra il principio di funzionamento di DQN. In una griglia 5×5, l'agente (🤖) deve imparare a evitare le trappole (🔥) e raggiungere il traguardo (🚩). Puoi osservare in tempo reale:
+
+- **A sinistra**: la mappa di calore nella griglia evolve durante l'addestramento, riflettendo il valore stimato di ciascuna cella.
+- **Al centro**: gli ingressi, gli strati nascosti e le uscite (valori $Q$ di ogni azione) della rete neurale.
+- **A destra**: il contenuto del buffer di replay e la curva della perdita di addestramento.
+
+Fai clic sul pulsante **Addestra** per osservare come l'agente passi dall'esplorazione casuale all'apprendimento del percorso ottimale:
+
+<DqnVisualization />
+
+## 6.7 Limiti e miglioramenti di DQN \{#67-dqn-的局限与改进}
+
+Nonostante i risultati rivoluzionari, DQN presenta alcuni limiti noti:
+
+| Limite | Soluzione migliorativa |
+|------|---------|
+| Sovrastima dei valori $Q$ | Double DQN: usa la rete online per selezionare l'azione e la rete obiettivo per valutarne il valore |
+| Campionamento uniforme poco efficiente | Prioritized Experience Replay: campiona con maggiore probabilità le esperienze con errore TD elevato |
+| Supporta solo spazi d'azione discreti | DDPG, SAC e algoritmi correlati estendono l'approccio ad azioni continue |
+| Modella solo il ritorno atteso medio | Distributional DQN: apprende l'intera distribuzione del ritorno |
+
+Questi sviluppi verranno ripresi e approfonditi nei capitoli successivi.
+
+## 6.8 Domande di riflessione \{#68-思考}
+
+**Quali miglioramenti introduce $\text{DQN}$ rispetto a $\text{Q-learning}$?**
+
+I principali miglioramenti sono tre. **Introduzione di reti neurali profonde**: $\text{Q-learning}$ usa una tabella per memorizzare i valori d'azione, impraticabile in spazi degli stati ampi o continui; $\text{DQN}$ approssima la funzione $Q$ con una rete neurale profonda gestendo ingressi ad alta dimensionalità. **Experience Replay**: $\text{Q-learning}$ aggiorna immediatamente con l'ultima transizione osservata, generando correlazione temporale e instabilità; $\text{DQN}$ memorizza le transizioni in un replay buffer ed estrae mini-batch casuali, riducendo la correlazione e migliorando il riutilizzo dei dati. **Target Network**: $\text{DQN}$ separa la rete che calcola gli obiettivi mantenendone fissi i parametri per intervalli regolari, attenuando l'instabilità dovuta a obiettivi in continuo movimento.
+
+**Perché $\text{DQN}$ utilizza una politica $\varepsilon$-$\text{greedy}$?**
+
+Per bilanciare esplorazione e sfruttamento. Con probabilità $\varepsilon$ l'agente prova un'azione casuale e con probabilità $1-\varepsilon$ sceglie l'azione con valore $Q$ massimo stimato al momento. Agire sempre in modo puramente greedy può impedire di scoprire strategie migliori; agire sempre in modo casuale impedisce di sfruttare ciò che si è già appreso. La politica $\varepsilon$-greedy garantisce entrambi i comportamenti.
+
+**Perché $\text{DQN}$ aggiunge una rete obiettivo separata?**
+
+Per stabilizzare il calcolo dei valori $Q$ obiettivo. Se la stessa rete producesse sia le previsioni sia gli obiettivi, ogni aggiornamento sposterebbe contemporaneamente entrambi, generando oscillazioni o divergenza. Mantenere una rete obiettivo con la stessa architettura ma aggiornata solo periodicamente stabilizza il bersaglio e rende più regolare l'apprendimento.
+
+**A cosa serve l'Experience Replay?**
+
+L'Experience Replay serve principalmente a ridurre la correlazione temporale tra campioni consecutivi e a stabilizzare ed efficientare l'addestramento. Campionando casualmente da un buffer di esperienze passate si spezza la dipendenza sequenziale lungo le traiettorie, si riducono le oscillazioni dei target nei mini-batch e si riutilizza più volte ogni interazione raccolta con l'ambiente.

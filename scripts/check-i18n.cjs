@@ -66,6 +66,7 @@ const sources = [
   ...walk('src/components/docs/foundations/vla/TriRateTimelinePlayground').filter(file => /\.tsx?$/.test(file)),
   ...walk('src/components/docs/foundations/vla/ActionChunkingPlayground').filter(file => /\.tsx?$/.test(file)),
   ...walk('src/components/docs/tutorial/simulation/gymnasium/CartPolePyodide').filter(file => /\.[jt]sx?$/.test(file)),
+  'src/components/docs/tutorial/rl/dqn/DqnViz/index.jsx',
 ];
 let checked = 0;
 function checkMessage(file, key, message) {
@@ -230,9 +231,15 @@ const translatedPages = [
   'build/docs/foundations/hardware/physical-safety-and-fault-trees.html',
   'build/docs/foundations/hardware/open-source-hardware-ecosystem.html',
   'build/docs/foundations/perception/placeholder.html',
+  'build/docs/foundations/rl-for-robotics/mdp.html',
   'build/docs/foundations/rl-for-robotics/dynamic-programming.html',
   'build/docs/foundations/rl-for-robotics/monte-carlo.html',
+  'build/docs/foundations/rl-for-robotics/temporal-difference.html',
+  'build/docs/foundations/rl-for-robotics/dqn.html',
   'build/docs/foundations/rl-for-robotics/policy-gradient.html',
+  'build/docs/foundations/rl-for-robotics/actor-critic.html',
+  'build/docs/foundations/rl-for-robotics/ddpg-td3.html',
+  'build/docs/foundations/rl-for-robotics/imitation-learning.html',
   'build/docs/foundations/rl-for-robotics/hil-serl-and-online-robot-rl.html',
   'build/docs/foundations/vla/rt2_semantic_transfer.html',
   'build/docs/foundations/vla/openx_data_scaling.html',

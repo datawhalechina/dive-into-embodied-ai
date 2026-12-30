@@ -10087,5 +10087,116 @@
   },
   "wbik.fmt.notConvergedDash": {
     "message": "—"
+  },
+  "dqnViz.network.hiddenLayers": {
+    "message": "Hidden Layers"
+  },
+  "dqnViz.network.outputLabel": {
+    "message": "Output: Action Q-Values"
+  },
+  "dqnViz.control.step": {
+    "message": "Step"
+  },
+  "dqnViz.control.reset": {
+    "message": "Reset"
+  },
+  "dqnViz.control.speed": {
+    "message": "Speed:"
+  },
+  "dqnViz.header.title": {
+    "message": "DQN Algorithm Visualization"
+  },
+  "dqnViz.header.subtitle": {
+    "message": "Deep Q-Network: Combining Deep Learning (Perception) and Reinforcement Learning (Decision-Making)"
+  },
+  "dqnViz.legend.highValue": {
+    "message": "High-Value Region"
+  },
+  "dqnViz.legend.trap": {
+    "message": "Trap"
+  },
+  "dqnViz.legend.goal": {
+    "message": "Goal"
+  },
+  "dqnViz.stats.episode": {
+    "message": "Episode"
+  },
+  "dqnViz.stats.totalReward": {
+    "message": "Total Reward"
+  },
+  "dqnViz.stats.epsilon": {
+    "message": "Epsilon (Exploration)"
+  },
+  "dqnViz.stats.stepCount": {
+    "message": "Step Count"
+  },
+  "dqnViz.control.pause": {
+    "message": "Pause"
+  },
+  "dqnViz.control.train": {
+    "message": "Train"
+  },
+  "dqnViz.control.run": {
+    "message": "Run"
+  },
+  "dqnViz.mode.train": {
+    "message": "Training Mode (Learn)"
+  },
+  "dqnViz.mode.eval": {
+    "message": "Evaluation Mode (Eval)"
+  },
+  "dqnViz.section.network": {
+    "message": "Neural Network (Q-Network)"
+  },
+  "dqnViz.explain.title": {
+    "message": "Current Decision Breakdown"
+  },
+  "dqnViz.explain.state": {
+    "message": "State (Input):"
+  },
+  "dqnViz.explain.policy": {
+    "message": "Policy:"
+  },
+  "dqnViz.explain.policyRandom": {
+    "message": "Epsilon-Greedy (Random Exploration)"
+  },
+  "dqnViz.explain.policyGreedy": {
+    "message": "Argmax Q (Greedy Exploitation)"
+  },
+  "dqnViz.explain.action": {
+    "message": "Action (Output):"
+  },
+  "dqnViz.explain.lossUpdate": {
+    "message": "Loss Update:"
+  },
+  "dqnViz.explain.tdCorrection": {
+    "message": "The network is updating its previous prediction using the TD error."
+  },
+  "dqnViz.explain.waiting": {
+    "message": "Waiting to start... Click the Train button."
+  },
+  "dqnViz.section.replayBuffer": {
+    "message": "Experience Replay (Replay Buffer)"
+  },
+  "dqnViz.replay.header": {
+    "message": "Stores recent experience tuples (s, a, r, s')"
+  },
+  "dqnViz.replay.empty": {
+    "message": "Buffer Empty"
+  },
+  "dqnViz.section.loss": {
+    "message": "Training Loss"
+  },
+  "dqnViz.loss.empty": {
+    "message": "No loss data yet"
+  },
+  "dqnViz.loss.label": {
+    "message": "Loss (MSE)"
+  },
+  "dqnViz.footer.title": {
+    "message": "How It Works:"
+  },
+  "dqnViz.footer.body": {
+    "message": "DQN uses a neural network (simplified here as a Q-table visualization) to approximate the Q-function. It uses Experience Replay to break sample correlations and the Target Network concept to stabilize training. Watch the heatmap above: as training progresses, cells along the path to the goal darken with higher Q-values, while cells around traps stay dark with lower Q-values."
   }
 }

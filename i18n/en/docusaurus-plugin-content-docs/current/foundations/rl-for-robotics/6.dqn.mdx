@@ -13,7 +13,7 @@ DQN extends Q-learning by using a deep neural network to approximate the action-
 
 > **Embodied AI perspective**: Approximating value functions with neural networks is a foundation of many robot-control algorithms. Understanding DQN helps prepare for DDPG, SAC, and other advanced methods.
 
-This chapter follows the [MDP reward-index convention](./2.mdp.md#21-智能体与环境交互): executing $a_t$ produces immediate reward $r_{t+1}$ and next state $s_{t+1}$. A transition is consistently written as $(s_t,a_t,r_{t+1},s_{t+1})$.
+This chapter follows the [MDP reward-index convention](/docs/foundations/rl-for-robotics/mdp#21-智能体与环境交互): executing $a_t$ produces immediate reward $r_{t+1}$ and next state $s_{t+1}$. A transition is consistently written as $(s_t,a_t,r_{t+1},s_{t+1})$.
 
 ## 6.1 The Q network \{#61-q-网络}
 
@@ -144,7 +144,7 @@ In this 5×5 grid world, the agent (🤖) learns to avoid traps (🔥) and reach
 - **Center**: the neural network's inputs, hidden layers, and action-value outputs.
 - **Right**: replay-buffer contents and training loss.
 
-The shared demonstration currently uses Chinese interface labels. Select **训练 (Train)** to watch the agent progress from random exploration toward a good path.
+Select **Train** to watch the agent progress from random exploration toward a good path.
 
 <DqnVisualization />
 

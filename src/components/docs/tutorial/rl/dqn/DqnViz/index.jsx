@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { translate } from '@docusaurus/Translate';
 import { Play, Pause, RotateCcw, SkipForward, Brain, Database, Activity } from 'lucide-react';
 
 // --- 常量定义 ---
@@ -203,7 +204,9 @@ const DqnVisualization = () => {
           {[1,2,3,4,5].map(i => (
             <div key={i} style={{width:12,height:12,borderRadius:'50%',background:'#c084fc',opacity:0.8}}></div>
           ))}
-          <span style={{fontSize:12,color:'#94a3b8',marginLeft:8,alignSelf:'center'}}>Hidden Layers</span>
+          <span style={{fontSize:12,color:'#94a3b8',marginLeft:8,alignSelf:'center'}}>
+            {translate({ id: 'dqnViz.network.hiddenLayers', message: 'Hidden Layers' })}
+          </span>
         </div>
         {/* 输出层 Q-Values */}
         <div style={{display:'flex',gap:12,alignItems:'flex-end',height:96,width:'100%',justifyContent:'center',padding:'0 16px',borderBottom:'1px solid #334155',paddingBottom:8}}>
@@ -226,7 +229,9 @@ const DqnVisualization = () => {
             );
           })}
         </div>
-        <div style={{fontSize:12,color:'#64748b',marginTop:8}}>输出: 各动作的Q值 (Q-Values)</div>
+        <div style={{fontSize:12,color:'#64748b',marginTop:8}}>
+          {translate({ id: 'dqnViz.network.outputLabel', message: '输出: 各动作的Q值 (Q-Values)' })}
+        </div>
       </div>
     );
   };
@@ -296,6 +301,9 @@ const DqnVisualization = () => {
   const statBoxStyle = {padding:8,background:'#1e293b',borderRadius:4};
   const labelStyle = {color:'#94a3b8',fontSize:12};
   const valueStyle = {fontFamily:'monospace',fontSize:20,color:'#fff'};
+  const stepLabel = translate({ id: 'dqnViz.control.step', message: '单步' });
+  const resetLabel = translate({ id: 'dqnViz.control.reset', message: '重置' });
+  const speedLabel = translate({ id: 'dqnViz.control.speed', message: '速度:' });
 
   return (
     <div style={{background:'#020617',color:'#e2e8f0',padding:16,fontFamily:'sans-serif',display:'flex',flexDirection:'column',alignItems:'center',borderRadius:12,marginTop:16,marginBottom:16}}>
@@ -303,21 +311,24 @@ const DqnVisualization = () => {
       <header style={{width:'100%',maxWidth:1100,marginBottom:24,display:'flex',justifyContent:'space-between',alignItems:'center',borderBottom:'1px solid #1e293b',paddingBottom:16,flexWrap:'wrap',gap:16}}>
         <div>
           <h2 style={{fontSize:22,fontWeight:'bold',background:'linear-gradient(to right,#60a5fa,#a855f7)',WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent',margin:0}}>
-            DQN 算法原理可视化
+            {translate({ id: 'dqnViz.header.title', message: 'DQN 算法原理可视化' })}
           </h2>
           <p style={{color:'#94a3b8',fontSize:14,marginTop:4}}>
-            Deep Q-Network: 结合深度学习(感知)与强化学习(决策)
+            {translate({ id: 'dqnViz.header.subtitle', message: 'Deep Q-Network: 结合深度学习(感知)与强化学习(决策)' })}
           </p>
         </div>
         <div style={{display:'flex',gap:16,fontSize:14,color:'#94a3b8'}}>
           <div style={{display:'flex',alignItems:'center',gap:8}}>
-            <span style={{width:12,height:12,background:'rgba(79,70,229,0.5)',borderRadius:3,display:'block'}}></span> 高价值区域
+            <span style={{width:12,height:12,background:'rgba(79,70,229,0.5)',borderRadius:3,display:'block'}}></span>{' '}
+            {translate({ id: 'dqnViz.legend.highValue', message: '高价值区域' })}
           </div>
           <div style={{display:'flex',alignItems:'center',gap:8}}>
-            <span style={{width:12,height:12,background:'rgba(127,29,29,0.5)',borderRadius:3,display:'block',border:'1px solid #991b1b'}}></span> 陷阱
+            <span style={{width:12,height:12,background:'rgba(127,29,29,0.5)',borderRadius:3,display:'block',border:'1px solid #991b1b'}}></span>{' '}
+            {translate({ id: 'dqnViz.legend.trap', message: '陷阱' })}
           </div>
           <div style={{display:'flex',alignItems:'center',gap:8}}>
-            <span style={{width:12,height:12,background:'rgba(20,83,45,0.5)',borderRadius:3,display:'block',border:'1px solid #166534'}}></span> 目标
+            <span style={{width:12,height:12,background:'rgba(20,83,45,0.5)',borderRadius:3,display:'block',border:'1px solid #166534'}}></span>{' '}
+            {translate({ id: 'dqnViz.legend.goal', message: '目标' })}
           </div>
         </div>
       </header>
@@ -332,61 +343,76 @@ const DqnVisualization = () => {
           {/* Stats */}
           <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:8,background:'#0f172a',padding:12,borderRadius:8,border:'1px solid #1e293b',fontSize:14}}>
             <div style={statBoxStyle}>
-              <div style={labelStyle}>Episode</div>
+              <div style={labelStyle}>{translate({ id: 'dqnViz.stats.episode', message: 'Episode' })}</div>
               <div style={valueStyle}>{episode}</div>
             </div>
             <div style={statBoxStyle}>
-              <div style={labelStyle}>Total Reward</div>
+              <div style={labelStyle}>{translate({ id: 'dqnViz.stats.totalReward', message: 'Total Reward' })}</div>
               <div style={{...valueStyle,color:totalReward > 0 ? '#4ade80' : '#f87171'}}>{totalReward.toFixed(1)}</div>
             </div>
             <div style={statBoxStyle}>
-              <div style={labelStyle}>Epsilon (探索率)</div>
+              <div style={labelStyle}>{translate({ id: 'dqnViz.stats.epsilon', message: 'Epsilon (探索率)' })}</div>
               <div style={{...valueStyle,color:'#93c5fd'}}>{(epsilon * 100).toFixed(0)}%</div>
             </div>
             <div style={statBoxStyle}>
-              <div style={labelStyle}>Step Count</div>
+              <div style={labelStyle}>{translate({ id: 'dqnViz.stats.stepCount', message: 'Step Count' })}</div>
               <div style={valueStyle}>{stepCount}</div>
             </div>
           </div>
           {/* Controls */}
           <div style={{background:'#0f172a',padding:16,borderRadius:12,border:'1px solid #1e293b',display:'flex',flexDirection:'column',gap:12}}>
             <div style={{display:'flex',gap:8,justifyContent:'center',marginBottom:8}}>
-              <button onClick={() => setIsTraining(!isTraining)}
+              <button type="button" onClick={() => setIsTraining(!isTraining)}
                 style={{display:'flex',alignItems:'center',gap:8,padding:'8px 24px',borderRadius:8,fontWeight:'bold',border:'none',cursor:'pointer',
                   background: isTraining ? '#f59e0b' : '#16a34a', color: isTraining ? '#000' : '#fff'}}>
-                {isTraining ? <><Pause size={18}/> 暂停</> : <><Play size={18}/> {mode === 'TRAIN' ? '训练' : '运行'}</>}
+                {isTraining ? (
+                  <>
+                    <Pause size={18}/>{' '}
+                    {translate({ id: 'dqnViz.control.pause', message: '暂停' })}
+                  </>
+                ) : (
+                  <>
+                    <Play size={18}/>{' '}
+                    {mode === 'TRAIN'
+                      ? translate({ id: 'dqnViz.control.train', message: '训练' })
+                      : translate({ id: 'dqnViz.control.run', message: '运行' })}
+                  </>
+                )}
               </button>
-              <button onClick={step} disabled={isTraining}
-                style={{padding:8,background:'#334155',borderRadius:8,color:'#fff',border:'none',cursor:'pointer',opacity:isTraining?0.5:1}} title="单步">
+              <button type="button" onClick={step} disabled={isTraining}
+                style={{padding:8,background:'#334155',borderRadius:8,color:'#fff',border:'none',cursor:'pointer',opacity:isTraining?0.5:1}}
+                title={stepLabel} aria-label={stepLabel}>
                 <SkipForward size={18}/>
               </button>
-              <button onClick={fullReset}
-                style={{padding:8,background:'rgba(127,29,29,0.5)',color:'#fecaca',border:'1px solid #7f1d1d',borderRadius:8,cursor:'pointer'}} title="重置">
+              <button type="button" onClick={fullReset}
+                style={{padding:8,background:'rgba(127,29,29,0.5)',color:'#fecaca',border:'1px solid #7f1d1d',borderRadius:8,cursor:'pointer'}}
+                title={resetLabel} aria-label={resetLabel}>
                 <RotateCcw size={18}/>
               </button>
             </div>
             <div style={{display:'flex',alignItems:'center',gap:12,background:'#1e293b',padding:8,borderRadius:4,fontSize:12}}>
-              <span style={{whiteSpace:'nowrap'}}>速度:</span>
+              <span style={{whiteSpace:'nowrap'}}>{speedLabel}</span>
               <input type="range" min="10" max="1000" step="10"
                 value={1010 - speed}
                 onChange={(e) => setSpeed(1010 - Number(e.target.value))}
+                aria-label={speedLabel}
                 style={{width:'100%',height:4,cursor:'pointer'}}
               />
             </div>
             <div style={{display:'flex',gap:8}}>
-              <button onClick={() => { setMode('TRAIN'); setEpsilon(0.5); }}
+              <button type="button" onClick={() => { setMode('TRAIN'); setEpsilon(0.5); }}
                 style={{flex:1,padding:'4px 0',fontSize:12,borderRadius:4,cursor:'pointer',
                   background: mode === 'TRAIN' ? '#2563eb' : 'transparent',
                   border: mode === 'TRAIN' ? '1px solid #3b82f6' : '1px solid #475569',
                   color: mode === 'TRAIN' ? '#fff' : '#64748b'}}>
-                训练模式 (Learn)
+                {translate({ id: 'dqnViz.mode.train', message: '训练模式 (Learn)' })}
               </button>
-              <button onClick={() => { setMode('EVAL'); setEpsilon(0); }}
+              <button type="button" onClick={() => { setMode('EVAL'); setEpsilon(0); }}
                 style={{flex:1,padding:'4px 0',fontSize:12,borderRadius:4,cursor:'pointer',
                   background: mode === 'EVAL' ? '#7c3aed' : 'transparent',
                   border: mode === 'EVAL' ? '1px solid #8b5cf6' : '1px solid #475569',
                   color: mode === 'EVAL' ? '#fff' : '#64748b'}}>
-                评估模式 (Eval)
+                {translate({ id: 'dqnViz.mode.eval', message: '评估模式 (Eval)' })}
               </button>
             </div>
           </div>
@@ -395,43 +421,47 @@ const DqnVisualization = () => {
         {/* Middle: Neural Network */}
         <div style={{display:'flex',flexDirection:'column',gap:16}}>
           <h3 style={{fontSize:14,fontWeight:'bold',color:'#94a3b8',textTransform:'uppercase',letterSpacing:'0.05em',display:'flex',alignItems:'center',gap:8,margin:0}}>
-            <Brain size={16} /> 神经网络 (Q-Network)
+            <Brain size={16} /> {translate({ id: 'dqnViz.section.network', message: '神经网络 (Q-Network)' })}
           </h3>
           <NetworkViz />
           {/* Explanation */}
           <div style={{flex:1,background:'#0f172a',padding:16,borderRadius:12,border:'1px solid #1e293b',fontSize:14,lineHeight:1.6,color:'#cbd5e1'}}>
-            <h4 style={{fontWeight:'bold',color:'#fff',marginBottom:8,borderBottom:'1px solid #334155',paddingBottom:4,marginTop:0}}>当前决策解析</h4>
+            <h4 style={{fontWeight:'bold',color:'#fff',marginBottom:8,borderBottom:'1px solid #334155',paddingBottom:4,marginTop:0}}>
+              {translate({ id: 'dqnViz.explain.title', message: '当前决策解析' })}
+            </h4>
             {lastAction ? (
               <div style={{display:'flex',flexDirection:'column',gap:8}}>
                 <div style={{display:'flex',justifyContent:'space-between'}}>
-                  <span>状态 (Input):</span>
+                  <span>{translate({ id: 'dqnViz.explain.state', message: '状态 (Input):' })}</span>
                   <span style={{fontFamily:'monospace',color:'#60a5fa'}}>({agentPos.x}, {agentPos.y})</span>
                 </div>
                 <div style={{display:'flex',justifyContent:'space-between'}}>
-                  <span>策略 (Policy):</span>
+                  <span>{translate({ id: 'dqnViz.explain.policy', message: '策略 (Policy):' })}</span>
                   <span style={{color: lastAction.isRandom ? '#fbbf24' : '#c084fc'}}>
-                    {lastAction.isRandom ? 'Epsilon-Greedy (随机探索)' : 'Argmax Q (贪婪利用)'}
+                    {lastAction.isRandom
+                      ? translate({ id: 'dqnViz.explain.policyRandom', message: 'Epsilon-Greedy (随机探索)' })
+                      : translate({ id: 'dqnViz.explain.policyGreedy', message: 'Argmax Q (贪婪利用)' })}
                   </span>
                 </div>
                 <div style={{display:'flex',justifyContent:'space-between'}}>
-                  <span>动作 (Output):</span>
+                  <span>{translate({ id: 'dqnViz.explain.action', message: '动作 (Output):' })}</span>
                   <span style={{fontWeight:'bold',color:'#fff'}}>{lastAction.action}</span>
                 </div>
                 {mode === 'TRAIN' && (
                   <div style={{marginTop:8,padding:8,background:'#1e293b',borderRadius:4,borderLeft:'2px solid #eab308',fontSize:12}}>
-                    <strong>Loss Update:</strong>
+                    <strong>{translate({ id: 'dqnViz.explain.lossUpdate', message: 'Loss Update:' })}</strong>
                     <div style={{marginTop:4,opacity:0.75}}>
                       Q<sub>new</sub> = Q + α(R + γQ<sub>max</sub> - Q)
                     </div>
                     <div style={{marginTop:4,color:'#94a3b8'}}>
-                      网络正在通过TD误差修正刚才的预测。
+                      {translate({ id: 'dqnViz.explain.tdCorrection', message: '网络正在通过TD误差修正刚才的预测。' })}
                     </div>
                   </div>
                 )}
               </div>
             ) : (
               <div style={{color:'#64748b',fontStyle:'italic',padding:'16px 0',textAlign:'center'}}>
-                等待开始... 点击训练按钮。
+                {translate({ id: 'dqnViz.explain.waiting', message: '等待开始... 点击训练按钮。' })}
               </div>
             )}
           </div>
@@ -440,15 +470,19 @@ const DqnVisualization = () => {
         {/* Right: Memory & Loss */}
         <div style={{display:'flex',flexDirection:'column',gap:16}}>
           <h3 style={{fontSize:14,fontWeight:'bold',color:'#94a3b8',textTransform:'uppercase',letterSpacing:'0.05em',display:'flex',alignItems:'center',gap:8,margin:0}}>
-            <Database size={16} /> 经验回放 (Replay Buffer)
+            <Database size={16} /> {translate({ id: 'dqnViz.section.replayBuffer', message: '经验回放 (Replay Buffer)' })}
           </h3>
           {/* Replay Buffer */}
           <div style={{background:'#0f172a',height:256,overflow:'hidden',position:'relative',borderRadius:12,border:'1px solid #1e293b',display:'flex',flexDirection:'column'}}>
             <div style={{position:'absolute',top:0,width:'100%',background:'#1e293b',zIndex:10,padding:8,fontSize:12,textAlign:'center',borderBottom:'1px solid #334155',color:'#94a3b8',boxSizing:'border-box'}}>
-              存储最近的经验元组 (s, a, r, s')
+              {translate({ id: 'dqnViz.replay.header', message: "存储最近的经验元组 (s, a, r, s')" })}
             </div>
             <div style={{overflowY:'auto',flex:1,padding:8,paddingTop:40,display:'flex',flexDirection:'column',gap:4}}>
-              {memory.length === 0 && <div style={{textAlign:'center',color:'#475569',fontSize:12,marginTop:40}}>Buffer Empty</div>}
+              {memory.length === 0 && (
+                <div style={{textAlign:'center',color:'#475569',fontSize:12,marginTop:40}}>
+                  {translate({ id: 'dqnViz.replay.empty', message: 'Buffer Empty' })}
+                </div>
+              )}
               {memory.map((exp) => (
                 <div key={exp.id} style={{display:'grid',gridTemplateColumns:'1fr 1fr 1fr 1fr',gap:4,fontSize:10,background:'#1e293b',padding:6,borderRadius:4,borderLeft:'2px solid #3b82f6'}}>
                   <div style={{color:'#94a3b8'}}>S:({exp.state.x},{exp.state.y})</div>
@@ -461,7 +495,7 @@ const DqnVisualization = () => {
           </div>
 
           <h3 style={{fontSize:14,fontWeight:'bold',color:'#94a3b8',textTransform:'uppercase',letterSpacing:'0.05em',display:'flex',alignItems:'center',gap:8,margin:0,marginTop:8}}>
-            <Activity size={16} /> 训练损失 (Loss)
+            <Activity size={16} /> {translate({ id: 'dqnViz.section.loss', message: '训练损失 (Loss)' })}
           </h3>
           {/* Loss Chart */}
           <div style={{height:160,background:'#0f172a',borderRadius:12,border:'1px solid #1e293b',position:'relative',padding:8,display:'flex',alignItems:'flex-end'}}>
@@ -478,9 +512,13 @@ const DqnVisualization = () => {
                 />
               </svg>
             ) : (
-              <div style={{width:'100%',textAlign:'center',color:'#475569',fontSize:12,alignSelf:'center'}}>暂无 Loss 数据</div>
+              <div style={{width:'100%',textAlign:'center',color:'#475569',fontSize:12,alignSelf:'center'}}>
+                {translate({ id: 'dqnViz.loss.empty', message: '暂无 Loss 数据' })}
+              </div>
             )}
-            <div style={{position:'absolute',top:8,left:8,fontSize:10,color:'#64748b'}}>Loss (MSE)</div>
+            <div style={{position:'absolute',top:8,left:8,fontSize:10,color:'#64748b'}}>
+              {translate({ id: 'dqnViz.loss.label', message: 'Loss (MSE)' })}
+            </div>
           </div>
         </div>
       </main>
@@ -488,9 +526,11 @@ const DqnVisualization = () => {
       {/* Footer */}
       <footer style={{marginTop:32,fontSize:12,color:'#64748b',maxWidth:800,textAlign:'center',lineHeight:1.6}}>
         <p>
-          <strong>原理说明：</strong> DQN 使用神经网络（此处简化为 Q-Table 可视化）来近似 Q 函数。
-          它通过 <strong>Experience Replay（经验回放）</strong> 打破数据相关性，并利用 Target Network（目标网络）思想稳定训练。
-          观察上面的"热力图"：随着训练进行，到达终点的路径颜色会变深（Q值变高），陷阱周围会变暗（Q值变低）。
+          <strong>{translate({ id: 'dqnViz.footer.title', message: '原理说明：' })}</strong>{' '}
+          {translate({
+            id: 'dqnViz.footer.body',
+            message: 'DQN 使用神经网络（此处简化为 Q-Table 可视化）来近似 Q 函数。它通过 Experience Replay（经验回放）打破数据相关性，并利用 Target Network（目标网络）思想稳定训练。观察上面的"热力图"：随着训练进行，到达终点的路径颜色会变深（Q值变高），陷阱周围会变暗（Q值变低）。',
+          })}
         </p>
       </footer>
     </div>

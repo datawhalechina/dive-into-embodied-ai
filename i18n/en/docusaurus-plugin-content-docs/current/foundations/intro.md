@@ -12,7 +12,7 @@ If you are new to the field, start with the [Introduction](/docs/introduction/in
 
 ## Available modules \{#当前可学习模块}
 
-This overview and most modules listed below (12 of 15 links, including RL, VLA, World Models, RUA, Controllers, VLM, Perception, Simulation, ROS2, and Mechanical structures) are translated; the remaining Chinese-only pages (Motion planning / MoveIt 2, CAN and MCU communication, and Imitation learning) and untranslated sub-chapters display a translation notice when opened.
+This overview and most modules listed below (13 of 15 links, including RL, Imitation learning, VLA, World Models, RUA, Controllers, VLM, Perception, Simulation, ROS2, and Mechanical structures) are translated; the remaining Chinese-only pages (Motion planning / MoveIt 2 and CAN and MCU communication) and untranslated sub-chapters display a translation notice when opened.
 
 | Capability layer | Module | Core question | Supports |
 | --- | --- | --- | --- |

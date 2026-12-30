@@ -278,7 +278,7 @@ export const LABS: readonly LabMeta[] = [
     id: 'dqn-viz',
     componentKey: 'DqnViz',
     category: 'rl',
-    localeSupport: 'zh-ui',
+    localeSupport: 'trilingual',
     difficulty: 'beginner',
     minutes: 5,
     docHref: '/docs/foundations/rl-for-robotics/dqn',

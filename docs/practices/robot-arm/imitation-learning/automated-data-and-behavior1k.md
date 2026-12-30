@@ -458,7 +458,7 @@ def check_group_split_disjoint(
 
 - **数据飞轮、机械臂总览与跨本体理论**：[具身数据飞轮与开源评测基准全景](/docs/practices/robot-arm/imitation-learning/placeholder) · [机械臂系列总览](/docs/practices/robot-arm/placeholder) · [VLA 第 16 章：人类第一视角视频迁移与超大规模真机数据](/docs/foundations/vla/human-video-and-cross-embodiment-data) · [具身数据集资源页](/docs/introduction/resources/datasets)
 - **双臂、软体、仿真器与安全沙盒**：[VLA 第 15 章：双臂协同操作与全身移动操作前沿](/docs/foundations/vla/bimanual-and-loco-manipulation) · [VLA 第 18 章：可变形物体操作](/docs/foundations/vla/deformable-object-manipulation) · [仿真工具第 6 章：GPU 仿真引擎与世界基础模型选型](/docs/foundations/simulation/gpu-simulators-and-world-models) · [仿真工具第 7 章：Newton 可微物理与下一代评测基准](/docs/foundations/simulation/newton-physics-and-nextgen-benchmarks) · [双臂协同阻抗控制与内力分配沙盒](/docs/practices/robot-arm/bimanual-impedance-sandbox) · [RUA 机械臂 MCP 沙盒实战](/docs/practices/robot-arm/rua-mcp-sandbox)
-- **LeRobot 真机、ACT / RECAP 复现与模仿学习基础**（当前仅中文）：[LeRobot 中文课程讲义](/docs/practices/robot-arm/data-collection/lerobot-course) · [SO-101 + LeRobot 真机教程](/docs/practices/robot-arm/data-collection/so101-lerobot-real) · [ACT 双臂操作训练实战](/docs/practices/vla/act) · [π₀.₅ + RECAP（LIBERO 复现）](/docs/practices/vla/recap) · [数据工程与模仿学习理论](/docs/foundations/rl-for-robotics/imitation-learning)
+- **LeRobot 真机、ACT / RECAP 复现与模仿学习基础**：[LeRobot 中文课程讲义](/docs/practices/robot-arm/data-collection/lerobot-course) · [SO-101 + LeRobot 真机教程](/docs/practices/robot-arm/data-collection/so101-lerobot-real) · [ACT 双臂操作训练实战](/docs/practices/vla/act) · [π₀.₅ + RECAP（LIBERO 复现）](/docs/practices/vla/recap) · [数据工程与模仿学习理论](/docs/foundations/rl-for-robotics/imitation-learning)
 
 ### 8.2 一手参考文献 \{#references}
 
