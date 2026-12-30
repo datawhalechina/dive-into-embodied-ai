@@ -144,6 +144,8 @@ const translatedPages = [
   'build/docs/foundations/robotics-and-ros2/services_actions.html',
   'build/docs/foundations/robotics-and-ros2/parameters_launch.html',
   'build/docs/foundations/robotics-and-ros2/tf2.html',
+  'build/docs/foundations/robotics-and-ros2/urdf_and_rsp.html',
+  'build/docs/foundations/robotics-and-ros2/moveit2_basics.html',
   'build/docs/practices/quadruped/quaddle-mujoco/controller-skills.html',
   'build/docs/foundations/controllers/intro.html',
   'build/docs/foundations/controllers/feedback-pid.html',
