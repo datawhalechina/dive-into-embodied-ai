@@ -386,6 +386,7 @@ $$
   - [VLA 第 10 章：RTC 实时执行与系统交付](/docs/foundations/vla/rtc_realtime_execution)
   - [VLA 第 13 章：端侧低延迟部署与三频异步推理架构](/docs/foundations/vla/edge-deployment-and-tri-rate-architecture)
   - [RUA 第 2 章：低延迟运行时架构、MCP 工具契约、时序验证器与安全围栏](/docs/foundations/agentic-robotics/rua-runtime-and-safety)
+  - [RUA 第 9 章：具身失败检测、因果归因与不确定性对齐（AHA / REFLECT / KnowNo / Guardian）](/docs/foundations/agentic-robotics/failure-reasoning-and-uncertainty-alignment)（从人工离线分诊延伸至在线自动归因与共形预测主动求助）
   - [感知：ODO、时间戳与状态估计](/docs/foundations/perception/odo-timestamps-state-estimation) · [传感器标定与 sim2real](/docs/foundations/perception/sensor-calibration-sim2real) · [在线标定、评测与故障诊断](/docs/foundations/perception/online-calibration-diagnosis) · [CAN 与 MCU 通信](/docs/foundations/communication/can-mcu)
 - **模仿学习、VLA 阴性实验与任务分解**：
   - [具身数据飞轮与开源评测基准全景](/docs/practices/robot-arm/imitation-learning/placeholder) · [ACT 双臂操作训练实战](/docs/practices/vla/act) · [模仿学习理论](/docs/foundations/rl-for-robotics/imitation-learning)
