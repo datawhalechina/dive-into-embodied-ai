@@ -34,7 +34,7 @@ During insertion, unscrewing caps, grasping fragile objects, or blind locomotion
 
 ## 4. Perception learning path on this site \{#learning-path}
 
-This section features 5 engineering deep-dive topics and 1 multimodal vision topic, recommended in problem-driven order (this overview, chapters 1–5, and the VLM guide—along with linked pages such as VLA foundation models, impedance and force control, and the mobile manipulation and navigation roadmap—are available in Chinese, English, and Italian; among the related projects below, Petoi Quaddle VLA and visual localization is available in Chinese and English, while CS123 Chapter 8 is currently in Chinese only and will display a Chinese fallback notice when opened on non-Chinese locales):
+This section features 6 engineering deep-dive topics and 1 multimodal vision topic, recommended in problem-driven order (this overview, chapters 1–6, and the VLM guide—along with linked pages such as VLA foundation models, impedance and force control, and the mobile manipulation and navigation roadmap—are available in Chinese, English, and Italian; among the related projects below, Petoi Quaddle VLA and visual localization is available in Chinese and English, while CS123 Chapter 8 is currently in Chinese only and will display a Chinese fallback notice when opened on non-Chinese locales):
 
 | Topic | Core problem addressed | Translation status | Interactive / further reading |
 | :--- | :--- | :--- | :--- |
@@ -43,6 +43,7 @@ This section features 5 engineering deep-dive topics and 1 multimodal vision top
 | [3. Camera, LiDAR, and IMU extrinsics and projection](/docs/foundations/perception/sensor-projection) | Pinhole model, distortion correction, point-cloud-to-image projection, and hand-eye extrinsic calibration | ZH / EN / IT | — |
 | [4. Online calibration, evaluation, and fault diagnosis](/docs/foundations/perception/online-calibration-diagnosis) | Runtime drift detection, online extrinsic fine-tuning, and common perception fault checklists | ZH / EN / IT | — |
 | [5. Visuo-tactile sensing & dexterous manipulation](/docs/foundations/perception/tactile-and-dexterous-manipulation) | GelSight/DIGIT photometric stereo and slip detection, hybrid position/force & admittance control, dexterous hand retargeting, and tactile simulation trade-offs | ZH / EN / IT | [Impedance and force control](/docs/foundations/controllers/impedance-force-control) |
+| [6. Visuo-tactile simulation engines & open tactile skins](/docs/foundations/perception/tactile-simulation-and-skins) | TACTO / Taxim / TacEx simulator evolution and trade-offs, glue-free replaceable AnySkin magnetic skin, selection matrices, and drift troubleshooting | ZH / EN / IT | [Force-aware & visuo-tactile VLA](/docs/foundations/vla/tactile-and-force-aware-vla) |
 | [Vision-Language Models (VLM)](/docs/foundations/vlm/intro) | How ViT visual representations, vision-language alignment, and multimodal understanding connect to VLA | ZH / EN / IT | [VLA foundation models](/docs/foundations/vla/vla-intro) |
 
 ## Related projects \{#related-practices}

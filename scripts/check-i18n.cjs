@@ -196,6 +196,7 @@ const translatedPages = [
   'build/docs/foundations/perception/sensor-projection.html',
   'build/docs/foundations/perception/online-calibration-diagnosis.html',
   'build/docs/foundations/perception/tactile-and-dexterous-manipulation.html',
+  'build/docs/foundations/perception/tactile-simulation-and-skins.html',
   'build/docs/practices/robot-arm/rua-mcp-sandbox.html',
   'build/docs/practices/robot-arm/rekep-constraint-sandbox.html',
   'build/docs/practices/robot-arm/safety-envelope-sandbox.html',

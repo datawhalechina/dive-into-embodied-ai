@@ -35,7 +35,7 @@ flowchart TB
     end
 
     subgraph L1["L1 · 感知、控制与工程底座"]
-        SENS["感知标定与视触觉：VLM（0–6 章）· 标定（1–4 章）· 视触觉与灵巧手"]
+        SENS["感知标定与视触觉：VLM（0–6 章）· 标定（1–4 章）· 视触觉与灵巧手 · 触觉仿真与皮肤"]
         CTRL["控制器（1–9 章）：PID / LQR / 轨迹跟踪 / MPC / 阻抗力控 · Pinocchio / Crocoddyl / cuRobo"]
         ENG["工程底座：仿真（1–7 章，含 Newton 与评测基准）· ROS 2 · 硬件生态与物理安全（1–3 章）· CAN / MCU"]
     end
@@ -104,7 +104,7 @@ flowchart TB
 | 模块层级 | 专题与章节范围 | 核心覆盖内容 | 直达入口与关键前沿 |
 | --- | --- | --- | --- |
 | L0 · 导论与枢纽 | 导论 1–7、总览与领域资源 | 概念、历史、技能、载体、挑战、技术栈、岗位、排错分诊与经典至前沿资源 | [具身导论](/docs/introduction/intro) · [学习路径总览](/docs/overview/learning-path) · [机器人学与 ROS 2 路线](/docs/overview/robotics-and-ros2-roadmap) · [算法工程师转型](/docs/overview/algorithm-engineer-transition) · [具身排错手册](/docs/overview/embodied-debugging-playbook) · [领域资源枢纽](/docs/introduction/resources) |
-| L1 · 感官 | VLM（0–6 章）与感知标定（1–4 章 + 视触觉） | Transformer / LLM / ViT、视觉对齐与 VLM→VLA、ODO 与时间戳、外参投影与在线标定诊断、GelSight / DIGIT 视触觉与灵巧手 | [VLM 导读](/docs/foundations/vlm/intro) · [VLM→VLA](/docs/foundations/vlm/vlm_to_vla) · [感知总览](/docs/foundations/perception/placeholder) · [标定与 sim2real](/docs/foundations/perception/sensor-calibration-sim2real) · [ODO 与状态估计](/docs/foundations/perception/odo-timestamps-state-estimation) · [外参与投影](/docs/foundations/perception/sensor-projection) · [在线标定诊断](/docs/foundations/perception/online-calibration-diagnosis) · [视触觉与灵巧手](/docs/foundations/perception/tactile-and-dexterous-manipulation) |
+| L1 · 感官 | VLM（0–6 章）与感知标定（1–4 章 + 视触觉与触觉皮肤） | Transformer / LLM / ViT、视觉对齐与 VLM→VLA、ODO 与时间戳、外参投影与在线标定诊断、GelSight / DIGIT 视触觉与灵巧手、TACTO / Taxim / TacEx 仿真与 AnySkin 皮肤 | [VLM 导读](/docs/foundations/vlm/intro) · [VLM→VLA](/docs/foundations/vlm/vlm_to_vla) · [感知总览](/docs/foundations/perception/placeholder) · [标定与 sim2real](/docs/foundations/perception/sensor-calibration-sim2real) · [ODO 与状态估计](/docs/foundations/perception/odo-timestamps-state-estimation) · [外参与投影](/docs/foundations/perception/sensor-projection) · [在线标定诊断](/docs/foundations/perception/online-calibration-diagnosis) · [视触觉与灵巧手](/docs/foundations/perception/tactile-and-dexterous-manipulation) · [视触觉仿真与触觉皮肤](/docs/foundations/perception/tactile-simulation-and-skins) |
 | L1 · 小脑 | 控制器（1–9 章） | 闭环与 PID 工程、LQR、轨迹跟踪、MPC、阻抗与力控、`ros2_control` 集成、Pinocchio / Crocoddyl / cuRobo 工程栈 | [控制器导览](/docs/foundations/controllers/intro) · [9. 最优控制与规划工程栈](/docs/foundations/controllers/optimal-control-and-motion-gen-stack) · [MoveIt 2 基础](/docs/foundations/robotics-and-ros2/moveit2_basics) |
 | L1 · 工程底座 | 仿真引擎（1–7 章，含 3.1 MJCF） | Isaac Sim、MuJoCo / MJCF、Gymnasium、PyBullet、GPU 并行仿真与世界模型选型、Newton 可微多求解器与 VLABench / RoboMME / RoboChallenge 评测基准 | [仿真绪论](/docs/foundations/simulation/intro) · [6. GPU 仿真选型](/docs/foundations/simulation/gpu-simulators-and-world-models) · [7. Newton 与下一代评测基准](/docs/foundations/simulation/newton-physics-and-nextgen-benchmarks) |
 | L1 · 工程底座 | ROS 2（0–12）、硬件生态与安全（1–3）、通信 | 运动学、TF2、URDF 与 MoveIt 2、执行器 / 遥操作 / 总线估算、ISO 10218-1/2:2025 与 STO / FTA、四大开源本体生态、CAN 与 MCU | [ROS 2 教程总览](/docs/foundations/robotics-and-ros2/intro) · [机械结构总览](/docs/foundations/hardware/placeholder) · [1. 执行器、遥操作与总线](/docs/foundations/hardware/actuators-teleop-and-bus-architecture) · [2. 物理安全与故障树](/docs/foundations/hardware/physical-safety-and-fault-trees) · [3. 开源本体硬件生态](/docs/foundations/hardware/open-source-hardware-ecosystem) · [CAN 与 MCU 通信](/docs/foundations/communication/can-mcu) |

@@ -283,7 +283,7 @@ flowchart LR
 | **数据/查表标定仿真** | **Taxim**（Si 与 Yuan，2022） | 用少量真实压痕标定样本建立“接触高度/梯度 → RGB 图像”的光学查找/映射模型，并结合弹性体变形近似（如多层高度叠加） | 外观色彩与真实传感器的光学响应高度贴近 | 可在形变近似基础上叠加标记点位移模型，但复杂大剪切与滞回仍难完全还原 | 中（需在目标真实传感器上采集球压痕等标定样本） | 查表与局部图像运算轻量，便于批量离线合成与中小规模 RL | 换传感器批次、磨损或重涂弹性体膜后需重新标定；适合面向特定硬件（如 GelSight）的数据对齐与策略微调 |
 | **连续体 / 有限元弹性体耦合** | 有限元（FEM）或弹性接触耦合仿真 | 直接求解弹性体材料本构、大变形接触互补与库仑摩擦场，再驱动光学或标记点输出 | 能刻画连续压痕、圆角包覆与接触面积演化 | 理论保真度最高，可显式还原部分粘着、边缘微滑移与切向滞回 | 高（需辨识超弹性本构参数、摩擦参数并精细划分网格） | 单步计算开销最大，高分辨率并行采样成本显著高于前两类 | 仍受真实膜层老化、粘弹松弛与物体表面微粗糙度制约；适合精细力学机理分析、高风险装配验证或作为 Teacher 离线生成参考数据 |
 
-> **实务组合建议**：工程上很少只靠单一仿真方案走到底。常见路径是**在刚体物理仿真中先验证控制律、奖励与非对称观测接口 → 引入 TACTO / Taxim 级轻量触觉观测完成策略探索与多模态编码器预热 → 在少量真实遥操作/在线交互数据上对齐光学分布与滑移阈值**。
+> **实务组合建议**：工程上很少只靠单一仿真方案走到底。常见路径是**在刚体物理仿真中先验证控制律、奖励与非对称观测接口 → 引入 TACTO / Taxim 级轻量触觉观测完成策略探索与多模态编码器预热 → 在少量真实遥操作/在线交互数据上对齐光学分布与滑移阈值**。关于 **TACTO**、**Taxim**、基于 GPU IPC 软体 FEM 的 **TacEx** 以及无胶可插拔磁感应皮肤 **AnySkin** 的深度拆解与双选型矩阵，请继续阅读专题 [视触觉仿真引擎与开源触觉皮肤](./tactile-simulation-and-skins)。
 
 ### 5.2 触觉表征接入 RL 与 VLA 策略的工程模式 \{#multimodal-policy-integration}
 
@@ -322,7 +322,7 @@ flowchart LR
 
 **站内延伸阅读**
 
-- **感知与标定底座**：[定位、触觉与感知系统总览](./placeholder) · [传感器标定与 sim2real](./sensor-calibration-sim2real) · [ODO、时间戳与状态估计](./odo-timestamps-state-estimation)
+- **感知与标定底座**：[定位、触觉与感知系统总览](./placeholder) · [视触觉仿真引擎与开源触觉皮肤](./tactile-simulation-and-skins) · [传感器标定与 sim2real](./sensor-calibration-sim2real) · [ODO、时间戳与状态估计](./odo-timestamps-state-estimation)
 - **接触控制与运动学**：[6. 阻抗与力控](/docs/foundations/controllers/impedance-force-control) · [控制器导览](/docs/foundations/controllers/intro) · [运动学与坐标变换](/docs/foundations/robotics-and-ros2/kinematics_transform) · [FK/IK 实现](/docs/foundations/robotics-and-ros2/fk_ik_implementation)
 - **本体、仿真与学习策略**：[机械结构与执行器选型](/docs/foundations/hardware/placeholder) · [开源本体硬件生态](/docs/foundations/hardware/open-source-hardware-ecosystem) · [MuJoCo 仿真入门](/docs/foundations/simulation/mujoco) · [PPO 算法](/docs/foundations/rl-for-robotics/ppo) · [SAC 算法](/docs/foundations/rl-for-robotics/sac) · [模仿学习](/docs/foundations/rl-for-robotics/imitation-learning) · [VLA 大模型专题](/docs/foundations/vla/vla-intro) · [VLA 第 15 章：双臂协同与全身移动操作前沿](/docs/foundations/vla/bimanual-and-loco-manipulation) · [VLA 第 17 章：力感知与视触觉 VLA 前沿（Sparsh、ForceVLA 与 Tactile-VLA）](/docs/foundations/vla/tactile-and-force-aware-vla)
 - **项目实战与经典脉络**：[机械臂实战系列总览](/docs/practices/robot-arm/placeholder) · [具身智能发展简史（含 OpenAI 灵巧手 2018/2019 案例）](/docs/introduction/history)

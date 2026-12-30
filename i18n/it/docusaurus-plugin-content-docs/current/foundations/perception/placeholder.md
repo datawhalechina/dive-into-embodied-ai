@@ -34,7 +34,7 @@ Durante operazioni come inserimenti, svitamenti, presa di oggetti fragili o camm
 
 ## 4. Percorso di studio sulla percezione nel sito \{#learning-path}
 
-Questa sezione raccoglie 5 approfondimenti ingegneristici dedicati e 1 modulo sulla visione multimodale; si consiglia di leggerli seguendo un ordine guidato dai problemi (questa panoramica, i capitoli 1–5 e la guida VLM sono disponibili in cinese, inglese e italiano; tra i progetti pratici correlati in fondo alla pagina, il capitolo 8 di CS123 è disponibile solo in cinese, mentre Petoi Quaddle · VLA e localizzazione visiva è disponibile in cinese e inglese, quindi le pagine non ancora tradotte in italiano mostrano un avviso di fallback in cinese all'apertura):
+Questa sezione raccoglie 6 approfondimenti ingegneristici dedicati e 1 modulo sulla visione multimodale; si consiglia di leggerli seguendo un ordine guidato dai problemi (questa panoramica, i capitoli 1–6 e la guida VLM sono disponibili in cinese, inglese e italiano; tra i progetti pratici correlati in fondo alla pagina, il capitolo 8 di CS123 è disponibile solo in cinese, mentre Petoi Quaddle · VLA e localizzazione visiva è disponibile in cinese e inglese, quindi le pagine non ancora tradotte in italiano mostrano un avviso di fallback in cinese all'apertura):
 
 | Modulo | Problema principale affrontato | Stato della traduzione | Esperimento / Approfondimento |
 | :--- | :--- | :--- | :--- |
@@ -43,6 +43,7 @@ Questa sezione raccoglie 5 approfondimenti ingegneristici dedicati e 1 modulo su
 | [3. Estrinseci e proiezione di camera, LiDAR e IMU](/docs/foundations/perception/sensor-projection) | Modello pinhole, correzione della distorsione, proiezione di nuvole di punti su immagine e calibrazione mano-occhio (hand-eye) | ZH / EN / IT | — |
 | [4. Calibrazione online, valutazione e diagnostica dei guasti](/docs/foundations/perception/online-calibration-diagnosis) | Rilevamento della deriva a runtime, regolazione fine degli estrinseci online e checklist per la diagnosi dei guasti di percezione | ZH / EN / IT | — |
 | [5. Percezione visuo-tattile e manipolazione con mani articolate](./tactile-and-dexterous-manipulation) | Fotometria stereo GelSight/DIGIT e rilevamento slittamento, controllo ibrido/ammettenza, retargeting per mani articolate e compromessi di simulazione tattile | ZH / EN / IT | [Controllo di impedenza e di forza](/docs/foundations/controllers/impedance-force-control) |
+| [6. Simulazione visuo-tattile e pelli tattili open source](./tactile-simulation-and-skins) | Evoluzione e compromessi dei motori di simulazione TACTO / Taxim / TacEx, pelle magnetica intercambiabile senza colla AnySkin, matrici di selezione e diagnostica della deriva | ZH / EN / IT | [VLA force-aware e visuo-tattili](/docs/foundations/vla/tactile-and-force-aware-vla) |
 | [Modelli visione-linguaggio (VLM)](/docs/foundations/vlm/intro) | Rappresentazione visiva ViT, allineamento immagine-testo e collegamento tra comprensione multimodale e VLA | ZH / EN / IT | [Approfondimento sui modelli VLA](/docs/foundations/vla/vla-intro) |
 
 ## Progetti pratici correlati \{#related-practices}
