@@ -621,7 +621,7 @@ In questo capitolo abbiamo percorso l'intera catena del controllo in retroazione
 
 - **In MuJoCo l'attuatore `position` implementa internamente un PD** (`kp` / `kv`), mentre per ispezionare separatamente i contributi di P e D si usa `motor` + PD scritto a mano. Inoltre `timestep` è il passo di integrazione fisica, non necessariamente il periodo del controllore: per replicare la frequenza di controllo reale occorre aggiornare `ctrl` ogni $N$ passi `timestep`.
 
-A questo punto sappiamo stabilizzare un singolo giunto a 1 DoF su qualsiasi angolo desiderato — la base su cui poggia tutto il resto del corso. Nel [§5](/docs/practices/quadruped/cs123/gait-control) (attualmente in cinese) applicheremo lo stesso PD a tutti i giunti del quadrupede per ottenere l'andatura al trotto; più avanti, anche le politiche RL e il controllo tramite LLM cercheranno semplicemente una legge $\pi(q,\dot q,\dots)\to \tau$ di livello superiore, lasciando quasi sempre questo stesso anello PD alla base.
+A questo punto sappiamo stabilizzare un singolo giunto a 1 DoF su qualsiasi angolo desiderato — la base su cui poggia tutto il resto del corso. Nel [§5](/docs/practices/quadruped/cs123/gait-control) applicheremo lo stesso PD a tutti i giunti del quadrupede per ottenere l'andatura al trotto; più avanti, anche le politiche RL e il controllo tramite LLM cercheranno semplicemente una legge $\pi(q,\dot q,\dots)\to \tau$ di livello superiore, lasciando quasi sempre questo stesso anello PD alla base.
 
 ## Domande di riflessione \{#思考}
 

@@ -620,7 +620,7 @@ This chapter traced single-joint low-level feedback control along the path: Actu
 
 - **MuJoCo's `position` actuator runs an internal PD (`kp` / `kv`),** while `motor` + custom PD exposes each term clearly. Remember that `timestep` is the physics step rather than the control period—to match real hardware control rates, update `ctrl` once every $N$ physics steps.
 
-We can now drive a single-DoF joint smoothly to any target angle—the foundation for everything ahead. In [§5](/docs/practices/quadruped/cs123/gait-control) (currently in Chinese), we apply this exact PD loop across every joint of a quadruped to generate a trot gait; later RL and LLM chapters learn higher-level policies $\pi(q,\dot q,\dots)\to \tau$, typically sitting right on top of this same inner PD loop.
+We can now drive a single-DoF joint smoothly to any target angle—the foundation for everything ahead. In [§5](/docs/practices/quadruped/cs123/gait-control), we apply this exact PD loop across every joint of a quadruped to generate a trot gait; later RL and LLM chapters learn higher-level policies $\pi(q,\dot q,\dots)\to \tau$, typically sitting right on top of this same inner PD loop.
 
 ## Reflection questions \{#思考}
 

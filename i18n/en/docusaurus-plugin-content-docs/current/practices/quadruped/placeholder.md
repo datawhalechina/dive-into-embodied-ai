@@ -46,16 +46,16 @@ Explore quadruped modeling, control, reinforcement learning, and multimodal deci
 
 ### 1. Build a quadruped from scratch (CS123 simulation) \{#cs123}
 
-A simulation course inspired by Stanford CS123, covering control, kinematics, modeling, gaits, reinforcement learning, language, and vision without requiring physical hardware. Chapters 0–2 are translated into English (Chapters 3–8 currently remain in Chinese), and the first three chapters also include browser experiments (currently with a Chinese UI).
+A simulation course inspired by Stanford CS123, covering control, kinematics, modeling, gaits, reinforcement learning, language, and vision without requiring physical hardware. Chapters 0–5 are translated into English (Chapters 6–8 currently remain in Chinese), and the first three chapters also include browser experiments (currently with a Chinese UI).
 
 | Chapter | Topics | Browser experiment |
 | :--- | :--- | :--- |
 | [0. Course overview](/docs/practices/quadruped/cs123/intro) | Scope, prerequisites, environment requirements, and a six-week study plan | — |
 | [1. Actuators and PD control](/docs/practices/quadruped/cs123/pid-control) | Motor models, gear ratios, bang-bang control, and joint PD/PID responses | [PD experiment](/cs123/pd-playground) |
 | [2. Forward kinematics](/docs/practices/quadruped/cs123/forward-kinematics) | Rigid transforms, homogeneous matrices, DH / URDF conventions, and three-DoF leg FK | [FK experiment](/cs123/fk-playground) |
-| [3. Inverse kinematics](/docs/practices/quadruped/cs123/inverse-kinematics) (currently in Chinese) | Geometric solutions, Jacobian iteration, and foot trajectory tracking | [IK experiment](/cs123/ik-playground) |
-| [4. Build a quadruped model](/docs/practices/quadruped/cs123/quadruped-mjcf) (currently in Chinese) | Pupper v3 URDF/MJCF tree, floating base, and standing parameter sweeps | — |
-| [5. Gait control](/docs/practices/quadruped/cs123/gait-control) (currently in Chinese) | Phase scheduling, swing and stance trajectories, and Trot / Walk / Pace / Bound / Gallop | — |
+| [3. Inverse kinematics](/docs/practices/quadruped/cs123/inverse-kinematics) | Geometric solutions, Jacobian iteration, and foot trajectory tracking | [IK experiment](/cs123/ik-playground) |
+| [4. Build a quadruped model](/docs/practices/quadruped/cs123/quadruped-mjcf) | Pupper v3 URDF/MJCF tree, floating base, and standing parameter sweeps | — |
+| [5. Gait control](/docs/practices/quadruped/cs123/gait-control) | Phase scheduling, swing and stance trajectories, and Trot / Walk / Pace / Bound / Gallop | — |
 | [6. Policy training](/docs/practices/quadruped/cs123/rl-gait) (currently in Chinese) | Gymnasium environments, exponential velocity rewards, and PPO gait training | — |
 | [7. Language control](/docs/practices/quadruped/cs123/llm-control) (currently in Chinese) | Tool APIs, function calling / ReAct loops, and voice commands | — |
 | [8. Visual perception](/docs/practices/quadruped/cs123/perception) (currently in Chinese) | Onboard cameras, HSV detection, pixel-to-direction mapping, and closed-loop ball tracking | — |

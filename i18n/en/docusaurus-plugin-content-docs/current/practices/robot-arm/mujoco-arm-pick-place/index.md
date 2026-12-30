@@ -26,7 +26,7 @@ Before modeling, clarify where this guide sits in the embodied AI robot-arm lear
 | Learning Stage | Repository Resource | Core Capability & Connection to This Page |
 | :--- | :--- | :--- |
 | **Physics Engine Onboarding** | [3. Getting Started with MuJoCo](/docs/foundations/simulation/mujoco) · [3.1 MJCF Elements Reference](/docs/foundations/simulation/mjcf-element) | Transition from a single falling box to multi-link kinematic trees, `<equality>` constraints, and `<actuator>` servos |
-| **Verified Numerical IK Code** | [CS123 Chapter 3: Inverse Kinematics](/docs/practices/quadruped/cs123/inverse-kinematics) (currently in Chinese) · [IK Playground](/cs123/ik-playground) | Directly compare `mj_jacSite`, separate `ik_data` state isolation, and the DLS damping term in `ik_dls_triangle.py` |
+| **Verified Numerical IK Code** | [CS123 Chapter 3: Inverse Kinematics](/docs/practices/quadruped/cs123/inverse-kinematics) · [IK Playground](/cs123/ik-playground) | Directly compare `mj_jacSite`, separate `ik_data` state isolation, and the DLS damping term in `ik_dls_triangle.py` |
 | **Control & Contact Theory** | [4. Trajectory Tracking](/docs/foundations/controllers/trajectory-tracking) · [6. Impedance and Force Control](/docs/foundations/controllers/impedance-force-control) · [Tactile Sensing and Dexterous Manipulation](/docs/foundations/perception/tactile-and-dexterous-manipulation) | Extend position servos and Coulomb friction cones to feedforward-feedback control, compliant impedance, and incipient slip detection |
 | **Continuous-Control RL Baselines** | [DDPG Reacher-v5](/docs/practices/robot-arm/ddpg-mujoco/reacher-v5) · [DDPG Pusher-v5](/docs/practices/robot-arm/ddpg-mujoco/pusher-v5) | Contrast explicit IK + FSM pipelines against model-free continuous action policies |
 | **Execution Safety & Dual-Criterion Verification** | [RUA Robot-Arm MCP Sandbox](/docs/practices/robot-arm/rua-mcp-sandbox) | Mirror `TemporalVerifier`'s anti-empty-grasp criteria (`>= 0.020 m` and `<= 0.045 m`), `UNKNOWN_STATE` isolation, and braking-distance speed caps |
@@ -239,7 +239,7 @@ Every inner iteration tests a candidate $\mathbf{q}_k$ by calling `mujoco.mj_for
 
 ### 4.2 Comparison with the Verified Repository DLS IK Implementation \{#dls-ik-repo-comparison}
 
-This repository's [CS123 Chapter 3: Inverse Kinematics](/docs/practices/quadruped/cs123/inverse-kinematics) (currently in Chinese) already ships a verified DLS IK script—`codes/practices/quadruped/cs123/3.inverse-kinematics/ik_dls_triangle.py` alongside `planar_3dof_ik.xml`. The table below aligns our 4-DoF tabletop arm design item by item with that implementation:
+This repository's [CS123 Chapter 3: Inverse Kinematics](/docs/practices/quadruped/cs123/inverse-kinematics) already ships a verified DLS IK script—`codes/practices/quadruped/cs123/3.inverse-kinematics/ik_dls_triangle.py` alongside `planar_3dof_ik.xml`. The table below aligns our 4-DoF tabletop arm design item by item with that implementation:
 
 | Dimension | Verified Repo Files (`ik_dls_triangle.py` + `planar_3dof_ik.xml`) | This Page's Tabletop Arm Reference (`arm_pick_place.xml`) |
 | :--- | :--- | :--- |
@@ -448,7 +448,7 @@ When a grasp is unstable, **never start by cranking `friction` to `10` or multip
 | **3. Soft sinking / cube penetrates pads or table** | Low `solimp` impedance, insufficient `margin`, or grip force far exceeding contact stiffness | Raise `solimp` to `"0.95 0.995 0.001 0.5 2"`, decrease `solref[0]` (paired with a smaller timestep), and check whether `forcerange` is excessive |
 | **4. Cube twists or tilts between the two fingers** | `condim="3"` lacks torsional friction or grasp points miss the center of mass | Switch pads to `condim="4"` or `"6"`, raise the 2nd component (`torsional`) of 3-tuple `friction`, and re-center the grasp target |
 | **5. Cube explodes on jaw closure or model goes `NaN`** | Left/right pads collide with each other, missing `armature`, or pads spawn embedded in cube | Verify `contype`/`conaffinity` (pads must never collide with each other), add `armature`/`damping` to fingers, and check `DESCEND` clearance |
-| **6. IK twitches near full extension or workspace edges** | Target nears singular configuration or workspace boundary, `lam` too small, or no warm-start | Increase `lam` (e.g. `0.05 → 0.1`), clamp `step` and per-step delta, and always warm-start from the previous step's solution (see [CS123 Chapter 3](/docs/practices/quadruped/cs123/inverse-kinematics) (currently in Chinese)) |
+| **6. IK twitches near full extension or workspace edges** | Target nears singular configuration or workspace boundary, `lam` too small, or no warm-start | Increase `lam` (e.g. `0.05 → 0.1`), clamp `step` and per-step delta, and always warm-start from the previous step's solution (see [CS123 Chapter 3](/docs/practices/quadruped/cs123/inverse-kinematics)) |
 | **7. Controller error stays 0 or objects teleport** | FK / Jacobian evaluation mutates the main simulation `data` | Isolate a dedicated `ik_data = mujoco.MjData(model)` strictly for `mj_forward` and `mj_jacSite` |
 
 ## 7. Related Reading and Official References \{#references-and-next}
@@ -456,7 +456,7 @@ When a grasp is unstable, **never start by cranking `friction` to `10` or multip
 ### On-Site Learning Roadmap \{#related-reading}
 
 - [3. Getting Started with MuJoCo](/docs/foundations/simulation/mujoco) and [3.1 MJCF Elements Reference](/docs/foundations/simulation/mjcf-element) — Zero-to-one setup and XML tag reference
-- [CS123 Chapter 3: Inverse Kinematics](/docs/practices/quadruped/cs123/inverse-kinematics) (currently in Chinese) and [Interactive IK Playground](/cs123/ik-playground) — Inspect how damping `lam` behaves near singularities directly in the browser
+- [CS123 Chapter 3: Inverse Kinematics](/docs/practices/quadruped/cs123/inverse-kinematics) and [Interactive IK Playground](/cs123/ik-playground) — Inspect how damping `lam` behaves near singularities directly in the browser
 - [4. Trajectory Tracking](/docs/foundations/controllers/trajectory-tracking) and [6. Impedance and Force Control](/docs/foundations/controllers/impedance-force-control) — Move from pure position tracking to feedforward dynamics and compliant force control
 - [Tactile Sensing and Dexterous Manipulation](/docs/foundations/perception/tactile-and-dexterous-manipulation) — Bridge rigid-body friction cones with optical tactile sensors and closed-loop slip suppression
 - [DDPG Reacher-v5](/docs/practices/robot-arm/ddpg-mujoco/reacher-v5) and [DDPG Pusher-v5](/docs/practices/robot-arm/ddpg-mujoco/pusher-v5) — Continuous-control RL baselines for MuJoCo robot arms
