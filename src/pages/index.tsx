@@ -3,7 +3,18 @@ import React from 'react';
 import Link from '@docusaurus/Link';
 import useBrokenLinks from '@docusaurus/useBrokenLinks';
 import Layout from '@theme/Layout';
-import {ArrowRight, ArrowUpRight, Play, SlidersHorizontal, Move3D, Crosshair} from 'lucide-react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Crosshair,
+  Layers,
+  LayoutGrid,
+  Move3D,
+  Navigation,
+  Play,
+  SlidersHorizontal,
+  Timer,
+} from 'lucide-react';
 import HeroInteractiveStage from '@site/src/components/HeroInteractiveStage';
 import HomepageFeatures from '@site/src/components/HomepageFeatures';
 import HomepageProjects from '@site/src/components/HomepageProjects';
@@ -11,9 +22,69 @@ import TranslationNotice from '@site/src/components/TranslationNotice';
 import styles from './index.module.css';
 
 const playgrounds = [
-  {number: '01', title: translate({message: '调好第一个控制器'}), subtitle: translate({message: 'PD 控制'}), description: translate({id: 'home.pg.pdDesc', message: '调增益，实时看响应与超调。'}), to: '/cs123/pd-playground', icon: SlidersHorizontal},
-  {number: '02', title: translate({message: '看懂关节如何运动'}), subtitle: translate({message: '正运动学'}), description: translate({id: 'home.pg.fkDesc', message: '转关节，直观看足端坐标变化。'}), to: '/cs123/fk-playground', icon: Move3D},
-  {number: '03', title: translate({message: '让足端走到目标点'}), subtitle: translate({message: '逆运动学'}), description: translate({id: 'home.pg.ikDesc', message: '拖目标点，探索机械腿可达空间。'}), to: '/cs123/ik-playground', icon: Crosshair},
+  {
+    code: 'RUA / 01',
+    featured: true,
+    title: translate({id: 'home.pg.asyncRuaTitle', message: '对比串行阻塞与异步急停'}),
+    subtitle: translate({id: 'home.pg.asyncRuaSub', message: '异步 RUA 时延'}),
+    description: translate({
+      id: 'home.pg.asyncRuaDesc',
+      message: '调 γ 时钟漂移与尾部抖动，看 QuickSpotter 异步抢占与过期帧门禁。',
+    }),
+    to: '/labs#lab-async-rua-latency',
+    icon: Timer,
+  },
+  {
+    code: 'NAV / 02',
+    featured: true,
+    title: translate({id: 'home.pg.mpcTitle', message: '滚演动态避障与脱困'}),
+    subtitle: translate({id: 'home.pg.mpcSub', message: 'MPC / MPPI 避障'}),
+    description: translate({
+      id: 'home.pg.mpcDesc',
+      message: '调时域 H 与温度 λ，对比 MPPI / CEM 绕障、双峰回退与安全停机。',
+    }),
+    to: '/labs#lab-mpc-nav',
+    icon: Navigation,
+  },
+  {
+    code: 'IK / 03',
+    featured: true,
+    title: translate({id: 'home.pg.wbikTitle', message: '联动底盘与机械臂零空间'}),
+    subtitle: translate({id: 'home.pg.wbikSub', message: '全身协同 IK'}),
+    description: translate({
+      id: 'home.pg.wbikDesc',
+      message: '拖目标位姿，看可操作度椭圆、限位回避、任务泄漏与 DLS 阻尼保护。',
+    }),
+    to: '/labs#lab-whole-body-ik',
+    icon: Layers,
+  },
+  {
+    code: 'CS123 / 04',
+    featured: false,
+    title: translate({message: '调好第一个控制器'}),
+    subtitle: translate({message: 'PD 控制'}),
+    description: translate({id: 'home.pg.pdDesc', message: '调增益，实时看响应与超调。'}),
+    to: '/cs123/pd-playground',
+    icon: SlidersHorizontal,
+  },
+  {
+    code: 'CS123 / 05',
+    featured: false,
+    title: translate({message: '看懂关节如何运动'}),
+    subtitle: translate({message: '正运动学'}),
+    description: translate({id: 'home.pg.fkDesc', message: '转关节，直观看足端坐标变化。'}),
+    to: '/cs123/fk-playground',
+    icon: Move3D,
+  },
+  {
+    code: 'CS123 / 06',
+    featured: false,
+    title: translate({message: '让足端走到目标点'}),
+    subtitle: translate({message: '逆运动学'}),
+    description: translate({id: 'home.pg.ikDesc', message: '拖目标点，探索机械腿可达空间。'}),
+    to: '/cs123/ik-playground',
+    icon: Crosshair,
+  },
 ];
 
 function HomepageHeader() {
@@ -50,7 +121,7 @@ function HomepageHeader() {
           </div>
           <ul className={styles.heroStats} aria-label={translate({message: '课程特色'})}>
             <li>
-              <strong>218</strong>
+              <strong>225</strong>
               <span>{translate({id: 'home.stat.chapters', message: '篇中文章节'})}</span>
             </li>
             <li>
@@ -58,9 +129,9 @@ function HomepageHeader() {
               <span>{translate({id: 'home.stat.labs', message: '交互实验室'})}</span>
             </li>
             <li>
-              <strong>13</strong>
+              <strong>14</strong>
               <span>{translate({id: 'home.stat.sandboxes', message: '套纯 CPU 沙盒'})}</span>
-              <small>{translate({id: 'home.stat.sandboxesSub', message: '177 项零依赖单测'})}</small>
+              <small>{translate({id: 'home.stat.sandboxesSub', message: '189 项零依赖单测'})}</small>
             </li>
             <li>
               <strong>3</strong>
@@ -77,6 +148,7 @@ function HomepageHeader() {
 }
 
 function Playgrounds() {
+  const newBadgeLabel = translate({id: 'home.pg.badgeNew', message: '新上线'});
   return (
     <section className={styles.playgrounds} aria-labelledby="playgrounds-title">
       <div className="home-container">
@@ -85,17 +157,31 @@ function Playgrounds() {
             <p className="section-kicker">{translate({message: '交互实验'})}</p>
             <h2 id="playgrounds-title">{translate({message: '动一下，原理就清楚了。'})}</h2>
           </div>
-          <Link className="site-text-link" to="/simulation">
-            {translate({id: 'home.pg.trySim', message: '进入 7 款机器人在线仿真'})}
-            <ArrowRight size={17} aria-hidden="true" />
-          </Link>
+          <div className={styles.playgroundHeaderLinks}>
+            <Link className={styles.playgroundLabsLink} to="/labs">
+              <LayoutGrid size={16} aria-hidden="true" />
+              <span>{translate({id: 'home.pg.allLabs', message: '进入 21 个交互实验室'})}</span>
+              <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+            <Link className="site-text-link" to="/simulation">
+              {translate({id: 'home.pg.trySim', message: '进入 7 款机器人在线仿真'})}
+              <ArrowRight size={17} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
         <div className={styles.playgroundGrid}>
-          {playgrounds.map(({number, title, subtitle, description, to, icon: Icon}) => (
-            <Link to={to} className={styles.playgroundCard} key={to}>
+          {playgrounds.map(({code, featured, title, subtitle, description, to, icon: Icon}) => (
+            <Link
+              to={to}
+              className={`${styles.playgroundCard} ${featured ? styles.playgroundCardFeatured : ''}`}
+              key={to}
+            >
               <div className={styles.playgroundTop}>
                 <Icon size={24} strokeWidth={1.6} aria-hidden="true" />
-                <span>CS123 / {number}</span>
+                <div className={styles.playgroundMeta}>
+                  {featured && <span className={styles.playgroundNewBadge}>{newBadgeLabel}</span>}
+                  <span>{code}</span>
+                </div>
               </div>
               <p className={styles.playgroundSubtitle}>{subtitle}</p>
               <h3>{title}</h3>

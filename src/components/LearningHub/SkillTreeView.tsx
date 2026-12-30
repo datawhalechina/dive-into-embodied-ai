@@ -362,7 +362,7 @@ export default function SkillTreeView({
       observer?.disconnect();
       window.removeEventListener('resize', scheduleMeasure);
     };
-  }, [activePath, measureEdges, text]);
+  }, [activePath, measureEdges, text.stTitle]);
 
   const handleTogglePath = (pathId: SkillPathId) => {
     if (activePath === pathId) {
@@ -387,12 +387,14 @@ export default function SkillTreeView({
     }
   };
 
-  const handleBoardKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+  const handleSectionKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
     if (event.key === 'Escape' && activePath) {
       event.preventDefault();
       setActivePath(null);
-      return;
     }
+  };
+
+  const handleBoardKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     if (
       event.key !== 'ArrowRight' &&
       event.key !== 'ArrowLeft' &&
@@ -420,6 +422,7 @@ export default function SkillTreeView({
       aria-label={text.stRegionLabel}
       data-skill-tree-view="true"
       data-motion-paused={motionPaused ? 'true' : undefined}
+      onKeyDown={handleSectionKeyDown}
     >
       <header className={styles.stHeader}>
         <div className={styles.stHeaderCopy}>
@@ -705,12 +708,15 @@ export default function SkillTreeView({
                               <button
                                 type="button"
                                 className={styles.stMobileJumpBtn}
-                                onClick={() =>
+                                onClick={() => {
+                                  const prefersReduced =
+                                    typeof window !== 'undefined' &&
+                                    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
                                   inspectorRef.current?.scrollIntoView({
-                                    behavior: 'smooth',
+                                    behavior: motionPaused || prefersReduced ? 'auto' : 'smooth',
                                     block: 'start',
-                                  })
-                                }
+                                  });
+                                }}
                               >
                                 <ArrowDown size={14} aria-hidden="true" />
                                 <span>{text.stJumpDetails}</span>
@@ -871,7 +877,7 @@ export default function SkillTreeView({
                           <span>{text.stOpenChapterLab}</span>
                           <ArrowUpRight size={13} aria-hidden="true" />
                         </Link>
-                        <Link to="/labs">
+                        <Link to={`/labs#lab-${labId}`}>
                           <span>{text.stOpenLabsArcade}</span>
                           <ArrowUpRight size={13} aria-hidden="true" />
                         </Link>

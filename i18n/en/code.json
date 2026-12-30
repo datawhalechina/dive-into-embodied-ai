@@ -1731,13 +1731,13 @@
     "message": "Find balance. Explore what comes next."
   },
   "hub.humanoidDescription": {
-    "message": "From full-size Unitree G1 humanoid walking and MicroDuck wall-jumping to Flamingo wheel-legged RL, master bipedal balance, Sim2Sim, and whole-body control."
+    "message": "From full-size Unitree G1 humanoid walking, MicroDuck wall-jumping, and Flamingo wheel-legged RL to perceptive parkour and compliant upper-body interaction, master bipedal balance, Sim2Sim, and whole-body control."
   },
   "hub.armLead": {
     "message": "Put your ideas in a robot’s hands."
   },
   "hub.armDescription": {
-    "message": "Connect simulation, demonstrations, and real robot arms through continuous control, imitation learning, and the RUA MCP safety sandbox."
+    "message": "Connect simulation, demonstrations, and real robot arms through continuous control, imitation learning, and the RUA MCP, async latency, and conformal help-seeking safety sandboxes."
   },
   "hub.amdLead": {
     "message": "Explore another computing platform."
@@ -1908,13 +1908,13 @@
     "message": "Vision–language–action models"
   },
   "hub.vlaDescription": {
-    "message": "Complete Ch. 1–22 track (including bimanual, cross-embodiment, Sparsh / ForceVLA / Tactile-VLA, deformable object manipulation, spatial-reasoning VLAs, SimpleVLA-RL / RLinf post-training, SpatialVLA / RDT2 / MemoryVLA long-horizon memory, and adaptive action chunking & async real-time correction via A2C2 / AAC / GeoAAC / CA³C / VLA-Rolling) with built-in RTC and tri-rate async playgrounds, linking to ACT / RECAP / Quaddle code."
+    "message": "Complete Ch. 1–24 track (including bimanual, cross-embodiment, visuo-tactile, deformable manipulation, spatial reasoning, RL post-training, 3D memory, adaptive chunking, inference acceleration & quantization via VLA-Cache / EfficientVLA / TinyVLA / BitVLA / Spec-VLA, and fast flow & consistency policies via Consistency Policy / OneDP / FlowPolicy / ManiFlow) with built-in RTC and tri-rate async playgrounds, linking to ACT / RECAP / Quaddle code."
   },
   "hub.world": {
     "message": "World models"
   },
   "hub.worldDescription": {
-    "message": "Covers DreamerV3 / CarDreamer, video diffusion and 3DGS Real-to-Sim alignment, RoboScape / WorldEval / dWorldEval physics evaluation, Ch. 6 WAM / V-JEPA 2-AC, and Ch. 7 DreamDojo / Ctrl-World / WoVR / GigaWorld-1 (WMBench) RL simulators & evaluation proxies."
+    "message": "Complete Ch. 0–8 track: covers DreamerV3 / CarDreamer, video diffusion and 3DGS Real-to-Sim alignment, physics evaluation, Ch. 6 WAM / V-JEPA 2-AC, Ch. 7 DreamDojo / Ctrl-World / WoVR / GigaWorld-1 RL simulators & evaluation proxies, and Ch. 8 SplatSim / RoboSplat / ManiGaussian(++) / ConceptGraphs / Hydra 3DGS transfer & open-vocabulary 3D scene graphs."
   },
   "hub.controllers": {
     "message": "Controllers: PID → LQR → MPC"
@@ -2703,10 +2703,10 @@
     "message": "Zero-dependency Python 3 20 Hz pick-and-place sandbox with 25 deterministic unit tests, braking speed limits, UNKNOWN_STATE isolation, and an interactive playground."
   },
   "home.more.vlaTitle": {
-    "message": "22-chapter VLA track & tri-rate edge deployment"
+    "message": "24-chapter VLA track & tri-rate edge deployment"
   },
   "home.more.vlaShort": {
-    "message": "Covers Ch. 15–22 (bimanual, cross-embodiment, visuo-tactile Sparsh / ForceVLA / Tactile-VLA, deformable, spatial-reasoning VLAs, RL post-training via SimpleVLA-RL / RLinf / GRPO, 3D memory via SpatialVLA / RDT2 / MemoryVLA, and adaptive action chunking & async real-time correction via A2C2 / AAC / GeoAAC / CA³C / VLA-Rolling) with built-in RTC trajectory smoothing and tri-rate async interactive labs."
+    "message": "Covers Ch. 15–24 (bimanual, cross-embodiment, visuo-tactile, deformable, spatial reasoning, RL post-training, 3D memory, adaptive chunking, inference acceleration & quantization via VLA-Cache / BitVLA / Spec-VLA, and fast flow matching & consistency distillation via Consistency Policy / OneDP / FlowPolicy / ManiFlow) with built-in RTC and tri-rate async interactive labs."
   },
   "home.more.bimanualTitle": {
     "message": "Bimanual Cooperative Impedance & Internal-Force Sandbox"
@@ -2865,7 +2865,7 @@
     "message": "Robot-Use Agents (RUA)"
   },
   "hub.ruaDescription": {
-    "message": "Dual-timescale decoupling, MCP contracts, Temporal Verifier, hard safety guardrails, and offline Building / Evolving loops."
+    "message": "Complete Ch. 0–9 track: dual-timescale decoupling, MCP contracts, Temporal Verifier, hard safety guardrails, CBF protection, failure attribution, and conformal prediction uncertainty alignment."
   },
   "hub.ruaSandbox": {
     "message": "RUA Robot-Arm MCP Sandbox"
@@ -2910,7 +2910,7 @@
     "message": "RUA & Agentic Robotics: From VLA to Safe Embodied Agents"
   },
   "hub.ruaFoundationsDescription": {
-    "message": "All 9 chapters live (0–8): clarify how RUA divides work with VLAs and world models, and unpack Acting / Building / Evolving, low-latency runtimes, native ROS 2 MCP bridging, multi-robot orchestration, CaP/MOKA/ReKep constraint planning, real-time Harness/RUABench, and safety alignment / CBF guardrails."
+    "message": "All 10 chapters live (0–9): clarify how RUA divides work with VLAs and world models, and unpack Acting / Building / Evolving, low-latency runtimes, native ROS 2 MCP bridging, multi-robot orchestration, CaP/MOKA/ReKep constraint planning, real-time Harness/RUABench, safety alignment / CBF guardrails, and failure attribution / conformal prediction help-seeking."
   },
   "hub.ruaFoundationsCta": {
     "message": "Explore RUA Guide"
@@ -7797,7 +7797,7 @@
     "message": "Pure-CPU sandboxes"
   },
   "home.stat.sandboxesSub": {
-    "message": "177 zero-dep unit tests"
+    "message": "189 zero-dep unit tests"
   },
   "home.stat.locales": {
     "message": "Languages supported"
@@ -8166,19 +8166,19 @@
     "message": "Complete the control loop with interactive PD, FK, and IK playgrounds"
   },
   "quiz.route.vla.label": {
-    "message": "22-Chapter VLA & Arm Manipulation"
+    "message": "24-Chapter VLA & Arm Manipulation"
   },
   "quiz.route.vla.tagline": {
-    "message": "Enter via the 22-chapter + intro VLA track, connecting tri-rate async edge deployment with closed-loop ALOHA bimanual ACT training."
+    "message": "Enter via the 24-chapter + intro VLA track, connecting tri-rate async edge deployment, quantization & fast-flow acceleration, and closed-loop ALOHA bimanual ACT training."
   },
   "quiz.route.vla.s1Title": {
-    "message": "22-chapter VLA + intro track"
+    "message": "24-chapter VLA + intro track"
   },
   "quiz.route.vla.s1Desc": {
-    "message": "Covers RT-1 / ACT / π₀.₅–π₀.₇, visuo-tactile sensing, RL post-training, 3D memory, and adaptive action chunking"
+    "message": "Covers RT-1 / ACT / π₀.₅–π₀.₇, visuo-tactile sensing, RL post-training, 3D memory, adaptive chunking, and inference acceleration / fast-flow policies"
   },
   "quiz.meta.vla22": {
-    "message": "CPU-only · 22 ch + intro"
+    "message": "CPU-only · 24 ch + intro"
   },
   "quiz.route.vla.s2Title": {
     "message": "Tri-rate edge deployment & RTC"
@@ -8229,16 +8229,16 @@
     "message": "RUA Agents & Autonomous Navigation"
   },
   "quiz.route.rua.tagline": {
-    "message": "No GPU needed: connect Ch. 0–8 (9 docs) theory with zero-dependency MCP safety guardrails and VLN topological planning sandboxes."
+    "message": "No GPU needed: connect Ch. 0–9 (10 docs) theory with zero-dependency MCP safety guardrails, async latency, conformal help-seeking, and VLN topological planning sandboxes."
   },
   "quiz.route.rua.s1Title": {
-    "message": "RUA agent theory (Ch. 0–8)"
+    "message": "RUA agent theory (Ch. 0–9)"
   },
   "quiz.route.rua.s1Desc": {
-    "message": "All 9 docs cover runtime safety fences, ROS 2 MCP, multi-robot coordination, constraint planning, real-time harnesses, and CBF guardrails"
+    "message": "All 10 docs cover runtime safety fences, ROS 2 MCP, multi-robot coordination, constraint planning, real-time harnesses, CBF guardrails, and failure attribution / conformal calibration"
   },
   "quiz.meta.rua9": {
-    "message": "CPU-only · Ch. 0–8 (9 docs)"
+    "message": "CPU-only · Ch. 0–9 (10 docs)"
   },
   "quiz.route.rua.s2Title": {
     "message": "RUA robot-arm MCP sandbox"
@@ -8340,7 +8340,7 @@
     "message": "21 Interactive Labs Arcade"
   },
   "home.bento.labsDesc": {
-    "message": "All-in-one hub for safety drills, VLA action chunking & tri-rate timing, LIPM push recovery, SysID calibration, MPC / VLN / Whole-Body IK, and RL micro-sandboxes—instant play with local progress tracking."
+    "message": "All-in-one hub for safety drills & async RUA latency, VLA action chunking & tri-rate timing, LIPM push recovery, SysID calibration, MPC / MPPI, VLN topology, Whole-Body IK, and RL micro-sandboxes—with direct card deep links and local exploration tracking."
   },
   "home.bento.labsTag": {
     "message": "21 interactive widgets · Zero-setup play"
@@ -8352,19 +8352,19 @@
     "message": "7 robots · Push perturbations"
   },
   "home.bento.ruaKicker": {
-    "message": "Theory Track · 9 docs"
+    "message": "Theory Track · 10 docs"
   },
   "home.bento.ruaTitle": {
-    "message": "RUA & Agentic Full Stack (Ch. 0–8)"
+    "message": "RUA & Agentic Full Stack (Ch. 0–9)"
   },
   "home.bento.ruaDesc": {
-    "message": "Connects the VLA-to-RUA paradigm, low-latency runtimes, ROS 2 MCP, multi-robot coordination, ReKep constraint planning, real-time Harness benchmarks, and SafeVLA / CBF-QP defense-in-depth."
+    "message": "Connects the VLA-to-RUA paradigm, low-latency runtimes, ROS 2 MCP, multi-robot coordination, ReKep constraint planning, real-time Harness benchmarks, SafeVLA / CBF-QP defense-in-depth, and failure attribution with conformal prediction help-seeking."
   },
   "home.bento.ruaTag": {
-    "message": "Ch. 0–8 · Guardrails & MCP"
+    "message": "Ch. 0–9 · Guardrails, MCP & Conformal"
   },
   "home.bento.vlaKicker": {
-    "message": "End-to-End Policies · 22 ch + intro"
+    "message": "End-to-End Policies · 24 ch + intro"
   },
   "home.bento.vlaTag": {
     "message": "1 / 50 / 500 Hz · SPSC & RTC"
@@ -8598,28 +8598,28 @@
     "message": "VLA Action Models"
   },
   "hub.skillTree.node.vla.short": {
-    "message": "π₀ · RTC · Tri-Rate"
+    "message": "π₀ · RTC · Fast Flow"
   },
   "hub.skillTree.node.vla.desc": {
-    "message": "Connect action chunking, flow-matching Vision-Language-Action (VLA) backbones, real-time chunking (RTC), and 1 / 50 / 500 Hz tri-rate edge deployment."
+    "message": "Connect action chunking, flow-matching Vision-Language-Action (VLA) backbones, real-time chunking (RTC), tri-rate edge async deployment, and fast-flow / consistency distillation acceleration."
   },
   "hub.skillTree.node.worldModel.title": {
     "message": "World Models"
   },
   "hub.skillTree.node.worldModel.short": {
-    "message": "Dreamer · WAM · Simulators"
+    "message": "Dreamer · WAM · 3DGS"
   },
   "hub.skillTree.node.worldModel.desc": {
-    "message": "Covers latent-space planning, video world models for Real2Sim, V-JEPA 2-AC, and world models acting as RL simulators."
+    "message": "Covers latent-space planning, video world models for Real2Sim, V-JEPA 2-AC, RL simulators, and 3DGS / 3D scene graph frontiers."
   },
   "hub.skillTree.node.rua.title": {
     "message": "RUA & Safety Guardrails"
   },
   "hub.skillTree.node.rua.short": {
-    "message": "MCP · Harness · CBF"
+    "message": "MCP · CBF · Conformal"
   },
   "hub.skillTree.node.rua.desc": {
-    "message": "Dual-timescale Robot-Use Agent (RUA) runtimes, native ROS 2 MCP tool contracts, temporal verifiers, and Control Barrier Function safety fences."
+    "message": "Dual-timescale Robot-Use Agent (RUA) runtimes, native ROS 2 MCP tool contracts, temporal verifiers, Control Barrier Function safety fences, and failure attribution / conformal prediction fallbacks."
   },
   "hub.skillTree.node.quadruped.title": {
     "message": "Quadruped Closed Loop"
@@ -8652,10 +8652,10 @@
     "message": "Humanoid Locomotion"
   },
   "hub.skillTree.node.humanoid.short": {
-    "message": "G1 · MicroDuck · LIPM"
+    "message": "G1 · LIPM · Parkour & Compliance"
   },
   "hub.skillTree.node.humanoid.desc": {
-    "message": "Covers Unitree G1 walking, MicroDuck wall-jumping, LIPM push-recovery balance, and HOVER/SONIC whole-body control foundations."
+    "message": "Covers Unitree G1 walking, MicroDuck wall-jumping, LIPM push-recovery balance, WBC foundations, and perceptive parkour / compliant upper-body interaction."
   },
   "hub.skillTree.ch.whatIsEmbodiedAi": {
     "message": "1. What is Embodied AI"
@@ -10198,6 +10198,102 @@
   },
   "dqnViz.footer.body": {
     "message": "DQN uses a neural network (simplified here as a Q-table visualization) to approximate the Q-function. It uses Experience Replay to break sample correlations and the Target Network concept to stabilize training. Watch the heatmap above: as training progresses, cells along the path to the goal darken with higher Q-values, while cells around traps stay dark with lower Q-values."
+  },
+  "home.pg.asyncRuaTitle": {
+    "message": "Compare Serial Blocking vs. Async E-Stop"
+  },
+  "home.pg.asyncRuaSub": {
+    "message": "Async RUA Latency"
+  },
+  "home.pg.asyncRuaDesc": {
+    "message": "Tune γ clock drift and tail jitter to inspect QuickSpotter async preemption and stale-frame gating."
+  },
+  "home.pg.mpcTitle": {
+    "message": "Roll Out Dynamic Obstacle Avoidance"
+  },
+  "home.pg.mpcSub": {
+    "message": "MPC / MPPI Avoidance"
+  },
+  "home.pg.mpcDesc": {
+    "message": "Tune horizon H and temperature λ to compare MPPI / CEM detours, bimodal fallback, and fail-closed stopping."
+  },
+  "home.pg.wbikTitle": {
+    "message": "Coordinate Base & Arm Null Space"
+  },
+  "home.pg.wbikSub": {
+    "message": "Whole-Body Coordinated IK"
+  },
+  "home.pg.wbikDesc": {
+    "message": "Drag target poses to observe manipulability ellipsoids, limit avoidance, task leakage, and DLS damping protection."
+  },
+  "home.pg.badgeNew": {
+    "message": "New"
+  },
+  "home.pg.allLabs": {
+    "message": "Explore 21 Interactive Labs"
+  },
+  "home.more.conformalTitle": {
+    "message": "Conformal Prediction Abstention & Help-Seeking Sandbox"
+  },
+  "home.more.conformalShort": {
+    "message": "Pure-stdlib KnowNo-style Split Conformal sandbox with 12 unit tests verifying Decimal exact quantile rank, conservative +inf fallback for k > n, empty-set fail-closed abstention without argmax fallback, and distribution-shift recalibration."
+  },
+  "home.more.tactileSimTitle": {
+    "message": "Visuo-Tactile Simulation Engines & Open Tactile Skins"
+  },
+  "home.more.tactileSimShort": {
+    "message": "Breaks down fidelity–throughput trade-offs, selection matrices, and drift-debugging checklists across TACTO, Taxim, GPU IPC soft-body co-simulator TacEx, and glue-free replaceable magnetic skin AnySkin."
+  },
+  "home.more.agileParkourTitle": {
+    "message": "Perceptive Parkour & Compliant Upper-Body Interaction"
+  },
+  "home.more.agileParkourShort": {
+    "message": "Connects Extreme Parkour, PHP depth-vision parkour, KungfuBot / PBHC physics-adaptive tracking, and GentleHumanoid spring-impedance compliant upper-body interaction."
+  },
+  "hub.agileParkour": {
+    "message": "Perceptive Parkour & Compliant Upper-Body Interaction: Extreme Parkour / PHP / PBHC / GentleHumanoid"
+  },
+  "hub.agileParkourDescription": {
+    "message": "Unpacks the paradigm evolution, licensing matrix, and failure troubleshooting for depth-perceptive obstacle parkour, physics-adaptive agile whole-body tracking, and spring-impedance compliant HRI."
+  },
+  "hub.tactileSimSkins": {
+    "message": "Visuo-Tactile Simulation Engines & Open Tactile Skins: TACTO / Taxim / TacEx / AnySkin"
+  },
+  "hub.tactileSimSkinsDescription": {
+    "message": "Maps fidelity–throughput trade-offs and drift troubleshooting across offscreen optical rendering, sample-lookup elastic superposition, GPU IPC soft-body FEM co-simulation, and glue-free magnetic tactile skins."
+  },
+  "hub.conformalAbstentionSandbox": {
+    "message": "Conformal Prediction Help-Seeking Sandbox (12 unit tests)"
+  },
+  "hub.conformalAbstentionSandboxDescription": {
+    "message": "Pure-stdlib Python KnowNo-style Split Conformal sandbox: 12 unit tests, Decimal exact quantile rank, conservative +inf fallback for k > n, empty-set fail-closed abstention refusing argmax fallback, and shift recalibration."
+  },
+  "hub.ruaCh9": {
+    "message": "9. Failure Detection, Causal Attribution & Conformal Calibration (AHA / REFLECT / KnowNo / Guardian)"
+  },
+  "hub.ruaCrossAsync": {
+    "message": "Practice: Async RUA Latency & E-Stop Sandbox"
+  },
+  "hub.ruaCrossConformal": {
+    "message": "Practice: Conformal Prediction Help-Seeking Sandbox"
+  },
+  "hub.skillTree.ch.tactileSimSkins": {
+    "message": "Visuo-Tactile Simulation Engines & Open Tactile Skins"
+  },
+  "hub.skillTree.ch.fastFlow": {
+    "message": "24. Fast Flow Matching & Consistency Distillation Policies"
+  },
+  "hub.skillTree.ch.wm3dgsScene": {
+    "message": "8. 3DGS Sim2Real Transfer & 3D Scene Graphs"
+  },
+  "hub.skillTree.ch.ruaFailure": {
+    "message": "9. Failure Attribution & Conformal Uncertainty Alignment"
+  },
+  "hub.skillTree.ch.conformalSandbox": {
+    "message": "Conformal Prediction Help-Seeking Sandbox"
+  },
+  "hub.skillTree.ch.agileParkour": {
+    "message": "Perceptive Parkour & Compliant Upper-Body Interaction"
   },
   "microduck.gallery.standup.title": {
     "message": "Fall down, then stand back up"

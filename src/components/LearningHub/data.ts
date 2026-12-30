@@ -67,8 +67,8 @@ export type FoundationGroup = {id: string; title: string; lead: string; descript
 //   src/pages/perception/sensor-calibration-playground.jsx
 // - Verified codes/ directories under codes/practices/** and codes/foundations/**
 //   (incl. rua-mcp-sandbox, rekep-constraint-sandbox, safety-envelope-sandbox,
-//   cbf-safety-filter-sandbox, async-rua-latency-sandbox, bimanual-impedance-sandbox,
-//   deformable-cloth-sandbox, vln-topo-sandbox, mpc-nav-sandbox,
+//   cbf-safety-filter-sandbox, async-rua-latency-sandbox, conformal-abstention-sandbox,
+//   bimanual-impedance-sandbox, deformable-cloth-sandbox, vln-topo-sandbox, mpc-nav-sandbox,
 //   sensor-sync-calib-sandbox, whole-body-ik-sandbox, lipm-capture-point-sandbox,
 //   sysid-actuator-sandbox, servo-gait-cmaes, and codes/practices/vla/{act,quaddle-data,recap})
 
@@ -98,6 +98,7 @@ export function practiceGroups(): PracticeGroup[] {
         {title: t.motionTracking, to: '/docs/practices/humanoid/motion-tracking/placeholder', description: t.motionTrackingDescription, meta: t.metaGuide, tone: 'free', hardware: ['cpu'], topics: ['humanoid', 'rl']},
         {title: t.wbcFoundation, to: '/docs/practices/humanoid/motion-tracking/wbc-foundation-models', description: t.wbcFoundationDescription, tags: 'HOVER · ExBody2 · ASAP · SONIC', meta: t.metaGuide, tone: 'free', hardware: ['cpu'], topics: ['humanoid', 'vla', 'rl']},
         {title: t.wholeBodyTeleopHoi, to: '/docs/practices/humanoid/motion-tracking/whole-body-teleop-and-hoi', description: t.wholeBodyTeleopHoiDescription, tags: 'OmniH2O · TWIST2 · AMO · CLONE · HDMI', meta: t.metaGuide, tone: 'free', hardware: ['cpu'], topics: ['humanoid', 'vla', 'rl']},
+        {title: t.agileParkour, to: '/docs/practices/humanoid/motion-tracking/agile-parkour-and-compliance', description: t.agileParkourDescription, tags: 'Extreme Parkour · PHP · PBHC · GentleHumanoid', meta: t.metaGuide, tone: 'free', hardware: ['gpu', 'real'], topics: ['humanoid', 'rl']},
         {title: t.taskPlanning, to: '/docs/practices/humanoid/task-planning-demo/placeholder', description: t.taskPlanningDescription, meta: t.metaGuide, tone: 'free', hardware: ['cpu'], topics: ['humanoid', 'rua', 'vla']},
         {title: t.experiments, to: '/docs/practices/humanoid/microduck-rl/experiment-notes', description: t.experimentsDescription, meta: t.metaNotes, tone: 'free', hardware: ['cpu'], topics: ['humanoid', 'rl']},
       ]},
@@ -112,6 +113,7 @@ export function practiceGroups(): PracticeGroup[] {
         {title: t.safetyEnvelopeSandbox, to: '/docs/practices/robot-arm/safety-envelope-sandbox', description: t.safetyEnvelopeSandboxDescription, tags: 'SSM · PFL · 16 Tests', meta: t.metaBrowser, tone: 'free', hardware: ['browser', 'cpu'], topics: ['arm', 'rua'], interactive: true, hasCode: true},
         {title: t.cbfSafetyFilterSandbox, to: '/docs/practices/robot-arm/cbf-safety-filter-sandbox', description: t.cbfSafetyFilterSandboxDescription, tags: 'CBF-QP · Fail-Closed · 12 Tests', meta: t.metaBrowser, tone: 'free', hardware: ['browser', 'cpu'], topics: ['arm', 'rua'], interactive: true, hasCode: true},
         {title: t.asyncRuaLatencySandbox, to: '/docs/practices/robot-arm/async-rua-latency-sandbox', description: t.asyncRuaLatencySandboxDescription, tags: 'QuickSpotter · γ · 12 Tests', meta: t.metaBrowser, tone: 'free', hardware: ['browser', 'cpu'], topics: ['arm', 'rua'], interactive: true, hasCode: true},
+        {title: t.conformalAbstentionSandbox, to: '/docs/practices/robot-arm/conformal-abstention-sandbox', description: t.conformalAbstentionSandboxDescription, tags: 'KnowNo · Split Conformal · 12 Tests', meta: t.metaIntroCpu, tone: 'free', hardware: ['cpu'], topics: ['arm', 'rua'], hasCode: true},
         {title: t.ddpg, to: '/docs/practices/robot-arm/ddpg-mujoco/reacher-v5', meta: t.metaIntroCpu, tone: 'free', hardware: ['cpu'], topics: ['arm', 'rl'], children: [
           {title: 'InvertedPendulum', to: '/docs/practices/robot-arm/ddpg-mujoco/invertedpendulum-v5'},
           {title: 'Reacher', to: '/docs/practices/robot-arm/ddpg-mujoco/reacher-v5'},
@@ -171,6 +173,7 @@ export function foundationGroups(): FoundationGroup[] {
       {title: t.stateEstimation, to: '/docs/foundations/perception/odo-timestamps-state-estimation', meta: t.metaGuide, tone: 'free', hardware: ['cpu'], topics: ['mobile-manipulation', 'quadruped']},
       {title: t.projection, to: '/docs/foundations/perception/sensor-projection', meta: t.metaGuide, tone: 'free', hardware: ['cpu'], topics: ['mobile-manipulation']},
       {title: t.onlineCalibration, to: '/docs/foundations/perception/online-calibration-diagnosis', meta: t.metaRealGuide, tone: 'real', hardware: ['cpu', 'real'], topics: ['arm', 'quadruped', 'mobile-manipulation']},
+      {title: t.tactileSimSkins, to: '/docs/foundations/perception/tactile-simulation-and-skins', description: t.tactileSimSkinsDescription, tags: 'TACTO · Taxim · TacEx · AnySkin', meta: t.metaGuide, tone: 'free', hardware: ['cpu', 'gpu', 'real'], topics: ['arm', 'vla']},
     ]},
     {id: 'engineering', title: t.engineering, lead: t.engineeringLead, description: t.engineeringDescription, project: '/docs/practices/robot-arm/data-collection/lerobot-course', courses: [
       {title: t.simulationTools, to: '/docs/foundations/simulation/intro', description: t.simulationToolsDescription, meta: t.metaBrowser, tone: 'free', hardware: ['browser', 'cpu'], topics: ['rl'], interactive: true},

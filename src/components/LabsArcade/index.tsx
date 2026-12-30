@@ -1,5 +1,6 @@
-import React, {useCallback, useEffect, useMemo, useState} from 'react';
+import React, {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import Link from '@docusaurus/Link';
+import useBrokenLinks from '@docusaurus/useBrokenLinks';
 import clsx from 'clsx';
 import {
   ArrowRight,
@@ -31,6 +32,7 @@ import {
   QUADDLE_LESSON_HREF,
   SIMULATION_ROUTE_HREF,
   SIM_ROBOT_SUMMARIES,
+  VALID_LAB_IDS,
   type LabCategoryId,
   type LabId,
   type LabMeta,
@@ -65,6 +67,17 @@ function formatTemplate(template: string, values: Record<string, string | number
   return template.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? ''));
 }
 
+function parseLabIdFromHash(rawHash: string): LabId | null {
+  if (!rawHash.startsWith('#lab-')) return null;
+  let decoded = rawHash.slice('#lab-'.length);
+  try {
+    decoded = decodeURIComponent(decoded);
+  } catch {
+    return null;
+  }
+  return VALID_LAB_IDS.has(decoded as LabId) ? (decoded as LabId) : null;
+}
+
 function BadgeGlyph({id}: {id: BadgeId}) {
   switch (id) {
     case 'first-spark':
@@ -94,8 +107,14 @@ function ReaderBadgeGlyph({id}: {id: ReaderBadgeId}) {
 }
 
 export default function LabsArcade(): React.JSX.Element {
+  const brokenLinks = useBrokenLinks();
+  for (const lab of LABS) {
+    brokenLinks.collectAnchor(`lab-${lab.id}`);
+  }
+
   const text = useMemo(() => labsText(), []);
   const [exploredIds, setExploredIds] = useState<LabId[]>([]);
+  const exploredIdsRef = useRef<LabId[]>([]);
   const [learnedChapterIds, setLearnedChapterIds] = useState<string[]>([]);
   const [storageOk, setStorageOk] = useState(true);
   const [confirmReset, setConfirmReset] = useState(false);
@@ -111,6 +130,7 @@ export default function LabsArcade(): React.JSX.Element {
     const syncProgress = () => {
       const nextExplored = loadExploredIds();
       const nextLearned = loadLearnedChapterIds();
+      exploredIdsRef.current = nextExplored;
       setExploredIds((prev) => (stringArraysEqual(prev, nextExplored) ? prev : nextExplored));
       setLearnedChapterIds((prev) => (stringArraysEqual(prev, nextLearned) ? prev : nextLearned));
     };
@@ -148,6 +168,7 @@ export default function LabsArcade(): React.JSX.Element {
   const progressPercent = totalLabs > 0 ? Math.round((exploredCount / totalLabs) * 100) : 0;
 
   const commitExplored = useCallback((next: LabId[]) => {
+    exploredIdsRef.current = next;
     setExploredIds(next);
     setStorageOk(saveExploredIds(next));
   }, []);
@@ -155,26 +176,53 @@ export default function LabsArcade(): React.JSX.Element {
   const handleOpenLab = useCallback(
     (labId: LabId) => {
       setActiveLabId(labId);
-      setExploredIds((prev) => {
-        if (prev.includes(labId)) return prev;
-        const next = markExplored(prev, labId);
-        setStorageOk(saveExploredIds(next));
-        return next;
-      });
+      const current = exploredIdsRef.current;
+      if (current.includes(labId)) return;
+      commitExplored(markExplored(current, labId));
     },
-    [],
+    [commitExplored],
   );
+
+  const handleCloseLab = useCallback(() => {
+    setActiveLabId(null);
+    if (typeof window === 'undefined') return;
+    if (window.location.hash.startsWith('#lab-')) {
+      try {
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      } catch {
+        // Ignore history mutation errors in restricted environments.
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    const openFromHash = () => {
+      const targetId = parseLabIdFromHash(window.location.hash);
+      if (targetId) {
+        handleOpenLab(targetId);
+      }
+    };
+    openFromHash();
+    window.addEventListener('hashchange', openFromHash);
+    window.addEventListener('popstate', openFromHash);
+    return () => {
+      window.removeEventListener('hashchange', openFromHash);
+      window.removeEventListener('popstate', openFromHash);
+    };
+  }, [handleOpenLab]);
 
   const handleToggleExplored = useCallback(
     (labId: LabId) => {
-      const next = toggleExplored(exploredIds, labId);
+      const next = toggleExplored(exploredIdsRef.current, labId);
       commitExplored(next);
     },
-    [exploredIds, commitExplored],
+    [commitExplored],
   );
 
   const handleResetProgress = useCallback(() => {
-    setExploredIds(resetStoredProgress());
+    const cleared = resetStoredProgress();
+    exploredIdsRef.current = cleared;
+    setExploredIds(cleared);
     setConfirmReset(false);
   }, []);
 
@@ -636,13 +684,14 @@ export default function LabsArcade(): React.JSX.Element {
                 return (
                   <article
                     key={lab.id}
+                    id={`lab-${lab.id}`}
                     className={clsx(
                       styles.card,
                       isFeatured && styles.cardFeatured,
                       isDone && styles.cardExplored,
                     )}
                     data-span={spanMode}
-                    style={{'--card-accent': lab.accent} as React.CSSProperties}
+                    style={{'--card-accent': lab.accent, scrollMarginTop: '5.5rem'} as React.CSSProperties}
                   >
                     <button
                       type="button"
@@ -755,7 +804,7 @@ export default function LabsArcade(): React.JSX.Element {
         lab={activeLab}
         explored={activeLab ? exploredSet.has(activeLab.id) : false}
         onToggleExplored={handleToggleExplored}
-        onClose={() => setActiveLabId(null)}
+        onClose={handleCloseLab}
         text={text}
       />
     </div>

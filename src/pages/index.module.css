@@ -176,13 +176,58 @@
 .learningPaths {padding-top: 1.35rem; scroll-margin-top: 6rem;}
 
 .playgrounds {padding: 4.5rem 0; background: var(--site-panel); border-top: 1px solid var(--site-border);}
+.playgroundHeaderLinks {display: flex; align-items: center; flex-wrap: wrap; gap: .6rem 1.25rem;}
+.playgroundLabsLink {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 44px;
+  padding: .42rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--site-blue);
+  background: var(--site-canvas);
+  color: var(--site-blue);
+  font-size: .875rem;
+  font-weight: 600;
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+.playgroundLabsLink:hover {
+  background: var(--site-blue);
+  color: #ffffff;
+  text-decoration: none;
+}
+:global([data-theme='dark']) .playgroundLabsLink:hover {
+  color: #0b1120;
+}
 .playgroundGrid {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem;}
-.playgroundCard {display: flex; flex-direction: column; min-width: 0; padding: 1.55rem; border-radius: 20px; background: var(--site-canvas); color: var(--site-ink); border: 1px solid var(--site-border); transition: border-color .18s ease, transform .2s ease, box-shadow .2s ease;}
+.playgroundCard {position: relative; display: flex; flex-direction: column; min-width: 0; padding: 1.55rem; border-radius: 20px; background: var(--site-canvas); color: var(--site-ink); border: 1px solid var(--site-border); transition: border-color .18s ease, transform .2s ease, box-shadow .2s ease;}
+.playgroundCardFeatured {border-color: rgba(0, 87, 194, .32); box-shadow: inset 0 2px 0 var(--site-blue), 0 12px 26px -22px rgba(0, 87, 194, .28);}
 .playgroundCard:hover {color: var(--site-ink); text-decoration: none; border-color: var(--site-blue); transform: translateY(-3px); box-shadow: 0 16px 32px -24px rgba(15, 23, 42, .28);}
+.playgroundCardFeatured:hover {box-shadow: inset 0 2px 0 var(--site-blue), 0 16px 32px -24px rgba(0, 87, 194, .34);}
 :global([data-theme='dark']) .playgroundCard {border-color: rgba(255, 255, 255, .09); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04);}
+:global([data-theme='dark']) .playgroundCardFeatured {border-color: rgba(96, 180, 255, .36); box-shadow: inset 0 2px 0 var(--site-blue), 0 14px 28px -22px rgba(0, 0, 0, .6);}
 :global([data-theme='dark']) .playgroundCard:hover {border-color: var(--site-blue); box-shadow: inset 0 1px 0 rgba(117, 184, 255, .14), 0 18px 34px -22px rgba(0, 0, 0, .65);}
-.playgroundTop {display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; color: var(--site-blue);}
-.playgroundTop > span {font-family: var(--ifm-font-family-monospace); font-size: .75rem; color: var(--site-muted); font-variant-numeric: tabular-nums;}
+:global([data-theme='dark']) .playgroundCardFeatured:hover {box-shadow: inset 0 2px 0 var(--site-blue), 0 18px 34px -22px rgba(0, 0, 0, .72);}
+.playgroundTop {display: flex; justify-content: space-between; align-items: center; gap: .75rem; margin-bottom: 1.25rem; color: var(--site-blue);}
+.playgroundMeta {display: inline-flex; align-items: center; gap: .45rem;}
+.playgroundMeta > span:last-child {font-family: var(--ifm-font-family-monospace); font-size: .75rem; color: var(--site-muted); font-variant-numeric: tabular-nums;}
+.playgroundNewBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: .12rem .5rem;
+  border-radius: 999px;
+  background: #edf5ff;
+  border: 1px solid rgba(0, 87, 194, .28);
+  color: #004eae;
+  font-size: .7rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+:global([data-theme='dark']) .playgroundNewBadge {
+  background: #13253a;
+  border-color: rgba(96, 180, 255, .42);
+  color: #8ecbff;
+}
 .playgroundCard .playgroundSubtitle {margin: 0 0 .35rem; font-size: .8125rem; font-weight: 600; color: var(--site-muted);}
 .playgroundCard h3 {font-size: 1.2rem; line-height: 1.4; letter-spacing: -.015em; margin: 0 0 .5rem;}
 .playgroundCard > p {color: var(--site-muted); font-size: .9375rem; line-height: 1.65; margin: 0;}
@@ -205,7 +250,7 @@
 @media (max-width: 996px) {
   :global(html):has(.homeLayout) :global(.navbar) {width: calc(100% - 2rem); padding-inline: 1rem;}
   .hero {padding: 2.4rem 0 3rem;}
-  .playgroundGrid {gap: 1rem;}
+  .playgroundGrid {grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem;}
   .communityInner {align-items: flex-start; flex-direction: column; gap: 1.5rem;}
 }
 

@@ -1,4 +1,4 @@
-import React, {useEffect, useRef, useState} from 'react';
+import React, {useEffect, useMemo, useRef, useState} from 'react';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import useBrokenLinks from '@docusaurus/useBrokenLinks';
@@ -195,11 +195,14 @@ function FoundationSection({
 
 function RuaSpotlight({kind, text}: {kind: 'practices' | 'foundations'; text: HubText}) {
   const isPractice = kind === 'practices';
-  const links = isPractice
+  const links: Array<{label: string; to: string; cross?: boolean}> = isPractice
     ? [
         {label: text.ruaCh2, to: '/docs/foundations/agentic-robotics/rua-runtime-and-safety'},
         {label: text.ruaCh4, to: '/docs/foundations/agentic-robotics/ros2-mcp-and-skill-servers'},
         {label: text.ruaCh8, to: '/docs/foundations/agentic-robotics/safety-alignment-and-cbf-guardrails'},
+        {label: text.ruaCh9, to: '/docs/foundations/agentic-robotics/failure-reasoning-and-uncertainty-alignment'},
+        {label: text.ruaCrossAsync, to: '/docs/practices/robot-arm/async-rua-latency-sandbox', cross: true},
+        {label: text.ruaCrossConformal, to: '/docs/practices/robot-arm/conformal-abstention-sandbox', cross: true},
         {label: text.ruaCh0, to: '/docs/foundations/agentic-robotics/intro'},
       ]
     : [
@@ -212,7 +215,10 @@ function RuaSpotlight({kind, text}: {kind: 'practices' | 'foundations'; text: Hu
         {label: text.ruaCh6, to: '/docs/foundations/agentic-robotics/constraint-and-code-as-policies'},
         {label: text.ruaCh7, to: '/docs/foundations/agentic-robotics/realtime-rua-harnesses-and-benchmarks'},
         {label: text.ruaCh8, to: '/docs/foundations/agentic-robotics/safety-alignment-and-cbf-guardrails'},
+        {label: text.ruaCh9, to: '/docs/foundations/agentic-robotics/failure-reasoning-and-uncertainty-alignment'},
         {label: text.ruaCrossSandbox, to: '/docs/practices/robot-arm/rua-mcp-sandbox', cross: true},
+        {label: text.ruaCrossAsync, to: '/docs/practices/robot-arm/async-rua-latency-sandbox', cross: true},
+        {label: text.ruaCrossConformal, to: '/docs/practices/robot-arm/conformal-abstention-sandbox', cross: true},
       ];
   return <section id="rua-spotlight" className={styles.spotlight} aria-labelledby="rua-spotlight-title">
     <div className={styles.spotlightMain}>
@@ -345,11 +351,17 @@ function formatViewSummary(template: string, chapters: number, labs: number, tot
 }
 
 export default function LearningHub({kind}: {kind: 'practices' | 'foundations'}) {
-  const text = hubText();
-  const isPractice = kind === 'practices';
-  const groups = isPractice ? practiceGroups() : foundationGroups();
-  const planning = isPractice ? planningCourses() : [];
   const {i18n} = useDocusaurusContext();
+  const text = useMemo(() => hubText(), [i18n.currentLocale]);
+  const isPractice = kind === 'practices';
+  const groups = useMemo(
+    () => (isPractice ? practiceGroups() : foundationGroups()),
+    [isPractice, i18n.currentLocale],
+  );
+  const planning = useMemo(
+    () => (isPractice ? planningCourses() : []),
+    [isPractice, i18n.currentLocale],
+  );
   const [active, setActive] = useState('');
   const [paused, setPaused] = useState(false);
   const [view, setView] = useState<HubViewMode>('cards');

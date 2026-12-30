@@ -126,6 +126,10 @@ export const SKILL_NODES: readonly SkillNodeMeta[] = [
         id: 'foundations/perception/tactile-and-dexterous-manipulation',
         to: '/docs/foundations/perception/tactile-and-dexterous-manipulation',
       },
+      {
+        id: 'foundations/perception/tactile-simulation-and-skins',
+        to: '/docs/foundations/perception/tactile-simulation-and-skins',
+      },
     ],
     labs: ['sensor-calibration'],
   },
@@ -256,6 +260,10 @@ export const SKILL_NODES: readonly SkillNodeMeta[] = [
         id: 'foundations/vla/edge-deployment-and-tri-rate-architecture',
         to: '/docs/foundations/vla/edge-deployment-and-tri-rate-architecture',
       },
+      {
+        id: 'foundations/vla/fast-flow-and-consistency-policies',
+        to: '/docs/foundations/vla/fast-flow-and-consistency-policies',
+      },
     ],
     labs: ['action-chunking', 'tri-rate-timeline'],
   },
@@ -282,6 +290,10 @@ export const SKILL_NODES: readonly SkillNodeMeta[] = [
       {
         id: 'foundations/world-model/world-models-as-rl-simulators',
         to: '/docs/foundations/world-model/world-models-as-rl-simulators',
+      },
+      {
+        id: 'foundations/world-model/gaussian-splatting-sim2real-and-scene-graphs',
+        to: '/docs/foundations/world-model/gaussian-splatting-sim2real-and-scene-graphs',
       },
     ],
     labs: ['simulation-lab'],
@@ -311,6 +323,10 @@ export const SKILL_NODES: readonly SkillNodeMeta[] = [
       {
         id: 'foundations/agentic-robotics/safety-alignment-and-cbf-guardrails',
         to: '/docs/foundations/agentic-robotics/safety-alignment-and-cbf-guardrails',
+      },
+      {
+        id: 'foundations/agentic-robotics/failure-reasoning-and-uncertainty-alignment',
+        to: '/docs/foundations/agentic-robotics/failure-reasoning-and-uncertainty-alignment',
       },
     ],
     labs: ['rua-safety', 'cbf-safety-filter', 'safety-envelope', 'async-rua-latency', 'rekep-constraint'],
@@ -355,6 +371,10 @@ export const SKILL_NODES: readonly SkillNodeMeta[] = [
       },
       {id: 'practices/vla/act/index', to: '/docs/practices/vla/act'},
       {id: 'practices/robot-arm/rua-mcp-sandbox/index', to: '/docs/practices/robot-arm/rua-mcp-sandbox'},
+      {
+        id: 'practices/robot-arm/conformal-abstention-sandbox/index',
+        to: '/docs/practices/robot-arm/conformal-abstention-sandbox',
+      },
       {
         id: 'practices/robot-arm/data-collection/so101-lerobot-real/index',
         to: '/docs/practices/robot-arm/data-collection/so101-lerobot-real',
@@ -412,6 +432,10 @@ export const SKILL_NODES: readonly SkillNodeMeta[] = [
       {
         id: 'practices/humanoid/motion-tracking/wbc-foundation-models',
         to: '/docs/practices/humanoid/motion-tracking/wbc-foundation-models',
+      },
+      {
+        id: 'practices/humanoid/motion-tracking/agile-parkour-and-compliance',
+        to: '/docs/practices/humanoid/motion-tracking/agile-parkour-and-compliance',
       },
     ],
     labs: ['simulation-lab', 'lipm-balance', 'microduck-lesson'],

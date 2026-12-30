@@ -518,7 +518,7 @@ export function BentoArt({variant}: BentoArtProps): React.JSX.Element {
             VLA
           </text>
           <text x="128" y="100" textAnchor="middle" fontSize="9" fontWeight="700" fontFamily="monospace" fill="var(--bento-muted)">
-            22 CH
+            24 CH
           </text>
           <text x="128" y="114" textAnchor="middle" fontSize="8" fontWeight="700" fontFamily="monospace" fill="var(--bento-blue)">
             RTC

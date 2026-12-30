@@ -300,19 +300,19 @@ export default function HomepageFeatures(): React.JSX.Element {
       ],
     },
     'vla-manipulation': {
-      label: translate({id: 'quiz.route.vla.label', message: 'VLA 22 章与机械臂操作'}),
+      label: translate({id: 'quiz.route.vla.label', message: 'VLA 24 章与机械臂操作'}),
       tagline: translate({
         id: 'quiz.route.vla.tagline',
-        message: '从 22 章 + 导读系统主线切入，贯穿三频异步部署与 ALOHA 双臂 ACT 闭环训练。',
+        message: '从 24 章 + 导读系统主线切入，贯穿三频异步部署、量化与快速流加速及 ALOHA 双臂 ACT 闭环训练。',
       }),
       steps: [
         {
-          title: translate({id: 'quiz.route.vla.s1Title', message: 'VLA 22 章 + 导读主线'}),
+          title: translate({id: 'quiz.route.vla.s1Title', message: 'VLA 24 章 + 导读主线'}),
           outcome: translate({
             id: 'quiz.route.vla.s1Desc',
-            message: '覆盖 RT-1 / ACT / π₀.₅–π₀.₇、视触觉、RL 后训练、3D 记忆与自适应动作分块',
+            message: '覆盖 RT-1 / ACT / π₀.₅–π₀.₇、视触觉、RL 后训练、3D 记忆、自适应分块与推理加速 / 快速流策略',
           }),
-          meta: translate({id: 'quiz.meta.vla22', message: '纯 CPU · 22 章 + 导读'}),
+          meta: translate({id: 'quiz.meta.vla22', message: '纯 CPU · 24 章 + 导读'}),
         },
         {
           title: translate({id: 'quiz.route.vla.s2Title', message: '端侧三频部署与 RTC'}),
@@ -369,16 +369,16 @@ export default function HomepageFeatures(): React.JSX.Element {
       label: translate({id: 'quiz.route.rua.label', message: 'RUA 智能体与自主导航'}),
       tagline: translate({
         id: 'quiz.route.rua.tagline',
-        message: '无需 GPU 即可贯通 0–8 章（共 9 篇）理论与零依赖 MCP 安全护栏、VLN 拓扑规划沙盒。',
+        message: '无需 GPU 即可贯通 0–9 章（共 10 篇）理论与零依赖 MCP 安全护栏、异步时延、共形求助及 VLN 拓扑规划沙盒。',
       }),
       steps: [
         {
-          title: translate({id: 'quiz.route.rua.s1Title', message: 'RUA 智能体理论（0–8 章）'}),
+          title: translate({id: 'quiz.route.rua.s1Title', message: 'RUA 智能体理论（0–9 章）'}),
           outcome: translate({
             id: 'quiz.route.rua.s1Desc',
-            message: '全 9 篇覆盖运行时安全围栏、ROS 2 MCP、多机协同、约束规划、实时 Harness 与 CBF 防护',
+            message: '全 10 篇覆盖运行时安全围栏、ROS 2 MCP、多机协同、约束规划、实时 Harness、CBF 防护与失败归因 / 共形校准',
           }),
-          meta: translate({id: 'quiz.meta.rua9', message: '纯 CPU · 0–8 章（9 篇）'}),
+          meta: translate({id: 'quiz.meta.rua9', message: '纯 CPU · 0–9 章（10 篇）'}),
         },
         {
           title: translate({id: 'quiz.route.rua.s2Title', message: 'RUA 机械臂 MCP 沙盒'}),

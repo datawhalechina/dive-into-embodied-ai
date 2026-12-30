@@ -2040,13 +2040,13 @@
     "message": "Trova l’equilibrio. Esplora nuove possibilità."
   },
   "hub.humanoidDescription": {
-    "message": "Dalla camminata dell'umanoide Unitree G1 e il salto di MicroDuck al robot ruote-zampe Flamingo: padroneggia equilibrio bipede, Sim2Sim e controllo whole-body."
+    "message": "Dalla camminata dell'umanoide Unitree G1, il salto di MicroDuck e il robot ruote-zampe Flamingo fino al parkour percettivo e all'interazione cedevole: padroneggia equilibrio bipede, Sim2Sim e controllo whole-body."
   },
   "hub.armLead": {
     "message": "Metti le tue idee nelle mani di un robot."
   },
   "hub.armDescription": {
-    "message": "Collega simulazione, dimostrazioni e bracci reali dal controllo continuo all'apprendimento per imitazione fino alla sandbox sicura MCP per RUA."
+    "message": "Collega simulazione, dimostrazioni e bracci reali dal controllo continuo all'apprendimento per imitazione fino alle sandbox di sicurezza MCP per RUA, latenza asincrona e astensione conforme."
   },
   "hub.amdLead": {
     "message": "Esplora un’altra piattaforma di calcolo."
@@ -2244,13 +2244,13 @@
     "message": "Modelli visione–linguaggio–azione"
   },
   "hub.vlaDescription": {
-    "message": "Percorso completo dei capitoli 1–22 (inclusi VLA bimanuali, cross-embodiment, Sparsh / ForceVLA / Tactile-VLA, manipolazione di oggetti deformabili, VLA con ragionamento spaziale, post-addestramento RL SimpleVLA-RL / RLinf, memoria a lungo orizzonte SpatialVLA / RDT2 / MemoryVLA e chunking adattivo e correzione asincrona in tempo reale A2C2 / AAC / GeoAAC / CA³C / VLA-Rolling), con laboratori interattivi RTC e inferenza asincrona tri-frequenza collegati ai progetti ACT / RECAP / Quaddle."
+    "message": "Percorso completo dei capitoli 1–24 (inclusi VLA bimanuali, cross-embodiment, visuo-tattili, manipolazione di oggetti deformabili, ragionamento spaziale, post-training RL, memoria 3D, chunking adattivo, accelerazione dell'inferenza e quantizzazione VLA-Cache / EfficientVLA / TinyVLA / BitVLA / Spec-VLA, nonché politiche di Flow Matching veloce e distillazione di consistenza Consistency Policy / OneDP / FlowPolicy / ManiFlow), con laboratori interattivi RTC e inferenza asincrona tri-frequenza collegati ai progetti ACT / RECAP / Quaddle."
   },
   "hub.world": {
     "message": "Modelli del mondo"
   },
   "hub.worldDescription": {
-    "message": "Copre DreamerV3 / CarDreamer, modelli video generativi e allineamento Real-to-Sim con 3DGS, valutazione fisica con RoboScape / WorldEval / dWorldEval, il capitolo 6 su WAM / V-JEPA 2-AC e il capitolo 7 su simulatori RL e surrogati di valutazione DreamDojo / Ctrl-World / WoVR / GigaWorld-1 (WMBench)."
+    "message": "Percorso completo dei capitoli 0–8: copre DreamerV3 / CarDreamer, modelli video generativi e allineamento Real-to-Sim con 3DGS, valutazione fisica, il cap. 6 su WAM / V-JEPA 2-AC, il cap. 7 su simulatori RL e surrogati DreamDojo / Ctrl-World / WoVR / GigaWorld-1, e il cap. 8 su trasferimento di rendering 3DGS Sim2Real e grafi di scena 3D a vocabolario aperto (SplatSim / RoboSplat / ManiGaussian(++) / ConceptGraphs / Hydra)."
   },
   "hub.controllers": {
     "message": "Controllori: PID → LQR → MPC"
@@ -3378,7 +3378,7 @@
     "message": "Agente per l'uso di robot (RUA)"
   },
   "hub.ruaDescription": {
-    "message": "Disaccoppiamento su doppia scala temporale, contratti MCP, Temporal Verifier, barriere di sicurezza rigide e ciclo chiuso offline Building / Evolving."
+    "message": "Percorso completo dei cap. 0–9: disaccoppiamento su doppia scala temporale, contratti MCP, Temporal Verifier, barriere di sicurezza rigide, protezione CBF, attribuzione guasti e allineamento dell'incertezza con predizione conforme."
   },
   "hub.ruaSandbox": {
     "message": "Sandbox MCP per RUA su bracci robotici"
@@ -3423,7 +3423,7 @@
     "message": "RUA e Robotica agentica: da VLA ad agenti incarnati sicuri e controllabili"
   },
   "hub.ruaFoundationsDescription": {
-    "message": "Tutti i 9 capitoli pubblicati (0–8): chiarisce i ruoli rispetto a VLA e modelli del mondo e analizza Acting / Building / Evolving, runtime a bassa latenza, bridge MCP nativo per ROS 2, orchestrazione multi-robot, pianificazione a vincoli CaP/MOKA/ReKep, Harness in tempo reale / RUABench e allineamento di sicurezza / barriere CBF."
+    "message": "Tutti i 10 capitoli pubblicati (0–9): chiarisce i ruoli rispetto a VLA e modelli del mondo e analizza Acting / Building / Evolving, runtime a bassa latenza, bridge MCP nativo per ROS 2, orchestrazione multi-robot, pianificazione a vincoli CaP/MOKA/ReKep, Harness in tempo reale / RUABench, allineamento di sicurezza / barriere CBF, attribuzione dei guasti e richiesta di aiuto con predizione conforme."
   },
   "hub.ruaFoundationsCta": {
     "message": "Apri la guida introduttiva RUA"
@@ -3603,10 +3603,10 @@
     "message": "Sandbox pick-and-place a 20 Hz in sola libreria standard Python 3, zero dipendenze, con 25 test unitari deterministici, limiti di frenata, isolamento UNKNOWN_STATE e console interattiva."
   },
   "home.more.vlaTitle": {
-    "message": "VLA (22 cap.) e distribuzione edge a tripla frequenza"
+    "message": "VLA (24 cap.) e distribuzione edge a tripla frequenza"
   },
   "home.more.vlaShort": {
-    "message": "Collega i cap. 15–22 su VLA bimanuali, cross-embodiment, visuo-tattili (Sparsh / ForceVLA / Tactile-VLA), per oggetti deformabili, con ragionamento spaziale, post-addestramento RL (SimpleVLA-RL / RLinf / GRPO), memoria 3D (SpatialVLA / RDT2 / MemoryVLA) e chunking adattivo e correzione asincrona in tempo reale (A2C2 / AAC / GeoAAC / CA³C / VLA-Rolling), con laboratori interattivi RTC e inferenza asincrona tri-frequenza."
+    "message": "Collega i cap. 15–24 su VLA bimanuali, cross-embodiment, visuo-tattili, per oggetti deformabili, ragionamento spaziale, post-training RL, memoria 3D, chunking adattivo, accelerazione e quantizzazione (VLA-Cache / BitVLA / Spec-VLA) e politiche di Flow Matching veloce e distillazione di consistenza (Consistency Policy / OneDP / FlowPolicy / ManiFlow), con laboratori interattivi RTC e tri-frequenza."
   },
   "home.more.bimanualTitle": {
     "message": "Sandbox di impedenza cooperativa bimanuale e forze interne"
@@ -7842,7 +7842,7 @@
     "message": "sandbox solo CPU"
   },
   "home.stat.sandboxesSub": {
-    "message": "177 test senza dipendenze"
+    "message": "189 test senza dipendenze"
   },
   "home.stat.locales": {
     "message": "lingue supportate"
@@ -8238,19 +8238,19 @@
     "message": "Completa l'anello di controllo con laboratori interattivi PD / FK / IK"
   },
   "quiz.route.vla.label": {
-    "message": "VLA in 22 capitoli e manipolazione"
+    "message": "VLA in 24 capitoli e manipolazione"
   },
   "quiz.route.vla.tagline": {
-    "message": "Parti dal percorso completo in 22 capitoli + introduzione, passando dal deploy asincrono tri-frequenza al training ACT bimanuale su ALOHA."
+    "message": "Parti dal percorso completo in 24 capitoli + introduzione, passando dal deploy asincrono tri-frequenza, dalla quantizzazione e dall'accelerazione con flow veloce fino al training ACT bimanuale su ALOHA."
   },
   "quiz.route.vla.s1Title": {
-    "message": "Percorso VLA: 22 capitoli + guida"
+    "message": "Percorso VLA: 24 capitoli + guida"
   },
   "quiz.route.vla.s1Desc": {
-    "message": "Copre RT-1 / ACT / π₀.₅–π₀.₇, visuo-tattile, post-training RL, memoria 3D e action chunking adattivo"
+    "message": "Copre RT-1 / ACT / π₀.₅–π₀.₇, visuo-tattile, post-training RL, memoria 3D, chunking adattivo, accelerazione dell'inferenza e politiche flow veloce"
   },
   "quiz.meta.vla22": {
-    "message": "Solo CPU · 22 cap. + intro"
+    "message": "Solo CPU · 24 cap. + intro"
   },
   "quiz.route.vla.s2Title": {
     "message": "Deploy edge tri-frequenza e RTC"
@@ -8301,16 +8301,16 @@
     "message": "Agenti RUA e navigazione autonoma"
   },
   "quiz.route.rua.tagline": {
-    "message": "Senza GPU, collega la teoria dei cap. 0–8 (9 doc) con la sandbox MCP di sicurezza senza dipendenze e la pianificazione topologica VLN."
+    "message": "Senza GPU, collega la teoria dei cap. 0–9 (10 doc) con le sandbox senza dipendenze su MCP di sicurezza, latenza asincrona, astensione conforme e pianificazione topologica VLN."
   },
   "quiz.route.rua.s1Title": {
-    "message": "Teoria agenti RUA (cap. 0–8)"
+    "message": "Teoria agenti RUA (cap. 0–9)"
   },
   "quiz.route.rua.s1Desc": {
-    "message": "Tutti i 9 documenti su guardrail a runtime, ROS 2 MCP, coordinamento multi-robot, vincoli, Harness in tempo reale e protezione CBF"
+    "message": "Tutti i 10 documenti su guardrail a runtime, ROS 2 MCP, coordinamento multi-robot, vincoli, Harness in tempo reale, protezione CBF, attribuzione guasti e calibrazione conforme"
   },
   "quiz.meta.rua9": {
-    "message": "Solo CPU · cap. 0–8 (9 doc)"
+    "message": "Solo CPU · cap. 0–9 (10 doc)"
   },
   "quiz.route.rua.s2Title": {
     "message": "Sandbox MCP per braccio RUA"
@@ -8385,7 +8385,7 @@
     "message": "Sala dei 21 laboratori interattivi"
   },
   "home.bento.labsDesc": {
-    "message": "Un unico spazio con sfide di sicurezza, chunking VLA e timeline tri-frequenza, equilibrio LIPM, calibrazione SysID, MPC/VLN/Whole-Body IK e micro-sandbox RL, subito interattivi con tracciamento locale dei progressi."
+    "message": "Un unico spazio con sfide di sicurezza e latenza RUA asincrona, chunking VLA e timeline tri-frequenza, equilibrio LIPM, calibrazione SysID, MPC / MPPI, topologia VLN, Whole-Body IK coordinato e micro-sandbox RL, con link diretti alle schede e tracciamento locale."
   },
   "home.bento.labsTag": {
     "message": "21 laboratori interattivi · Subito giocabile"
@@ -8397,19 +8397,19 @@
     "message": "7 robot · Recupero da spinte"
   },
   "home.bento.ruaKicker": {
-    "message": "Percorso teorico · 9 doc"
+    "message": "Percorso teorico · 10 doc"
   },
   "home.bento.ruaTitle": {
-    "message": "Stack completo RUA & Agentic (cap. 0–8)"
+    "message": "Stack completo RUA & Agentic (cap. 0–9)"
   },
   "home.bento.ruaDesc": {
-    "message": "Collega il passaggio da VLA a RUA, runtime a bassa latenza, ROS 2 MCP, coordinamento multi-robot, vincoli ReKep, benchmark Harness in tempo reale e difesa in profondità SafeVLA / CBF-QP."
+    "message": "Collega il passaggio da VLA a RUA, runtime a bassa latenza, ROS 2 MCP, coordinamento multi-robot, vincoli ReKep, benchmark Harness in tempo reale, difesa in profondità SafeVLA / CBF-QP fino ad attribuzione dei guasti e richiesta di aiuto con predizione conforme."
   },
   "home.bento.ruaTag": {
-    "message": "Cap. 0–8 · Guardrail e MCP"
+    "message": "Cap. 0–9 · Guardrail, MCP e calibrazione conforme"
   },
   "home.bento.vlaKicker": {
-    "message": "Politiche end-to-end · 22 cap. + intro"
+    "message": "Politiche end-to-end · 24 cap. + intro"
   },
   "home.bento.vlaTag": {
     "message": "1 / 50 / 500 Hz · SPSC & RTC"
@@ -8643,28 +8643,28 @@
     "message": "Modelli Vision-Language-Action (VLA)"
   },
   "hub.skillTree.node.vla.short": {
-    "message": "π₀ · RTC · Tripla frequenza"
+    "message": "π₀ · RTC · Flow veloce"
   },
   "hub.skillTree.node.vla.desc": {
-    "message": "Copre action chunking, modelli fondazionali flow-matching, correzione in tempo reale RTC e deployment asincrono edge a 1 / 50 / 500 Hz."
+    "message": "Copre action chunking, modelli fondazionali flow-matching, correzione in tempo reale RTC, deployment asincrono edge a tre frequenze e accelerazione con flow veloce / distillazione di consistenza."
   },
   "hub.skillTree.node.worldModel.title": {
     "message": "Modelli del mondo"
   },
   "hub.skillTree.node.worldModel.short": {
-    "message": "Dreamer · WAM · Simulatori"
+    "message": "Dreamer · WAM · 3DGS"
   },
   "hub.skillTree.node.worldModel.desc": {
-    "message": "Copre pianificazione nello spazio latente, modelli video del mondo Real2Sim, V-JEPA 2-AC e modelli del mondo come simulatori RL."
+    "message": "Copre pianificazione nello spazio latente, modelli video del mondo Real2Sim, V-JEPA 2-AC, simulatori RL e frontiere su 3DGS / grafi di scena 3D."
   },
   "hub.skillTree.node.rua.title": {
     "message": "Robot-Use Agent (RUA) e barriere di sicurezza"
   },
   "hub.skillTree.node.rua.short": {
-    "message": "MCP · Harness · CBF"
+    "message": "MCP · CBF · Calibrazione conforme"
   },
   "hub.skillTree.node.rua.desc": {
-    "message": "Runtime agentico a doppia scala temporale, contratti MCP nativi ROS 2, verificatore temporale e garanzie di sicurezza tramite funzioni barriera di controllo (CBF)."
+    "message": "Runtime agentico a doppia scala temporale, contratti MCP nativi ROS 2, verificatore temporale, funzioni barriera di controllo (CBF) e fallback tramite attribuzione guasti / predizione conforme."
   },
   "hub.skillTree.node.quadruped.title": {
     "message": "Ciclo completo quadrupedi"
@@ -8697,10 +8697,10 @@
     "message": "Locomozione umanoide pratica"
   },
   "hub.skillTree.node.humanoid.short": {
-    "message": "G1 · MicroDuck · LIPM"
+    "message": "G1 · LIPM · Parkour e cedevolezza"
   },
   "hub.skillTree.node.humanoid.desc": {
-    "message": "Copre la camminata di Unitree G1, il salto dell'ostacolo con MicroDuck, il recupero da spinte LIPM e i modelli fondazionali whole-body HOVER/SONIC."
+    "message": "Copre la camminata di Unitree G1, il salto dell'ostacolo con MicroDuck, il recupero da spinte LIPM, i modelli base WBC e il parkour percettivo / interazione cedevole della parte superiore del corpo."
   },
   "hub.skillTree.ch.whatIsEmbodiedAi": {
     "message": "1. Che cos'è l'IA incarnata"
@@ -10243,6 +10243,102 @@
   },
   "dqnViz.footer.body": {
     "message": "DQN utilizza una rete neurale (qui semplificata come Q-Table per la visualizzazione) per approssimare la funzione Q. Impiega l'Experience Replay per spezzare la correlazione tra i dati e l'idea di Target Network per stabilizzare l'addestramento. Osserva la «mappa di calore» sopra: man mano che l'addestramento procede, il percorso verso il traguardo diventa più intenso (valori Q più alti), mentre l'area intorno alle trappole si scurisce (valori Q più bassi)."
+  },
+  "home.pg.asyncRuaTitle": {
+    "message": "Confronta blocco seriale ed E-stop asincrono"
+  },
+  "home.pg.asyncRuaSub": {
+    "message": "Latenza RUA asincrona"
+  },
+  "home.pg.asyncRuaDesc": {
+    "message": "Regola deriva del clock γ e jitter di coda; osserva prelazione asincrona QuickSpotter e gate su frame scaduti."
+  },
+  "home.pg.mpcTitle": {
+    "message": "Evitamento ostacoli dinamico a orizzonte scorrevole"
+  },
+  "home.pg.mpcSub": {
+    "message": "Evitamento ostacoli MPC / MPPI"
+  },
+  "home.pg.mpcDesc": {
+    "message": "Regola orizzonte H e temperatura λ; confronta deviazioni MPPI / CEM, ripiegamento bimodale e arresto sicuro."
+  },
+  "home.pg.wbikTitle": {
+    "message": "Coordina base mobile e spazio nullo del braccio"
+  },
+  "home.pg.wbikSub": {
+    "message": "Whole-Body IK coordinato"
+  },
+  "home.pg.wbikDesc": {
+    "message": "Trascina la posa obiettivo e osserva ellisse di manipolabilità, evitamento limiti, task leakage e smorzamento DLS."
+  },
+  "home.pg.badgeNew": {
+    "message": "Nuovo"
+  },
+  "home.pg.allLabs": {
+    "message": "Esplora i 21 laboratori interattivi"
+  },
+  "home.more.conformalTitle": {
+    "message": "Sandbox astensione e richiesta di aiuto con predizione conforme"
+  },
+  "home.more.conformalShort": {
+    "message": "Sandbox Split Conformal Prediction in stile KnowNo in sola libreria standard con 12 test unitari: rango esatto Decimal, fallback conservativo +inf per k > n, astensione fail-closed su insieme vuoto senza ripiego su argmax e ricalibrazione su deriva distributiva."
+  },
+  "home.more.tactileSimTitle": {
+    "message": "Motori di simulazione visuo-tattile e pelli tattili open source"
+  },
+  "home.more.tactileSimShort": {
+    "message": "Analisi di TACTO, Taxim, co-simulazione soft-body GPU IPC TacEx e pelle magnetica senza colla AnySkin: compromesso fedeltà-throughput, matrice di scelta e checklist di debug della deriva."
+  },
+  "home.more.agileParkourTitle": {
+    "message": "Parkour percettivo e interazione cedevole della parte superiore del corpo"
+  },
+  "home.more.agileParkourShort": {
+    "message": "Collega Extreme Parkour, parkour visivo di profondità PHP, tracking adattivo fisico KungfuBot / PBHC e interazione sicura cedevole con impedenza a molla dell'arto superiore in GentleHumanoid."
+  },
+  "hub.agileParkour": {
+    "message": "Parkour percettivo e interazione cedevole della parte superiore del corpo: Extreme Parkour / PHP / PBHC / GentleHumanoid"
+  },
+  "hub.agileParkourDescription": {
+    "message": "Analisi dell'evoluzione dei paradigmi, matrice delle licenze e diagnostica dei guasti per parkour percettivo su ostacoli, tracking whole-body ad alta dinamica fisicamente adattivo e interazione uomo-robot sicura e cedevole con impedenza a molla."
+  },
+  "hub.tactileSimSkins": {
+    "message": "Motori di simulazione visuo-tattile e pelli tattili open source: TACTO / Taxim / TacEx / AnySkin"
+  },
+  "hub.tactileSimSkinsDescription": {
+    "message": "Panoramica su rendering ottico off-screen, sovrapposizione elastica da lookup basata su esempi, co-simulazione FEM soft-body GPU IPC e pelle magnetica senza colla, con compromesso fedeltà-throughput e debug della deriva."
+  },
+  "hub.conformalAbstentionSandbox": {
+    "message": "Sandbox astensione e richiesta di aiuto con predizione conforme (12 test unitari)"
+  },
+  "hub.conformalAbstentionSandboxDescription": {
+    "message": "Sandbox Split Conformal Prediction in stile KnowNo in sola libreria standard Python: 12 test unitari, rango esatto Decimal, fallback conservativo +inf per k > n, astensione fail-closed su insieme vuoto senza ripiego su argmax e ricalibrazione su deriva distributiva."
+  },
+  "hub.ruaCh9": {
+    "message": "9. Rilevamento guasti, attribuzione causale e calibrazione conforme (AHA / REFLECT / KnowNo / Guardian)"
+  },
+  "hub.ruaCrossAsync": {
+    "message": "Pratica: Sandbox latenza RUA asincrona ed E-stop"
+  },
+  "hub.ruaCrossConformal": {
+    "message": "Pratica: Sandbox astensione e richiesta di aiuto con predizione conforme"
+  },
+  "hub.skillTree.ch.tactileSimSkins": {
+    "message": "Motori di simulazione visuo-tattile e pelli tattili open source"
+  },
+  "hub.skillTree.ch.fastFlow": {
+    "message": "24. Politiche di Flow Matching veloce e distillazione di consistenza"
+  },
+  "hub.skillTree.ch.wm3dgsScene": {
+    "message": "8. Trasferimento di rendering 3DGS Sim2Real e grafi di scena 3D"
+  },
+  "hub.skillTree.ch.ruaFailure": {
+    "message": "9. Attribuzione dei guasti e allineamento conforme dell'incertezza"
+  },
+  "hub.skillTree.ch.conformalSandbox": {
+    "message": "Sandbox astensione e richiesta di aiuto con predizione conforme"
+  },
+  "hub.skillTree.ch.agileParkour": {
+    "message": "Parkour percettivo e interazione cedevole della parte superiore del corpo"
   },
   "microduck.gallery.standup.title": {
     "message": "Caduto, rialzati di nuovo"

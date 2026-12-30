@@ -7,11 +7,13 @@ import {
   ArrowRight,
   ArrowUpRight,
   Bot,
+  CheckCircle2,
   Cog,
   Compass,
   Cpu,
   Crosshair,
   Film,
+  Footprints,
   Gamepad2,
   Gauge,
   GitCompareArrows,
@@ -24,6 +26,7 @@ import {
   Navigation,
   Route,
   Scale,
+  ScanEye,
   ShieldAlert,
   ShieldCheck,
   Stethoscope,
@@ -150,7 +153,7 @@ export default function HomepageProjects(): React.JSX.Element {
       title: translate({id: 'home.bento.labsTitle', message: '21 个交互实验室游乐场'}),
       description: translate({
         id: 'home.bento.labsDesc',
-        message: '一站汇集安全闯关、VLA 动作分块与三频时序、LIPM 抗推平衡、SysID 标定、MPC/VLN/全身协同 IK 与强化学习微沙盒，即点即玩并支持本地探索打卡。',
+        message: '一站汇集安全闯关与异步 RUA 时延、VLA 动作分块与三频时序、LIPM 抗推平衡、SysID 标定、MPC / MPPI、VLN 拓扑、全身协同 IK 与强化学习微沙盒，支持卡片直达锚点与本地探索打卡。',
       }),
       tag: translate({id: 'home.bento.labsTag', message: '21 个交互组件 · 零配置即玩'}),
       to: '/labs',
@@ -176,13 +179,13 @@ export default function HomepageProjects(): React.JSX.Element {
       id: 'rua',
       span: 5,
       tone: 'teal',
-      kicker: translate({id: 'home.bento.ruaKicker', message: '理论主线 · 9 篇'}),
-      title: translate({id: 'home.bento.ruaTitle', message: 'RUA & Agentic 全栈（0–8 章）'}),
+      kicker: translate({id: 'home.bento.ruaKicker', message: '理论主线 · 10 篇'}),
+      title: translate({id: 'home.bento.ruaTitle', message: 'RUA & Agentic 全栈（0–9 章）'}),
       description: translate({
         id: 'home.bento.ruaDesc',
-        message: '打通从 VLA 到 RUA 范式、低延迟运行时、ROS 2 MCP、多机协同、ReKep 约束规划、实时 Harness 基准到 SafeVLA / CBF-QP 纵深防御。',
+        message: '打通从 VLA 到 RUA 范式、低延迟运行时、ROS 2 MCP、多机协同、ReKep 约束规划、实时 Harness 基准、SafeVLA / CBF-QP 纵深防御到失败归因与共形预测主动求助。',
       }),
-      tag: translate({id: 'home.bento.ruaTag', message: '0–8 章 · 安全护栏与 MCP'}),
+      tag: translate({id: 'home.bento.ruaTag', message: '0–9 章 · 安全护栏、MCP 与共形校准'}),
       to: '/docs/foundations/agentic-robotics/intro',
       icon: ShieldCheck,
       tiers: ['browser', 'cpu'],
@@ -191,11 +194,11 @@ export default function HomepageProjects(): React.JSX.Element {
       id: 'vla',
       span: 7,
       tone: 'violet',
-      kicker: translate({id: 'home.bento.vlaKicker', message: '端到端策略 · 22 章 + 导读'}),
-      title: translate({id: 'home.more.vlaTitle', message: 'VLA 22 章与端侧三频部署'}),
+      kicker: translate({id: 'home.bento.vlaKicker', message: '端到端策略 · 24 章 + 导读'}),
+      title: translate({id: 'home.more.vlaTitle', message: 'VLA 24 章与端侧三频部署'}),
       description: translate({
         id: 'home.more.vlaShort',
-        message: '贯通 15–22 章双臂、跨本体、视触觉（Sparsh / ForceVLA / Tactile-VLA）、软体、空间推理、RL 后训练（SimpleVLA-RL / RLinf / GRPO）、3D 记忆（SpatialVLA / RDT2 / MemoryVLA）与自适应动作分块（A2C2 / AAC / GeoAAC / CA³C / VLA-Rolling），内置 RTC 与三频交互台。',
+        message: '贯通 15–24 章双臂、跨本体、视触觉、软体、空间推理、RL 后训练、3D 记忆、自适应分块、推理加速与量化（VLA-Cache / BitVLA / Spec-VLA）及快速流匹配与一致性蒸馏（Consistency Policy / OneDP / FlowPolicy / ManiFlow），内置 RTC 与三频交互台。',
       }),
       tag: translate({id: 'home.bento.vlaTag', message: '1 / 50 / 500 Hz · SPSC & RTC'}),
       to: '/docs/foundations/vla/edge-deployment-and-tri-rate-architecture',
@@ -244,7 +247,7 @@ export default function HomepageProjects(): React.JSX.Element {
     },
   ];
 
-  // Tier 3: 18 symmetric directory cards (desktop 6x3, tablet 9x2).
+  // Tier 3: 21 symmetric directory cards (all=21 / browser=14 / cpu=18 / gpu=6 / real=6 — zero orphans).
   const topics: TopicProject[] = [
     {
       title: translate({id: 'home.more.ruaTitle', message: 'RUA 机械臂 MCP 沙盒'}),
@@ -317,6 +320,16 @@ export default function HomepageProjects(): React.JSX.Element {
       tiers: ['browser', 'cpu'],
     },
     {
+      title: translate({id: 'home.more.conformalTitle', message: '共形预测主动求助沙盒'}),
+      description: translate({
+        id: 'home.more.conformalShort',
+        message: '纯标准库 KnowNo 风格 Split Conformal 沙盒与 12 项单测，验证 Decimal 精确分位数秩、k > n 保守兜底、空集 fail-closed 拒回退 argmax 与分布漂移重校准。',
+      }),
+      to: '/docs/practices/robot-arm/conformal-abstention-sandbox',
+      icon: CheckCircle2,
+      tiers: ['cpu'],
+    },
+    {
       title: translate({id: 'home.more.lipmTitle', message: 'LIPM 抗推平衡与交互实验室'}),
       description: translate({
         id: 'home.more.lipmShort',
@@ -384,7 +397,27 @@ export default function HomepageProjects(): React.JSX.Element {
       }),
       to: '/docs/overview/embodied-debugging-playbook',
       icon: Stethoscope,
-      tiers: ['cpu', 'real'],
+      tiers: ['cpu', 'gpu', 'real'],
+    },
+    {
+      title: translate({id: 'home.more.tactileSimTitle', message: '视触觉仿真引擎与开源触觉皮肤'}),
+      description: translate({
+        id: 'home.more.tactileSimShort',
+        message: '拆解 TACTO、Taxim、GPU IPC 软体联合仿真 TacEx 与无胶快换磁感应皮肤 AnySkin 的保真度—吞吐权衡、选型矩阵与漂移排错清单。',
+      }),
+      to: '/docs/foundations/perception/tactile-simulation-and-skins',
+      icon: ScanEye,
+      tiers: ['cpu', 'gpu', 'real'],
+    },
+    {
+      title: translate({id: 'home.more.agileParkourTitle', message: '感知跑酷与柔顺上肢交互前沿'}),
+      description: translate({
+        id: 'home.more.agileParkourShort',
+        message: '串联 Extreme Parkour、PHP 深度视觉跑酷、KungfuBot / PBHC 物理自适应跟踪与 GentleHumanoid 上肢弹簧阻抗柔顺安全交互。',
+      }),
+      to: '/docs/practices/humanoid/motion-tracking/agile-parkour-and-compliance',
+      icon: Footprints,
+      tiers: ['gpu', 'real'],
     },
     {
       title: translate({id: 'home.more.sim2simTitle', message: '四足 Sim2Sim / Sim2Real 验证手册'}),
@@ -578,7 +611,7 @@ export default function HomepageProjects(): React.JSX.Element {
           </div>
         )}
 
-        {/* Tier 3: 18 symmetric directory cards (desktop 6x3, tablet 9x2) */}
+        {/* Tier 3: 21 symmetric directory cards (all=21 / browser=14 / cpu=18 / gpu=6 / real=6) */}
         {visibleTopics.length > 0 && (
           <div className={styles.tierSection}>
             <div className={styles.subHeader}>
