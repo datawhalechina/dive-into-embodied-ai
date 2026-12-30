@@ -53,6 +53,7 @@ const sources = [
   ...walk('src/components/docs/practices/LipmBalancePlayground').filter(file => /\.tsx?$/.test(file)),
   ...walk('src/components/docs/practices/VlnTopoPlayground').filter(file => /\.tsx?$/.test(file)),
   ...walk('src/components/docs/practices/RekepConstraintPlayground').filter(file => /\.tsx?$/.test(file)),
+  ...walk('src/components/docs/practices/SafetyEnvelopePlayground').filter(file => /\.tsx?$/.test(file)),
   ...walk('src/components/docs/foundations/vla/TriRateTimelinePlayground').filter(file => /\.tsx?$/.test(file)),
   ...walk('src/components/docs/foundations/vla/ActionChunkingPlayground').filter(file => /\.tsx?$/.test(file)),
 ];

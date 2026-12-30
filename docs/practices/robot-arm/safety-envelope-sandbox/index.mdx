@@ -6,6 +6,8 @@ displayed_sidebar: practicesRobotArmSidebar
 description: "基于纯 Python 3 标准库的协作机器人物理安全包络教学沙盒（ISO/TS 15066 直觉）：两体碰撞能量/力/压强与夹挤对比、反射惯量折算、SSM 保护性分离距离与闭式速度反解、100 Hz 确定性制动仿真、免节流急停锁存与 16 项单测。"
 ---
 
+import SafetyEnvelopePlayground from '@site/src/components/docs/practices/SafetyEnvelopePlayground';
+
 # 协作机器人物理安全包络与碰撞能量沙盒
 
 在 [物理安全工程与故障树分析](/docs/foundations/hardware/physical-safety-and-fault-trees) 中，我们系统推导了协作应用安全框架下的 SSM 保护性分离距离方程、两体弹簧-质量碰撞峰值力公式、反射转子惯量折算，以及硬接线 STO / SS1 与失电抱闸防坠落时序。但只读公式与表格，很难在工程直觉上回答四个具体问题：
@@ -62,6 +64,18 @@ flowchart TB
 | [`rekep-constraint-sandbox`](/docs/practices/robot-arm/rekep-constraint-sandbox) | 2D $\mathrm{SE}(2)$ 轨迹优化 | 刚体附着、阻尼 LM 防隧穿绕障、冲突拒收与有界回溯监控 | `clear_fault_latch()` 显式有限观测解锁 |
 | **本沙盒 `safety-envelope-sandbox`** | **`100 Hz` 1D 逼近/制动与解析包络** | **SSM 分离距离与闭式反解、两体碰撞力/压强与夹挤、反射惯量、减速度违背与抱闸滞后坠落** | **严格 `operator_ack is True`**（拒收 `1` / `"true"` 等真值），停稳后仅进入 `SAFE_IDLE` |
 | [`cbf-safety-filter-sandbox`](/docs/practices/robot-arm/cbf-safety-filter-sandbox) | `100 Hz` 2D 点质量速度级 CBF-QP | 圆盘 + 盒边界前向不变性、可选漂移与执行器饱和、精确 2D KKT 求解、对称死锁检测与真实不可行 `fail-closed` | 严格 `operator_ack is True` 且全部屏障 $h_i(x) \ge 0$ |
+
+### 1.2 交互式浏览器演示台：协作机器人物理安全包络与碰撞能量 \{#interactive-playground}
+
+下方交互演示台在浏览器端以纯 TypeScript（零外部依赖）1:1 镜像本沙盒的 `models.py`、`simulator.py` 与 `run_sandbox.py`。支持一键切换 6 组教学预设（`nominal_cruise`、`overspeed_collision`、夹挤 `Case B`、软缓冲锐边 `Case E vs D`、`stale_frame_margin` 与 `decel_fault`），实时调节机械臂速度 $v_r$、等效质量 $m_R$、有效接触面积 $A_{\text{eff}}$（`cm²` / `m²`）、缓冲层刚度 $k_R$（含刚性 $+\infty$ 开关）、传感帧龄 `frame_age_s`（`0.00–0.35 s`，超 `0.25 s` 触发 `FRAME_STALE` 锁存）、当前间距 $S_{\text{sep}}$ 与抱闸滞后 $t_{\text{lag}}$；动态联动瞬态自由回弹 vs 准静态夹挤模式与 `5.0 vs 1.5 m/s²` 制动减速度对照，并在页面下方提供可交互的 **100 Hz 免节流急停旁路与严格布尔复位微演练**。
+
+<SafetyEnvelopePlayground />
+
+:::note[浏览器代理 vs Python CLI 对照边界与免责声明]
+- **严格数值对齐的核心仿真内核**：约化质量 `reduced_mass`（含 $m_H = +\infty$ 夹挤退化）、串联刚度 `series_stiffness`（含 $k_R = +\infty$ 刚性壳）、反射惯量等效质量 `effective_rotational_mass`、双约束碰撞评估 `evaluate_impact`（含 `rel_tol = 1e-12` 的 `limiting_factor` 判定）、SSM 保护性分离距离 `compute_ssm_distance`、分子有理化去抵消闭式反解 `ssm_max_robot_speed`、`100 Hz` 确定性梯形积分与减速度包络校验、帧龄 `fail-closed` 门控、免节流急停锁存、严格 `operator_ack === true`（对应 Python `operator_ack is True`）复位进入 `SAFE_IDLE`，以及抱闸滞后自由落体诊断 `diagnose_brake_drop` 均逐项镜像 Python 源码。本轮使用 `node --experimental-strip-types` 直接对照 `python3 run_sandbox.py --experiment all --json` 校验全部 7 项实验（共 **295** 个浮点/数值字段），最大绝对误差实测为 **0**（远低于 $10^{-10}$ 门禁阈值），其中 `decel_fault` 制动距离比值为 `3.33359375×`。
+- **有意保留的交互与范围差异**：浏览器端在内存中维护实时状态与曲线（不读写本地 JSONL 文件）；交互曲线图为直观对比额外绘制了当前滑块参数下的未防护 / 仅 PFL / SSM+PFL 曲线及 `5.0 vs 1.5 m/s²` 对照曲线，所有点位均由同一个 `100 Hz` `SafetyEnvelopeSimulator` 实时算出，不含手工伪造插值；全部 16 项确定性 `unittest` 单测（含 AST 纯标准库与禁动态执行审计）仍以第 3、4 节 Python CLI 为准。
+- **合成教学参数与合规免责声明**：本组件及文档中的 `100.0 N`、`250.0 kPa`、`20 cm² / 2 cm²`、`k_H = 40 kN/m`、`40 ms → 7.85 mm` 等全部为**明确标注的合成教学示例参数**，**不包含**受版权保护的 ISO/TS 15066:2016 附录 A（或 ISO 10218-2:2025）29 个人体部位力/压强限值表，**不可替代**认证安全 PLC、硬接线 STO / SS1 回路或生物力学测力计实测。
+:::
 
 ## 2. 核心数学模型与闭式反解 \{#math-models}
 

@@ -5966,5 +5966,383 @@
   },
   "rekepConstraintPlayground.noLabel": {
     "message": "False"
+  },
+  "safetyEnvelopePlayground.eyebrow": {
+    "message": "Interactive Physical Safety Envelope Lab · Pure TypeScript 100 Hz Analytical Proxy"
+  },
+  "safetyEnvelopePlayground.title": {
+    "message": "Cobot Physical Safety Envelope & Collision Energy Live Lab"
+  },
+  "safetyEnvelopePlayground.disclaimer": {
+    "message": "Pedagogical disclaimer: All thresholds and contact parameters (100.0 N, 250.0 kPa, 20 cm² / 2 cm², k_H = 40 kN/m, etc.) are synthetic pedagogical example parameters. They never embed copyrighted ISO/TS 15066:2016 Annex A (or ISO 10218-2:2025) 29-body-region force/pressure limit tables, and cannot replace certified safety PLCs, hardwired STO/SS1 loops, or biofidelic dynamometer tests."
+  },
+  "safetyEnvelopePlayground.controlsRegionLabel": {
+    "message": "Safety envelope pedagogical presets and reset"
+  },
+  "safetyEnvelopePlayground.presetsLabel": {
+    "message": "6 reproducible pedagogical presets"
+  },
+  "safetyEnvelopePlayground.resetPreset": {
+    "message": "Reset preset"
+  },
+  "safetyEnvelopePlayground.preset.nominalCruise": {
+    "message": "Nominal cruise nominal_cruise"
+  },
+  "safetyEnvelopePlayground.preset.overspeedCollision": {
+    "message": "Overspeed contrast overspeed_collision"
+  },
+  "safetyEnvelopePlayground.preset.clampingB": {
+    "message": "Clamping degeneration Case B"
+  },
+  "safetyEnvelopePlayground.preset.sharpEdgeE": {
+    "message": "Padded sharp edge Case E vs D"
+  },
+  "safetyEnvelopePlayground.preset.staleFrameMargin": {
+    "message": "Stale frame margin stale_frame_margin"
+  },
+  "safetyEnvelopePlayground.preset.decelFault": {
+    "message": "Decel fault decel_fault"
+  },
+  "safetyEnvelopePlayground.presetHint.nominalCruise": {
+    "message": "Low-speed collaborative cruise (v_r = 0.25 m/s, age = 0.02 s, S_sep = 2.00 m) stays well outside the SSM boundary. Increase sensor frame age or shrink separation to see how the safety margin gets consumed."
+  },
+  "safetyEnvelopePlayground.presetHint.overspeedCollision": {
+    "message": "Contrasts three protection layers at 0.80 m/s approach: unprotected impacts at 198.5 N (over limit); PFL-only caps speed to 0.403 m/s and still hits at 100.0 N; SSM + PFL maintains 0.282 m min separation with zero contact."
+  },
+  "safetyEnvelopePlayground.presetHint.clampingB": {
+    "message": "For the same 4 kg lightweight arm at 0.50 m/s, once the human is pinned against a rigid benchtop (quasi-static clamping, m_H = +∞), reduced mass μ jumps from 1.538 kg to 4.000 kg, peak force surges from 124.0 N to 200.0 N, and v_rel,max drops to 0.250 m/s."
+  },
+  "safetyEnvelopePlayground.presetHint.sharpEdgeE": {
+    "message": "Soft padding (k_R = 12 kN/m) lowers total peak force to 67.9 N (below the 100 N synthetic limit), yet shrinking contact area from 20 cm² (Case D) to 2 cm² (Case E) spikes peak pressure 10× to 339.7 kPa (above 250 kPa). Click \"Blunt 20 cm² (D)\" to compare."
+  },
+  "safetyEnvelopePlayground.presetHint.staleFrameMargin": {
+    "message": "At v_r = 0.60 m/s, raising frame age from 0.00 s to 0.25 s inflates S_p from 0.518 m to 1.068 m; exceeding 0.25 s (currently 0.30 s) triggers an immediate fail-closed FRAME_STALE latch and clamps v_ssm_cap to zero."
+  },
+  "safetyEnvelopePlayground.presetHint.decelFault": {
+    "message": "Nominal 5.0 m/s² braking stops in 0.064 m; degrading to 1.5 m/s² stretches stopping distance to 0.213 m (3.33×), continuously latching DECEL_ENVELOPE_VIOLATION without faking stronger brakes via software alarms."
+  },
+  "safetyEnvelopePlayground.badge.safe": {
+    "message": "Safe · Within synthetic envelope"
+  },
+  "safetyEnvelopePlayground.badge.stale": {
+    "message": "FRAME_STALE · Latched stop"
+  },
+  "safetyEnvelopePlayground.badge.decel": {
+    "message": "DECEL_FAULT · Degraded alert"
+  },
+  "safetyEnvelopePlayground.badge.pressure": {
+    "message": "Pressure-first breach · PFL fault"
+  },
+  "safetyEnvelopePlayground.badge.force": {
+    "message": "Force/pressure breach · PFL fault"
+  },
+  "safetyEnvelopePlayground.badge.ssmWarn": {
+    "message": "SSM active · Margin breached"
+  },
+  "safetyEnvelopePlayground.paramsHeading": {
+    "message": "Live Physics & Monitor Parameters"
+  },
+  "safetyEnvelopePlayground.contactModeLabel": {
+    "message": "Collision contact constraint mode"
+  },
+  "safetyEnvelopePlayground.modeTransient": {
+    "message": "Transient free recoil (m_H=2.5)"
+  },
+  "safetyEnvelopePlayground.modeClamping": {
+    "message": "Quasi-static clamping (m_H=+∞)"
+  },
+  "safetyEnvelopePlayground.decelModeLabel": {
+    "message": "Braking deceleration contrast"
+  },
+  "safetyEnvelopePlayground.decelNominal": {
+    "message": "Nominal 5.0 m/s²"
+  },
+  "safetyEnvelopePlayground.decelDegraded": {
+    "message": "Degraded 1.5 m/s²"
+  },
+  "safetyEnvelopePlayground.speedLabel": {
+    "message": "Robot speed v_r"
+  },
+  "safetyEnvelopePlayground.massLabel": {
+    "message": "Effective mass m_R"
+  },
+  "safetyEnvelopePlayground.areaLabel": {
+    "message": "Effective contact area A_eff"
+  },
+  "safetyEnvelopePlayground.areaChipD": {
+    "message": "Blunt 20 cm² (D)"
+  },
+  "safetyEnvelopePlayground.areaChipE": {
+    "message": "Sharp 2 cm² (E)"
+  },
+  "safetyEnvelopePlayground.stiffnessLabel": {
+    "message": "Padding stiffness k_R"
+  },
+  "safetyEnvelopePlayground.rigidShellToggle": {
+    "message": "Rigid shell (k_R = +∞, unpadded)"
+  },
+  "safetyEnvelopePlayground.rigidShellHint": {
+    "message": "Uncheck to adjust k_R and observe series equivalent stiffness 1/k = 1/k_H + 1/k_R (k_H = 40 kN/m)."
+  },
+  "safetyEnvelopePlayground.keffPrefix": {
+    "message": "Series equivalent stiffness k_eff"
+  },
+  "safetyEnvelopePlayground.frameAgeLabel": {
+    "message": "Sensor frame age frame_age_s"
+  },
+  "safetyEnvelopePlayground.sepLabel": {
+    "message": "Current separation S_sep"
+  },
+  "safetyEnvelopePlayground.brakeLagLabel": {
+    "message": "Brake-closing lag t_lag"
+  },
+  "safetyEnvelopePlayground.verdictStaleTitle": {
+    "message": "FRAME_STALE latched (fail-closed)"
+  },
+  "safetyEnvelopePlayground.verdictStaleBody": {
+    "message": "Sensor frame age exceeds the 0.25 s ceiling; v_ssm_cap is clamped to zero and E-stop is latched. Lower frame_age_s to ≤ 0.25 s before attempting manual reset in the drill below."
+  },
+  "safetyEnvelopePlayground.verdictPressureFirstTitle": {
+    "message": "Force passes yet peak pressure breaches first"
+  },
+  "safetyEnvelopePlayground.verdictPressureFirstBody": {
+    "message": "F_max = {f} N ≤ 100.0 N, but p_max = {p} kPa > 250.0 kPa (limiting_factor = pressure). Enlarge contact area or chamfer sharp edges to lower peak pressure."
+  },
+  "safetyEnvelopePlayground.verdictForceTitle": {
+    "message": "Collision peak force or pressure over limit"
+  },
+  "safetyEnvelopePlayground.verdictForceBody": {
+    "message": "Current relative speed {v} m/s exceeds dual-constraint ceiling v_rel,max = {vmax} m/s (limiting side: {lim})."
+  },
+  "safetyEnvelopePlayground.verdictDecelTitle": {
+    "message": "DECEL_ENVELOPE_VIOLATION deceleration fault"
+  },
+  "safetyEnvelopePlayground.verdictDecelBody": {
+    "message": "Actual braking deceleration 1.5 m/s² is below required 5.0 m/s², stretching stopping distance by {ratio}×; fault is latched while preserving true degraded physics."
+  },
+  "safetyEnvelopePlayground.verdictSsmTitle": {
+    "message": "SSM protective stop boundary reached"
+  },
+  "safetyEnvelopePlayground.verdictSsmBody": {
+    "message": "Current separation S_sep = {sep} m ≤ S_p = {sp} m; closed-form inversion caps safe speed at v_ssm_cap = {vcap} m/s."
+  },
+  "safetyEnvelopePlayground.verdictSafeTitle": {
+    "message": "Within synthetic pedagogical safety envelope"
+  },
+  "safetyEnvelopePlayground.verdictSafeBody": {
+    "message": "S_sep > S_p and both impact force and pressure stay under synthetic teaching budgets (educational intuition only, not compliance certification)."
+  },
+  "safetyEnvelopePlayground.limiting.force": {
+    "message": "Force-limited (force)"
+  },
+  "safetyEnvelopePlayground.limiting.pressure": {
+    "message": "Pressure-limited (pressure)"
+  },
+  "safetyEnvelopePlayground.limiting.tie": {
+    "message": "Force & pressure tie (tie)"
+  },
+  "safetyEnvelopePlayground.kpi.muEk": {
+    "message": "Reduced mass μ / Energy E_k"
+  },
+  "safetyEnvelopePlayground.kpi.force": {
+    "message": "Peak force F_max / 100 N"
+  },
+  "safetyEnvelopePlayground.kpi.pressure": {
+    "message": "Peak pressure p_max / 250 kPa"
+  },
+  "safetyEnvelopePlayground.kpi.vmax": {
+    "message": "Dual-limit speed v_rel,max"
+  },
+  "safetyEnvelopePlayground.kpi.ssm": {
+    "message": "Separation S_p / Margin"
+  },
+  "safetyEnvelopePlayground.kpi.vcapStop": {
+    "message": "v_ssm_cap / Stop dist"
+  },
+  "safetyEnvelopePlayground.kpi.clampingNote": {
+    "message": "Clamping μ = m_R"
+  },
+  "safetyEnvelopePlayground.kpi.transientNote": {
+    "message": "m_H = 2.5 kg"
+  },
+  "safetyEnvelopePlayground.kpi.staleNote": {
+    "message": "Stale frame zero-clamped"
+  },
+  "safetyEnvelopePlayground.chart1.heading": {
+    "message": "(a) Kinetic Energy, Peak Force & Peak Pressure Threshold Gauges"
+  },
+  "safetyEnvelopePlayground.chart1.badge": {
+    "message": "Synthetic limits · Not ISO Annex A"
+  },
+  "safetyEnvelopePlayground.chart1.aria": {
+    "message": "Threshold gauges for collision kinetic energy E_k, peak force F_max, and peak pressure p_max showing 100 N and 250 kPa synthetic teaching limit lines and the active limiting_factor."
+  },
+  "safetyEnvelopePlayground.chart1.energyLabel": {
+    "message": "Collision kinetic energy E_k (Case B ref = 0.500 J)"
+  },
+  "safetyEnvelopePlayground.chart1.forceLabel": {
+    "message": "Peak contact force F_max (synthetic ceiling 100.0 N)"
+  },
+  "safetyEnvelopePlayground.chart1.pressureLabel": {
+    "message": "Peak contact pressure p_max (synthetic ceiling 250.0 kPa)"
+  },
+  "safetyEnvelopePlayground.chart1.exceeded": {
+    "message": "Exceeded!"
+  },
+  "safetyEnvelopePlayground.chart1.within": {
+    "message": "Within limit"
+  },
+  "safetyEnvelopePlayground.chart1.speedNote": {
+    "message": "v_max,F={vf} m/s · v_max,p={vp} m/s · Limiting: {lim}"
+  },
+  "safetyEnvelopePlayground.chart2.heading": {
+    "message": "(b) SSM Separation Stacked Breakdown & Closed-Form v_ssm_cap"
+  },
+  "safetyEnvelopePlayground.chart2.badge": {
+    "message": "v_h=1.60 · T_r=0.10 s · a=5.0 m/s²"
+  },
+  "safetyEnvelopePlayground.chart2.aria": {
+    "message": "Stacked SSM protective separation breakdown comparing current sensor frame age against the zero-age baseline across S_h, S_r, S_s, and Z_d+Z_r relative to the current separation S_sep line."
+  },
+  "safetyEnvelopePlayground.chart2.currentLabel": {
+    "message": "Current frame age={age} s"
+  },
+  "safetyEnvelopePlayground.chart2.baselineLabel": {
+    "message": "Zero-age baseline age=0.00 s"
+  },
+  "safetyEnvelopePlayground.chart2.stalePill": {
+    "message": "FRAME_STALE zero-clamped"
+  },
+  "safetyEnvelopePlayground.chart2.legendSh": {
+    "message": "S_h human travel"
+  },
+  "safetyEnvelopePlayground.chart2.legendSr": {
+    "message": "S_r reaction travel"
+  },
+  "safetyEnvelopePlayground.chart2.legendSs": {
+    "message": "S_s braking distance"
+  },
+  "safetyEnvelopePlayground.chart2.legendMargin": {
+    "message": "C + Z_d + Z_r margin (0.07 m)"
+  },
+  "safetyEnvelopePlayground.chart2.legendSep": {
+    "message": "Current S_sep"
+  },
+  "safetyEnvelopePlayground.chart2.inverseNote": {
+    "message": "Inverse round-trip |v_inv - v_r| = {err} m/s (v_ssm_cap = {vcap}, v_pfl_cap = {vpfl} m/s)"
+  },
+  "safetyEnvelopePlayground.chart3.heading": {
+    "message": "(c) 100 Hz E-Stop & Protective Braking Velocity–Distance Curves"
+  },
+  "safetyEnvelopePlayground.chart3.badge": {
+    "message": "dt = 0.01 s trapezoidal integration"
+  },
+  "safetyEnvelopePlayground.chart3.aria": {
+    "message": "100 Hz protective braking velocity-distance curves comparing unprotected impact, PFL-only contact, SSM+PFL early stop, and nominal 5.0 vs degraded 1.5 m/s² curves; focus markers to inspect coordinates."
+  },
+  "safetyEnvelopePlayground.chart3.legendUnprot": {
+    "message": "Unprotected (direct impact)"
+  },
+  "safetyEnvelopePlayground.chart3.legendPfl": {
+    "message": "PFL-only speed cap"
+  },
+  "safetyEnvelopePlayground.chart3.legendSsm": {
+    "message": "SSM + PFL combined"
+  },
+  "safetyEnvelopePlayground.chart3.legendNom": {
+    "message": "Nominal 5.0 m/s²"
+  },
+  "safetyEnvelopePlayground.chart3.legendDeg": {
+    "message": "Degraded 1.5 m/s²"
+  },
+  "safetyEnvelopePlayground.chart3.tagWall": {
+    "message": "Human wall"
+  },
+  "safetyEnvelopePlayground.chart3.tagSsmStop": {
+    "message": "SSM stop"
+  },
+  "safetyEnvelopePlayground.chart3.tagDegStop": {
+    "message": "Degraded {ratio}×"
+  },
+  "safetyEnvelopePlayground.chart3.inspectHint": {
+    "message": "Click or keyboard-focus any curve endpoint to inspect 100 Hz position, speed, and time"
+  },
+  "safetyEnvelopePlayground.chart3.inspectFmt": {
+    "message": "Endpoint [{tag}]: x = {x} m · v = {v} m/s · t = {t} s"
+  },
+  "safetyEnvelopePlayground.dropStripText": {
+    "message": "Brake-closing lag free-fall diagnostic (t_lag = {ms} ms, m_R = {m} kg): firing STO while waiting for spring brake closure on a non-self-locking vertical axis yields free-fall drop h_drop = {h} mm, impact speed v_drop = {v} m/s, kinetic energy gain ΔE = {e} J → recommended stop mode: {hint}."
+  },
+  "safetyEnvelopePlayground.drill.heading": {
+    "message": "100 Hz Unthrottled E-Stop Bypass & Strict Boolean Reset Micro-Drill"
+  },
+  "safetyEnvelopePlayground.drill.triggerBtn": {
+    "message": "Trigger E-stop (+0.01 s inside 0.05 s window)"
+  },
+  "safetyEnvelopePlayground.drill.stepBtn": {
+    "message": "Step 0.05 s"
+  },
+  "safetyEnvelopePlayground.drill.haltBtn": {
+    "message": "Step until standstill"
+  },
+  "safetyEnvelopePlayground.drill.cruiseBtn": {
+    "message": "Send cruise cmd 0.60 m/s"
+  },
+  "safetyEnvelopePlayground.drill.resetTrueBtn": {
+    "message": "Strict reset reset_estop(true)"
+  },
+  "safetyEnvelopePlayground.drill.armBtn": {
+    "message": "Explicit arm(true)"
+  },
+  "safetyEnvelopePlayground.drill.restartBtn": {
+    "message": "Reset drill"
+  },
+  "safetyEnvelopePlayground.drill.invalidLabel": {
+    "message": "Test invalid / non-boolean truthy acks (all must return false):"
+  },
+  "safetyEnvelopePlayground.drill.logReady": {
+    "message": "Pre-warmed to tick=50 (t=0.50 s, just accepted 0.60 m/s cruise command; throttle window active until 0.55 s)."
+  },
+  "safetyEnvelopePlayground.drill.logEstop": {
+    "message": "tick={tick} (+{gap} s after last accepted command, inside 0.05 s throttle window): unthrottled E-stop bypass immediately latches ESTOP_LATCHED."
+  },
+  "safetyEnvelopePlayground.drill.logStep": {
+    "message": "Stepped to tick={tick} (t={t} s), state={state}, v_r={v} m/s."
+  },
+  "safetyEnvelopePlayground.drill.logCruise": {
+    "message": "Sent v_cmd=0.60 m/s: state={state}, actual v_r={v} m/s (SAFE_IDLE prohibits auto-restart)."
+  },
+  "safetyEnvelopePlayground.drill.logRejectMoving": {
+    "message": "reset_estop(true) → false (rejected: robot not at standstill, current v_r={v} m/s)."
+  },
+  "safetyEnvelopePlayground.drill.logRejectFault": {
+    "message": "reset_estop(true) → false (rejected: frame_age_s > 0.25 s, fault_cleared=false)."
+  },
+  "safetyEnvelopePlayground.drill.logRejectInvalid": {
+    "message": "reset_estop({val}) → false (rejected: strictly requires operator_ack === true; latch remains active)."
+  },
+  "safetyEnvelopePlayground.drill.logResetOk": {
+    "message": "reset_estop(true) → true (latch cleared; transitioned to zero-speed SAFE_IDLE standby, not directly to ARMED)."
+  },
+  "safetyEnvelopePlayground.drill.logArmed": {
+    "message": "arm(true) → true (explicitly re-armed into ARMED)."
+  },
+  "safetyEnvelopePlayground.diag.title": {
+    "message": "Reference Numerical Tables (Cases A–E, Reflected Inertia, Padding & SSM T_r Sweep)"
+  },
+  "safetyEnvelopePlayground.diag.show": {
+    "message": "Show tables"
+  },
+  "safetyEnvelopePlayground.diag.hide": {
+    "message": "Hide tables"
+  },
+  "safetyEnvelopePlayground.diag.casesHeading": {
+    "message": "1. clamping_vs_transient (Cases A–E, v_rel = 0.50 m/s)"
+  },
+  "safetyEnvelopePlayground.diag.inertiaHeading": {
+    "message": "2. Reflected Rotor Inertia & Padding Stiffness Sweeps"
+  },
+  "safetyEnvelopePlayground.diag.ssmHeading": {
+    "message": "3. SSM Reaction Time T_r Sweep & Closed-Form Inverse Round-Trip Error (v_h=1.60, v_r=0.80, a=5.00)"
   }
 }

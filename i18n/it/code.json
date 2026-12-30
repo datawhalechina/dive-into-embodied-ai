@@ -6103,5 +6103,383 @@
   },
   "rekepConstraintPlayground.noLabel": {
     "message": "False"
+  },
+  "safetyEnvelopePlayground.eyebrow": {
+    "message": "Laboratorio interattivo sull'inviluppo di sicurezza fisico · Proxy analitico 100 Hz in puro TypeScript"
+  },
+  "safetyEnvelopePlayground.title": {
+    "message": "Laboratorio interattivo: inviluppo di sicurezza fisico ed energia d'urto per robot collaborativi"
+  },
+  "safetyEnvelopePlayground.disclaimer": {
+    "message": "Avviso didattico: tutte le soglie e i parametri di contatto (100.0 N, 250.0 kPa, 20 cm² / 2 cm², k_H = 40 kN/m, ecc.) sono parametri esemplificativi sintetici a scopo didattico; non includono in alcun modo le tabelle protette da copyright dei limiti di forza/pressione sui 29 distretti corporei dell'Appendice A della ISO/TS 15066:2016 (o ISO 10218-2:2025) e non sostituiscono PLC di sicurezza certificati, circuiti STO/SS1 cablati o misure con dinamometro biomeccanico."
+  },
+  "safetyEnvelopePlayground.controlsRegionLabel": {
+    "message": "Preset didattici di sicurezza e ripristino"
+  },
+  "safetyEnvelopePlayground.presetsLabel": {
+    "message": "6 preset didattici riproducibili"
+  },
+  "safetyEnvelopePlayground.resetPreset": {
+    "message": "Ripristina preset corrente"
+  },
+  "safetyEnvelopePlayground.preset.nominalCruise": {
+    "message": "Crociera nominale nominal_cruise"
+  },
+  "safetyEnvelopePlayground.preset.overspeedCollision": {
+    "message": "Confronto sovravelocità overspeed_collision"
+  },
+  "safetyEnvelopePlayground.preset.clampingB": {
+    "message": "Schiacciamento Case B"
+  },
+  "safetyEnvelopePlayground.preset.sharpEdgeE": {
+    "message": "Spigolo vivo ammortizzato Case E vs D"
+  },
+  "safetyEnvelopePlayground.preset.staleFrameMargin": {
+    "message": "Età fotogramma esaurita stale_frame_margin"
+  },
+  "safetyEnvelopePlayground.preset.decelFault": {
+    "message": "Degrado frenata decel_fault"
+  },
+  "safetyEnvelopePlayground.presetHint.nominalCruise": {
+    "message": "Crociera collaborativa a bassa velocità (v_r = 0.25 m/s, age = 0.02 s, S_sep = 2.00 m), ben oltre il confine protettivo SSM. Prova ad aumentare l'età del fotogramma percettivo o a ridurre la separazione per osservare l'erosione del margine."
+  },
+  "safetyEnvelopePlayground.presetHint.overspeedCollision": {
+    "message": "Confronta tre livelli di protezione in avvicinamento a 0.80 m/s: senza protezione urto a 198.5 N (fuori soglia); solo PFL limita a 0.403 m/s ma tocca a 100.0 N; SSM + PFL combinati mantengono una distanza minima di 0.282 m a contatto zero."
+  },
+  "safetyEnvelopePlayground.presetHint.clampingB": {
+    "message": "Con lo stesso braccio leggero da 4 kg a 0.50 m/s, quando il corpo umano è bloccato contro un banco rigido in schiacciamento quasi-statico (m_H = +∞), la massa ridotta μ balza da 1.538 kg a 4.000 kg, la forza di picco sale da 124.0 N a 200.0 N e v_rel,max scende a 0.250 m/s."
+  },
+  "safetyEnvelopePlayground.presetHint.sharpEdgeE": {
+    "message": "Lo strato morbido (k_R = 12 kN/m) abbatte la forza di picco totale a 67.9 N (sotto il limite sintetico di 100 N), ma riducendo l'area di contatto dai 20 cm² di Case D ai 2 cm² di Case E la pressione di picco decuplica a 339.7 kPa (oltre la soglia di 250 kPa). Clicca «Smussato 20 cm² (D)» per confrontare."
+  },
+  "safetyEnvelopePlayground.presetHint.staleFrameMargin": {
+    "message": "A v_r = 0.60 m/s, trascinare l'età del fotogramma da 0.00 s a 0.25 s dilata S_p da 0.518 m a 1.068 m; superata la soglia di 0.25 s (attualmente 0.30 s), il monitor di sicurezza esegue immediatamente il blocco fail-closed FRAME_STALE e azzera v_ssm_cap."
+  },
+  "safetyEnvelopePlayground.presetHint.decelFault": {
+    "message": "Con decelerazione nominale di 5.0 m/s² lo spazio di frenata è 0.064 m; degradando a 1.5 m/s² si allunga a 0.213 m (3.33×), attivando in modo continuo il latch DECEL_ENVELOPE_VIOLATION senza mai falsificare via software una forza frenante maggiore."
+  },
+  "safetyEnvelopePlayground.badge.safe": {
+    "message": "Sicuro · Entro inviluppo didattico"
+  },
+  "safetyEnvelopePlayground.badge.stale": {
+    "message": "FRAME_STALE · Arresto con latch"
+  },
+  "safetyEnvelopePlayground.badge.decel": {
+    "message": "DECEL_FAULT · Allarme degrado"
+  },
+  "safetyEnvelopePlayground.badge.pressure": {
+    "message": "Pressione oltre soglia · Violazione PFL"
+  },
+  "safetyEnvelopePlayground.badge.force": {
+    "message": "Forza oltre soglia · Violazione PFL"
+  },
+  "safetyEnvelopePlayground.badge.ssmWarn": {
+    "message": "SSM attivo · Separazione insufficiente"
+  },
+  "safetyEnvelopePlayground.paramsHeading": {
+    "message": "Parametri fisici e di monitoraggio in tempo reale"
+  },
+  "safetyEnvelopePlayground.contactModeLabel": {
+    "message": "Modalità di vincolo al contatto"
+  },
+  "safetyEnvelopePlayground.modeTransient": {
+    "message": "Urto libero transitorio (m_H=2.5)"
+  },
+  "safetyEnvelopePlayground.modeClamping": {
+    "message": "Schiacciamento quasi-statico (m_H=+∞)"
+  },
+  "safetyEnvelopePlayground.decelModeLabel": {
+    "message": "Confronto decelerazione di frenata"
+  },
+  "safetyEnvelopePlayground.decelNominal": {
+    "message": "Nominale 5.0 m/s²"
+  },
+  "safetyEnvelopePlayground.decelDegraded": {
+    "message": "Degradata 1.5 m/s²"
+  },
+  "safetyEnvelopePlayground.speedLabel": {
+    "message": "Velocità del robot v_r"
+  },
+  "safetyEnvelopePlayground.massLabel": {
+    "message": "Massa equivalente m_R"
+  },
+  "safetyEnvelopePlayground.areaLabel": {
+    "message": "Area effettiva di contatto A_eff"
+  },
+  "safetyEnvelopePlayground.areaChipD": {
+    "message": "Smussato 20 cm² (D)"
+  },
+  "safetyEnvelopePlayground.areaChipE": {
+    "message": "Spigolo vivo 2 cm² (E)"
+  },
+  "safetyEnvelopePlayground.stiffnessLabel": {
+    "message": "Rigidezza ammortizzante k_R"
+  },
+  "safetyEnvelopePlayground.rigidShellToggle": {
+    "message": "Guscio rigido (k_R = +∞, senza ammortizzazione)"
+  },
+  "safetyEnvelopePlayground.rigidShellHint": {
+    "message": "Deseleziona per regolare k_R e osservare la rigidezza equivalente in serie 1/k = 1/k_H + 1/k_R (k_H = 40 kN/m)."
+  },
+  "safetyEnvelopePlayground.keffPrefix": {
+    "message": "Rigidezza equivalente in serie k_eff"
+  },
+  "safetyEnvelopePlayground.frameAgeLabel": {
+    "message": "Età fotogramma percettivo frame_age_s"
+  },
+  "safetyEnvelopePlayground.sepLabel": {
+    "message": "Separazione uomo-robot corrente S_sep"
+  },
+  "safetyEnvelopePlayground.brakeLagLabel": {
+    "message": "Ritardo chiusura freno t_lag"
+  },
+  "safetyEnvelopePlayground.verdictStaleTitle": {
+    "message": "Latch FRAME_STALE (fail-closed)"
+  },
+  "safetyEnvelopePlayground.verdictStaleBody": {
+    "message": "L'età del fotogramma percettivo supera il limite massimo di 0.25 s: v_ssm_cap è forzato a zero e l'E-stop è bloccato con latch. Riporta frame_age_s ≤ 0.25 s prima di eseguire il ripristino manuale nell'esercitazione sottostante."
+  },
+  "safetyEnvelopePlayground.verdictPressureFirstTitle": {
+    "message": "Forza totale entro il limite, ma pressione di picco oltre soglia"
+  },
+  "safetyEnvelopePlayground.verdictPressureFirstBody": {
+    "message": "F_max = {f} N ≤ 100.0 N, ma p_max = {p} kPa > 250.0 kPa (limiting_factor = pressure). Aumentare l'area di contatto o eliminare gli spigoli vivi riduce la pressione."
+  },
+  "safetyEnvelopePlayground.verdictForceTitle": {
+    "message": "Forza o pressione di picco d'urto oltre soglia"
+  },
+  "safetyEnvelopePlayground.verdictForceBody": {
+    "message": "La velocità relativa corrente {v} m/s supera il limite a doppio vincolo v_rel,max = {vmax} m/s (lato dominante: {lim})."
+  },
+  "safetyEnvelopePlayground.verdictDecelTitle": {
+    "message": "DECEL_ENVELOPE_VIOLATION · Violazione inviluppo di decelerazione"
+  },
+  "safetyEnvelopePlayground.verdictDecelBody": {
+    "message": "La decelerazione reale di frenata 1.5 m/s² è inferiore ai 5.0 m/s² richiesti: lo spazio di frenata si allunga di {ratio}×, il sistema blocca il guasto con latch e mantiene la traiettoria fisica degradata reale."
+  },
+  "safetyEnvelopePlayground.verdictSsmTitle": {
+    "message": "Raggiunto il confine di arresto protettivo SSM"
+  },
+  "safetyEnvelopePlayground.verdictSsmBody": {
+    "message": "La separazione corrente S_sep = {sep} m ≤ S_p = {sp} m: il limite di velocità sicuro dall'inversione chiusa scende a v_ssm_cap = {vcap} m/s."
+  },
+  "safetyEnvelopePlayground.verdictSafeTitle": {
+    "message": "Entro l'inviluppo di sicurezza sintetico didattico"
+  },
+  "safetyEnvelopePlayground.verdictSafeBody": {
+    "message": "S_sep > S_p e forza/pressione d'urto sotto il budget sintetico didattico (solo intuizione didattica, non certificazione di conformità)."
+  },
+  "safetyEnvelopePlayground.limiting.force": {
+    "message": "Dominante forza (force)"
+  },
+  "safetyEnvelopePlayground.limiting.pressure": {
+    "message": "Dominante pressione (pressure)"
+  },
+  "safetyEnvelopePlayground.limiting.tie": {
+    "message": "Parità forza/pressione (tie)"
+  },
+  "safetyEnvelopePlayground.kpi.muEk": {
+    "message": "Massa ridotta μ / Energia E_k"
+  },
+  "safetyEnvelopePlayground.kpi.force": {
+    "message": "Forza di picco F_max / 100 N"
+  },
+  "safetyEnvelopePlayground.kpi.pressure": {
+    "message": "Pressione di picco p_max / 250 kPa"
+  },
+  "safetyEnvelopePlayground.kpi.vmax": {
+    "message": "Limite doppio vincolo v_rel,max"
+  },
+  "safetyEnvelopePlayground.kpi.ssm": {
+    "message": "Distanza protettiva S_p / Margine"
+  },
+  "safetyEnvelopePlayground.kpi.vcapStop": {
+    "message": "v_ssm_cap / Spazio di frenata"
+  },
+  "safetyEnvelopePlayground.kpi.clampingNote": {
+    "message": "Schiacciamento μ = m_R"
+  },
+  "safetyEnvelopePlayground.kpi.transientNote": {
+    "message": "m_H = 2.5 kg"
+  },
+  "safetyEnvelopePlayground.kpi.staleNote": {
+    "message": "Azzerato per frame scaduto"
+  },
+  "safetyEnvelopePlayground.chart1.heading": {
+    "message": "(a) Indicatori di soglia per energia cinetica, forza e pressione di picco"
+  },
+  "safetyEnvelopePlayground.chart1.badge": {
+    "message": "Limiti sintetici · No ISO App. A"
+  },
+  "safetyEnvelopePlayground.chart1.aria": {
+    "message": "Barre indicatrici di energia cinetica d'urto E_k, forza di picco F_max e pressione di picco p_max con linee di soglia didattiche a 100 N e 250 kPa e vincolo dominante limiting_factor."
+  },
+  "safetyEnvelopePlayground.chart1.energyLabel": {
+    "message": "Energia cinetica d'urto E_k (rif. B = 0.500 J)"
+  },
+  "safetyEnvelopePlayground.chart1.forceLabel": {
+    "message": "Forza di contatto di picco F_max (limite sintetico 100.0 N)"
+  },
+  "safetyEnvelopePlayground.chart1.pressureLabel": {
+    "message": "Pressione di contatto di picco p_max (limite sintetico 250.0 kPa)"
+  },
+  "safetyEnvelopePlayground.chart1.exceeded": {
+    "message": "Oltre!"
+  },
+  "safetyEnvelopePlayground.chart1.within": {
+    "message": "Entro"
+  },
+  "safetyEnvelopePlayground.chart1.speedNote": {
+    "message": "v_max,F={vf} m/s · v_max,p={vp} m/s · Dom: {lim}"
+  },
+  "safetyEnvelopePlayground.chart2.heading": {
+    "message": "(b) Scomposizione impilata di S_p SSM e v_ssm_cap in forma chiusa"
+  },
+  "safetyEnvelopePlayground.chart2.badge": {
+    "message": "v_h=1.60 · T_r=0.10 s · a=5.0 m/s²"
+  },
+  "safetyEnvelopePlayground.chart2.aria": {
+    "message": "Barra impilata della distanza di separazione protettiva SSM che confronta S_h, S_r, S_s e Z_d+Z_r all'età fotogramma corrente rispetto alla linea di base a ritardo nullo e alla linea verticale S_sep."
+  },
+  "safetyEnvelopePlayground.chart2.currentLabel": {
+    "message": "Età fotogramma corrente age={age} s"
+  },
+  "safetyEnvelopePlayground.chart2.baselineLabel": {
+    "message": "Linea di base a ritardo nullo age=0.00 s"
+  },
+  "safetyEnvelopePlayground.chart2.stalePill": {
+    "message": "FRAME_STALE = 0"
+  },
+  "safetyEnvelopePlayground.chart2.legendSh": {
+    "message": "S_h corsa umana"
+  },
+  "safetyEnvelopePlayground.chart2.legendSr": {
+    "message": "S_r corsa di reazione"
+  },
+  "safetyEnvelopePlayground.chart2.legendSs": {
+    "message": "S_s spazio di frenata"
+  },
+  "safetyEnvelopePlayground.chart2.legendMargin": {
+    "message": "Margine C + Z_d + Z_r (0.07 m)"
+  },
+  "safetyEnvelopePlayground.chart2.legendSep": {
+    "message": "Separazione corrente S_sep"
+  },
+  "safetyEnvelopePlayground.chart2.inverseNote": {
+    "message": "Err. round-trip inversione |v_inv - v_r| = {err} m/s (v_ssm_cap = {vcap}, v_pfl_cap = {vpfl} m/s)"
+  },
+  "safetyEnvelopePlayground.chart3.heading": {
+    "message": "(c) Curve velocità-distanza di arresto E-stop e frenata protettiva a 100 Hz"
+  },
+  "safetyEnvelopePlayground.chart3.badge": {
+    "message": "Integrazione trapezoidale dt = 0.01 s"
+  },
+  "safetyEnvelopePlayground.chart3.aria": {
+    "message": "Grafico velocità-distanza della frenata protettiva a 100 Hz che confronta urto non protetto, solo limitazione PFL, arresto anticipato SSM+PFL e curve di frenata a 5.0 vs 1.5 m/s²; attiva o focalizza i marcatori per leggere le coordinate."
+  },
+  "safetyEnvelopePlayground.chart3.legendUnprot": {
+    "message": "Senza protezione (urto diretto)"
+  },
+  "safetyEnvelopePlayground.chart3.legendPfl": {
+    "message": "Solo limite velocità PFL"
+  },
+  "safetyEnvelopePlayground.chart3.legendSsm": {
+    "message": "Protezione combinata SSM + PFL"
+  },
+  "safetyEnvelopePlayground.chart3.legendNom": {
+    "message": "Nominale 5.0 m/s²"
+  },
+  "safetyEnvelopePlayground.chart3.legendDeg": {
+    "message": "Degradata 1.5 m/s²"
+  },
+  "safetyEnvelopePlayground.chart3.tagWall": {
+    "message": "Parete umana"
+  },
+  "safetyEnvelopePlayground.chart3.tagSsmStop": {
+    "message": "Fermo SSM"
+  },
+  "safetyEnvelopePlayground.chart3.tagDegStop": {
+    "message": "Degr. {ratio}×"
+  },
+  "safetyEnvelopePlayground.chart3.inspectHint": {
+    "message": "Clicca o focalizza da tastiera un marcatore sulla curva per leggere posizione, velocità e istante a 100 Hz"
+  },
+  "safetyEnvelopePlayground.chart3.inspectFmt": {
+    "message": "Marcatore [{tag}]: x = {x} m · v = {v} m/s · t = {t} s"
+  },
+  "safetyEnvelopePlayground.dropStripText": {
+    "message": "Diagnosi caduta libera da ritardo del freno (t_lag = {ms} ms, m_R = {m} kg): inviando prima STO in attesa della chiusura meccanica del freno su un asse verticale non autobloccante, si hanno h_drop = {h} mm, v_drop = {v} m/s e ΔE = {e} J → modalità di arresto consigliata: {hint}."
+  },
+  "safetyEnvelopePlayground.drill.heading": {
+    "message": "Micro-esercitazione a 100 Hz: bypass E-stop esente da throttling e ripristino booleano rigoroso"
+  },
+  "safetyEnvelopePlayground.drill.triggerBtn": {
+    "message": "Attiva E-stop (+0.01 s nella finestra 0.05 s)"
+  },
+  "safetyEnvelopePlayground.drill.stepBtn": {
+    "message": "Avanza di 0.05 s"
+  },
+  "safetyEnvelopePlayground.drill.haltBtn": {
+    "message": "Avanza fino a fermo"
+  },
+  "safetyEnvelopePlayground.drill.cruiseBtn": {
+    "message": "Invia comando crociera 0.60 m/s"
+  },
+  "safetyEnvelopePlayground.drill.resetTrueBtn": {
+    "message": "Ripristino rigoroso reset_estop(true)"
+  },
+  "safetyEnvelopePlayground.drill.armBtn": {
+    "message": "Riarmo esplicito arm(true)"
+  },
+  "safetyEnvelopePlayground.drill.restartBtn": {
+    "message": "Riavvia esercitazione"
+  },
+  "safetyEnvelopePlayground.drill.invalidLabel": {
+    "message": "Testa conferme illecite o truthy non booleane (devono tutte restituire false):"
+  },
+  "safetyEnvelopePlayground.drill.logReady": {
+    "message": "Preriscaldato al tick=50 (t=0.50 s, comando regolare a 0.60 m/s appena accettato, finestra di throttling fino a 0.55 s)."
+  },
+  "safetyEnvelopePlayground.drill.logEstop": {
+    "message": "tick={tick} (solo +{gap} s dall'ultimo comando accettato, dentro la finestra di throttling di 0.05 s): il bypass E-stop esente da throttling blocca subito ESTOP_LATCHED."
+  },
+  "safetyEnvelopePlayground.drill.logStep": {
+    "message": "Avanzato al tick={tick} (t={t} s), state={state}, v_r={v} m/s."
+  },
+  "safetyEnvelopePlayground.drill.logCruise": {
+    "message": "Inviato v_cmd=0.60 m/s: state={state}, v_r effettiva={v} m/s (SAFE_IDLE vieta l'auto-riavvio)."
+  },
+  "safetyEnvelopePlayground.drill.logRejectMoving": {
+    "message": "reset_estop(true) → false (respinto: il robot non è ancora fermo, v_r corrente={v} m/s)."
+  },
+  "safetyEnvelopePlayground.drill.logRejectFault": {
+    "message": "reset_estop(true) → false (respinto: frame_age_s > 0.25 s, fault_cleared=false)."
+  },
+  "safetyEnvelopePlayground.drill.logRejectInvalid": {
+    "message": "reset_estop({val}) → false (respinto: richiesto rigorosamente operator_ack is True / === true, latch mantenuto)."
+  },
+  "safetyEnvelopePlayground.drill.logResetOk": {
+    "message": "reset_estop(true) → true (latch sbloccato, transizione a stato di attesa SAFE_IDLE a velocità nulla senza riarmo diretto in ARMED)."
+  },
+  "safetyEnvelopePlayground.drill.logArmed": {
+    "message": "arm(true) → true (riarmo esplicito completato in ARMED)."
+  },
+  "safetyEnvelopePlayground.diag.title": {
+    "message": "Tabelle numeriche di riferimento (Case A–E, inerzia riflessa, rigidezza ammortizzante e scansione T_r SSM)"
+  },
+  "safetyEnvelopePlayground.diag.show": {
+    "message": "Espandi tabelle"
+  },
+  "safetyEnvelopePlayground.diag.hide": {
+    "message": "Comprimi tabelle"
+  },
+  "safetyEnvelopePlayground.diag.casesHeading": {
+    "message": "1. clamping_vs_transient (Case A–E, v_rel = 0.50 m/s)"
+  },
+  "safetyEnvelopePlayground.diag.inertiaHeading": {
+    "message": "2. Scansione inerzia riflessa del rotore e rigidezza ammortizzante"
+  },
+  "safetyEnvelopePlayground.diag.ssmHeading": {
+    "message": "3. Scansione tempo di reazione T_r SSM ed errore round-trip inversione chiusa (v_h=1.60, v_r=0.80, a=5.00)"
   }
 }
