@@ -209,6 +209,7 @@ const translatedPages = [
   'build/docs/practices/mobile-manipulation/sensor-sync-calib-sandbox.html',
   'build/docs/practices/humanoid/task-planning-demo/placeholder.html',
   'build/docs/practices/mobile-manipulation/mobile-manip-demo/placeholder.html',
+  'build/docs/practices/mobile-manipulation/mobile-manip-demo/whole-body-ik-sandbox.html',
   'build/docs/foundations/intro.html',
   'build/docs/foundations/hardware/placeholder.html',
   'build/docs/foundations/hardware/actuators-teleop-and-bus-architecture.html',

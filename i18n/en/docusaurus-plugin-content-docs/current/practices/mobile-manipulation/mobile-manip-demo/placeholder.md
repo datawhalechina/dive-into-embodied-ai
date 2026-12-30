@@ -191,6 +191,8 @@ The symbols in Equation $\eqref{eq:mm-nullspace}$ are defined below:
 
 :::warning[Mild Task Leakage Boundary from Damping $\lambda > 0$]
 When $\lambda = 0$ and $\mathbf{J}_{\text{wb}}$ has full row rank, $\mathbf{J}_{\text{wb}}\mathbf{J}_{\text{wb}}^{\#,\mathbf{W},0} = \mathbf{I}_6$, so the second term obeys exact null-space orthogonality $\mathbf{J}_{\text{wb}}(\mathbf{I} - \mathbf{J}_{\text{wb}}^{\#,\mathbf{W},0}\mathbf{J}_{\text{wb}})\boldsymbol{\xi}_0 = \mathbf{0}$ and never perturbs end-effector velocity. Once $\lambda > 0$ is enabled—which is virtually mandatory in production to survive singularities—$\mathbf{J}_{\text{wb}}\mathbf{J}_{\text{wb}}^{\#,\mathbf{W},\lambda} \ne \mathbf{I}_6$, meaning **the secondary task $\boldsymbol{\xi}_0$ leaks slightly into the primary task space**, most visibly near singularities. In practice, keep damping tiny away from singularities (or schedule it adaptively) and attenuate $k_0$ whenever high damping activates so the base does not inadvertently push the end effector off target.
+
+To compare fixed-base unreachability vs. 6-DoF whole-body coordination, quantify $\lambda = 0$ orthogonality vs. the closed-form $\lambda > 0$ task-leakage identity, and test singularity damping gain bounds hands-on on pure CPU, run the paired [Base-Arm Null-Space Whole-Body IK Coordination Sandbox](/docs/practices/mobile-manipulation/mobile-manip-demo/whole-body-ik-sandbox) (pure Python 3 standard library, 13 deterministic unit tests; kinematics-only teaching benchmark with no dynamics, collision field, or browser playground).
 :::
 
 ### 4.2 Typical Secondary Tasks, Hard QP Constraints, and Dual-Timescale Loop \{#qp-constraints-and-loop}
@@ -511,6 +513,7 @@ You can compose existing modules in this repository step by step—along "single
   - [← Mobile Manipulation Overview](/docs/practices/mobile-manipulation/placeholder)
   - [← Mapping & Autonomous Navigation Lab (SLAM + Nav2)](/docs/practices/mobile-manipulation/navigation-basics/placeholder)
   - [← Vision-Language Navigation (VLN) Lab](/docs/practices/mobile-manipulation/vision-language-nav/placeholder)
+  - [→ Base-Arm Null-Space Whole-Body IK Coordination Sandbox](/docs/practices/mobile-manipulation/mobile-manip-demo/whole-body-ik-sandbox) (pure Python 3 stdlib, 13 unit tests)
 - **Composable Hands-On Modules on This Site**:
   - **Navigation & Harness**: [Petoi Quaddle VLA Data Engineering](/docs/practices/quadruped/quaddle-mujoco/vla-data) · [Quaddle Harness Architecture](/docs/practices/quadruped/quaddle-mujoco/robot-harness) · [Fault Injection & VLA-in-Harness](/docs/practices/quadruped/quaddle-mujoco/harness-vla-faults)
   - **Grasping, Manipulation & Contract Sandbox**: [MoveIt 2 Planning Project](/docs/foundations/robotics-and-ros2/moveit2_project) (currently in Chinese) · [ACT Bimanual Manipulation](/docs/practices/vla/act) (currently in Chinese) · [π₀.₅ + RECAP (LIBERO Reproduction)](/docs/practices/vla/recap) (currently in Chinese) · [SO-101 Real-Robot Lab](/docs/practices/robot-arm/data-collection/so101-lerobot-real) · [RUA Arm MCP Sandbox](/docs/practices/robot-arm/rua-mcp-sandbox)
