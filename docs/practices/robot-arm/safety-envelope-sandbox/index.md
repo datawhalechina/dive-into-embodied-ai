@@ -61,6 +61,7 @@ flowchart TB
 | [`rua-mcp-sandbox`](/docs/practices/robot-arm/rua-mcp-sandbox) | `20 Hz` 3D 桌面抓放运动学 | MCP JSON-RPC 2.0 契约、幂等账本、`UNKNOWN_STATE` 隔离与 Policy Graph 自恢复 | `bool(...)`（已在 [§4.1 边界注记](/docs/practices/robot-arm/rua-mcp-sandbox#latency-age-estop-matrix) 标记） |
 | [`rekep-constraint-sandbox`](/docs/practices/robot-arm/rekep-constraint-sandbox) | 2D $\mathrm{SE}(2)$ 轨迹优化 | 刚体附着、阻尼 LM 防隧穿绕障、冲突拒收与有界回溯监控 | `clear_fault_latch()` 显式有限观测解锁 |
 | **本沙盒 `safety-envelope-sandbox`** | **`100 Hz` 1D 逼近/制动与解析包络** | **SSM 分离距离与闭式反解、两体碰撞力/压强与夹挤、反射惯量、减速度违背与抱闸滞后坠落** | **严格 `operator_ack is True`**（拒收 `1` / `"true"` 等真值），停稳后仅进入 `SAFE_IDLE` |
+| [`cbf-safety-filter-sandbox`](/docs/practices/robot-arm/cbf-safety-filter-sandbox) | `100 Hz` 2D 点质量速度级 CBF-QP | 圆盘 + 盒边界前向不变性、可选漂移与执行器饱和、精确 2D KKT 求解、对称死锁检测与真实不可行 `fail-closed` | 严格 `operator_ack is True` 且全部屏障 $h_i(x) \ge 0$ |
 
 ## 2. 核心数学模型与闭式反解 \{#math-models}
 
@@ -219,6 +220,7 @@ python3 run_sandbox.py --experiment all --trace-out outputs/safety_trace.jsonl
 
 - [物理安全工程与故障树分析](/docs/foundations/hardware/physical-safety-and-fault-trees)（理论主源：标准演进、§2.3 示例算例、STO / SS1 双链路、FTA 与五阶段真机验收签核表）
 - [RUA 第 8 章：安全对齐、抗越狱护栏与控制屏障函数](/docs/foundations/agentic-robotics/safety-alignment-and-cbf-guardrails)（从语义对齐、LTL 抗越狱护栏到 CBF-QP / HOCBF 连续控制安全滤波的纵深防御衔接）
+- [控制屏障函数（CBF-QP）实时安全滤波仿真沙盒](/docs/practices/robot-arm/cbf-safety-filter-sandbox)（12 项纯 CPU 单测，验证 2D 圆盘/盒边界前向不变性、对称鞍点死锁与漂移饱和不可行 `fail-closed` 制动）
 - [RUA 机械臂 MCP 沙盒实战](/docs/practices/robot-arm/rua-mcp-sandbox)（25 项纯 CPU 单测，验证 MCP JSON-RPC 2.0 契约、制动限速与 `UNKNOWN_STATE` 自恢复）
 - [ReKep 风格 2D 关系关键点约束优化沙盒](/docs/practices/robot-arm/rekep-constraint-sandbox)（11 项纯 CPU 单测，验证 $\mathrm{SE}(2)$ 刚体附着、防隧穿避障与有界回溯监控）
 - [机械臂系列总览](/docs/practices/robot-arm/placeholder)

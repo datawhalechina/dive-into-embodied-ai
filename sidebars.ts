@@ -295,6 +295,7 @@ const sidebars: SidebarsConfig = {
         'practices/robot-arm/rua-mcp-sandbox/index',
         'practices/robot-arm/rekep-constraint-sandbox/index',
         'practices/robot-arm/safety-envelope-sandbox/index',
+        'practices/robot-arm/cbf-safety-filter-sandbox/index',
       ],
     },
     {

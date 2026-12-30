@@ -61,6 +61,7 @@ flowchart TB
 | [`rua-mcp-sandbox`](/docs/practices/robot-arm/rua-mcp-sandbox) | `20 Hz` 3D tabletop pick-and-place kinematics | MCP JSON-RPC 2.0 contracts, idempotent ledger, `UNKNOWN_STATE` isolation & Policy Graph self-recovery | `bool(...)` (flagged in [§4.1 boundary notes](/docs/practices/robot-arm/rua-mcp-sandbox#latency-age-estop-matrix)) |
 | [`rekep-constraint-sandbox`](/docs/practices/robot-arm/rekep-constraint-sandbox) | 2D $\mathrm{SE}(2)$ trajectory optimization | Rigid attachment, damped LM anti-tunneling obstacle avoidance, conflict rejection & bounded backtrack monitor | `clear_fault_latch()` explicit finite-observation unlock |
 | **This sandbox `safety-envelope-sandbox`** | **`100 Hz` 1D approach/braking & analytical envelopes** | **SSM separation distance & closed-form inverse, two-body collision force/pressure & clamping, reflected inertia, decel-envelope violations & brake-lag drop** | **Strict `operator_ack is True`** (rejects `1` / `"true"` truthy values), transitions only to `SAFE_IDLE` at standstill |
+| [`cbf-safety-filter-sandbox`](/docs/practices/robot-arm/cbf-safety-filter-sandbox) | `100 Hz` 2D point-mass velocity-level CBF-QP | Disk + box forward invariance, optional drift & actuator saturation, exact 2D KKT solving, symmetric deadlock detection & true infeasible `fail-closed` | Strict `operator_ack is True` and all barriers $h_i(x) \ge 0$ |
 
 ## 2. Core Mathematical Models & Closed-Form Inversion \{#math-models}
 
@@ -219,6 +220,7 @@ python3 run_sandbox.py --experiment all --trace-out outputs/safety_trace.jsonl
 
 - [Physical safety engineering & fault-tree analysis](/docs/foundations/hardware/physical-safety-and-fault-trees) (primary theory source: standards evolution, §2.3 worked examples, STO / SS1 dual chains, FTA, and the 5-stage hardware sign-off checklist)
 - [RUA Chapter 8: Safety Alignment, Anti-Jailbreak Guardrails, and Control Barrier Functions](/docs/foundations/agentic-robotics/safety-alignment-and-cbf-guardrails) (defense-in-depth bridge from semantic alignment and LTL anti-jailbreak guardrails to CBF-QP / HOCBF continuous-control safety filtering)
+- [Control Barrier Function (CBF-QP) Real-Time Safety Filter Sandbox](/docs/practices/robot-arm/cbf-safety-filter-sandbox) (12 CPU-only unit tests verifying 2D disk/box forward invariance, symmetric saddle deadlock, and drift+saturation infeasible `fail-closed` braking)
 - [RUA Robot-Arm MCP Sandbox](/docs/practices/robot-arm/rua-mcp-sandbox) (25 CPU-only unit tests verifying MCP JSON-RPC 2.0 contracts, braking speed limits, and `UNKNOWN_STATE` self-recovery)
 - [ReKep-Style 2D Relational Keypoint Constraint Optimization Sandbox](/docs/practices/robot-arm/rekep-constraint-sandbox) (11 CPU-only unit tests verifying $\mathrm{SE}(2)$ rigid attachment, anti-tunneling obstacle avoidance, and bounded backtrack monitoring)
 - [Robot arm series overview](/docs/practices/robot-arm/placeholder)
