@@ -75,21 +75,22 @@ Osservazioni visive + Istruzioni linguistiche
 | 21 | VLA con rappresentazione spaziale 3D, diffusione cross-embodiment e memoria a lungo orizzonte | Iniezione geometrica, allineamento tramite heatmap ortografiche, scaling su oltre 10.000 ore di dati UMI e meccanismi di memoria a lungo orizzonte in SpatialVLA, PointVLA, BridgeVLA / BridgeVLA++, RDT2 (VQ / FM / UltraFast) e MemoryVLA / MemoryVLA++ / SimpleMemVLA |
 | 22 | VLA con chunking adattivo delle azioni e correzione asincrona in tempo reale | Correzione residua per passo, troncamento adattivo su entropia dell'azione/attenzione e geometria di denoising, consenso sulle conseguenze con modello del mondo, riutilizzo della coda e budget adattivo di denoising in A2C2, AAC, Knowing When to Stop, GeoAAC, CA³C e VLA-Rolling |
 | 23 | Frontiere dell'accelerazione di inferenza, quantizzazione e decodifica speculativa nei VLA | Riutilizzo della cache KV dei token visivi statici tra frame, potatura strutturata e caching della testa di diffusione, co-progettazione dorsale compatta + testa a diffusione, quantizzazione ternaria nativa a 1 bit con distillazione e decodifica speculativa con accettazione rilassata in VLA-Cache, EfficientVLA, TinyVLA, BitVLA e Spec-VLA |
+| 24 | Frontiere delle politiche di Flow Matching veloce e distillazione di consistenza | Distillazione di traiettoria CTM a 1–3 passi, distillazione score a passo singolo con KL inversa, Flow Matching 3D con auto-consistenza del campo di velocità e Consistency Flow Training a tempo continuo con passo esplicito Δτ e architettura DiT-X in Consistency Policy, OneDP, FlowPolicy e ManiFlow |
 
 ## 5. Consigli di lettura \{#5-阅读建议}
 
-- Ordine consigliato: `1 -> 2 -> 3 -> ... -> 22 -> 23`
-- Se sei orientato al deployment ingegneristico: leggi prima `5 -> 10 -> 13 -> 14 -> 15 -> 16 -> 17 -> 18 -> 19 -> 20 -> 21 -> 22 -> 23 -> 11`
-- Se sei orientato alla selezione open source: leggi prima `5 -> 8 -> 14 -> 19 -> 20 -> 21 -> 22 -> 23 -> 15 -> 16 -> 17 -> 18 -> 13`
-- Se sei orientato alla modellazione dell'azione: leggi prima `6 -> 7 -> 8 -> 9 -> 15 -> 16 -> 17 -> 18 -> 19 -> 20 -> 21 -> 22 -> 23`
+- Ordine consigliato: `1 -> 2 -> 3 -> ... -> 23 -> 24`
+- Se sei orientato al deployment ingegneristico: leggi prima `5 -> 10 -> 13 -> 14 -> 15 -> 16 -> 17 -> 18 -> 19 -> 20 -> 21 -> 22 -> 23 -> 24 -> 11`
+- Se sei orientato alla selezione open source: leggi prima `5 -> 8 -> 14 -> 19 -> 20 -> 21 -> 22 -> 23 -> 24 -> 15 -> 16 -> 17 -> 18 -> 13`
+- Se sei orientato alla modellazione dell'azione: leggi prima `6 -> 7 -> 8 -> 9 -> 15 -> 16 -> 17 -> 18 -> 19 -> 20 -> 21 -> 22 -> 23 -> 24`
 - Se sei orientato a contatto e manipolazione forza/tatto: leggi prima `6 -> 7 -> 8 -> 13 -> 15 -> 17 -> 18`
 - Se sei orientato ai dati e allo scaling: leggi prima `4 -> 8 -> 9 -> 16 -> 19 -> 21 -> 18 -> 11 -> 20`
 - Se sei orientato al post-addestramento con apprendimento per rinforzo: leggi prima `5 -> 8 -> 11 -> 14 -> 20`
-- Se sei orientato alle tendenze di frontiera: leggi prima `1 -> 9 -> 11 -> 12 -> 15 -> 16 -> 17 -> 18 -> 19 -> 20 -> 21 -> 22 -> 23`
+- Se sei orientato alle tendenze di frontiera: leggi prima `1 -> 9 -> 11 -> 12 -> 15 -> 16 -> 17 -> 18 -> 19 -> 20 -> 21 -> 22 -> 23 -> 24`
 
 ## 6. Indice dei capitoli \{#6-章节目录}
 
-Questa guida introduttiva e tutti i capitoli della serie (capitoli 1–23) sono tradotti in italiano.
+Questa guida introduttiva e tutti i capitoli della serie (capitoli 1–24) sono tradotti in italiano.
 
 - [1. Una linea dal linguaggio all'azione](/docs/foundations/vla/vla_landscape)
 - [2. RT-1: perché 3 Hz e perché 256 bin](/docs/foundations/vla/rt1_architecture)
@@ -114,6 +115,7 @@ Questa guida introduttiva e tutti i capitoli della serie (capitoli 1–23) sono 
 - [21. VLA con rappresentazione spaziale 3D, diffusione cross-embodiment e memoria a lungo orizzonte: SpatialVLA, PointVLA, BridgeVLA, RDT2 e MemoryVLA](/docs/foundations/vla/spatial-3d-and-memory-vlas)
 - [22. VLA con chunking adattivo delle azioni e correzione asincrona in tempo reale: A2C2, AAC, GeoAAC, CA³C e VLA-Rolling](/docs/foundations/vla/adaptive-action-chunking-and-correction)
 - [23. Frontiere dell'accelerazione di inferenza, quantizzazione e decodifica speculativa nei VLA: VLA-Cache, EfficientVLA, TinyVLA, BitVLA e Spec-VLA](/docs/foundations/vla/vla-inference-acceleration-and-quantization)
+- [24. Frontiere delle politiche di Flow Matching veloce e distillazione di consistenza: Consistency Policy, OneDP, FlowPolicy e ManiFlow](/docs/foundations/vla/fast-flow-and-consistency-policies)
 
 ## 7. Lettura coordinata con il filone dei modelli del mondo (WAM) \{#world-model-bridge}
 

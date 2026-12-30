@@ -75,17 +75,18 @@ displayed_sidebar: foundationsVlaSidebar
 | 21 | 3D 空间表征、跨本体扩散与长程记忆 VLA | SpatialVLA、PointVLA、BridgeVLA / BridgeVLA++、RDT2（VQ / FM / UltraFast）与 MemoryVLA / MemoryVLA++ / SimpleMemVLA 的几何注入、正交热图对齐、万小时 UMI 规模化与长程记忆机制 |
 | 22 | 自适应动作分块与异步实时纠偏 VLA | A2C2、AAC、Knowing When to Stop、GeoAAC、CA³C 与 VLA-Rolling 的逐拍残差纠偏、动作/注意力熵与去噪几何自适应截断、世界模型后果共识及尾段复用与置信度引导去噪预算 |
 | 23 | VLA 推理加速、量化压缩与投机解码前沿 | VLA-Cache、EfficientVLA、TinyVLA、BitVLA 与 Spec-VLA 的跨帧静态视觉 token KV 复用、结构化剪枝与头缓存协同、紧凑主干+扩散头协同、原生 1-bit 三值量化蒸馏与松弛接收投机解码 |
+| 24 | 快速流匹配与一致性蒸馏策略前沿 | Consistency Policy、OneDP、FlowPolicy 与 ManiFlow 的 1–3 步 CTM 轨迹蒸馏、逆向 KL 单步分数蒸馏、3D 速度场自一致性 Flow Matching 与显式步长 Δτ 连续时间一致性流训练及 DiT-X 架构 |
 
 ## 5. 阅读建议
 
-- 推荐顺序:`1 -> 2 -> 3 -> ... -> 22 -> 23`
-- 若偏工程部署:优先读 `5 -> 10 -> 13 -> 14 -> 15 -> 16 -> 17 -> 18 -> 19 -> 20 -> 21 -> 22 -> 23 -> 11`
-- 若偏开源选型:优先读 `5 -> 8 -> 14 -> 19 -> 20 -> 21 -> 22 -> 23 -> 15 -> 16 -> 17 -> 18 -> 13`
-- 若偏动作建模:优先读 `6 -> 7 -> 8 -> 9 -> 15 -> 16 -> 17 -> 18 -> 19 -> 20 -> 21 -> 22 -> 23`
+- 推荐顺序:`1 -> 2 -> 3 -> ... -> 23 -> 24`
+- 若偏工程部署:优先读 `5 -> 10 -> 13 -> 14 -> 15 -> 16 -> 17 -> 18 -> 19 -> 20 -> 21 -> 22 -> 23 -> 24 -> 11`
+- 若偏开源选型:优先读 `5 -> 8 -> 14 -> 19 -> 20 -> 21 -> 22 -> 23 -> 24 -> 15 -> 16 -> 17 -> 18 -> 13`
+- 若偏动作建模:优先读 `6 -> 7 -> 8 -> 9 -> 15 -> 16 -> 17 -> 18 -> 19 -> 20 -> 21 -> 22 -> 23 -> 24`
 - 若偏接触与力/触觉操作:优先读 `6 -> 7 -> 8 -> 13 -> 15 -> 17 -> 18`
 - 若偏数据与扩规模:优先读 `4 -> 8 -> 9 -> 16 -> 19 -> 21 -> 18 -> 11 -> 20`
 - 若偏强化学习后训练:优先读 `5 -> 8 -> 11 -> 14 -> 20`
-- 若偏前沿趋势:优先读 `1 -> 9 -> 11 -> 12 -> 15 -> 16 -> 17 -> 18 -> 19 -> 20 -> 21 -> 22 -> 23`
+- 若偏前沿趋势:优先读 `1 -> 9 -> 11 -> 12 -> 15 -> 16 -> 17 -> 18 -> 19 -> 20 -> 21 -> 22 -> 23 -> 24`
 
 ## 6. 章节目录
 
@@ -112,6 +113,7 @@ displayed_sidebar: foundationsVlaSidebar
 - [21. 3D 空间表征、跨本体扩散与长程记忆 VLA：SpatialVLA、PointVLA、BridgeVLA、RDT2 与 MemoryVLA](/docs/foundations/vla/spatial-3d-and-memory-vlas)
 - [22. 自适应动作分块与异步实时纠偏 VLA：A2C2、AAC、GeoAAC、CA³C 与 VLA-Rolling](/docs/foundations/vla/adaptive-action-chunking-and-correction)
 - [23. VLA 推理加速、量化压缩与投机解码前沿：VLA-Cache、EfficientVLA、TinyVLA、BitVLA 与 Spec-VLA](/docs/foundations/vla/vla-inference-acceleration-and-quantization)
+- [24. 快速流匹配与一致性蒸馏策略前沿：Consistency Policy、OneDP、FlowPolicy 与 ManiFlow](/docs/foundations/vla/fast-flow-and-consistency-policies)
 
 ## 7. 与世界模型（WAM）主线的协同阅读 \{#world-model-bridge}
 
