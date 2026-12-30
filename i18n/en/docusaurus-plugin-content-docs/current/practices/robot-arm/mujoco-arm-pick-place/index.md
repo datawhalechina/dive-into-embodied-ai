@@ -7,7 +7,7 @@ description: "Build a self-contained MJCF reference model for a tabletop robot a
 
 # Getting Started with MuJoCo: Robot-Arm Modeling, IK Trajectories, and Grasp FSM
 
-In [3. Getting Started with MuJoCo](/docs/foundations/simulation/mujoco) (currently in Chinese), we used a minimal `hello.xml` scene to drop a single box onto the floor. However, the moment you apply MuJoCo to a robot-arm pick-and-place task, four engineering hurdles appear right away: **How do you couple a two-finger gripper stably without self-collision blow-ups? How do you prevent numerical IK from exploding near singularities or overwriting the main simulation state? Why does the gripper report "closed" even though it grasped nothing? And when objects slip, bounce, or penetrate, which contact parameter should you tune first?**
+In [3. Getting Started with MuJoCo](/docs/foundations/simulation/mujoco), we used a minimal `hello.xml` scene to drop a single box onto the floor. However, the moment you apply MuJoCo to a robot-arm pick-and-place task, four engineering hurdles appear right away: **How do you couple a two-finger gripper stably without self-collision blow-ups? How do you prevent numerical IK from exploding near singularities or overwriting the main simulation state? Why does the gripper report "closed" even though it grasped nothing? And when objects slip, bounce, or penetrate, which contact parameter should you tune first?**
 
 This page expands the original minimal starter placeholder into a complete engineering guide connecting five core stages—**MJCF modeling → damped least squares (DLS) inverse kinematics → quintic trajectory interpolation → dual-criterion pick-and-place finite-state machine → friction-cone mechanics and troubleshooting**—cross-referenced against verified code and theory chapters in this repository.
 
@@ -25,7 +25,7 @@ Before modeling, clarify where this guide sits in the embodied AI robot-arm lear
 
 | Learning Stage | Repository Resource | Core Capability & Connection to This Page |
 | :--- | :--- | :--- |
-| **Physics Engine Onboarding** | [3. Getting Started with MuJoCo](/docs/foundations/simulation/mujoco) (currently in Chinese) · [3.1 MJCF Elements Reference](/docs/foundations/simulation/mjcf-element) (currently in Chinese) | Transition from a single falling box to multi-link kinematic trees, `<equality>` constraints, and `<actuator>` servos |
+| **Physics Engine Onboarding** | [3. Getting Started with MuJoCo](/docs/foundations/simulation/mujoco) · [3.1 MJCF Elements Reference](/docs/foundations/simulation/mjcf-element) | Transition from a single falling box to multi-link kinematic trees, `<equality>` constraints, and `<actuator>` servos |
 | **Verified Numerical IK Code** | [CS123 Chapter 3: Inverse Kinematics](/docs/practices/quadruped/cs123/inverse-kinematics) (currently in Chinese) · [IK Playground](/cs123/ik-playground) | Directly compare `mj_jacSite`, separate `ik_data` state isolation, and the DLS damping term in `ik_dls_triangle.py` |
 | **Control & Contact Theory** | [4. Trajectory Tracking](/docs/foundations/controllers/trajectory-tracking) · [6. Impedance and Force Control](/docs/foundations/controllers/impedance-force-control) · [Tactile Sensing and Dexterous Manipulation](/docs/foundations/perception/tactile-and-dexterous-manipulation) | Extend position servos and Coulomb friction cones to feedforward-feedback control, compliant impedance, and incipient slip detection |
 | **Continuous-Control RL Baselines** | [DDPG Reacher-v5](/docs/practices/robot-arm/ddpg-mujoco/reacher-v5) (currently in Chinese) · [DDPG Pusher-v5](/docs/practices/robot-arm/ddpg-mujoco/pusher-v5) (currently in Chinese) | Contrast explicit IK + FSM pipelines against model-free continuous action policies |
@@ -35,7 +35,7 @@ Before modeling, clarify where this guide sits in the embodied AI robot-arm lear
 
 ## 2. Environment Setup and Core Simulation Loop \{#environment-and-workflow}
 
-Consistent with [3. Getting Started with MuJoCo](/docs/foundations/simulation/mujoco) (currently in Chinese), use an isolated virtual environment pinned to `Python 3.12` and `mujoco==3.7.0` (`numpy` is installed automatically as a dependency or can be specified explicitly):
+Consistent with [3. Getting Started with MuJoCo](/docs/foundations/simulation/mujoco), use an isolated virtual environment pinned to `Python 3.12` and `mujoco==3.7.0` (`numpy` is installed automatically as a dependency or can be specified explicitly):
 
 ```bash
 conda create -n mujoco-arm python=3.12 -y
@@ -455,7 +455,7 @@ When a grasp is unstable, **never start by cranking `friction` to `10` or multip
 
 ### On-Site Learning Roadmap \{#related-reading}
 
-- [3. Getting Started with MuJoCo](/docs/foundations/simulation/mujoco) (currently in Chinese) and [3.1 MJCF Elements Reference](/docs/foundations/simulation/mjcf-element) (currently in Chinese) — Zero-to-one setup and XML tag reference
+- [3. Getting Started with MuJoCo](/docs/foundations/simulation/mujoco) and [3.1 MJCF Elements Reference](/docs/foundations/simulation/mjcf-element) — Zero-to-one setup and XML tag reference
 - [CS123 Chapter 3: Inverse Kinematics](/docs/practices/quadruped/cs123/inverse-kinematics) (currently in Chinese) and [Interactive IK Playground](/cs123/ik-playground) — Inspect how damping `lam` behaves near singularities directly in the browser
 - [4. Trajectory Tracking](/docs/foundations/controllers/trajectory-tracking) and [6. Impedance and Force Control](/docs/foundations/controllers/impedance-force-control) — Move from pure position tracking to feedforward dynamics and compliant force control
 - [Tactile Sensing and Dexterous Manipulation](/docs/foundations/perception/tactile-and-dexterous-manipulation) — Bridge rigid-body friction cones with optical tactile sensors and closed-loop slip suppression

@@ -7,7 +7,7 @@ description: "Costruisci da zero un modello MJCF di riferimento per braccio robo
 
 # Introduzione alla simulazione in MuJoCo: modellazione del braccio, traiettorie IK e macchina a stati per la presa
 
-In [3. MuJoCo: guida rapida](/docs/foundations/simulation/mujoco) (attualmente in cinese) abbiamo già eseguito con successo un `hello.xml` minimale per «far cadere un cubo sul pavimento». Tuttavia, quando si applica davvero MuJoCo a compiti di presa e deposito (Pick-and-Place) con un braccio robotico, ci si scontra subito con quattro ostacoli ingegneristici concreti: **come accoppiare in modo stabile una pinza a due dita evitando che l'autocollisione la faccia esplodere? Come evitare le configurazioni singolari nell'IK numerica senza sovrascrivere lo stato principale della simulazione? Perché la pinza risulta «chiusa» ma ha afferrato il vuoto? E quale parametro va regolato per primo in caso di slittamento, vibrazioni o compenetrazione al contatto?**
+In [3. MuJoCo: guida rapida](/docs/foundations/simulation/mujoco) abbiamo già eseguito con successo un `hello.xml` minimale per «far cadere un cubo sul pavimento». Tuttavia, quando si applica davvero MuJoCo a compiti di presa e deposito (Pick-and-Place) con un braccio robotico, ci si scontra subito con quattro ostacoli ingegneristici concreti: **come accoppiare in modo stabile una pinza a due dita evitando che l'autocollisione la faccia esplodere? Come evitare le configurazioni singolari nell'IK numerica senza sovrascrivere lo stato principale della simulazione? Perché la pinza risulta «chiusa» ma ha afferrato il vuoto? E quale parametro va regolato per primo in caso di slittamento, vibrazioni o compenetrazione al contatto?**
 
 Questa pagina amplia la precedente pagina introduttiva segnaposto trasformandola in un tutorial pratico completo e strutturato, collegando cinque blocchi fondamentali — **modellazione MJCF → cinematica inversa ai minimi quadrati smorzati (DLS IK) → interpolazione di traiettorie polinomiali di quinto ordine → macchina a stati finiti pick-and-place a doppio criterio → meccanica del cono di attrito e checklist di diagnostica** — con rimandi rigorosi al codice sorgente e ai capitoli teorici verificati all'interno di questo repository.
 
@@ -25,7 +25,7 @@ Prima di iniziare a scrivere il modello, conviene chiarire il ruolo di questa gu
 
 | Fase del percorso | Risorse corrispondenti nel repository | Competenze chiave e collegamento con questa pagina |
 | :--- | :--- | :--- |
-| **Primi passi con il motore fisico** | [3. MuJoCo: guida rapida](/docs/foundations/simulation/mujoco) (attualmente in cinese) · [3.1 Panoramica degli elementi MJCF](/docs/foundations/simulation/mjcf-element) (attualmente in cinese) | Passaggio dalla caduta di un singolo cubo all'albero cinematico multi-link, ai vincoli `<equality>` e ai servoattuatori `<actuator>` |
+| **Primi passi con il motore fisico** | [3. MuJoCo: guida rapida](/docs/foundations/simulation/mujoco) · [3.1 Panoramica degli elementi MJCF](/docs/foundations/simulation/mjcf-element) | Passaggio dalla caduta di un singolo cubo all'albero cinematico multi-link, ai vincoli `<equality>` e ai servoattuatori `<actuator>` |
 | **Codice reale di IK numerica** | [CS123 Capitolo 3: cinematica inversa](/docs/practices/quadruped/cs123/inverse-kinematics) (attualmente in cinese) · [IK Playground](/cs123/ik-playground) | Confronto diretto con `mj_jacSite`, isolamento tramite `ik_data` e termine di smorzamento DLS in `ik_dls_triangle.py` |
 | **Teoria del controllo e del contatto** | [4. Inseguimento di traiettoria](/docs/foundations/controllers/trajectory-tracking) · [6. Controllo a impedenza e di forza](/docs/foundations/controllers/impedance-force-control) · [Percezione tattile e manipolazione destrorsa](/docs/foundations/perception/tactile-and-dexterous-manipulation) | Estensione del controllo in posizione e del cono di attrito di Coulomb a feedforward-feedback, impedenza cedevole e rilevamento del micro-slittamento |
 | **Baseline RL a controllo continuo** | [DDPG Reacher-v5](/docs/practices/robot-arm/ddpg-mujoco/reacher-v5) (attualmente in cinese) · [DDPG Pusher-v5](/docs/practices/robot-arm/ddpg-mujoco/pusher-v5) (attualmente in cinese) | Passaggio comparativo da IK esplicita + FSM a politiche continue model-free |
@@ -35,7 +35,7 @@ Prima di iniziare a scrivere il modello, conviene chiarire il ruolo di questa gu
 
 ## 2. Configurazione dell'ambiente e ciclo di simulazione fondamentale \{#environment-and-workflow}
 
-In linea con [3. MuJoCo: guida rapida](/docs/foundations/simulation/mujoco) (attualmente in cinese), si consiglia di bloccare `Python 3.12` e `mujoco==3.7.0` in un ambiente virtuale dedicato (`numpy` viene installato come dipendenza oppure può essere specificato esplicitamente):
+In linea con [3. MuJoCo: guida rapida](/docs/foundations/simulation/mujoco), si consiglia di bloccare `Python 3.12` e `mujoco==3.7.0` in un ambiente virtuale dedicato (`numpy` viene installato come dipendenza oppure può essere specificato esplicitamente):
 
 ```bash
 conda create -n mujoco-arm python=3.12 -y
@@ -455,7 +455,7 @@ Quando la presa risulta instabile, **evita di portare subito `friction` a `10` o
 
 ### Percorso di approfondimento nel repository \{#related-reading}
 
-- [3. MuJoCo: guida rapida](/docs/foundations/simulation/mujoco) (attualmente in cinese) e [3.1 Panoramica degli elementi MJCF](/docs/foundations/simulation/mjcf-element) (attualmente in cinese) — Avvio da zero e prontuario della sintassi XML
+- [3. MuJoCo: guida rapida](/docs/foundations/simulation/mujoco) e [3.1 Panoramica degli elementi MJCF](/docs/foundations/simulation/mjcf-element) — Avvio da zero e prontuario della sintassi XML
 - [CS123 Capitolo 3: cinematica inversa](/docs/practices/quadruped/cs123/inverse-kinematics) (attualmente in cinese) e [IK Playground interattivo](/cs123/ik-playground) — Osservazione diretta nel browser del comportamento di `lam` in prossimità delle singolarità
 - [4. Inseguimento di traiettoria](/docs/foundations/controllers/trajectory-tracking) e [6. Controllo a impedenza e di forza](/docs/foundations/controllers/impedance-force-control) — Dal puro inseguimento in posizione alla dinamica feedforward e alla cedevolezza forza-posizione
 - [Percezione tattile e manipolazione destrorsa](/docs/foundations/perception/tactile-and-dexterous-manipulation) — Dai coni di attrito rigidi alla tattilità ottica e al controllo ad anello chiuso sul micro-slittamento
