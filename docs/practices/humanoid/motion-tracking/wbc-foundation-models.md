@@ -288,7 +288,7 @@ flowchart TD
 
 ### 8.2 站内双向互链与译文状态 \{#internal-links}
 
-- **运动跟踪与动态平衡主线（三语已译）**：[人形全身运动跟踪（Motion Tracking）](/docs/practices/humanoid/motion-tracking/placeholder) · [人形全身遥操作、闭环纠偏与视频学交互前沿（OmniH2O / TWIST / TWIST2 / AMO / CLONE / HDMI）](/docs/practices/humanoid/motion-tracking/whole-body-teleop-and-hoi) · [双足动态平衡与抗扰控制](/docs/practices/humanoid/balance-control/placeholder) · [LIPM + Capture Point 仿真沙盒](/docs/practices/humanoid/balance-control/lipm-sandbox)
+- **运动跟踪与动态平衡主线**（三语已译）：[人形全身运动跟踪（Motion Tracking）](/docs/practices/humanoid/motion-tracking/placeholder) · [人形全身遥操作、闭环纠偏与视频学交互前沿（OmniH2O / TWIST / TWIST2 / AMO / CLONE / HDMI）](/docs/practices/humanoid/motion-tracking/whole-body-teleop-and-hoi) · [足式/人形感知跑酷与柔顺上肢交互前沿（Extreme Parkour / PHP / GentleHumanoid / KungfuBot）](/docs/practices/humanoid/motion-tracking/agile-parkour-and-compliance) · [双足动态平衡与抗扰控制](/docs/practices/humanoid/balance-control/placeholder) · [LIPM + Capture Point 仿真沙盒](/docs/practices/humanoid/balance-control/lipm-sandbox)
 - **模型驱动最优控制与运动规划互补**：[控制器第 9 章：最优控制与规划工程栈（Pinocchio / Crocoddyl / cuRobo）](/docs/foundations/controllers/optimal-control-and-motion-gen-stack)（对比基于解析动力学与预定义接触序列的全身最优控制，以及面向学习型策略的避障与动力学校验）
 - **VLA 前沿与端侧三频栈（三语已译）**：[VLA 第 13 章：端侧低延迟部署与三频异步推理架构](/docs/foundations/vla/edge-deployment-and-tri-rate-architecture) · [VLA 第 14 章：开源轻量 VLA 与 GR00T N1 演进](/docs/foundations/vla/open-weights-vla-and-humanoid-models#groot-n1-evolution) · [VLA 第 15 章：双臂协同与全身移动操作前沿](/docs/foundations/vla/bimanual-and-loco-manipulation) · [VLA 第 16 章：人类第一视角视频迁移与跨本体数据](/docs/foundations/vla/human-video-and-cross-embodiment-data)
 - **残差 PPO 对照**（EN 已译，IT 当前回退至中文原页）：[Petoi Quaddle 第 4 章：残差 PPO 入门与零残差基线](/docs/practices/quadruped/quaddle-mujoco/residual-ppo)

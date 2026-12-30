@@ -1,5 +1,5 @@
 <div align="center">
-    <img src="static/img/embodied-ai-learning.webp" width="100%" alt="Banco di lavoro sull'IA incarnata con simulazione, braccio robotico, quadrupede e umanoide" />
+    <img src="static/img/embodied-ai-learning.webp" width="100%" alt="Workbench IA incarnata: simulazione, braccio, quadrupede e umanoide" />
 </div>
 
 <h1 align="center">Dive into Embodied AI</h1>
@@ -29,11 +29,11 @@
 > [!TIP]
 > **📖 Lettura online: [Apri il sito interattivo →](https://datawhalechina.github.io/dive-into-embodied-ai/it/)** · **[18 Laboratori nel browser →](https://datawhalechina.github.io/dive-into-embodied-ai/it/labs)** · **[Simulazione 3D →](https://datawhalechina.github.io/dive-into-embodied-ai/it/simulation)**
 >
-> Gran parte dei moduli fondamentali (RL, VLA, World Model, RUA &amp; Agentic Robotics, Controllori, Percezione, Hardware) e dei progetti principali sono disponibili in 中文, English e Italiano; le pagine non ancora tradotte mostrano un avviso trasparente.
+> I moduli fondamentali (RL, VLA, World Model, RUA, Controllori, Percezione, Hardware) e i progetti principali sono in 中文, English e Italiano; le pagine non tradotte mostrano un avviso.
 
 ## 🎯 Panoramica del progetto
 
-Un corso open source per passare dai concetti introduttivi all'ingegneria reale dell'IA incarnata. Costruito attorno al ciclo chiuso **percezione–decisione–controllo**, collega percezione e sensori visuotattili, RL / VLA / World Model / RUA (Robot-Use Agents), pianificazione e controllo del moto, simulazione e deploy, portando la teoria in laboratori nel browser, sandbox solo CPU, simulazione GPU e robot reali.
+Corso open source dai concetti base all'ingegneria dell'IA incarnata: lungo il ciclo **percezione–decisione–controllo**, collega percezione e tatto, RL / VLA / World Model / RUA, controllo del moto, simulazione e deploy, con laboratori nel browser, sandbox CPU, simulazione GPU e robot reali.
 
 ## 🧭 Come iniziare
 
@@ -125,7 +125,7 @@ Il corso è organizzato in cinque sezioni principali sul sito web, con ricerca f
 
 - **Introduzione**: [Cos'è l'IA incarnata](docs/introduction/1.what-is-embodied-ai.md) · [Storia](docs/introduction/2.history.md) · [Compiti e abilità](docs/introduction/3.tasks-and-skills.md) · [Forme robotiche](docs/introduction/4.embodiments.md) · [Sfide](docs/introduction/5.challenges.md) · [Stack tecnologico](docs/introduction/6.tech-stack.md) · [Carriere](docs/introduction/7.careers.md) · [Risorse](docs/introduction/resources/index.md) · [Roadmap tecnica](docs/overview/embodied-ai-roadmap.md)
 - **Fondamenti**: [RL per la robotica](docs/foundations/rl-for-robotics/1.intro.md) · [Modelli VLA](docs/foundations/vla/vla-intro.md) · [World Model](docs/foundations/world-model/0.intro.md) · [RUA &amp; Agentic Robotics](docs/foundations/agentic-robotics/0.intro.md) · [Controllori](docs/foundations/controllers/intro.md) · [VLM](docs/foundations/vlm/0.intro.md) · [Percezione e tatto](docs/foundations/perception/placeholder.md) · [Calibrazione sensori](docs/foundations/perception/1.sensor-calibration-sim2real.md) · [Simulazione](docs/foundations/simulation/1.intro.md) · [ROS 2](docs/foundations/robotics-and-ros2/0.intro.md) · [Hardware e sicurezza](docs/foundations/hardware/placeholder.md) · [CAN e MCU](docs/foundations/communication/can-mcu.md)
-- **Umanoidi e bipedi**: [Unitree G1](docs/practices/humanoid/unitree-g1/index.md) · [MicroDuck RL](docs/practices/humanoid/microduck-rl/index.md) · [Flamingo Isaac Lab](docs/practices/humanoid/flamingo-isaaclab/0.intro.md) · [Equilibrio e LIPM](docs/practices/humanoid/balance-control/placeholder.md) · [Motion Tracking](docs/practices/humanoid/motion-tracking/placeholder.md) · [Pianificazione compiti](docs/practices/humanoid/task-planning-demo/placeholder.md)
+- **Umanoidi e bipedi**: [Unitree G1](docs/practices/humanoid/unitree-g1/index.md) · [MicroDuck RL](docs/practices/humanoid/microduck-rl/index.md) · [Flamingo Isaac Lab](docs/practices/humanoid/flamingo-isaaclab/0.intro.md) · [Equilibrio e LIPM](docs/practices/humanoid/balance-control/placeholder.md) · [Motion Tracking](docs/practices/humanoid/motion-tracking/placeholder.md) · [Parkour percettivo e interazione cedevole](docs/practices/humanoid/motion-tracking/agile-parkour-and-compliance.md) · [Pianificazione compiti](docs/practices/humanoid/task-planning-demo/placeholder.md)
 - **Quadrupedi e manipolazione mobile**: [Quadrupede CS123](docs/practices/quadruped/cs123/0.intro.md) · [Ricerca andatura CPU](docs/practices/quadruped/servo-gait-cmaes/index.md) · [Go2 MJX](docs/practices/amd/unitree-rl-mjx/index.md) · [Quaddle VLA Nav](docs/practices/quadruped/quaddle-mujoco/index.md) · [Petoi AT](docs/practices/quadruped/petoi-at-family/index.md) · [Sim2Sim](docs/practices/quadruped/sim2sim/placeholder.md) · [Sim2Real](docs/practices/quadruped/sim2real-guide/placeholder.md) · [Manipolazione mobile](docs/practices/mobile-manipulation/placeholder.md)
 - **Bracci, sandbox RUA e AMD**: [π₀.₅ + RECAP](docs/practices/vla/recap/index.md) · [ACT Bimanuale](docs/practices/vla/act/index.md) · [Sandbox RUA MCP](docs/practices/robot-arm/rua-mcp-sandbox/index.md) · [Sandbox CBF-QP](docs/practices/robot-arm/cbf-safety-filter-sandbox/index.mdx) · [Sandbox impedenza bimanuale](docs/practices/robot-arm/bimanual-impedance-sandbox/index.md) · [Controllo braccio ROS 2](docs/practices/robot-arm/ros2-arm-control/placeholder.md) · [Data Flywheel e benchmark](docs/practices/robot-arm/imitation-learning/placeholder.md) · [SO-101 + LeRobot](docs/practices/robot-arm/data-collection/so101-lerobot-real/index.md) · [Sezione AMD ROCm](docs/practices/amd/intro.md)
 
@@ -144,7 +144,7 @@ Datawhale organizza periodicamente gruppi di studio aperti attorno a questo cors
 sh local-build.sh
 ```
 
-Apri l'URL mostrato nel terminale per visualizzare il sito; premi `Ctrl+C` per fermare il server. Consulta la [guida ai contributi](CONTRIBUTING.md#本地预览) (in cinese) per i dettagli.
+Apri l'URL stampato nel terminale; premi `Ctrl+C` per fermare. Vedi la [guida ai contributi](CONTRIBUTING.md#本地预览) (in cinese).
 
 ## ⭐ Storico delle stelle
 
@@ -194,7 +194,7 @@ Qualsiasi contributo è benvenuto, sia da chi sta iniziando sia da chi lavora su
   <tr>
     <td align="center" valign="middle">
       <a href="assets/wechat-group.webp">
-        <img src="assets/wechat-group.webp" width="280" alt="Codice QR del gruppo WeChat sull'IA incarnata; fai clic per vedere l'immagine a dimensione intera" />
+        <img src="assets/wechat-group.webp" width="280" alt="QR gruppo WeChat IA incarnata; clicca per l'immagine intera" />
       </a>
     </td>
     <td align="center" valign="middle">
