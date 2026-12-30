@@ -203,6 +203,9 @@
   "sidebar.foundationsOverviewSidebar.doc.物理安全工程与故障树分析": {
     "message": "Ingegneria della sicurezza fisica e analisi ad albero dei guasti"
   },
+  "sidebar.foundationsOverviewSidebar.doc.开源本体硬件生态": {
+    "message": "Ecosistema hardware robotico open source"
+  },
   "sidebar.foundationsRoboticsAndRos2Sidebar.link.← 理论基础": {
     "message": "← Fondamenti"
   },

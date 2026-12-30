@@ -40,7 +40,7 @@ At the core of every robot joint is a combination of **motor + gearbox + encoder
 ## 3. End-effectors and sensor mounting \{#end-effectors}
 
 - **Two-finger parallel gripper**: Low control dimensionality (1 DoF), durable, and well-suited for imitation learning (such as ALOHA and SO-101), covering over 80% of pick-and-place and tabletop manipulation tasks.
-- **Multi-finger dexterous hand (6–20+ DoF)**: Supports in-hand reorientation, tool use, and multi-finger coordination, but comes with complex contact modeling and higher sensor and calibration maintenance costs.
+- **Multi-finger dexterous hand (6–20+ DoF)**: Supports in-hand reorientation, tool use, and multi-finger coordination, but comes with complex contact modeling and higher sensor and calibration maintenance costs (for a cross-platform comparison of open-source dexterous hands, bimanual arms, and low-cost humanoids, see [Open-source robot hardware ecosystem](/docs/foundations/hardware/open-source-hardware-ecosystem)).
 - **Mechanical sensor mounting**: The stiffness of mounts for cameras (wrist first-person + fixed third-person cameras), IMUs, and LiDAR directly determines extrinsic stability—flexible mounts introduce high-frequency vibration and extrinsic drift during fast locomotion (see [Sensor calibration and Sim2Real](/docs/foundations/perception/sensor-calibration-sim2real)).
 
 ## 4. Simulation modeling and hardware selection checklist \{#checklist}
@@ -58,5 +58,5 @@ When bringing a real robot accurately into simulation (or selecting hardware for
 
 Linked chapters without an English translation yet will open in Chinese with a translation notice.
 
-- **Low-level communication and controllers**: [Actuators, teleoperation & bus selection](/docs/foundations/hardware/actuators-teleop-and-bus-architecture) · [Physical safety engineering & fault-tree analysis](/docs/foundations/hardware/physical-safety-and-fault-trees) · [CAN and MCU communication](/docs/foundations/communication/can-mcu) (currently in Chinese) · [Controllers: PID → LQR → MPC](/docs/foundations/controllers/intro)
+- **Low-level communication and controllers**: [Actuators, teleoperation & bus selection](/docs/foundations/hardware/actuators-teleop-and-bus-architecture) · [Physical safety engineering & fault-tree analysis](/docs/foundations/hardware/physical-safety-and-fault-trees) · [Open-source robot hardware ecosystem](/docs/foundations/hardware/open-source-hardware-ecosystem) · [CAN and MCU communication](/docs/foundations/communication/can-mcu) (currently in Chinese) · [Controllers: PID → LQR → MPC](/docs/foundations/controllers/intro)
 - **Modeling and projects**: [CS123 Chapter 4: Building a quadruped MJCF](/docs/practices/quadruped/cs123/quadruped-mjcf) (currently in Chinese) · [Flamingo body and actuator modeling](/docs/practices/humanoid/flamingo-isaaclab/robot-and-env) (currently in Chinese) · [SO-101 + LeRobot real-robot tutorial](/docs/practices/robot-arm/data-collection/so101-lerobot-real) (currently in Chinese)

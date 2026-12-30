@@ -204,6 +204,9 @@
   "sidebar.foundationsOverviewSidebar.doc.物理安全工程与故障树分析": {
     "message": "Physical safety engineering & fault-tree analysis"
   },
+  "sidebar.foundationsOverviewSidebar.doc.开源本体硬件生态": {
+    "message": "Open-source robot hardware ecosystem"
+  },
   "sidebar.foundationsRoboticsAndRos2Sidebar.link.← 理论基础": {
     "message": "← Foundations"
   },

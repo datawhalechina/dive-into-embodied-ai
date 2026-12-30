@@ -83,3 +83,4 @@ ls /dev/ttyUSB*
 - 若需理解 SO-101 主/从臂混合减速比（`1:147` / `1:191` / `1:345`）、供电隔离防呆以及与 ALOHA / GELLO / UMI / VR 遥操作和总线选型的横向对比，延伸阅读 [执行器、遥操作与总线选型](/docs/foundations/hardware/actuators-teleop-and-bus-architecture)。
 - 若需将机械臂接入标准运动规划与安全控制框架，延伸阅读 [ROS 2 机械臂控制实战](/docs/practices/robot-arm/ros2-arm-control/placeholder)（MoveIt 2 + `ros2_control` 硬件接口、轨迹时间参数化与真机分级上电验收）。
 - 若准备在 SO-101 采集的 `LeRobotDataset` 上微调轻量视觉-语言-动作策略，延伸阅读 [VLA 第 14 章：开源轻量 VLA 与人形基座横评（SmolVLA 路线）](/docs/foundations/vla/open-weights-vla-and-humanoid-models#smolvla)（跳层裁剪、`~100M` Flow Matching 动作专家、Apache-2.0 协议与选型决策矩阵）。
+- 若跑通 SO-101 后准备升级至多指灵巧手、7-DoF / 14-DoF 准直驱双臂或低成本双足人形，延伸阅读 [开源本体硬件生态](/docs/foundations/hardware/open-source-hardware-ecosystem)（横向对比 ORCA Hand / LEAP Hand / OpenArm / Berkeley Humanoid Lite，含 `LeRobot` 灵巧手学习栈、KER 被动主臂与 OpenArm Cell 评测舱及安全/许可边界）。

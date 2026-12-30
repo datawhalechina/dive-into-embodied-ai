@@ -40,7 +40,7 @@ description: "具身智能硬件本体基础：自由度与构型、电机与减
 ## 3. 末端执行器与感知挂载 \{#end-effectors}
 
 - **二指平行夹爪**：控制维度低（1 DoF）、耐用且易于模仿学习（如 ALOHA、SO-101），适合 80% 以上的抓放与桌面操作任务。
-- **多指灵巧手（6–20+ DoF）**：支持手内旋转、工具使用与多指协同，但建模接触复杂、传感器与标定维护成本高。
+- **多指灵巧手（6–20+ DoF）**：支持手内旋转、工具使用与多指协同，但建模接触复杂、传感器与标定维护成本高（开源灵巧手、双臂与低成本人形横向对比见 [开源本体硬件生态](/docs/foundations/hardware/open-source-hardware-ecosystem)）。
 - **传感器机械挂载**：相机（腕部第一视角 + 第三视角固定相机）、IMU 与 LiDAR 的支架刚度直接决定外参稳定性——柔性支架在高速迈步时会引发高频抖动和外参漂移（详见 [传感器标定与 sim2real](/docs/foundations/perception/sensor-calibration-sim2real)）。
 
 ## 4. 仿真建模与本体选型检查清单 \{#checklist}
@@ -56,5 +56,5 @@ description: "具身智能硬件本体基础：自由度与构型、电机与减
 
 ## 延伸阅读与对应实战 \{#next-steps}
 
-- **底层通信与控制器**：[执行器、遥操作与总线选型](/docs/foundations/hardware/actuators-teleop-and-bus-architecture) · [物理安全工程与故障树分析](/docs/foundations/hardware/physical-safety-and-fault-trees) · [CAN 与 MCU 通信](/docs/foundations/communication/can-mcu) · [控制器：PID → LQR → MPC](/docs/foundations/controllers/intro)
+- **底层通信与控制器**：[执行器、遥操作与总线选型](/docs/foundations/hardware/actuators-teleop-and-bus-architecture) · [物理安全工程与故障树分析](/docs/foundations/hardware/physical-safety-and-fault-trees) · [开源本体硬件生态](/docs/foundations/hardware/open-source-hardware-ecosystem) · [CAN 与 MCU 通信](/docs/foundations/communication/can-mcu) · [控制器：PID → LQR → MPC](/docs/foundations/controllers/intro)
 - **建模与实战**：[CS123 第 4 章：搭建四足机器人 MJCF](/docs/practices/quadruped/cs123/quadruped-mjcf) · [Flamingo 本体与执行器建模](/docs/practices/humanoid/flamingo-isaaclab/robot-and-env) · [SO-101 + LeRobot 真机教程](/docs/practices/robot-arm/data-collection/so101-lerobot-real)

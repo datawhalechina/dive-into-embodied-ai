@@ -225,7 +225,7 @@ flowchart TB
 
 ## 4. 多指灵巧手遥操作与关键点/向量重定向 \{#dexterous-retargeting}
 
-相比单自由度二指夹爪，**多指灵巧手**（6–20+ 自由度，见 [机械结构与执行器选型](/docs/foundations/hardware/placeholder)）在遥操作数据采集与演示迁移时面临一个核心障碍：**人手与机器灵巧手的运动学骨骼尺寸、关节轴布置、拇指对掌角及自由度数量并不一一对应。** 直接把人手关节角逐维复制（joint-space mapping）往往导致指尖无法正确捏合或频繁自撞，因此工业与研究界普遍采用**关键点/向量逆运动学重定向（keypoint / vector IK retargeting）**。
+相比单自由度二指夹爪，**多指灵巧手**（6–20+ 自由度，见 [机械结构与执行器选型](/docs/foundations/hardware/placeholder) 与 [开源本体硬件生态](/docs/foundations/hardware/open-source-hardware-ecosystem) 中的 ORCA Hand / LEAP Hand 双路线横评）在遥操作数据采集与演示迁移时面临一个核心障碍：**人手与机器灵巧手的运动学骨骼尺寸、关节轴布置、拇指对掌角及自由度数量并不一一对应。** 直接把人手关节角逐维复制（joint-space mapping）往往导致指尖无法正确捏合或频繁自撞，因此工业与研究界普遍采用**关键点/向量逆运动学重定向（keypoint / vector IK retargeting）**。
 
 其核心思路是在任务空间对齐**功能向量**（如各指尖相对掌心向量，或拇指尖与食/中/无名指尖之间的**捏合相对向量**，以优先保证对指操作语义一致），并在关节空间求解带平滑与防碰撞约束的优化问题：
 
@@ -324,7 +324,7 @@ flowchart LR
 
 - **感知与标定底座**：[定位、触觉与感知系统总览](./placeholder) · [传感器标定与 sim2real](./sensor-calibration-sim2real) · [ODO、时间戳与状态估计](./odo-timestamps-state-estimation)
 - **接触控制与运动学**：[6. 阻抗与力控](/docs/foundations/controllers/impedance-force-control) · [控制器导览](/docs/foundations/controllers/intro) · [运动学与坐标变换](/docs/foundations/robotics-and-ros2/kinematics_transform) · [FK/IK 实现](/docs/foundations/robotics-and-ros2/fk_ik_implementation)
-- **本体、仿真与学习策略**：[机械结构与执行器选型](/docs/foundations/hardware/placeholder) · [MuJoCo 仿真入门](/docs/foundations/simulation/mujoco) · [PPO 算法](/docs/foundations/rl-for-robotics/ppo) · [SAC 算法](/docs/foundations/rl-for-robotics/sac) · [模仿学习](/docs/foundations/rl-for-robotics/imitation-learning) · [VLA 大模型专题](/docs/foundations/vla/vla-intro) · [VLA 第 15 章：双臂协同与全身移动操作前沿](/docs/foundations/vla/bimanual-and-loco-manipulation) · [VLA 第 17 章：力感知与视触觉 VLA 前沿（Sparsh、ForceVLA 与 Tactile-VLA）](/docs/foundations/vla/tactile-and-force-aware-vla)
+- **本体、仿真与学习策略**：[机械结构与执行器选型](/docs/foundations/hardware/placeholder) · [开源本体硬件生态](/docs/foundations/hardware/open-source-hardware-ecosystem) · [MuJoCo 仿真入门](/docs/foundations/simulation/mujoco) · [PPO 算法](/docs/foundations/rl-for-robotics/ppo) · [SAC 算法](/docs/foundations/rl-for-robotics/sac) · [模仿学习](/docs/foundations/rl-for-robotics/imitation-learning) · [VLA 大模型专题](/docs/foundations/vla/vla-intro) · [VLA 第 15 章：双臂协同与全身移动操作前沿](/docs/foundations/vla/bimanual-and-loco-manipulation) · [VLA 第 17 章：力感知与视触觉 VLA 前沿（Sparsh、ForceVLA 与 Tactile-VLA）](/docs/foundations/vla/tactile-and-force-aware-vla)
 - **项目实战与经典脉络**：[机械臂实战系列总览](/docs/practices/robot-arm/placeholder) · [具身智能发展简史（含 OpenAI 灵巧手 2018/2019 案例）](/docs/introduction/history)
 
 **经典参考文献（仅标注已核实原理与出处）**
