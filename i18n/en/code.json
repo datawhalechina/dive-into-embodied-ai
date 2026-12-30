@@ -1857,7 +1857,7 @@
     "message": "Mobile manipulation & navigation"
   },
   "hub.planningDescription": {
-    "message": "4 complete guides covering SLAM + Nav2 autonomous navigation, vision-language navigation (VLN), a CPU-only topological loop-guard sandbox (12 unit tests), and mobile-base + arm coordination."
+    "message": "5 complete guides covering SLAM + Nav2 autonomous navigation, vision-language navigation (VLN), a CPU-only topological loop-guard sandbox (12 unit tests + VlnTopoPlayground interactive lab), a sensor time synchronization & extrinsic projection verification sandbox (14 unit tests), and mobile-base + arm coordination."
   },
   "hub.mobile": {
     "message": "Mobile manipulation overview"
@@ -1908,7 +1908,7 @@
     "message": "Vision–language–action models"
   },
   "hub.vlaDescription": {
-    "message": "Complete Ch. 1–19 track (including bimanual, cross-embodiment, Sparsh / ForceVLA / Tactile-VLA, deformable object manipulation, and spatial-reasoning VLAs) with built-in RTC and tri-rate async playgrounds, linking to ACT / RECAP / Quaddle code."
+    "message": "Complete Ch. 1–21 track (including bimanual, cross-embodiment, Sparsh / ForceVLA / Tactile-VLA, deformable object manipulation, spatial-reasoning VLAs, SimpleVLA-RL / RLinf post-training, and SpatialVLA / RDT2 / MemoryVLA long-horizon memory) with built-in RTC and tri-rate async playgrounds, linking to ACT / RECAP / Quaddle code."
   },
   "hub.world": {
     "message": "World models"
@@ -1918,6 +1918,9 @@
   },
   "hub.controllers": {
     "message": "Controllers: PID → LQR → MPC"
+  },
+  "hub.controllersDescription": {
+    "message": "Complete Ch. 1–9 track: PID engineering, LQR, trajectory tracking, MPC, impedance force control, ros2_control integration, and the Pinocchio / Crocoddyl / cuRobo optimal control & motion-generation stack."
   },
   "hub.ppo": {
     "message": "Reinforcement learning control · PPO"
@@ -1946,11 +1949,17 @@
   "hub.simulationTools": {
     "message": "Simulation tools"
   },
+  "hub.simulationToolsDescription": {
+    "message": "Complete Ch. 1–7 selection guide: Isaac Sim, MuJoCo, Gymnasium, PyBullet, GPU simulator comparisons, and the Newton differentiable multi-solver engine / VLABench · RoboMME · RoboChallenge benchmarks."
+  },
   "hub.communication": {
     "message": "CAN and MCU communication"
   },
   "hub.hardware": {
     "message": "Mechanical structures"
+  },
+  "hub.hardwareDescription": {
+    "message": "Structured Ch. 1–3 engineering guide: actuator, teleoperation, and fieldbus selection, ISO 10218-1/2:2025 with STO/FTA fault-tree safety analysis, and a side-by-side audit of four open-source hardware ecosystems."
   },
   "hub.imitation": {
     "message": "Data and imitation learning"
@@ -2292,7 +2301,7 @@
     "message": "Mobile manipulation & navigation (SLAM / VLN)"
   },
   "home.more.mobileDesc": {
-    "message": "Connect SLAM + Nav2, VLN and a CPU-only topological loop-guard sandbox (12 unit tests), whole-body coordination, and RUA orchestration."
+    "message": "Connect SLAM + Nav2, VLN, a CPU-only topological loop-guard sandbox (12 unit tests), a sensor sync & calibration sandbox (14 unit tests), whole-body coordination, and RUA orchestration."
   },
   "home.more.mobileBadge": {
     "message": "Mobile manip"
@@ -2306,6 +2315,12 @@
   "hub.vlnTopoSandbox": {
     "message": "VLN topological loop-guard sandbox (12 tests)"
   },
+  "hub.sensorSyncCalibSandbox": {
+    "message": "Sensor sync & extrinsic projection verification sandbox (14 tests)"
+  },
+  "hub.sensorSyncCalibSandboxDescription": {
+    "message": "Zero-dependency Python stdlib perception calibration closed-loop sandbox: 14 unit tests, affine clock MAD/Huber robust estimation, Brown-Conrady distortion fold-back bounds, AX=XB observability, and SO(3) geodesic guards."
+  },
   "hub.mobileDemo": {
     "message": "Mobile pick-and-place capstone"
   },
@@ -2317,6 +2332,12 @@
   },
   "hub.sim2realDescription": {
     "message": "System identification, domain randomization, safety guards, and staged hardware bring-up."
+  },
+  "hub.sysidSandbox": {
+    "message": "Actuator system identification (SysID) & calibration sandbox"
+  },
+  "hub.sysidSandboxDescription": {
+    "message": "Zero-dependency Python stdlib 1-DoF actuator system identification sandbox: 10 unit tests, ZOH midpoint alignment, torque-saturation masking, Jacobi condition-number diagnostics, delay sweep, and poor-excitation rejection."
   },
   "hub.balanceControl": {
     "message": "Bipedal dynamic balance & push recovery"
@@ -2658,16 +2679,34 @@
     "message": "Zero-dependency Python 3 20 Hz pick-and-place sandbox with 25 deterministic unit tests, braking speed limits, UNKNOWN_STATE isolation, and an interactive playground."
   },
   "home.more.vlaTitle": {
-    "message": "19-chapter VLA track & tri-rate edge deployment"
+    "message": "21-chapter VLA track & tri-rate edge deployment"
   },
   "home.more.vlaShort": {
-    "message": "Covers Ch. 15–19 (bimanual, cross-embodiment, visuo-tactile Sparsh / ForceVLA / Tactile-VLA, deformable, and spatial-reasoning VLAs) with built-in RTC trajectory smoothing and tri-rate async interactive labs."
+    "message": "Covers Ch. 15–21 (bimanual, cross-embodiment, visuo-tactile Sparsh / ForceVLA / Tactile-VLA, deformable, spatial-reasoning VLAs, RL post-training via SimpleVLA-RL / RLinf / GRPO, and 3D memory via SpatialVLA / RDT2 / MemoryVLA) with built-in RTC trajectory smoothing and tri-rate async interactive labs."
   },
   "home.more.bimanualTitle": {
     "message": "Bimanual Cooperative Impedance & Internal-Force Sandbox"
   },
   "home.more.bimanualShort": {
     "message": "Zero-dependency stdlib 500 Hz 6-DoF closed-chain sandbox & interactive browser playground with 11 unit tests, weighted pseudoinverse scale invariance, internal-force clamping, and slip rescue."
+  },
+  "home.more.rekepTitle": {
+    "message": "ReKep 2D Relational Keypoint Constraint Sandbox"
+  },
+  "home.more.rekepShort": {
+    "message": "Zero-dependency stdlib 11 unit tests + RekepConstraintPlayground verifying SE(2) rigid attachment, damped LM anti-tunneling detouring, conflict rejection, and bounded backtracking."
+  },
+  "home.more.safetyEnvelopeTitle": {
+    "message": "Cobot Physical Safety Envelope Sandbox"
+  },
+  "home.more.safetyEnvelopeShort": {
+    "message": "Zero-dependency stdlib 16 unit tests + SafetyEnvelopePlayground verifying closed-form SSM speed inversion, impact force/pressure & clamping, deceleration violations, and rate-limit-exempt E-stop reset."
+  },
+  "home.more.cbfTitle": {
+    "message": "CBF-QP Real-Time Safety Filter Sandbox"
+  },
+  "home.more.cbfShort": {
+    "message": "Zero-dependency stdlib 12 unit tests verifying 100 Hz 2D velocity-level CBF-QP forward invariance, symmetric saddle deadlock, and drift-saturation infeasible fail-closed braking."
   },
   "home.more.lipmTitle": {
     "message": "LIPM Push-Recovery Balance & Interactive Lab"
@@ -2679,7 +2718,13 @@
     "message": "VLN Topological Loop-Guard Sandbox"
   },
   "home.more.vlnTopoShort": {
-    "message": "Zero-dependency stdlib 12 unit tests verifying dynamic blockage replanning, visit-penalized frontier scoring, loop guards, and honest halting."
+    "message": "Zero-dependency stdlib 12 unit tests + VlnTopoPlayground browser playground verifying dynamic blockage replanning, visit-penalized frontier scoring, loop guards, and honest halting."
+  },
+  "home.more.sysidTitle": {
+    "message": "Actuator System Identification (SysID) & Calibration Sandbox"
+  },
+  "home.more.sysidShort": {
+    "message": "Zero-dependency stdlib 10 unit tests verifying ZOH midpoint alignment, saturation masking, Jacobi condition-number diagnostics, delay sweep, and poor-excitation rejection."
   },
   "home.more.debugTitle": {
     "message": "Embodied Policy Debugging & Failure Playbook"
@@ -2790,7 +2835,19 @@
     "message": "ReKep 2D relational keypoint constraint sandbox"
   },
   "hub.rekepSandboxDescription": {
-    "message": "Zero-dependency Python stdlib SE(2) constraint-optimization sandbox: 11 unit tests, damped LM anti-tunneling, conflict rejection, NaN fail-closed, and bounded backtracking."
+    "message": "Zero-dependency Python stdlib SE(2) constraint-optimization sandbox & browser playground (RekepConstraintPlayground): 11 unit tests, damped LM anti-tunneling, conflict rejection, NaN fail-closed, and bounded backtracking."
+  },
+  "hub.safetyEnvelopeSandbox": {
+    "message": "Cobot physical safety envelope sandbox"
+  },
+  "hub.safetyEnvelopeSandboxDescription": {
+    "message": "Zero-dependency Python stdlib 100 Hz safety-envelope sandbox & browser playground (SafetyEnvelopePlayground): 16 unit tests, closed-form SSM inversion, force/pressure & clamping, deceleration violations, and rate-limit-exempt E-stop reset."
+  },
+  "hub.cbfSafetyFilterSandbox": {
+    "message": "CBF-QP real-time safety filter sandbox"
+  },
+  "hub.cbfSafetyFilterSandboxDescription": {
+    "message": "Zero-dependency Python stdlib 100 Hz 2D velocity-level CBF-QP safety filter sandbox: 12 unit tests, closed-form & active-set KKT, symmetric saddle deadlock, and infeasible fail-closed braking."
   },
   "hub.ruaFoundationsEyebrow": {
     "message": "New Track · Theory"
@@ -2799,7 +2856,7 @@
     "message": "RUA & Agentic Robotics: From VLA to Safe Embodied Agents"
   },
   "hub.ruaFoundationsDescription": {
-    "message": "All 8 chapters live (0–7): clarify how RUA divides work with VLAs and world models, and unpack Acting / Building / Evolving, low-latency runtimes, native ROS 2 MCP bridging, multi-robot orchestration, CaP/MOKA/ReKep constraint planning, and real-time Harness/RUABench."
+    "message": "All 9 chapters live (0–8): clarify how RUA divides work with VLAs and world models, and unpack Acting / Building / Evolving, low-latency runtimes, native ROS 2 MCP bridging, multi-robot orchestration, CaP/MOKA/ReKep constraint planning, real-time Harness/RUABench, and safety alignment / CBF guardrails."
   },
   "hub.ruaFoundationsCta": {
     "message": "Explore RUA Guide"
@@ -2827,6 +2884,9 @@
   },
   "hub.ruaCh7": {
     "message": "7. Real-Time Harness & RUABench"
+  },
+  "hub.ruaCh8": {
+    "message": "8. Safety Alignment & CBF Guardrails (SafeVLA / RoboGuard / OSCBF / VLSA)"
   },
   "hub.ruaCrossSandbox": {
     "message": "Lab: RUA Robot-Arm MCP Sandbox"

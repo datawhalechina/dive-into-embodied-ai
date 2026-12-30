@@ -52,15 +52,19 @@ export type FoundationGroup = {id: string; title: string; lead: string; descript
 //   src/components/docs/practices/RuaSafetyPlayground,
 //   src/components/docs/practices/LipmBalancePlayground,
 //   src/components/docs/practices/BimanualImpedancePlayground,
+//   src/components/docs/practices/VlnTopoPlayground,
+//   src/components/docs/practices/RekepConstraintPlayground,
+//   src/components/docs/practices/SafetyEnvelopePlayground,
 //   src/components/docs/foundations/vla/ActionChunkingPlayground,
 //   src/components/docs/foundations/vla/TriRateTimelinePlayground,
 //   src/components/docs/tutorial/simulation/gymnasium/CartPolePyodide,
 //   src/components/docs/tutorial/rl/dqn/DqnViz,
 //   src/pages/perception/sensor-calibration-playground.jsx
 // - Verified codes/ directories under codes/practices/** and codes/foundations/**
-//   (incl. rua-mcp-sandbox, rekep-constraint-sandbox, bimanual-impedance-sandbox,
-//   deformable-cloth-sandbox, vln-topo-sandbox, lipm-capture-point-sandbox,
-//   and codes/practices/vla/{act,quaddle-data,recap})
+//   (incl. rua-mcp-sandbox, rekep-constraint-sandbox, safety-envelope-sandbox,
+//   cbf-safety-filter-sandbox, bimanual-impedance-sandbox, deformable-cloth-sandbox,
+//   vln-topo-sandbox, sensor-sync-calib-sandbox, lipm-capture-point-sandbox,
+//   sysid-actuator-sandbox, servo-gait-cmaes, and codes/practices/vla/{act,quaddle-data,recap})
 
 export function practiceGroups(): PracticeGroup[] {
   const t = hubText();
@@ -74,6 +78,7 @@ export function practiceGroups(): PracticeGroup[] {
         {title: t.go2Mjx, to: '/docs/practices/amd/unitree-rl-mjx', description: t.go2MjxDescription, tags: 'MJX · JAX · Sim2Sim', meta: t.metaGpuRocm, tone: 'gpu', hardware: ['browser', 'gpu'], topics: ['quadruped', 'rl'], interactive: true, hasCode: true},
         {title: t.sim2sim, to: '/docs/practices/quadruped/sim2sim/placeholder', description: t.sim2simDescription, meta: t.metaGuide, tone: 'free', hardware: ['cpu'], topics: ['quadruped', 'humanoid', 'rl']},
         {title: t.sim2real, to: '/docs/practices/quadruped/sim2real-guide/placeholder', description: t.sim2realDescription, meta: t.metaRealGuide, tone: 'real', hardware: ['real'], topics: ['quadruped', 'rl']},
+        {title: t.sysidSandbox, to: '/docs/practices/quadruped/sim2real-guide/sysid-sandbox', description: t.sysidSandboxDescription, tags: 'QDD · ZOH · Ridge · 10 Tests', meta: t.metaIntroCpu, tone: 'free', hardware: ['cpu'], topics: ['quadruped'], hasCode: true},
       ]},
     {id: 'humanoid', title: t.humanoid, lead: t.humanoidLead, description: t.humanoidDescription,
       overview: '/docs/practices/humanoid/placeholder', image: '/img/unitree-g1-poster.webp', alt: t.g1Alt,
@@ -96,7 +101,9 @@ export function practiceGroups(): PracticeGroup[] {
         {title: t.mujoco, to: '/docs/practices/robot-arm/mujoco-arm-pick-place', description: t.mujocoDescription, meta: t.metaIntroCpu, tone: 'free', hardware: ['cpu'], topics: ['arm']},
         {title: t.ruaSandbox, to: '/docs/practices/robot-arm/rua-mcp-sandbox', description: t.ruaSandboxDescription, tags: 'MCP · Guardrails · 25 Tests', meta: t.metaBrowser, tone: 'free', hardware: ['browser', 'cpu'], topics: ['arm', 'rua'], interactive: true, hasCode: true},
         {title: t.bimanualSandbox, to: '/docs/practices/robot-arm/bimanual-impedance-sandbox', description: t.bimanualSandboxDescription, tags: '6-DoF · Impedance · 11 Tests', meta: t.metaBrowser, tone: 'free', hardware: ['browser', 'cpu'], topics: ['arm'], interactive: true, hasCode: true},
-        {title: t.rekepSandbox, to: '/docs/practices/robot-arm/rekep-constraint-sandbox', description: t.rekepSandboxDescription, tags: 'SE(2) · LM · 11 Tests', meta: t.metaIntroCpu, tone: 'free', hardware: ['cpu'], topics: ['arm', 'rua'], hasCode: true},
+        {title: t.rekepSandbox, to: '/docs/practices/robot-arm/rekep-constraint-sandbox', description: t.rekepSandboxDescription, tags: 'SE(2) · LM · 11 Tests', meta: t.metaBrowser, tone: 'free', hardware: ['browser', 'cpu'], topics: ['arm', 'rua'], interactive: true, hasCode: true},
+        {title: t.safetyEnvelopeSandbox, to: '/docs/practices/robot-arm/safety-envelope-sandbox', description: t.safetyEnvelopeSandboxDescription, tags: 'SSM · PFL · 16 Tests', meta: t.metaBrowser, tone: 'free', hardware: ['browser', 'cpu'], topics: ['arm', 'rua'], interactive: true, hasCode: true},
+        {title: t.cbfSafetyFilterSandbox, to: '/docs/practices/robot-arm/cbf-safety-filter-sandbox', description: t.cbfSafetyFilterSandboxDescription, tags: 'CBF-QP · Fail-Closed · 12 Tests', meta: t.metaIntroCpu, tone: 'free', hardware: ['cpu'], topics: ['arm', 'rua'], hasCode: true},
         {title: t.ddpg, to: '/docs/practices/robot-arm/ddpg-mujoco/reacher-v5', meta: t.metaIntroCpu, tone: 'free', hardware: ['cpu'], topics: ['arm', 'rl'], children: [
           {title: 'InvertedPendulum', to: '/docs/practices/robot-arm/ddpg-mujoco/invertedpendulum-v5'},
           {title: 'Reacher', to: '/docs/practices/robot-arm/ddpg-mujoco/reacher-v5'},
@@ -126,7 +133,8 @@ export function planningCourses(): Course[] {
     {title: t.mobile, to: '/docs/practices/mobile-manipulation/placeholder', meta: t.metaGuide, tone: 'free', hardware: ['cpu'], topics: ['mobile-manipulation', 'rua']},
     {title: t.mobileNav, to: '/docs/practices/mobile-manipulation/navigation-basics/placeholder', meta: t.metaGuide, tone: 'free', hardware: ['cpu'], topics: ['mobile-manipulation']},
     {title: t.mobileVln, to: '/docs/practices/mobile-manipulation/vision-language-nav/placeholder', meta: t.metaGuide, tone: 'free', hardware: ['cpu', 'gpu'], topics: ['mobile-manipulation', 'vla']},
-    {title: t.vlnTopoSandbox, to: '/docs/practices/mobile-manipulation/vision-language-nav/topo-sandbox', meta: t.metaIntroCpu, tone: 'free', hardware: ['cpu'], topics: ['mobile-manipulation', 'rua'], hasCode: true},
+    {title: t.vlnTopoSandbox, to: '/docs/practices/mobile-manipulation/vision-language-nav/topo-sandbox', meta: t.metaBrowser, tone: 'free', hardware: ['browser', 'cpu'], topics: ['mobile-manipulation', 'rua'], interactive: true, hasCode: true},
+    {title: t.sensorSyncCalibSandbox, to: '/docs/practices/mobile-manipulation/sensor-sync-calib-sandbox', description: t.sensorSyncCalibSandboxDescription, meta: t.metaIntroCpu, tone: 'free', hardware: ['cpu'], topics: ['mobile-manipulation', 'quadruped', 'arm'], hasCode: true},
     {title: t.mobileDemo, to: '/docs/practices/mobile-manipulation/mobile-manip-demo/placeholder', meta: t.metaGuide, tone: 'free', hardware: ['cpu', 'gpu'], topics: ['mobile-manipulation', 'arm']},
   ];
 }
@@ -141,7 +149,7 @@ export function foundationGroups(): FoundationGroup[] {
       {title: t.rua, to: '/docs/foundations/agentic-robotics/intro', description: t.ruaDescription, meta: t.metaIntroCpu, tone: 'free', hardware: ['cpu'], topics: ['rua']},
     ]},
     {id: 'control', title: t.control, lead: t.controlLead, description: t.controlDescription, project: '/docs/practices/quadruped/cs123/intro', courses: [
-      {title: t.controllers, to: '/docs/foundations/controllers/intro', meta: t.metaGuide, tone: 'free', hardware: ['cpu'], topics: []},
+      {title: t.controllers, to: '/docs/foundations/controllers/intro', description: t.controllersDescription, meta: t.metaGuide, tone: 'free', hardware: ['cpu'], topics: []},
       {title: t.ppo, to: '/docs/foundations/rl-for-robotics/ppo', meta: t.metaIntroCpu, tone: 'free', hardware: ['cpu'], topics: ['rl']},
       {title: t.planningMotion, to: '/docs/foundations/robotics-and-ros2/moveit2_basics', meta: t.metaIntroCpu, tone: 'free', hardware: ['cpu'], topics: ['arm', 'mobile-manipulation'], hasCode: true},
     ]},
@@ -154,10 +162,10 @@ export function foundationGroups(): FoundationGroup[] {
       {title: t.onlineCalibration, to: '/docs/foundations/perception/online-calibration-diagnosis', meta: t.metaRealGuide, tone: 'real', hardware: ['cpu', 'real'], topics: ['arm', 'quadruped', 'mobile-manipulation']},
     ]},
     {id: 'engineering', title: t.engineering, lead: t.engineeringLead, description: t.engineeringDescription, project: '/docs/practices/robot-arm/data-collection/lerobot-course', courses: [
-      {title: t.simulationTools, to: '/docs/foundations/simulation/intro', meta: t.metaBrowser, tone: 'free', hardware: ['browser', 'cpu'], topics: ['rl'], interactive: true},
+      {title: t.simulationTools, to: '/docs/foundations/simulation/intro', description: t.simulationToolsDescription, meta: t.metaBrowser, tone: 'free', hardware: ['browser', 'cpu'], topics: ['rl'], interactive: true},
       {title: 'ROS2', to: '/docs/foundations/robotics-and-ros2/intro', meta: t.metaIntroCpu, tone: 'free', hardware: ['cpu'], topics: ['arm', 'mobile-manipulation'], hasCode: true},
       {title: t.communication, to: '/docs/foundations/communication/can-mcu', meta: t.metaRealGuide, tone: 'real', hardware: ['real'], topics: []},
-      {title: t.hardware, to: '/docs/foundations/hardware/placeholder', meta: t.metaRealGuide, tone: 'real', hardware: ['real'], topics: ['arm', 'quadruped', 'humanoid']},
+      {title: t.hardware, to: '/docs/foundations/hardware/placeholder', description: t.hardwareDescription, meta: t.metaRealGuide, tone: 'real', hardware: ['real'], topics: ['arm', 'quadruped', 'humanoid']},
       {title: t.imitation, to: '/docs/foundations/rl-for-robotics/imitation-learning', meta: t.metaGuide, tone: 'free', hardware: ['cpu'], topics: ['vla', 'arm']},
       {title: t.debuggingPlaybook, to: '/docs/overview/embodied-debugging-playbook', description: t.debuggingPlaybookDescription, meta: t.metaGuide, tone: 'free', hardware: ['cpu', 'real'], topics: ['vla', 'rl', 'rua']},
     ]},

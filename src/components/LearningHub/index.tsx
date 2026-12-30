@@ -187,6 +187,7 @@ function RuaSpotlight({kind, text}: {kind: 'practices' | 'foundations'; text: Hu
     ? [
         {label: text.ruaCh2, to: '/docs/foundations/agentic-robotics/rua-runtime-and-safety'},
         {label: text.ruaCh4, to: '/docs/foundations/agentic-robotics/ros2-mcp-and-skill-servers'},
+        {label: text.ruaCh8, to: '/docs/foundations/agentic-robotics/safety-alignment-and-cbf-guardrails'},
         {label: text.ruaCh0, to: '/docs/foundations/agentic-robotics/intro'},
       ]
     : [
@@ -198,6 +199,7 @@ function RuaSpotlight({kind, text}: {kind: 'practices' | 'foundations'; text: Hu
         {label: text.ruaCh5, to: '/docs/foundations/agentic-robotics/multi-robot-rua-orchestration'},
         {label: text.ruaCh6, to: '/docs/foundations/agentic-robotics/constraint-and-code-as-policies'},
         {label: text.ruaCh7, to: '/docs/foundations/agentic-robotics/realtime-rua-harnesses-and-benchmarks'},
+        {label: text.ruaCh8, to: '/docs/foundations/agentic-robotics/safety-alignment-and-cbf-guardrails'},
         {label: text.ruaCrossSandbox, to: '/docs/practices/robot-arm/rua-mcp-sandbox', cross: true},
       ];
   return <section id="rua-spotlight" className={styles.spotlight} aria-labelledby="rua-spotlight-title">
