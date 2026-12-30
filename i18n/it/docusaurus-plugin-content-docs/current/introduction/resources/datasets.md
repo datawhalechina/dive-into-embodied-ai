@@ -56,7 +56,7 @@ Benchmark classico di manipolazione incentrato sull'apprendimento continuo e sul
 - Tipo di dati: compiti simulati da tavolo e traiettorie dimostrate (incluse le suite classiche spatial, object, goal e long-horizon).
 - Accesso: [codice ufficiale, download dei dati e descrizione dei compiti](https://github.com/Lifelong-Robot-Learning/LIBERO).
 - Cosa verificare prima dell'uso: versione delle suite, partizioni train/test e configurazione delle osservazioni; le suite classiche mostrano oggi rischi di saturazione e memorizzazione delle traiettorie, quindi selezioni e rilasci formali vanno affiancati ai benchmark diagnostici di nuova generazione descritti sotto.
-- Nel sito: [π₀.₅ + RECAP: riproduzione end-to-end su compiti LIBERO a lungo orizzonte (attualmente in cinese)](/docs/practices/vla/recap) · [Confronto tra benchmark classici](/docs/practices/robot-arm/imitation-learning/placeholder#classic-benchmarks).
+- Nel sito: [π₀.₅ + RECAP: riproduzione end-to-end su compiti LIBERO a lungo orizzonte](/docs/practices/vla/recap) · [Confronto tra benchmark classici](/docs/practices/robot-arm/imitation-learning/placeholder#classic-benchmarks).
 
 ## Benchmark di nuova generazione \{#next-gen-benchmarks}
 

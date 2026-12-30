@@ -197,6 +197,7 @@ const translatedPages = [
   'build/docs/foundations/vla/vla-inference-acceleration-and-quantization.html',
   'build/docs/foundations/vla/fast-flow-and-consistency-policies.html',
   'build/docs/foundations/world-model/intro.html',
+  'build/docs/foundations/world-model/survey-and-map.html',
   'build/docs/foundations/rl-for-robotics/intro.html',
   'build/docs/foundations/agentic-robotics/intro.html',
   'build/docs/foundations/agentic-robotics/from-vla-to-rua.html',
@@ -295,6 +296,8 @@ const translatedPages = [
   'build/docs/practices/quadruped/petoi-at-family/scout.html',
   'build/docs/practices/quadruped/quaddle-mujoco/optimization.html',
   'build/docs/practices/robot-arm/placeholder.html',
+  'build/docs/practices/vla/act.html',
+  'build/docs/practices/vla/recap.html',
   // Intentionally excluded while keeping !hasHan() strict:
   // - build/docs/foundations/rl-for-robotics/ppo.html: EN L161/L163 quote original Chinese figure labels for errata cross-reference.
   // - build/docs/foundations/rl-for-robotics/sac.html: EN/IT L194 quote the original Chinese pseudocode line for errata cross-reference.

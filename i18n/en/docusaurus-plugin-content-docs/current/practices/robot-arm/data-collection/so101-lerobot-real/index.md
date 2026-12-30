@@ -81,7 +81,7 @@ lerobot-calibrate --help
 ```
 
 :::tip[Version pinning discipline]
-`lerobot` evolves rapidly: CLI flag names (such as local dataset root flags or camera JSON formats) and dataset layouts (`v2.1` vs `v3.0`) differ across minor releases. Once your hardware loop runs end-to-end, immediately run `pip freeze > requirements-so101.lock.txt` or pin the exact Git commit—**never upgrade `lerobot` mid-collection or mid-training without regression checks**. For comparison, [ACT bimanual training](/docs/practices/vla/act) (currently in Chinese) pins `lerobot[aloha,training]==0.6.1`; keep that environment separate from your SO-101 `[feetech]` environment.
+`lerobot` evolves rapidly: CLI flag names (such as local dataset root flags or camera JSON formats) and dataset layouts (`v2.1` vs `v3.0`) differ across minor releases. Once your hardware loop runs end-to-end, immediately run `pip freeze > requirements-so101.lock.txt` or pin the exact Git commit—**never upgrade `lerobot` mid-collection or mid-training without regression checks**. For comparison, [ACT bimanual training](/docs/practices/vla/act) pins `lerobot[aloha,training]==0.6.1`; keep that environment separate from your SO-101 `[feetech]` environment.
 :::
 
 ---
@@ -505,7 +505,7 @@ lerobot-train \
 :::tip[`--rename_map` and short-run training reminders]
 - **Key alignment via `--rename_map`**: `lerobot/smolvla_base` expects fixed pretrained camera keys (e.g., `observation.images.camera1`, `observation.images.camera2`, `observation.images.camera3`). If your dataset uses `front` / `wrist`, you **must** pass a valid JSON string to `--rename_map` mapping source keys to policy keys. The mapping applies only to observation keys (images/state), not `action`, and **must remain identical during evaluation and deployment inference**.
 - **10 GB consumer GPU notes**: Drawing on empirical lessons from [Quaddle Chapter 7: SmolVLA fine-tuning & 8.2× speedup](/docs/practices/quadruped/quaddle-mujoco/vla-training), lower `--batch_size` first when VRAM is tight and keep `--policy.scheduler_decay_steps` matched to total `--steps`. Under some `lerobot` releases (such as `0.6.1`), standard `lerobot-train` with `bf16` AMP can hit `GradScaler` compatibility errors—keep `--policy.use_amp=false` if that occurs.
-- **Never transfer external benchmarks directly to SO-101**: VRAM and success-rate numbers in [ACT bimanual training (CUDA)](/docs/practices/vla/act) (currently in Chinese) and [Quaddle SmolVLA](/docs/practices/quadruped/quaddle-mujoco/vla-training) come from their respective simulation tasks and serve solely as engineering order-of-magnitude references.
+- **Never transfer external benchmarks directly to SO-101**: VRAM and success-rate numbers in [ACT bimanual training (CUDA)](/docs/practices/vla/act) and [Quaddle SmolVLA](/docs/practices/quadruped/quaddle-mujoco/vla-training) come from their respective simulation tasks and serve solely as engineering order-of-magnitude references.
 :::
 
 ### 7.3 Blank real-robot acceptance log template (never pre-fill estimates) \{#real-eval-template}
@@ -539,7 +539,7 @@ Following the statistical discipline in [Embodied data flywheel §8](/docs/pract
   - [ROS 2 arm control guide](/docs/practices/robot-arm/ros2-arm-control/placeholder) · [RUA robot-arm MCP sandbox](/docs/practices/robot-arm/rua-mcp-sandbox)
   - [Embodied policy debugging & failure diagnosis playbook](/docs/overview/embodied-debugging-playbook)
 - **Imitation learning & VLA policy extensions**:
-  - [VLA Chapter 6: ACT architecture & key mechanisms](/docs/foundations/vla/act_action_chunking) · [ACT bimanual training (CUDA)](/docs/practices/vla/act) (currently in Chinese) · [ACT bimanual training (AMD ROCm)](/docs/practices/amd/vla-act) (currently in Chinese)
+  - [VLA Chapter 6: ACT architecture & key mechanisms](/docs/foundations/vla/act_action_chunking) · [ACT bimanual training (CUDA)](/docs/practices/vla/act) · [ACT bimanual training (AMD ROCm)](/docs/practices/amd/vla-act) (currently in Chinese)
   - [VLA Chapter 13: Edge low-latency deployment & tri-rate async architecture](/docs/foundations/vla/edge-deployment-and-tri-rate-architecture) · [VLA Chapter 14: Open-weights VLAs & humanoid models (SmolVLA route)](/docs/foundations/vla/open-weights-vla-and-humanoid-models#smolvla)
   - [Quaddle Chapter 7: SmolVLA fine-tuning, 8.2× speedup & Temporal Ensembling](/docs/practices/quadruped/quaddle-mujoco/vla-training)
 - **Primary official repositories & references**:

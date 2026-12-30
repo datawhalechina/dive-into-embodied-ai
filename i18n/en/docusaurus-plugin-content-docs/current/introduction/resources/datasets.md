@@ -56,7 +56,7 @@ A classic manipulation benchmark organized around lifelong robot learning and kn
 - Data type: simulated tabletop manipulation tasks and demonstration trajectories (Spatial, Object, Goal, Long, and related classic suites).
 - Where to get it: [Official code, data downloads, and task specifications](https://github.com/Lifelong-Robot-Learning/LIBERO).
 - Check before use: task suite versions, train/test splits, and observation settings; note that classic suites now face saturation and trajectory-memorization risks, so formal model selection or release gates should pair them with the next-generation diagnostic benchmarks below.
-- Read on this site: [π₀.5 + RECAP: LIBERO Long-Horizon Reproduction (in Chinese)](/docs/practices/vla/recap) · [Classic Foundation Benchmark Comparison](/docs/practices/robot-arm/imitation-learning/placeholder#classic-benchmarks).
+- Read on this site: [π₀.5 + RECAP: LIBERO Long-Horizon Reproduction](/docs/practices/vla/recap) · [Classic Foundation Benchmark Comparison](/docs/practices/robot-arm/imitation-learning/placeholder#classic-benchmarks).
 
 ## Next-generation evaluation benchmarks \{#next-gen-benchmarks}
 

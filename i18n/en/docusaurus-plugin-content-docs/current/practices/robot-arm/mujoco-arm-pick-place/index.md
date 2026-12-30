@@ -31,7 +31,7 @@ Before modeling, clarify where this guide sits in the embodied AI robot-arm lear
 | **Continuous-Control RL Baselines** | [DDPG Reacher-v5](/docs/practices/robot-arm/ddpg-mujoco/reacher-v5) · [DDPG Pusher-v5](/docs/practices/robot-arm/ddpg-mujoco/pusher-v5) | Contrast explicit IK + FSM pipelines against model-free continuous action policies |
 | **Execution Safety & Dual-Criterion Verification** | [RUA Robot-Arm MCP Sandbox](/docs/practices/robot-arm/rua-mcp-sandbox) | Mirror `TemporalVerifier`'s anti-empty-grasp criteria (`>= 0.020 m` and `<= 0.045 m`), `UNKNOWN_STATE` isolation, and braking-distance speed caps |
 | **Closed Chains & Engine Selection** | [Quaddle Chapter 1: Digital Twin & Closed-Chain Modeling](/docs/practices/quadruped/quaddle-mujoco/modeling) · [6. Modern Simulation Engine Selection Guide](/docs/foundations/simulation/gpu-simulators-and-world-models) | See how `<equality>` constraints carry over to quadruped closed-chain linkages and where MJX / Isaac Lab boundaries lie |
-| **Imitation Learning & Real-Robot Stack** | [ACT Bimanual Manipulation Training](/docs/practices/vla/act) (currently in Chinese) · [ROS 2 Arm Control Guide](/docs/practices/robot-arm/ros2-arm-control/placeholder) · [SO-101 Real-Robot Tutorial](/docs/practices/robot-arm/data-collection/so101-lerobot-real) | Progress from a classical grasp FSM to Action Chunking, MoveIt 2, and serial bring-up on physical hardware |
+| **Imitation Learning & Real-Robot Stack** | [ACT Bimanual Manipulation Training](/docs/practices/vla/act) · [ROS 2 Arm Control Guide](/docs/practices/robot-arm/ros2-arm-control/placeholder) · [SO-101 Real-Robot Tutorial](/docs/practices/robot-arm/data-collection/so101-lerobot-real) | Progress from a classical grasp FSM to Action Chunking, MoveIt 2, and serial bring-up on physical hardware |
 
 ## 2. Environment Setup and Core Simulation Loop \{#environment-and-workflow}
 
@@ -461,7 +461,7 @@ When a grasp is unstable, **never start by cranking `friction` to `10` or multip
 - [Tactile Sensing and Dexterous Manipulation](/docs/foundations/perception/tactile-and-dexterous-manipulation) — Bridge rigid-body friction cones with optical tactile sensors and closed-loop slip suppression
 - [DDPG Reacher-v5](/docs/practices/robot-arm/ddpg-mujoco/reacher-v5) and [DDPG Pusher-v5](/docs/practices/robot-arm/ddpg-mujoco/pusher-v5) — Continuous-control RL baselines for MuJoCo robot arms
 - [RUA Robot-Arm MCP Sandbox](/docs/practices/robot-arm/rua-mcp-sandbox) — Dual-frame `TemporalVerifier`, braking-distance speed caps, and `UNKNOWN_STATE` fault self-recovery
-- [ACT Bimanual Manipulation Training](/docs/practices/vla/act) (currently in Chinese) · [Embodied Data Flywheel & Open Benchmarks](/docs/practices/robot-arm/imitation-learning/placeholder) · [ROS 2 Arm Control Guide](/docs/practices/robot-arm/ros2-arm-control/placeholder)
+- [ACT Bimanual Manipulation Training](/docs/practices/vla/act) · [Embodied Data Flywheel & Open Benchmarks](/docs/practices/robot-arm/imitation-learning/placeholder) · [ROS 2 Arm Control Guide](/docs/practices/robot-arm/ros2-arm-control/placeholder)
 - [Back to Robot Arm Series Overview](/docs/practices/robot-arm/placeholder)
 
 ### Official Documentation & Standard Model Zoo \{#official-references}
