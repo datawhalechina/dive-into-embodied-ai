@@ -7223,5 +7223,158 @@
   },
   "cartpole.code.toggle": {
     "message": "Web-adapted code"
+  },
+  "home.stat.chapters": {
+    "message": "Chinese chapters"
+  },
+  "home.stat.labs": {
+    "message": "Interactive labs"
+  },
+  "home.stat.sandboxes": {
+    "message": "Pure-CPU sandboxes"
+  },
+  "home.stat.sandboxesSub": {
+    "message": "177 zero-dep unit tests"
+  },
+  "home.stat.locales": {
+    "message": "Languages supported"
+  },
+  "home.stat.localesSub": {
+    "message": "ZH · EN · IT"
+  },
+  "heroStage.tablistAria": {
+    "message": "Switch hero interactive stage mode"
+  },
+  "heroStage.tab.ik": {
+    "message": "Drag to grasp"
+  },
+  "heroStage.tab.lipm": {
+    "message": "Push the biped"
+  },
+  "heroStage.tab.sim": {
+    "message": "3D sim preview"
+  },
+  "heroStage.modeShowcase": {
+    "message": "MuJoCo Replay"
+  },
+  "heroStage.modeLive": {
+    "message": "Live CPU Physics"
+  },
+  "heroStage.ik.svgAria": {
+    "message": "Interactive planar 2-link arm and CBF safety fence canvas. Drag pointer or use arrow keys to move the target."
+  },
+  "heroStage.ik.legendGoal": {
+    "message": "Goal"
+  },
+  "heroStage.ik.hint": {
+    "message": "Drag target around hazard to green ring"
+  },
+  "heroStage.ik.score": {
+    "message": "Goals hit"
+  },
+  "heroStage.ik.cbfOn": {
+    "message": "CBF Fence: ON"
+  },
+  "heroStage.ik.cbfOff": {
+    "message": "CBF Fence: OFF"
+  },
+  "heroStage.ik.reset": {
+    "message": "Reset"
+  },
+  "heroStage.ik.deepLink": {
+    "message": "Open full CBF-QP lab"
+  },
+  "heroStage.ik.metricH": {
+    "message": "Barrier h(x)"
+  },
+  "heroStage.ik.metricDist": {
+    "message": "Fence dist"
+  },
+  "heroStage.ik.metricJoints": {
+    "message": "Joints θ₁ / θ₂"
+  },
+  "heroStage.ik.metricStatus": {
+    "message": "Safety status"
+  },
+  "heroStage.ik.statusCollision": {
+    "message": "Collision"
+  },
+  "heroStage.ik.statusFiltered": {
+    "message": "CBF filtered"
+  },
+  "heroStage.ik.statusNominal": {
+    "message": "Safe nominal"
+  },
+  "heroStage.ik.note": {
+    "message": "Teaching model: planar 2-link analytic IK + 2D velocity-level circular CBF projection; not full dynamics or a certified safety controller."
+  },
+  "heroStage.lipm.statusFallen": {
+    "message": "Fallen |θ|>45°"
+  },
+  "heroStage.lipm.statusStepping": {
+    "message": "Step recovery"
+  },
+  "heroStage.lipm.statusBalanced": {
+    "message": "Balanced"
+  },
+  "heroStage.lipm.svgAria": {
+    "message": "Interactive LIPM bipedal balance and capture point canvas. Drag to aim a push impulse arrow or use Left/Right arrow keys."
+  },
+  "heroStage.lipm.dragArrowHint": {
+    "message": "Release to push"
+  },
+  "heroStage.lipm.hint": {
+    "message": "Drag on canvas to aim push arrow, or use buttons below"
+  },
+  "heroStage.lipm.robotGroupAria": {
+    "message": "Select robot scale parameters"
+  },
+  "heroStage.lipm.robotG1": {
+    "message": "G1 (0.78 m)"
+  },
+  "heroStage.lipm.robotDuck": {
+    "message": "MicroDuck (0.115 m)"
+  },
+  "heroStage.lipm.autoStepOn": {
+    "message": "Auto-step: ON"
+  },
+  "heroStage.lipm.autoStepOff": {
+    "message": "Auto-step: OFF"
+  },
+  "heroStage.lipm.pushBack": {
+    "message": "← Push back"
+  },
+  "heroStage.lipm.pushStep": {
+    "message": "Step push →"
+  },
+  "heroStage.lipm.pushHard": {
+    "message": "Hard push →"
+  },
+  "heroStage.lipm.reset": {
+    "message": "Spring reset"
+  },
+  "heroStage.lipm.metricTilt": {
+    "message": "Tilt θ"
+  },
+  "heroStage.lipm.metricDcm": {
+    "message": "DCM offset ξ"
+  },
+  "heroStage.lipm.metricSteps": {
+    "message": "Steps / ω₀"
+  },
+  "heroStage.lipm.stepsUnit": {
+    "message": "steps"
+  },
+  "heroStage.lipm.metricStatus": {
+    "message": "Balance state"
+  },
+  "heroStage.lipm.note": {
+    "message": "Teaching model: sagittal 2D LIPM with exact ZOH integration using G1 / MicroDuck scales; not full multi-body rigid dynamics."
+  },
+  "heroStage.lipm.deepLink": {
+    "message": "Open full LIPM lab"
+  },
+  "heroStage.sim.note": {
+    "message": "Recorded MuJoCo / MuJoCo Warp (mjlab) simulation replays. Use the link above for zero-setup browser simulation or full project guides."
   }
 }

@@ -39,6 +39,7 @@ const catalogs = Object.fromEntries(translatedLocales.map(locale => [locale, JSO
 
 const sources = [
   'src/pages/index.tsx',
+  'src/components/HeroInteractiveStage/index.tsx',
   'src/components/HomepageFeatures/index.tsx',
   'src/components/HomepageProjects/index.tsx',
   'src/components/PageMarkdown/index.tsx',

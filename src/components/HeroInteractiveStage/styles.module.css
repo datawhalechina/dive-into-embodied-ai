@@ -1,0 +1,922 @@
+/* Embodied Micro-Sandbox Stage — light/dark solid high-contrast palette. */
+
+.console {
+  --stage-bg: #f8fafc;
+  --stage-grid: #dce4ef;
+  --stage-axis: #94a3b8;
+  --stage-ink: #0f172a;
+  --stage-muted: #475569;
+  --stage-accent: #0052cc;
+  --stage-accent-soft: #e0edff;
+  --stage-teal: #0e7490;
+  --stage-safe: #047857;
+  --stage-safe-bg: #ecfdf5;
+  --stage-safe-border: #10b981;
+  --stage-warn: #92400e;
+  --stage-warn-bg: #fffbeb;
+  --stage-warn-border: #d97706;
+  --stage-danger: #991b1b;
+  --stage-danger-bg: #fef2f2;
+  --stage-danger-border: #dc2626;
+  --stage-danger-hatch: #fecaca;
+  --stage-link-body: #1e293b;
+  --stage-link-edge: #0f172a;
+  --stage-link-spine: #93c5fd;
+  --stage-joint-fill: #ffffff;
+  --stage-floor: #e2e8f0;
+  --stage-shadow: rgba(15, 23, 42, 0.14);
+
+  min-width: 0;
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--site-panel);
+  border: 1px solid #cbd5e1;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.8) inset,
+    0 28px 60px -30px rgba(15, 23, 42, 0.28),
+    0 12px 24px -18px rgba(0, 82, 204, 0.18);
+}
+
+:global([data-theme='dark']) .console {
+  --stage-bg: #0b1120;
+  --stage-grid: #1c2940;
+  --stage-axis: #475569;
+  --stage-ink: #f8fafc;
+  --stage-muted: #cbd5e1;
+  --stage-accent: #7dd3fc;
+  --stage-accent-soft: #102a43;
+  --stage-teal: #5eead4;
+  --stage-safe: #6ee7b7;
+  --stage-safe-bg: #062b22;
+  --stage-safe-border: #34d399;
+  --stage-warn: #fcd34d;
+  --stage-warn-bg: #2e2008;
+  --stage-warn-border: #f59e0b;
+  --stage-danger: #fca5a5;
+  --stage-danger-bg: #361316;
+  --stage-danger-border: #f87171;
+  --stage-danger-hatch: #5c1c21;
+  --stage-link-body: #e2e8f0;
+  --stage-link-edge: #0f172a;
+  --stage-link-spine: #0284c7;
+  --stage-joint-fill: #0f172a;
+  --stage-floor: #1e293b;
+  --stage-shadow: rgba(0, 0, 0, 0.55);
+
+  border-color: #334155;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.08) inset,
+    0 32px 68px -28px rgba(0, 0, 0, 0.8),
+    0 14px 28px -18px rgba(56, 189, 248, 0.22);
+}
+
+/* Header bar with WAI-ARIA mode switcher */
+.consoleHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.78rem 0.95rem;
+  border-bottom: 1px solid var(--site-border);
+  background: var(--site-canvas);
+}
+
+.modeTabs {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.24rem;
+  border-radius: 12px;
+  background: var(--site-panel);
+  border: 1px solid var(--site-border);
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.modeTab,
+.modeTabActive {
+  flex: 1 1 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 36px;
+  min-width: 0;
+  padding: 0.38rem 0.58rem;
+  border: 0;
+  border-radius: 9px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.modeTab {
+  background: transparent;
+  color: var(--site-muted);
+}
+
+.modeTab:hover {
+  color: var(--site-ink);
+  background: var(--site-canvas);
+}
+
+.modeTabActive {
+  background: #0052cc;
+  color: #ffffff;
+  box-shadow: 0 4px 12px -6px rgba(0, 82, 204, 0.7);
+}
+
+:global([data-theme='dark']) .modeTabActive {
+  background: #75b8ff;
+  color: #0b1120;
+  box-shadow: 0 4px 14px -6px rgba(117, 184, 255, 0.6);
+}
+
+.modeTab:focus-visible,
+.modeTabActive:focus-visible {
+  outline: 3px solid var(--site-blue);
+  outline-offset: 2px;
+}
+
+.livePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.28rem 0.64rem;
+  border-radius: 999px;
+  border: 1px solid var(--stage-safe-border);
+  background: var(--stage-safe-bg);
+  color: var(--stage-safe);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.liveDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--stage-safe-border);
+  animation: pulseDot 2.1s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.28);
+    opacity: 0.68;
+  }
+}
+
+.panelBody {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Interactive SVG viewport */
+.canvasWrap {
+  position: relative;
+  background: var(--stage-bg);
+  overflow: hidden;
+  border-bottom: 1px solid var(--site-border);
+}
+
+.svgStage {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 600 / 370;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: crosshair;
+}
+
+.svgStageDragging {
+  cursor: grabbing;
+}
+
+.svgStage:focus-visible {
+  outline: 3px solid var(--stage-accent);
+  outline-offset: -3px;
+}
+
+.svgGridLine {
+  stroke: var(--stage-grid);
+  stroke-width: 1;
+}
+
+.svgAxisLine {
+  stroke: var(--stage-axis);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.svgReachRing {
+  fill: none;
+  stroke: var(--stage-axis);
+  stroke-width: 1.2;
+  stroke-dasharray: 6 5;
+}
+
+.svgHazardHatchLine {
+  stroke: var(--stage-danger-hatch);
+  stroke-width: 2;
+}
+
+.svgHazardFill {
+  stroke: var(--stage-danger-border);
+  stroke-width: 2;
+}
+
+.svgHazardMargin {
+  fill: none;
+  stroke: var(--stage-danger-border);
+  stroke-width: 1.8;
+  stroke-dasharray: 6 4;
+}
+
+.svgHazardOff {
+  fill: var(--stage-floor);
+  stroke: var(--stage-axis);
+  stroke-width: 1.6;
+  stroke-dasharray: 4 4;
+  opacity: 0.72;
+}
+
+.svgHazardLabel {
+  fill: var(--stage-danger);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.svgMutedLabel {
+  fill: var(--stage-muted);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.svgTrail {
+  fill: none;
+  stroke: var(--stage-teal);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.78;
+}
+
+.svgGhostLine {
+  stroke: var(--stage-warn-border);
+  stroke-width: 1.8;
+  stroke-dasharray: 5 4;
+}
+
+.svgGoalOuter {
+  fill: var(--stage-safe-bg);
+  stroke: var(--stage-safe-border);
+  stroke-width: 2.2;
+}
+
+.svgGoalPulse {
+  fill: none;
+  stroke: var(--stage-safe-border);
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: goalRing 1.9s ease-out infinite;
+}
+
+@keyframes goalRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.svgGoalCore {
+  fill: var(--stage-safe);
+}
+
+.svgArmBase {
+  fill: var(--stage-floor);
+  stroke: var(--stage-link-edge);
+  stroke-width: 2;
+}
+
+.svgArmShadow {
+  stroke: var(--stage-shadow);
+  stroke-width: 18;
+  stroke-linecap: round;
+}
+
+.svgArmLinkOutline {
+  stroke: var(--stage-link-edge);
+  stroke-width: 18;
+  stroke-linecap: round;
+}
+
+.svgArmLinkBody {
+  stroke: var(--stage-link-body);
+  stroke-width: 14;
+  stroke-linecap: round;
+}
+
+.svgArmLinkSpine {
+  stroke: var(--stage-link-spine);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+
+.svgJointHub {
+  fill: var(--stage-joint-fill);
+  stroke: var(--stage-accent);
+  stroke-width: 3;
+}
+
+.svgGripper {
+  fill: var(--stage-accent);
+  stroke: var(--stage-link-edge);
+  stroke-width: 1.5;
+}
+
+.svgGripperCollision {
+  fill: var(--stage-danger-border);
+  stroke: var(--stage-link-edge);
+  stroke-width: 1.5;
+}
+
+.svgTargetCross {
+  stroke: var(--stage-warn);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.svgTargetRing {
+  fill: var(--stage-warn-bg);
+  stroke: var(--stage-warn-border);
+  stroke-width: 2;
+  opacity: 0.92;
+}
+
+.svgStatusPillSafe {
+  fill: var(--stage-safe-bg);
+  stroke: var(--stage-safe-border);
+  stroke-width: 1.4;
+}
+
+.svgStatusTextSafe {
+  fill: var(--stage-safe);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.svgStatusPillWarn {
+  fill: var(--stage-warn-bg);
+  stroke: var(--stage-warn-border);
+  stroke-width: 1.4;
+}
+
+.svgStatusTextWarn {
+  fill: var(--stage-warn);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.svgStatusPillDanger {
+  fill: var(--stage-danger-bg);
+  stroke: var(--stage-danger-border);
+  stroke-width: 1.4;
+}
+
+.svgStatusTextDanger {
+  fill: var(--stage-danger);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* LIPM SVG primitives */
+.svgFloorFill {
+  fill: var(--stage-floor);
+}
+
+.svgFloorLine {
+  stroke: var(--stage-ink);
+  stroke-width: 2;
+}
+
+.svgTickLine {
+  stroke: var(--stage-axis);
+  stroke-width: 1.2;
+}
+
+.svgTickLabel {
+  fill: var(--stage-muted);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.svgSupportZone {
+  fill: var(--stage-safe-bg);
+  stroke: var(--stage-safe-border);
+  stroke-width: 2;
+}
+
+.svgFallFan {
+  fill: var(--stage-danger-bg);
+  stroke: var(--stage-danger-border);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 3;
+  opacity: 0.7;
+}
+
+.svgPendulumRod {
+  stroke: var(--stage-accent);
+  stroke-width: 3;
+  stroke-dasharray: 5 3;
+}
+
+.svgPlumbLine {
+  stroke: var(--stage-axis);
+  stroke-width: 1.4;
+  stroke-dasharray: 3 3;
+}
+
+.svgLegSwing {
+  stroke: var(--stage-muted);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.svgLegStance {
+  stroke: var(--stage-link-body);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.svgFootStance {
+  fill: var(--stage-accent);
+  stroke: var(--stage-link-edge);
+  stroke-width: 1.6;
+}
+
+.svgFootSwing {
+  fill: var(--stage-muted);
+  stroke: var(--stage-link-edge);
+  stroke-width: 1.4;
+}
+
+.svgTorsoG1 {
+  fill: var(--stage-link-body);
+  stroke: var(--stage-link-edge);
+  stroke-width: 2;
+}
+
+.svgTorsoVisor {
+  fill: var(--stage-teal);
+}
+
+.svgDuckBody {
+  fill: #f59e0b;
+  stroke: #78350f;
+  stroke-width: 2;
+}
+
+.svgDuckBeak {
+  fill: #ea580c;
+  stroke: #7c2d12;
+  stroke-width: 1.5;
+}
+
+.svgComMarker {
+  fill: var(--stage-accent);
+  stroke: var(--stage-bg);
+  stroke-width: 2.5;
+}
+
+.svgCopMarker {
+  fill: var(--stage-safe);
+  stroke: var(--stage-bg);
+  stroke-width: 1.8;
+}
+
+.svgDcmOk {
+  fill: var(--stage-teal);
+  stroke: var(--stage-bg);
+  stroke-width: 1.8;
+}
+
+.svgDcmOut {
+  fill: var(--stage-danger-border);
+  stroke: var(--stage-bg);
+  stroke-width: 1.8;
+}
+
+.svgPushArrow {
+  stroke: var(--stage-danger-border);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.svgPushGhost {
+  stroke: var(--stage-warn-border);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 6 4;
+}
+
+.svgArrowHeadDanger {
+  fill: var(--stage-danger-border);
+}
+
+.svgArrowHeadWarn {
+  fill: var(--stage-warn-border);
+}
+
+/* Helper hint and score bar below interactive viewport (never occludes SVG) */
+.canvasFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 0.75rem;
+  padding: 0.5rem 0.85rem;
+  border-top: 1px solid var(--site-border);
+  background: var(--site-canvas);
+}
+
+.canvasHintChip {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 0.24rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--site-border);
+  background: var(--site-panel);
+  color: var(--site-ink);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.scoreChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.24rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--stage-safe-border);
+  background: var(--stage-safe-bg);
+  color: var(--stage-safe);
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Controls strip directly below viewport */
+.controlsBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem 0.75rem;
+  padding: 0.72rem 0.95rem;
+  border-bottom: 1px solid var(--site-border);
+  background: var(--site-panel);
+}
+
+.controlGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.ctrlBtn,
+.ctrlBtnActive,
+.ctrlBtnDanger,
+.ctrlBtnWarn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.32rem;
+  min-height: 36px;
+  padding: 0.34rem 0.72rem;
+  border-radius: 9px;
+  border: 1px solid var(--site-border);
+  background: var(--site-canvas);
+  color: var(--site-ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.ctrlBtn:hover {
+  border-color: var(--site-blue);
+  color: var(--site-blue);
+}
+
+.ctrlBtnActive {
+  border-color: var(--stage-safe-border);
+  background: var(--stage-safe-bg);
+  color: var(--stage-safe);
+}
+
+.ctrlBtnWarn {
+  border-color: var(--stage-warn-border);
+  background: var(--stage-warn-bg);
+  color: var(--stage-warn);
+}
+
+.ctrlBtnDanger {
+  border-color: var(--stage-danger-border);
+  background: var(--stage-danger-bg);
+  color: var(--stage-danger);
+}
+
+.ctrlBtn:focus-visible,
+.ctrlBtnActive:focus-visible,
+.ctrlBtnWarn:focus-visible,
+.ctrlBtnDanger:focus-visible {
+  outline: 3px solid var(--site-blue);
+  outline-offset: 2px;
+}
+
+.segmented {
+  display: inline-flex;
+  padding: 0.18rem;
+  border-radius: 10px;
+  background: var(--site-canvas);
+  border: 1px solid var(--site-border);
+  gap: 0.18rem;
+}
+
+.segBtn,
+.segBtnActive {
+  min-height: 32px;
+  padding: 0.25rem 0.58rem;
+  border: 0;
+  border-radius: 7px;
+  font-size: 0.75rem;
+  font-weight: 650;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.segBtn {
+  background: transparent;
+  color: var(--site-muted);
+}
+
+.segBtn:hover {
+  color: var(--site-ink);
+}
+
+.segBtnActive {
+  background: var(--site-panel);
+  color: var(--site-ink);
+  box-shadow: 0 2px 6px -2px rgba(15, 23, 42, 0.22);
+}
+
+.segBtn:focus-visible,
+.segBtnActive:focus-visible {
+  outline: 3px solid var(--site-blue);
+  outline-offset: 1px;
+}
+
+.deepLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.26rem;
+  min-height: 34px;
+  font-size: 0.78rem;
+  font-weight: 650;
+  color: var(--site-blue);
+  white-space: nowrap;
+}
+
+.deepLink:hover {
+  text-decoration: underline;
+}
+
+/* Tabular telemetry grid */
+.telemetryGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: 1px solid var(--site-border);
+  background: var(--site-canvas);
+}
+
+.telemetryCell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.65rem 0.85rem;
+  min-width: 0;
+  border-inline-end: 1px solid var(--site-border);
+}
+
+.telemetryCell:last-child {
+  border-inline-end: 0;
+}
+
+.telemetryLabel {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--site-muted);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.telemetryValue {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--site-ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.valSafe {
+  color: var(--stage-safe);
+}
+
+.valWarn {
+  color: var(--stage-warn);
+}
+
+.valDanger {
+  color: var(--stage-danger);
+}
+
+.footnote {
+  margin: 0;
+  padding: 0.56rem 0.95rem 0.68rem;
+  font-size: 0.74rem;
+  line-height: 1.5;
+  color: var(--site-muted);
+  background: var(--site-panel);
+}
+
+/* Mode 2: 3D simulation real preview (preserved assets) */
+.simViewport {
+  position: relative;
+  aspect-ratio: 600 / 370;
+  background: #0b1120;
+  overflow: hidden;
+  border-bottom: 1px solid var(--site-border);
+}
+
+.simViewport img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.simBadge {
+  position: absolute;
+  left: 0.85rem;
+  bottom: 0.85rem;
+  max-width: calc(100% - 4.75rem);
+  padding: 0.34rem 0.76rem;
+  border-radius: 999px;
+  background: rgba(9, 13, 22, 0.9);
+  color: #f8fafc;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.35;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.simMotionToggle {
+  position: absolute;
+  right: 0.8rem;
+  bottom: 0.76rem;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: rgba(9, 13, 22, 0.88);
+  color: #f8fafc;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.simMotionToggle:hover {
+  background: rgba(9, 13, 22, 0.98);
+  border-color: #7dd3fc;
+}
+
+.simMotionToggle:focus-visible {
+  outline: 3px solid #7dd3fc;
+  outline-offset: 2px;
+}
+
+.simMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  flex-wrap: wrap;
+  padding: 0.75rem 0.95rem;
+  background: var(--site-canvas);
+  border-bottom: 1px solid var(--site-border);
+}
+
+.simMeta p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--site-muted);
+  line-height: 1.45;
+  min-width: 0;
+}
+
+@media (max-width: 680px) {
+  .consoleHeader {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .livePill {
+    align-self: flex-start;
+  }
+  .telemetryGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .telemetryCell:nth-child(2) {
+    border-inline-end: 0;
+  }
+  .telemetryCell:nth-child(1),
+  .telemetryCell:nth-child(2) {
+    border-bottom: 1px solid var(--site-border);
+  }
+  .canvasFooter {
+    padding: 0.45rem 0.75rem;
+  }
+  .canvasHintChip {
+    border-radius: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .modeTabs {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .modeTab,
+  .modeTabActive {
+    justify-content: flex-start;
+    white-space: normal;
+    padding-inline: 0.75rem;
+  }
+  .ctrlBtn,
+  .ctrlBtnActive,
+  .ctrlBtnWarn,
+  .ctrlBtnDanger {
+    min-height: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liveDot,
+  .svgGoalPulse {
+    animation: none;
+  }
+}

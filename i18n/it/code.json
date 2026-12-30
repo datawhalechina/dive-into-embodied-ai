@@ -7360,5 +7360,158 @@
   },
   "cartpole.script.comment2": {
     "message": "perché pygame non funziona in Pyodide; il rendering è gestito dal Canvas della pagina"
+  },
+  "home.stat.chapters": {
+    "message": "capitoli in cinese"
+  },
+  "home.stat.labs": {
+    "message": "laboratori interattivi"
+  },
+  "home.stat.sandboxes": {
+    "message": "sandbox solo CPU"
+  },
+  "home.stat.sandboxesSub": {
+    "message": "177 test senza dipendenze"
+  },
+  "home.stat.locales": {
+    "message": "lingue supportate"
+  },
+  "home.stat.localesSub": {
+    "message": "ZH · EN · IT"
+  },
+  "heroStage.tablistAria": {
+    "message": "Seleziona modalità interattiva"
+  },
+  "heroStage.tab.ik": {
+    "message": "Trascina IK"
+  },
+  "heroStage.tab.lipm": {
+    "message": "Spingi umanoide"
+  },
+  "heroStage.tab.sim": {
+    "message": "Anteprima 3D"
+  },
+  "heroStage.modeShowcase": {
+    "message": "Replay MuJoCo"
+  },
+  "heroStage.modeLive": {
+    "message": "Fisica live CPU"
+  },
+  "heroStage.ik.svgAria": {
+    "message": "Area interattiva con braccio planare a 2 link e barriera di sicurezza CBF; trascina il puntatore o usa i tasti freccia per spostare l'obiettivo"
+  },
+  "heroStage.ik.legendGoal": {
+    "message": "Obiettivo"
+  },
+  "heroStage.ik.hint": {
+    "message": "Aggira l'area vietata e prendi l'anello"
+  },
+  "heroStage.ik.score": {
+    "message": "Obiettivi centrati"
+  },
+  "heroStage.ik.cbfOn": {
+    "message": "Barriera CBF: ON"
+  },
+  "heroStage.ik.cbfOff": {
+    "message": "Barriera CBF: OFF"
+  },
+  "heroStage.ik.reset": {
+    "message": "Reimposta"
+  },
+  "heroStage.ik.deepLink": {
+    "message": "Apri lab CBF-QP completo"
+  },
+  "heroStage.ik.metricH": {
+    "message": "Barriera h(x)"
+  },
+  "heroStage.ik.metricDist": {
+    "message": "Distanza barriera"
+  },
+  "heroStage.ik.metricJoints": {
+    "message": "Giunti θ₁ / θ₂"
+  },
+  "heroStage.ik.metricStatus": {
+    "message": "Stato sicurezza"
+  },
+  "heroStage.ik.statusCollision": {
+    "message": "Collisione"
+  },
+  "heroStage.ik.statusFiltered": {
+    "message": "Deviato da CBF"
+  },
+  "heroStage.ik.statusNominal": {
+    "message": "Percorso sicuro"
+  },
+  "heroStage.ik.note": {
+    "message": "Modello didattico semplificato: cinematica inversa (IK) analitica planare a 2 link + proiezione chiusa CBF 2D in velocità su singolo cerchio; non sostituisce la dinamica completa né controllori di sicurezza certificati."
+  },
+  "heroStage.lipm.statusFallen": {
+    "message": "Caduto (|θ|>45°)"
+  },
+  "heroStage.lipm.statusStepping": {
+    "message": "Passo recupero"
+  },
+  "heroStage.lipm.statusBalanced": {
+    "message": "In equilibrio"
+  },
+  "heroStage.lipm.svgAria": {
+    "message": "Area interattiva LIPM per equilibrio bipede e punto di cattura (DCM); trascina una freccia di spinta o usa le frecce sinistra/destra per spingere il robot"
+  },
+  "heroStage.lipm.dragArrowHint": {
+    "message": "Rilascia per spingere"
+  },
+  "heroStage.lipm.hint": {
+    "message": "Trascina sul canvas per mirare la spinta o usa i pulsanti"
+  },
+  "heroStage.lipm.robotGroupAria": {
+    "message": "Seleziona i parametri di scala del robot"
+  },
+  "heroStage.lipm.robotG1": {
+    "message": "G1 (0.78 m)"
+  },
+  "heroStage.lipm.robotDuck": {
+    "message": "MicroDuck (0.115 m)"
+  },
+  "heroStage.lipm.autoStepOn": {
+    "message": "Passo auto: ON"
+  },
+  "heroStage.lipm.autoStepOff": {
+    "message": "Passo auto: OFF"
+  },
+  "heroStage.lipm.pushBack": {
+    "message": "← Indietro"
+  },
+  "heroStage.lipm.pushStep": {
+    "message": "Spinta passo →"
+  },
+  "heroStage.lipm.pushHard": {
+    "message": "Spinta forte →"
+  },
+  "heroStage.lipm.reset": {
+    "message": "Ripristina"
+  },
+  "heroStage.lipm.metricTilt": {
+    "message": "Inclinazione θ"
+  },
+  "heroStage.lipm.metricDcm": {
+    "message": "Offset DCM ξ"
+  },
+  "heroStage.lipm.metricSteps": {
+    "message": "Passi rec. / ω₀"
+  },
+  "heroStage.lipm.stepsUnit": {
+    "message": "passi"
+  },
+  "heroStage.lipm.metricStatus": {
+    "message": "Stato equilibrio"
+  },
+  "heroStage.lipm.note": {
+    "message": "Modello didattico semplificato: integrazione ZOH esatta del LIPM 2D sul piano sagittale con scale G1 / MicroDuck; non sostituisce la dinamica multicorpo completa."
+  },
+  "heroStage.lipm.deepLink": {
+    "message": "Apri lab LIPM completo"
+  },
+  "heroStage.sim.note": {
+    "message": "Replay registrati da MuJoCo / MuJoCo Warp (mjlab): usa il link in alto a destra per avviare la simulazione nel browser o aprire il tutorial completo."
   }
 }
