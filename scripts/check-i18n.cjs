@@ -202,6 +202,7 @@ const translatedPages = [
   'build/docs/practices/quadruped/sim2sim/placeholder.html',
   'build/docs/practices/mobile-manipulation/placeholder.html',
   'build/docs/practices/mobile-manipulation/navigation-basics/placeholder.html',
+  'build/docs/practices/mobile-manipulation/navigation-basics/mpc-sandbox.html',
   'build/docs/practices/mobile-manipulation/vision-language-nav/placeholder.html',
   'build/docs/practices/mobile-manipulation/vision-language-nav/topo-sandbox.html',
   'build/docs/practices/mobile-manipulation/vision-language-nav/vln-foundation-models.html',
