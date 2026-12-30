@@ -2337,7 +2337,7 @@
     "message": "Actuator system identification (SysID) & calibration sandbox"
   },
   "hub.sysidSandboxDescription": {
-    "message": "Zero-dependency Python stdlib 1-DoF actuator system identification sandbox: 10 unit tests, ZOH midpoint alignment, torque-saturation masking, Jacobi condition-number diagnostics, delay sweep, and poor-excitation rejection."
+    "message": "Zero-dependency Python stdlib 1-DoF actuator system identification sandbox & browser playground (SysidActuatorPlayground): 10 unit tests, ZOH midpoint alignment, torque-saturation masking, Jacobi condition-number diagnostics, delay sweep, and poor-excitation rejection."
   },
   "hub.balanceControl": {
     "message": "Bipedal dynamic balance & push recovery"
@@ -2724,7 +2724,7 @@
     "message": "Actuator System Identification (SysID) & Calibration Sandbox"
   },
   "home.more.sysidShort": {
-    "message": "Zero-dependency stdlib 10 unit tests verifying ZOH midpoint alignment, saturation masking, Jacobi condition-number diagnostics, delay sweep, and poor-excitation rejection."
+    "message": "Zero-dependency stdlib 10 unit tests + SysidActuatorPlayground interactive web lab verifying ZOH midpoint alignment, saturation masking, Jacobi condition-number diagnostics, delay sweep, and poor-excitation rejection."
   },
   "home.more.debugTitle": {
     "message": "Embodied Policy Debugging & Failure Playbook"
@@ -6404,5 +6404,332 @@
   },
   "safetyEnvelopePlayground.diag.ssmHeading": {
     "message": "3. SSM Reaction Time T_r Sweep & Closed-Form Inverse Round-Trip Error (v_h=1.60, v_r=0.80, a=5.00)"
+  },
+  "sysidPlayground.eyebrow": {
+    "message": "Interactive Actuator SysID Playground · Pure TypeScript 1:1 Mirror of Python Stdlib Core"
+  },
+  "sysidPlayground.title": {
+    "message": "QDD Actuator System Identification (SysID) Ridge & Delay Calibration Playground"
+  },
+  "sysidPlayground.disclaimer": {
+    "message": "Teaching disclaimer: All preset physical parameters (J = 0.032 kg·m², b = 0.18–0.22, τ_c = 0.35–0.72 N·m, τ_max, noise std) are idealized synthetic example values, not dynamometer bench measurements; this pure-browser 1-DoF surrogate cannot replace multi-body coupled identification, bench calibration, or hardware E-Stop / STO safety acceptance."
+  },
+  "sysidPlayground.presetsRegionLabel": {
+    "message": "SysID experiment presets and reset"
+  },
+  "sysidPlayground.presetsLabel": {
+    "message": "4 Standard Diagnostic Experiments"
+  },
+  "sysidPlayground.resetPreset": {
+    "message": "Reset preset"
+  },
+  "sysidPlayground.preset.nominalId": {
+    "message": "Nominal ID · nominal_id"
+  },
+  "sysidPlayground.preset.delayMismatch": {
+    "message": "Delay Mismatch · delay_mismatch"
+  },
+  "sysidPlayground.preset.frictionSaturation": {
+    "message": "Friction & Saturation · friction_saturation"
+  },
+  "sysidPlayground.preset.excitationPoor": {
+    "message": "Poor Excitation · excitation_poor"
+  },
+  "sysidPlayground.presetHint.nominalId": {
+    "message": "Rich 4-frequency multi-sine excitation, no torque saturation, true delay d = 2 ticks (10 ms). With ZOH midpoint alignment, relative errors on (J, b, τ_c) stay < 1.4%, κ = 3.174, and the delay valley lands squarely at d = 2."
+  },
+  "sysidPlayground.presetHint.delayMismatch": {
+    "message": "Pure bus latency increases to d = 3 ticks (15 ms). Note the naive_fixed_d0 diamond baseline in chart (a): assuming d = 0 keeps all signs positive yet collapses damping by ~69.6% and inflates fit RMSE nearly 5×."
+  },
+  "sysidPlayground.presetHint.frictionSaturation": {
+    "message": "High Coulomb friction (0.72 N·m) plus τ_max = 2.20 N·m clipping (21.1% saturated). Uncheck \"paired torque-saturation mask\" to watch unmasked command spikes overestimate J by 30%, b by 123%, and blow up RMSE by 16.5×."
+  },
+  "sysidPlayground.presetHint.excitationPoor": {
+    "message": "Slow near-constant ramp (0.80 rad/s). Here the excitation amplitude slider controls wobble_amp (default 0.002 rad): even though training RMSE drops to 0.01913 with positive signs, κ = 35.878 > 30.0 triggers calibration refusal. Increase wobble_amp to watch κ plunge and errors converge."
+  },
+  "sysidPlayground.badge.calibrated": {
+    "message": "Calibrated · calibrated"
+  },
+  "sysidPlayground.badge.refused": {
+    "message": "Refused · uncalibrated"
+  },
+  "sysidPlayground.badge.error": {
+    "message": "Degenerate · Fit failed"
+  },
+  "sysidPlayground.warning.highKappa": {
+    "message": "HIGH_CONDITION_NUMBER (κ > 30.0 collinearity refusal)"
+  },
+  "sysidPlayground.warning.unphysical": {
+    "message": "UNPHYSICAL_RAW_ESTIMATE (out-of-bounds raw fit, unclamped)"
+  },
+  "sysidPlayground.warning.saturation": {
+    "message": "SATURATION_DETECTED (torque clipping present)"
+  },
+  "sysidPlayground.error.insufficientSamples": {
+    "message": "Fewer than 3 unsaturated samples available: lower excitation amplitude/friction or temporarily disable the saturation mask to compare."
+  },
+  "sysidPlayground.error.degenerateRegressor": {
+    "message": "Regressor matrix has a zero-energy column (e.g., pure constant ramp with wobble_amp = 0): increase wobble amplitude."
+  },
+  "sysidPlayground.error.singularSystem": {
+    "message": "Normal equations are singular or near-singular: increase ridge regularization λ or strengthen excitation."
+  },
+  "sysidPlayground.error.invalidConfig": {
+    "message": "Invalid parameter configuration: please reset the current preset."
+  },
+  "sysidPlayground.paramsHeading": {
+    "message": "Operating Regime & Hyperparameters"
+  },
+  "sysidPlayground.delayLabel": {
+    "message": "True discrete delay d_ticks"
+  },
+  "sysidPlayground.delayHint": {
+    "message": "Control step dt = 5.0 ms; d = {d} ticks equals {ms} ms pure input delay."
+  },
+  "sysidPlayground.coulombLabel": {
+    "message": "True Coulomb friction τ_c"
+  },
+  "sysidPlayground.lambdaLabel": {
+    "message": "Ridge regularization λ (log)"
+  },
+  "sysidPlayground.lambdaHint": {
+    "message": "Excessive λ (e.g., ≥ 1e-2) shrinks normalized parameter magnitudes and introduces regularization bias."
+  },
+  "sysidPlayground.ampRichLabel": {
+    "message": "Multi-sine excitation scale"
+  },
+  "sysidPlayground.ampPoorLabel": {
+    "message": "Perturbation amplitude wobble_amp"
+  },
+  "sysidPlayground.ampRichHint": {
+    "message": "Scales the 4-frequency multi-sine amplitude in rich mode; pushing it higher may trigger τ_max torque clipping."
+  },
+  "sysidPlayground.ampPoorHint": {
+    "message": "In excitation_poor mode, controls the 0.2 Hz sinusoidal wobble superimposed on the 0.80 rad/s ramp (default 0.002 rad)."
+  },
+  "sysidPlayground.maskToggleLabel": {
+    "message": "Enable paired torque-saturation mask exclude_saturated"
+  },
+  "sysidPlayground.maskToggleHint": {
+    "message": "Drops the entire tick whenever either τ_cmd[k-d] or τ_cmd[k-d-1] hits ±τ_max, preventing half-interval clipping from corrupting the midpoint average."
+  },
+  "sysidPlayground.runtimeSummaryLabel": {
+    "message": "Window / Saturation Stats"
+  },
+  "sysidPlayground.runtimeSatFmt": {
+    "message": "Clipped {sat}/{total} ({pct}%) · Excluded {excl} · Used {used}/{win}"
+  },
+  "sysidPlayground.verdict.calibratedTitle": {
+    "message": "Identification passed: physically valid raw fit & low κ"
+  },
+  "sysidPlayground.verdict.calibratedBody": {
+    "message": "Selected delay d_hat = {dhat} (true {dtrue}), κ = {kappa} ≤ 30.0, held-out residual energy {ered}, closed-loop q RMSE {qred}."
+  },
+  "sysidPlayground.verdict.refusedTitle": {
+    "message": "Calibration flag refused (calibrated = False)"
+  },
+  "sysidPlayground.verdict.refusedKappaBody": {
+    "message": "Column-normalized condition number κ = {kappa} > 30.0; despite low training RMSE ({rmse}), severe collinearity can corrupt feedforward control."
+  },
+  "sysidPlayground.verdict.refusedUnphysicalBody": {
+    "message": "Raw ridge solution violates J > 0, b ≥ 0, or τ_c ≥ 0 (preserved faithfully without silent clamping); unsafe for direct feedforward use."
+  },
+  "sysidPlayground.kpi.delay": {
+    "message": "Best delay d_hat / true"
+  },
+  "sysidPlayground.kpi.delaySub": {
+    "message": "{ms} ms (sweep 0..6 ticks)"
+  },
+  "sysidPlayground.kpi.rmse": {
+    "message": "Training fit RMSE"
+  },
+  "sysidPlayground.kpi.rmseSub": {
+    "message": "Used {used} / {win} window ticks"
+  },
+  "sysidPlayground.kpi.kappa": {
+    "message": "Jacobi condition number κ"
+  },
+  "sysidPlayground.kpi.kappaOkSub": {
+    "message": "Threshold ≤ 30.0 (well-excited)"
+  },
+  "sysidPlayground.kpi.kappaWarnSub": {
+    "message": "Exceeds 30.0 (severe collinearity)"
+  },
+  "sysidPlayground.kpi.raw": {
+    "message": "Raw physical validity"
+  },
+  "sysidPlayground.kpi.rawValid": {
+    "message": "Valid (True)"
+  },
+  "sysidPlayground.kpi.rawInvalid": {
+    "message": "Out of bounds (False)"
+  },
+  "sysidPlayground.kpi.rawSub": {
+    "message": "Unclamped raw estimate"
+  },
+  "sysidPlayground.kpi.holdoutEnergy": {
+    "message": "Held-out residual energy Δ"
+  },
+  "sysidPlayground.kpi.holdoutQ": {
+    "message": "Closed-loop held-out q RMSE"
+  },
+  "sysidPlayground.chartA.heading": {
+    "message": "(a) Identified Parameters vs. Ground Truth & Baselines"
+  },
+  "sysidPlayground.chartA.badge": {
+    "message": "Normalized to truth = 1.00×"
+  },
+  "sysidPlayground.chartA.title": {
+    "message": "Comparison of identified inertia J, viscous damping b, and Coulomb friction τ_c"
+  },
+  "sysidPlayground.chartA.desc": {
+    "message": "Displays normalized identified parameter bars relative to ground truth 1.0, truth vertical reference line, CAD initial guess, and diamond markers for fixed d=0 or unmasked saturated baselines; negative raw estimates extend leftward without silent clamping."
+  },
+  "sysidPlayground.chartA.legendTruth": {
+    "message": "Ground truth (1.00×)"
+  },
+  "sysidPlayground.chartA.legendEst": {
+    "message": "Current ID estimate"
+  },
+  "sysidPlayground.chartA.legendInit": {
+    "message": "CAD initial guess"
+  },
+  "sysidPlayground.chartA.legendD0": {
+    "message": "naive_fixed_d0"
+  },
+  "sysidPlayground.chartA.legendUnmasked": {
+    "message": "unmasked_saturated"
+  },
+  "sysidPlayground.chartB.heading": {
+    "message": "(b) Common-Window Delay Sweep RMSE Valley (d ∈ [0, 6])"
+  },
+  "sysidPlayground.chartB.badge": {
+    "message": "Window [7, 998] · ZOH midpoint"
+  },
+  "sysidPlayground.chartB.title": {
+    "message": "Candidate discrete delay d_ticks vs. fit residual RMSE curve"
+  },
+  "sysidPlayground.chartB.desc": {
+    "message": "Plots fit residual RMSE across candidate delays 0 to 6 ticks, highlighting true delay, minimum-MSE optimum d_hat, and optional unmasked saturated curve; click or keyboard-focus nodes to inspect details."
+  },
+  "sysidPlayground.chartB.legendMain": {
+    "message": "Current sweep curve"
+  },
+  "sysidPlayground.chartB.legendUnmasked": {
+    "message": "Unmasked saturated baseline"
+  },
+  "sysidPlayground.chartB.legendTrueD": {
+    "message": "True d_true"
+  },
+  "sysidPlayground.chartB.legendOpt": {
+    "message": "Optimum d_hat"
+  },
+  "sysidPlayground.chartB.pillOpt": {
+    "message": "Opt d={d}"
+  },
+  "sysidPlayground.chartB.pillTrue": {
+    "message": "True d={d}"
+  },
+  "sysidPlayground.chartB.pillD0": {
+    "message": "d=0 base"
+  },
+  "sysidPlayground.chartB.pillUnmasked": {
+    "message": "Unmasked d={d}"
+  },
+  "sysidPlayground.chartB.inspectHint": {
+    "message": "Click or focus any curve node to inspect (J, b, τ_c), RMSE, and κ at that candidate delay"
+  },
+  "sysidPlayground.chartB.inspectFmt": {
+    "message": "d={d} ({ms} ms): J={j} · b={b} · τ_c={tc} · RMSE={rmse} · κ={kappa} · valid={valid}"
+  },
+  "sysidPlayground.chartC.heading": {
+    "message": "(c) Condition-Number κ Log Gauge & Normalized Gram Spectrum"
+  },
+  "sysidPlayground.chartC.badge": {
+    "message": "κ = √(λ_max / λ_min)"
+  },
+  "sysidPlayground.chartC.title": {
+    "message": "Column-normalized regressor condition number κ log gauge and eigenvalues"
+  },
+  "sysidPlayground.chartC.desc": {
+    "message": "Plots current condition number κ on a logarithmic scale from 1 to 1000 against the 30.0 warning threshold line, with ascending Gram eigenvalues λ_min, λ_mid, and λ_max listed below."
+  },
+  "sysidPlayground.chartC.gaugeLabel": {
+    "message": "κ log scale [1, 1000]"
+  },
+  "sysidPlayground.chartC.warnPill": {
+    "message": "Warn κ=30"
+  },
+  "sysidPlayground.chartC.eigLabel": {
+    "message": "Gram eigenvalues (λ_min / λ_mid / λ_max):"
+  },
+  "sysidPlayground.chartD.heading": {
+    "message": "(d) Held-Out Closed-Loop PD+FF Tracking & Step-Response Comparison"
+  },
+  "sysidPlayground.chartD.title": {
+    "message": "Closed-loop tracking waveform comparison: CAD initial guess vs. identified parameters"
+  },
+  "sysidPlayground.chartD.desc": {
+    "message": "Compares reference trajectory, CAD initial feedforward, and identified feedforward joint position q(t) using the same simulateActuator physics kernel; switch between smooth step and held-out multi-sine."
+  },
+  "sysidPlayground.wave.stepBtn": {
+    "message": "Smooth step tracking"
+  },
+  "sysidPlayground.wave.holdoutBtn": {
+    "message": "Held-out multi-sine"
+  },
+  "sysidPlayground.chartD.legendRef": {
+    "message": "Reference q_ref"
+  },
+  "sysidPlayground.chartD.legendBefore": {
+    "message": "Before (CAD guess)"
+  },
+  "sysidPlayground.chartD.legendAfter": {
+    "message": "After (identified)"
+  },
+  "sysidPlayground.chartD.metaFmt": {
+    "message": "q RMSE: {qb} → {qa} rad ({pct}) · dq RMSE: {dqb} → {dqa} rad/s"
+  },
+  "sysidPlayground.chartD.pillBefore": {
+    "message": "Pre RMSE {v}"
+  },
+  "sysidPlayground.chartD.pillAfter": {
+    "message": "Post RMSE {v}"
+  },
+  "sysidPlayground.chartD.stepNote": {
+    "message": "Smooth quintic step (0 → 0.85 rad, 0.34 s rise) simultaneously excites inertia, damping, and Coulomb friction feedforward terms."
+  },
+  "sysidPlayground.chartD.holdoutNote": {
+    "message": "4.0 s independent multi-sine held-out trajectory identical in origin to the Python CLI evaluation (window [7, 798])."
+  },
+  "sysidPlayground.diag.title": {
+    "message": "Full Delay Sweep Breakdown & Baseline Comparison (d = 0..6)"
+  },
+  "sysidPlayground.diag.show": {
+    "message": "Show breakdown"
+  },
+  "sysidPlayground.diag.hide": {
+    "message": "Hide breakdown"
+  },
+  "sysidPlayground.diag.colD": {
+    "message": "d (ticks)"
+  },
+  "sysidPlayground.diag.colMs": {
+    "message": "Delay (ms)"
+  },
+  "sysidPlayground.diag.colUsed": {
+    "message": "Used/Excl"
+  },
+  "sysidPlayground.diag.colValid": {
+    "message": "Raw valid"
+  },
+  "sysidPlayground.diag.baseHeading": {
+    "message": "Baseline diagnostics:"
+  },
+  "sysidPlayground.baseline.d0": {
+    "message": "naive_fixed_d0 (fixed d = 0)"
+  },
+  "sysidPlayground.baseline.unmasked": {
+    "message": "unmasked_saturated (no saturation mask)"
   }
 }

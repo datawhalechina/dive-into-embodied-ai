@@ -3,8 +3,10 @@ title: "Single-Joint Actuator System Identification (SysID) & Residual Calibrati
 sidebar_label: "SysID Actuator Sandbox"
 sidebar_position: 5
 displayed_sidebar: practicesQuadrupedSidebar
-description: "Pure Python 3 stdlib single-joint quasi-direct-drive (QDD) / DC actuator system identification (SysID) teaching sandbox: rotational inertia, viscous damping, Coulomb friction, and discrete pure delay modeling; ZOH midpoint alignment, column-normalized ridge least squares, and 3x3 Jacobi condition number diagnostics; real outputs from four standard experiments and honest boundaries against whole-body identification."
+description: "Pure Python 3 stdlib single-joint quasi-direct-drive (QDD) / DC actuator system identification (SysID) teaching sandbox: rotational inertia, viscous damping, Coulomb friction, and discrete pure delay modeling; ZOH midpoint alignment, column-normalized ridge least squares, and 3x3 Jacobi condition number diagnostics; interactive browser playground, real outputs from four standard experiments, and honest boundaries against whole-body identification."
 ---
+
+import SysidActuatorPlayground from '@site/src/components/docs/practices/SysidActuatorPlayground';
 
 # Single-Joint Actuator System Identification (SysID) & Residual Calibration Sandbox
 
@@ -42,6 +44,25 @@ flowchart LR
 | `run_sandbox.py` | CLI entrypoint supporting `--experiment {nominal_id,delay_mismatch,friction_saturation,excitation_poor,all}`, `--json`, and `--trace-out`; human-readable headers dynamically formatted from runtime parameters | `main`, `result_to_dict`, `format_human_report` |
 | `tests/test_sysid_sandbox.py` | 10 deterministic `unittest` tests: AST zero-third-party-dependency & forbidden-dynamic-execution audit, analytical `3×3` Jacobi spectrum and ridge checks, FIFO/saturation ordering, invalid-input rejection, 4-experiment diagnostics, and bit-level CLI determinism | `TestPureStdlibAndSecurity`, `TestNumericalPrimitives`, `TestSysIdExperiments`, `TestDeterminismAndCLI` |
 
+### 1.1 Interactive Browser Playground: QDD Actuator SysID Ridge & Delay Calibration \{#interactive-playground}
+
+The interactive playground below mirrors this sandbox's `actuator_model.py` and `sysid.py` 1:1 in zero-dependency pure TypeScript (including a CPython-compatible deterministic `MT19937` + Box–Muller `gauss` PRNG). You can switch among the four standard diagnostic experiments (`nominal_id`, `delay_mismatch`, `friction_saturation`, `excitation_poor`) or reset at any time, and tune the true discrete pure control delay `d_ticks` (`0`–`6` ticks, corresponding to `0`–`30 ms`), Coulomb friction amplitude $\tau_c$, logarithmic ridge regularization $\lambda$, excitation amplitude (scaling the 4-frequency multi-sine under `rich` presets, or controlling `wobble_amp` superimposed on the `0.80 rad/s` ramp under `excitation_poor`), as well as toggle the paired torque-saturation mask `exclude_saturated`.
+
+On the right, four accessible `<svg role="group">` diagnostic views and an expandable delay-sweep breakdown table update live:
+
+- **(a) Parameter Identification vs. Ground-Truth Baseline**: Displays normalized $(\hat{J}, \hat{b}, \hat{\tau}_c)$, the CAD initial guess, and diamond baselines for `naive_fixed_d0` and `unmasked_saturated`; out-of-range raw solutions extend directly to the left with `raw_physically_valid = False` (un-clamped raw physical validity), never silently clamped;
+- **(b) Common-Window Delay-Sweep RMSE Valley Curve**: Click or keyboard-focus any candidate `d` over `[7, 998]` to inspect and compare the selected optimum `d_hat`, ground-truth `d_true`, and the optional unmasked saturated curve;
+- **(c) Log Condition-Number $\kappa$ Gauge & Normalized Gram Spectrum**: Visualizes the `kappa_warn = 30.0` warning threshold and the collinearity trap caused by $\lambda_{\min}$ collapse;
+- **(d) Held-Out Closed-Loop PD+FF Tracking & Step-Response Comparison**: Driven by the same `simulateActuator` kernel, toggling live between a smooth quintic step response and the 4.0 s independent multi-sine held-out tracking curve.
+
+<SysidActuatorPlayground />
+
+:::note[Browser Surrogate Numerical Alignment & Synthetic Parameter Disclaimer]
+- **Strict Numerical Alignment Verification**: Verified directly with `node` (native strip-types) against `python3 run_sandbox.py --experiment all --json` (`Python 3.14.5`) across all four standard experiments: the first 20 draws of `MT19937 + gauss(seed=42)` show **`0`** max absolute error; across **532** numeric fields covering `selected_fit`, all 7 `delay_sweep` candidates, `baseline_fit`, `holdout`, `param_rel_errors`, and saturation statistics, measured `maxAbsErr = 1.14e-13` and `maxRelErr = 5.11e-13`, with exact agreement on discrete fields, `calibrated`, and warning codes.
+- **Smooth Step Waveform Note**: The default smooth quintic step shown in chart (d) (`0 → 0.85 rad`, onset at `0.18 s`, rise time `0.34 s`) is integrated live by the same `simulateActuator` kernel; a smooth quintic transition simultaneously excites inertia $\ddot{q}$, damping $\dot{q}$, and Coulomb friction $\tanh(\dot{q}/v_0)$ feedforward terms. Switching to "Held-out multi-sine" matches the Python CLI closed-loop held-out evaluation (`[7, 798]` window) identically.
+- **Synthetic Parameter Boundary**: All default inertia, damping, friction, torque-limit, and noise-std values are idealized synthetic teaching example parameters—not physical dynamometer measurements. Neither the browser playground nor the pure-CPU sandbox replaces whole-body rigid-body identification, dynamometer bench calibration, or hardware safety acceptance.
+:::
+
 ## 2. Single-Joint Actuator Surrogate Model & Mathematical Derivation \{#model-and-math}
 
 ### 2.1 Output-Shaft Dynamics, Saturation & FIFO Discrete Delay \{#dynamics-and-delay}
@@ -66,9 +87,9 @@ $$
 All symbols are defined as follows:
 
 - $q, \dot{q}, \ddot{q}$: output-shaft joint angle (`rad`), angular velocity (`rad/s`), and angular acceleration (`rad/s²`);
-- $J > 0$: total equivalent rotational inertia referred to the output shaft (`kg·m²`);
+- $J > 0$: equivalent output-shaft rotational inertia (`kg·m²`);
 - $b \ge 0$: viscous damping coefficient (`N·m·s/rad`);
-- $\tau_c \ge 0$, $v_0 > 0$: Coulomb friction torque amplitude (`N·m`) and smooth velocity regularization scale (`rad/s`);
+- $\tau_c \ge 0$, $v_0 > 0$: Coulomb friction amplitude (`N·m`) and smooth velocity regularization scale (`rad/s`);
 - $\tau_{\mathrm{cmd}}[k]$, $\tau_{\mathrm{eff}}[k]$, $\tau_{\max} > 0$: raw commanded torque, physically effective output torque, and saturation ceiling (`N·m`);
 - $d_{\mathrm{ticks}}$: discrete pure control delay in ticks (at control step $\Delta t = 0.005\text{ s}$, `d = 1, 2, 3` correspond to `5, 10, 15 ms`).
 
@@ -87,7 +108,7 @@ $$
 
 **A key numerical pitfall reproduced during sandbox development**: In ZOH simulation or digital motor drives, $\tau_{\mathrm{eff}}[k]$ stays constant across $[t_k, t_{k+1}]$, placing its effective action midpoint at $t_k + 0.5\Delta t$, whereas the midpoint of $\tau_{\mathrm{eff}}[k-1]$ lies at $t_k - 0.5\Delta t$. Directly regressing the central difference $\hat{\ddot{q}}[k]$ at $t_k$ against a single-tick command $\tau_{\mathrm{cmd}}[k-d]$ leaves both candidate $d = d_{\mathrm{true}}$ and candidate $d = d_{\mathrm{true}} + 1$ misaligned by $0.5\Delta t$! In early prototype runs of this sandbox, that half-tick offset caused all three richly excited experiments to misidentify the delay as $d_{\mathrm{true}} + 1$ (for instance, in `nominal_id` with ground truth `d = 2`, `d = 2` scored residual `RMSE = 0.03532` while `d = 3` scored `0.03290`, and their averaged `J / b / tau_c` bracketed the true values).
 
-Integrating the continuous dynamics over $[t_{k-1}, t_k]$ and $[t_k, t_{k+1}]$, summing both intervals, and dividing by $2\Delta t$ yields the second-order-centered $O(\Delta t^2)$ ZOH midpoint alignment equation $\eqref{eq:sysid-zoh-mid}$:
+Integrating the continuous dynamics over $[t_{k-1}, t_k]$ and $[t_k, t_{k+1}]$, summing both intervals, and dividing by $2\Delta t$ yields the second-order-centered $O(\Delta t^2)$ zero-order-hold (ZOH) midpoint alignment equation $\eqref{eq:sysid-zoh-mid}$:
 
 $$
 \begin{equation}\label{eq:sysid-zoh-mid}
@@ -103,7 +124,7 @@ Slicing every candidate delay $d \in [0, d_{\max}]$ over the **exact same aligne
 
 Construct the raw regressor matrix $\Phi \in \mathbb{R}^{M \times 3}$ whose $m$-th row is $\phi_m = [\hat{\ddot{q}}[k_m],\, \dot{q}[k_m],\, \tanh(\dot{q}[k_m]/v_0)]$. Because the three columns span wildly different physical scales (in this sandbox, angular acceleration reaches tens of `rad/s²` while $\tanh(\cdot)$ is bounded in `[-1, 1]`), computing the condition number directly on $\Phi^\top \Phi$ misdiagnoses collinearity due to **unit-scale disparity**.
 
-Therefore, `sysid.py` first normalizes each column by its $L_2$ norm $s_j = \lVert \Phi_{:,j} \rVert_2$ ($j \in \{0, 1, 2\}$) to form $\tilde{\Phi}_{:,j} = \Phi_{:,j} / s_j$, yielding a symmetric positive-semidefinite Gram matrix $G = \tilde{\Phi}^\top \tilde{\Phi}$ with unit diagonal, and then solves the dimensionless ridge least-squares normal equations $\eqref{eq:sysid-ridge}$:
+Therefore, `sysid.py` first normalizes each column by its $L_2$ norm $s_j = \lVert \Phi_{:,j} \rVert_2$ ($j \in \{0, 1, 2\}$) to form $\tilde{\Phi}_{:,j} = \Phi_{:,j} / s_j$, yielding a symmetric positive-semidefinite Gram matrix $G = \tilde{\Phi}^\top \tilde{\Phi}$ with unit diagonal, and then solves the dimensionless column-normalized ridge regression normal equations $\eqref{eq:sysid-ridge}$:
 
 $$
 \begin{equation}\label{eq:sysid-ridge}
@@ -113,7 +134,7 @@ $$
 \end{equation}
 $$
 
-The linear system is solved via partial-pivoting Gaussian elimination (`solve_linear_3x3`), while pure-stdlib `3×3` symmetric Jacobi eigendecomposition (`jacobi_eigenvalues_3x3`) extracts the eigenvalues $0 \le \lambda_{\min} \le \lambda_{\mathrm{mid}} \le \lambda_{\max}$ of $G$ to define the **scale-invariant column-normalized regressor condition number** $\kappa(\tilde{\Phi})$ in Eq. $\eqref{eq:sysid-kappa}$:
+The linear system is solved via partial-pivoting Gaussian elimination (`solve_linear_3x3`), while pure-stdlib `3×3` symmetric Jacobi eigendecomposition (`jacobi_eigenvalues_3x3`) extracts the eigenvalues $0 \le \lambda_{\min} \le \lambda_{\mathrm{mid}} \le \lambda_{\max}$ of $G$ to define the **scale-invariant condition number** $\kappa(\tilde{\Phi})$ in Eq. $\eqref{eq:sysid-kappa}$:
 
 $$
 \begin{equation}\label{eq:sysid-kappa}
@@ -121,7 +142,7 @@ $$
 \end{equation}
 $$
 
-The outer loop sweeps $d \in [0, d_{\max}]$ and selects the candidate with minimum mean-squared residual (MSE), **without silent clamping**: if the raw ridge solution violates $J > 0$, $b \ge 0$, or $\tau_c \ge 0$, the raw numbers are reported faithfully with `raw_physically_valid = False`; if $\kappa(\tilde{\Phi})$ exceeds `kappa_warn_threshold = 30.0`, a `HIGH_CONDITION_NUMBER` poor-excitation / collinearity warning is raised and `calibrated = False` is enforced.
+The outer loop sweeps $d \in [0, d_{\max}]$ and selects the candidate with minimum mean-squared residual (MSE), **preserving un-clamped raw physical validity**: if the raw ridge solution violates $J > 0$, $b \ge 0$, or $\tau_c \ge 0$, the raw numbers are reported faithfully with `raw_physically_valid = False`; if $\kappa(\tilde{\Phi})$ exceeds `kappa_warn_threshold = 30.0`, a `HIGH_CONDITION_NUMBER` poor-excitation / collinearity warning is raised and `calibrated = False` is enforced.
 
 ## 3. Quick Start, CLI & Unit Tests \{#cli-and-tests}
 
@@ -146,7 +167,7 @@ Each line in the JSONL file corresponds to one tick inside the held-out evaluati
 **Observed unit-test run** (`Python 3.14.5`, `python3 -m unittest discover -s tests -v`):
 
 - Outcome: **`Ran 10 tests in 0.918s` / `OK`**;
-- Verified coverage: AST static zero-third-party-dependency audit (allowing only `sys.stdlib_module_names` and local modules) forbidding `importlib`, `eval`, `exec`, `compile`, and `__import__`; analytical `3×3` Jacobi spectrum and orthogonality check; closed-form verification of partial-pivoting Gaussian elimination and column-normalized ridge least squares; FIFO delay boundary and saturation ordering; invalid-input rejection (`bool`/`NaN`/`Inf`/non-positive $J$/negative delay/all-saturated); accuracy and diagnostic assertions across all 4 experiments; and **byte-for-byte determinism** of JSON and JSONL outputs across repeated runs (isolated with `TemporaryDirectory`).
+- Verified coverage: AST static zero-third-party-dependency audit (allowing only `sys.stdlib_module_names` and local modules) forbidding `importlib`, `eval`, `exec`, `compile`, and `__import__`; analytical `3×3` Jacobi spectrum and orthogonality check; closed-form verification of partial-pivoting Gaussian elimination and column-normalized ridge regression; FIFO delay boundary and saturation ordering; invalid-input rejection (`bool`/`NaN`/`Inf`/non-positive $J$/negative delay/all-saturated); accuracy and diagnostic assertions across all 4 experiments; and **byte-for-byte determinism** of JSON and JSONL outputs across repeated runs (isolated with `TemporaryDirectory`).
 
 ## 4. Real Results & Engineering Diagnostics Across Four Standard Experiments \{#experiments}
 
@@ -158,7 +179,7 @@ All four experiments share $\Delta t = 0.005\text{ s}$ (`200 Hz`), `substeps = 8
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | `nominal_id` | 4-frequency multi-sine (`scale=1.0`) | `0.032` | `0.18` | `0.35` | `2` (`10.0`) | `8.0` | Verify accurate parameter and delay recovery under rich excitation without saturation |
 | `delay_mismatch` | 4-frequency multi-sine (`scale=1.0`) | `0.032` | `0.18` | `0.35` | `3` (`15.0`) | `8.0` | Contrast naive fixed `d=0` fitting against common-window delay sweeping |
-| `friction_saturation` | 4-frequency multi-sine (`scale=1.35`) | `0.032` | `0.22` | `0.72` | `1` (`5.0`) | `2.2` | Contrast unmasked saturated samples against torque-saturation mask filtering |
+| `friction_saturation` | 4-frequency multi-sine (`scale=1.35`) | `0.032` | `0.22` | `0.72` | `1` (`5.0`) | `2.2` | Contrast unmasked saturated samples against paired torque-saturation mask filtering |
 | `excitation_poor` | Slow near-constant ramp (`0.80 rad/s` + `0.002 rad` ripple) | `0.032` | `0.18` | `0.35` | `1` (`5.0`) | `8.0` | Demonstrate high-kappa collinearity, misleadingly low training residual, and calibration refusal |
 
 ### 4.2 Summary Table of Measured Results Across Four Experiments \{#experiment-summary}
@@ -188,7 +209,7 @@ Note: In `nominal_id` and `delay_mismatch`, closed-loop PD + feedforward advance
 | `5` | `25.0` | `0.02865` | `0.26123` | `0.27503` | `0.08578` | `3.140` |
 | `6` | `30.0` | `0.02665` | `0.29813` | `0.24104` | `0.12088` | `3.140` |
 
-2. **Friction & torque-saturation mask comparison** (`friction_saturation`, ground truth `tau_max = 2.20 N·m`): **`211/1000` ticks** (`21.1%`) hit torque saturation in the identification rollout, and the paired ZOH mask drops `221/992` ticks (leaving `771` valid samples). Without the **torque-saturation mask** (`unmasked_saturated`), the regressor mistakes unclamped command spikes for physical shaft torque, yielding `J_hat = 0.04161` (**`+30.0%` overestimate**), `b_hat = 0.48996` (**`+122.7%` overestimate**), `tau_c_hat = 0.50894` (**`-29.3%` underestimate**), and fit `RMSE = 0.64958`. Enabling the non-saturated mask restores `J_hat = 0.03210` (`0.32%`), `b_hat = 0.22510` (`2.32%`), `tau_c_hat = 0.70854` (`1.59%`), and `RMSE = 0.03947` (**16.46x lower**).
+2. **Friction & paired torque-saturation mask comparison** (`friction_saturation`, ground truth `tau_max = 2.20 N·m`): **`211/1000` ticks** (`21.1%`) hit torque saturation in the identification rollout, and the paired ZOH mask drops `221/992` ticks (leaving `771` valid samples). Without the **paired torque-saturation mask** (`unmasked_saturated`), the regressor mistakes unclamped command spikes for physical shaft torque, yielding `J_hat = 0.04161` (**`+30.0%` overestimate**), `b_hat = 0.48996` (**`+122.7%` overestimate**), `tau_c_hat = 0.50894` (**`-29.3%` underestimate**), and fit `RMSE = 0.64958`. Enabling the non-saturated mask restores `J_hat = 0.03210` (`0.32%`), `b_hat = 0.22510` (`2.32%`), `tau_c_hat = 0.70854` (`1.59%`), and `RMSE = 0.03947` (**16.46x lower**).
 3. **Poor-excitation collinearity trap** (`excitation_poor`): On the slow near-constant ramp, candidate `d = 0` achieves an in-sample training `RMSE` of just **`0.01913`**—even **lower** than `nominal_id`'s well-identified `0.02671`—and all raw parameters happen to be positive (`valid_raw = True`). **Looking solely at training RMSE and parameter signs is dangerously misleading.** However, the column-normalized Jacobi condition number spikes to **`kappa = 35.878 > 30.0`**, so the sandbox immediately triggers `HIGH_CONDITION_NUMBER` and refuses to mark `calibrated = True`. On the independent held-out test set, parameter errors reach `65.78% / 96.86% / 40.14%`, delay is misidentified as `d_hat = 0`, and closed-loop velocity `dq RMSE` actually **worsens** from `0.47977` to `0.54266 rad/s`!
 
 ## 5. Honest Boundaries: Single-Joint Simplification vs. Whole-Body Hardware SysID \{#limitations}

@@ -3,8 +3,10 @@ title: "Sandbox di identificazione di sistema (SysID) e calibrazione dei residui
 sidebar_label: "Sandbox SysID attuatore"
 sidebar_position: 5
 displayed_sidebar: practicesQuadrupedSidebar
-description: "Sandbox didattica basata su sola libreria standard Python 3 per l'identificazione di sistema (SysID) di un attuatore quasi-direct-drive (QDD) / CC a singolo giunto: modellazione di inerzia rotazionale, smorzamento viscoso, attrito coulombiano e ritardo discreto puro, allineamento al punto medio ZOH, regressione ridge normalizzata per colonne con diagnostica del numero di condizionamento tramite Jacobi 3×3, risultati reali di quattro esperimenti e limiti onesti rispetto all'identificazione a corpo intero."
+description: "Sandbox didattica basata su sola libreria standard Python 3 per l'identificazione di sistema (SysID) di un attuatore quasi-direct-drive (QDD) / CC a singolo giunto: modellazione di inerzia rotazionale, smorzamento viscoso, attrito coulombiano e ritardo discreto puro, allineamento al punto medio ZOH, regressione ridge normalizzata per colonne con diagnostica del numero di condizionamento tramite Jacobi 3×3, console interattiva nel browser, risultati reali di quattro esperimenti e limiti onesti rispetto all'identificazione a corpo intero."
 ---
+
+import SysidActuatorPlayground from '@site/src/components/docs/practices/SysidActuatorPlayground';
 
 # Sandbox di identificazione di sistema (SysID) e calibrazione dei residui per attuatore a singolo giunto
 
@@ -20,7 +22,7 @@ Per questo motivo, il presente tutorial mette a disposizione in [`codes/practice
 Questa sandbox è un **modello didattico surrogato su sola CPU di un attuatore a 1-DoF riferito all'albero d'uscita**: tutti i valori predefiniti di inerzia, smorzamento, attrito coulombiano, deviazione standard del rumore e limite di coppia riportati nel testo sono **parametri sintetici idealizzati a scopo di esempio** (non dati misurati su un banco dinamometrico fisico). Tutti i risultati di identificazione, le energie residue, gli RMSE ad anello chiuso e i tempi di esecuzione dei test unitari riportati in questa pagina provengono dall'esecuzione reale su `Python 3.14.5` in questo repository. La sandbox **non può sostituire** l'identificazione dinamica multi-corpo, la modellazione di trasmissioni cedevoli/gioco meccanico, l'addestramento RL su GPU oppure la calibrazione al banco e l'accettazione di sicurezza hardware su robot fisici.
 :::
 
-## 1. Posizionamento della sandbox e architettura dei moduli {#why-sysid}
+## 1. Posizionamento della sandbox e architettura dei moduli \{#why-sysid}
 
 La pipeline complessiva di identificazione e validazione ad anello chiuso su set di hold-out è schematizzata di seguito:
 
@@ -42,9 +44,28 @@ flowchart LR
 | `run_sandbox.py` | Interfaccia CLI con supporto a `--experiment {nominal_id,delay_mismatch,friction_saturation,excitation_poor,all}`, `--json` e `--trace-out`; intestazioni del report leggibile formattate dinamicamente dai parametri a runtime | `main`, `result_to_dict`, `format_human_report` |
 | `tests/test_sysid_sandbox.py` | 10 test unitari deterministici `unittest`: audit AST a zero dipendenze esterne e divieto di esecuzione dinamica, verifica analitica dello spettro di Jacobi e della regressione ridge, ordine FIFO/saturazione, rifiuto di ingressi non validi, diagnostica dei 4 esperimenti e determinismo bit-a-bit della CLI | `TestPureStdlibAndSecurity`, `TestNumericalPrimitives`, `TestSysIdExperiments`, `TestDeterminismAndCLI` |
 
-## 2. Modello surrogato dell'attuatore a singolo giunto e derivazione matematica {#model-and-math}
+### 1.1 Console interattiva nel browser: regressione ridge e calibrazione del ritardo per attuatore QDD \{#interactive-playground}
 
-### 2.1 Dinamica sull'albero d'uscita, saturazione e ritardo discreto FIFO {#dynamics-and-delay}
+La console interattiva sottostante replica 1:1 in puro TypeScript a zero dipendenze esterne i moduli `actuator_model.py` e `sysid.py` della sandbox (incluso il generatore pseudo-casuale deterministico `MT19937` + Box-Muller `gauss` compatibile con CPython). Consente di selezionare e ripristinare con un clic i 4 esperimenti diagnostici standard (`nominal_id`, `delay_mismatch`, `friction_saturation`, `excitation_poor`) e di regolare in tempo reale il ritardo puro discreto `d_ticks` (`0`–`6` passi, pari a `0`–`30 ms`), l'ampiezza di attrito coulombiano $\tau_c$, il parametro di regolarizzazione ridge logaritmico $\lambda$, l'ampiezza di eccitazione (nel preset `rich` scala le ampiezze del multisinuso a 4 frequenze; nel preset `excitation_poor` controlla l'ampiezza della micro-oscillazione `wobble_amp` sovrapposta alla rampa a `0.80 rad/s`), nonché di attivare o disattivare la maschera accoppiata di saturazione di coppia `exclude_saturated`.
+
+Sul lato destro si aggiornano in sincronia quattro viste diagnostiche accessibili `<svg role="group">` e una tabella espandibile con i dettagli della scansione del ritardo:
+
+- **(a) Parametri stimati vs riferimento vero e baseline**: visualizza in scala normalizzata $(\hat{J}, \hat{b}, \hat{\tau}_c)$, la stima iniziale CAD e i marcatori a rombo `naive_fixed_d0` e `unmasked_saturated`; quando la soluzione grezza esce dal dominio fisico, la barra si estende verso sinistra impostando `raw_physically_valid = False` senza alcuna troncatura silenziosa;
+- **(b) Curva a valle dell'RMSE nella scansione del ritardo su finestra unica**: cliccando o focalizzando da tastiera un qualsiasi candidato `d` sulla finestra `[7, 998]`, confronta l'ottimo `d_hat`, il valore reale `d_true` e la curva opzionale con campioni saturi non mascherati;
+- **(c) Barra logaritmica del numero di condizionamento $\kappa$ e spettro di Gram normalizzato**: evidenzia la soglia di avviso `kappa_warn = 30.0` e la trappola della collinearità dovuta al collasso di $\lambda_{\min}$;
+- **(d) Confronto delle forme d'onda di inseguimento PD + FF ad anello chiuso prima e dopo la calibrazione**: integrato in tempo reale dallo stesso nucleo `simulateActuator`, con commutazione tra risposta al gradino quintico regolare e set hold-out multisinusoidale indipendente da `4.0 s`.
+
+<SysidActuatorPlayground />
+
+:::note[Allineamento numerico dell'emulazione nel browser e dichiarazione sui parametri sintetici]
+- **Verifica rigorosa dell'allineamento numerico**: il codice è stato verificato direttamente con `node` (strip-types nativo) rispetto all'output di `python3 run_sandbox.py --experiment all --json` (`Python 3.14.5`) su tutti e 4 gli esperimenti standard: l'errore assoluto massimo sui primi 20 campioni di `MT19937 + gauss(seed=42)` è **`0`**; su un totale di **532** campi numerici tra `selected_fit`, tutti e 7 i punti di `delay_sweep`, `baseline_fit`, `holdout`, `param_rel_errors` e statistiche di saturazione, si è misurato `maxAbsErr = 1.14e-13` e `maxRelErr = 5.11e-13`, con identità completa dei campi discreti, del flag `calibrated` e degli insiemi di codici di avviso.
+- **Nota sulla forma d'onda a gradino regolare**: il gradino quintico regolare mostrato in modo predefinito nel grafico (d) (`0 → 0.85 rad`, inizio a `0.18 s`, tempo di salita `0.34 s`) è integrato in tempo reale dallo stesso nucleo `simulateActuator`; la transizione quintica regolare è scelta per eccitare contemporaneamente tutti e tre i termini di feedforward: inerzia $\ddot{q}$, smorzamento $\dot{q}$ e attrito coulombiano $\tanh(\dot{q}/v_0)$. Passando a «Multisinuso hold-out» si ottiene la stessa identica valutazione ad anello chiuso della CLI Python (finestra `[7, 798]`).
+- **Confini dei parametri sintetici**: tutti i valori predefiniti di inerzia, smorzamento, attrito, limite di coppia e deviazione standard del rumore sono parametri sintetici idealizzati a scopo didattico, non misure su banco dinamometrico fisico; né la console nel browser né la sandbox su sola CPU possono sostituire l'identificazione multi-corpo, la calibrazione al banco o l'accettazione di sicurezza hardware.
+:::
+
+## 2. Modello surrogato dell'attuatore a singolo giunto e derivazione matematica \{#model-and-math}
+
+### 2.1 Dinamica sull'albero d'uscita, saturazione e ritardo discreto FIFO \{#dynamics-and-delay}
 
 Accorpando l'inerzia riflessa del rotore $N^2 J_m$ e l'inerzia del link nell'inerzia rotazionale equivalente sull'albero d'uscita $J$ (per il meccanismo dell'inerzia riflessa vedi [Attuatori, teleoperazione e selezione dei bus §1.3](/docs/foundations/hardware/actuators-teleop-and-bus-architecture#reflected-inertia-backdrivability)), e sostituendo nell'intorno di velocità nulla la funzione discontinua $\operatorname{sign}(\dot{q})$ con una tangente iperbolica regolare, si ottiene la dinamica continua dell'attuatore a 1-DoF sull'albero d'uscita espressa nell'equazione $\eqref{eq:sysid-dynamics}$:
 
@@ -70,11 +91,11 @@ Tutti i simboli sono definiti come segue:
 - $b \ge 0$: coefficiente di smorzamento viscoso (`N·m·s/rad`);
 - $\tau_c \ge 0$, $v_0 > 0$: ampiezza della coppia di attrito coulombiano (`N·m`) e scala di velocità di regolarizzazione (`rad/s`);
 - $\tau_{\mathrm{cmd}}[k]$, $\tau_{\mathrm{eff}}[k]$, $\tau_{\max} > 0$: coppia comandata grezza, coppia fisicamente efficace in uscita e limite di saturazione (`N·m`);
-- $d_{\mathrm{ticks}}$: numero intero di passi di ritardo puro discreto in ingresso (con passo di controllo $\Delta t = 0.005\text{ s}$, `d = 1, 2, 3` corrispondono rispettivamente a `5, 10, 15 ms`).
+- $d_{\mathrm{ticks}}$: numero intero di passi di ritardo puro discreto in ingresso (con passo di controllo $\Delta t = 0.005\text{ s}$ — `d = 1, 2, 3` corrispondono rispettivamente a `5, 10, 15 ms`).
 
 L'integrazione in simulazione mantiene costante a tratti (Zero-Order Hold, ZOH) il valore $\tau_{\mathrm{eff}}[k]$ su ciascun intervallo di controllo $[t_k, t_{k+1}]$, eseguendo `substeps = 8` sotto-passi di Runge-Kutta del quarto ordine (RK4). `ActuatorParams`, `DiscreteDelayQueue`, `rk4_step_zoh` e `simulate_actuator` rifiutano rigorosamente valori `bool`, `NaN`, `Inf`, $J \le 0$, smorzamento o attrito negativi e ritardi negativi.
 
-### 2.2 Differenze centrali e allineamento al punto medio ZOH {#central-diff-zoh}
+### 2.2 Differenze centrali e allineamento al punto medio ZOH \{#central-diff-zoh}
 
 Data la sequenza campionata delle velocità angolari $\{\dot{q}[k]\}_{k=0}^{N-1}$, la stima dell'accelerazione angolare sui passi interni tramite differenze centrali segue l'equazione $\eqref{eq:sysid-central-diff}$ (escludendo rigorosamente i passi di bordo $k = 0$ e $k = N - 1$):
 
@@ -99,7 +120,7 @@ $$
 
 Ritagliando per tutti i ritardi candidati $d \in [0, d_{\max}]$ **esattamente la stessa finestra di indici allineata** $k \in [d_{\max} + 1,\, N - 2]$ (intervallo chiuso), si garantisce che $k - d - 1 \ge 0$ non esca mai dai limiti e che ogni valore candidato di $d$ venga valutato sullo stesso identico insieme di campioni. Quando è attivo `exclude_saturated=True`, se uno qualunque dei due comandi accoppiati $\tau_{\mathrm{cmd}}[k - d]$ o $\tau_{\mathrm{cmd}}[k - d - 1]$ raggiunge la soglia $\tau_{\max} - \epsilon_{\mathrm{sat}}$, l'intero passo viene scartato, impedendo che una semisaturazione contamini la media al punto medio.
 
-### 2.3 Regressione ridge normalizzata per colonne, numero di condizionamento Jacobi e scansione del ritardo {#ridge-jacobi-sweep}
+### 2.3 Regressione ridge normalizzata per colonne, numero di condizionamento Jacobi e scansione del ritardo \{#ridge-jacobi-sweep}
 
 Si costruisce la matrice regressore grezza $\Phi \in \mathbb{R}^{M \times 3}$, la cui $m$-esima riga è il vettore delle caratteristiche $\phi_m = [\hat{\ddot{q}}[k_m],\, \dot{q}[k_m],\, \tanh(\dot{q}[k_m]/v_0)]$. Poiché le tre colonne hanno ordini di grandezza fisici molto diversi (nelle scale tipiche della sandbox l'accelerazione angolare raggiunge decine di `rad/s²`, mentre $\tanh(\cdot)$ è limitato in `[-1, 1]`), calcolare direttamente il numero di condizionamento su $\Phi^\top \Phi$ porterebbe a **diagnosticare erroneamente una collinearità dovuta solo alle unità di misura**.
 
@@ -123,7 +144,7 @@ $$
 
 Il ciclo esterno esegue una scansione a griglia su $d \in [0, d_{\max}]$ selezionando il modello con il minimo errore quadratico medio residuo (MSE), **senza alcuna troncatura silenziosa**: se la soluzione ridge grezza viola $J > 0$, $b \ge 0$ o $\tau_c \ge 0$, vengono riportati fedelmente i valori grezzi e il flag `raw_physically_valid` viene impostato a `False`; se $\kappa(\tilde{\Phi})$ supera `kappa_warn_threshold = 30.0`, viene emesso l'avviso `HIGH_CONDITION_NUMBER` e viene imposto `calibrated = False`.
 
-## 3. Esecuzione rapida, CLI e test unitari {#cli-and-tests}
+## 3. Esecuzione rapida, CLI e test unitari \{#cli-and-tests}
 
 Eseguire dalla directory `codes/practices/quadruped/sysid-actuator-sandbox/` (senza attivare ambienti virtuali né installare pacchetti esterni):
 
@@ -148,9 +169,9 @@ Ogni riga del file JSONL corrisponde a un passo nella finestra di valutazione ho
 - Esito dell'esecuzione: **`Ran 10 tests in 0.918s` / `OK`**;
 - Asserzioni coperte: audit AST statico a zero dipendenze esterne (ammessi solo `sys.stdlib_module_names` e moduli locali) con divieto esplicito di `importlib`, `eval`, `exec`, `compile`, `__import__`; verifica dello spettro analitico e dell'ortogonalità di Jacobi `3×3`; verifica in forma chiusa dell'eliminazione gaussiana con pivoting parziale e della regressione ridge normalizzata per colonne; condizioni al contorno del ritardo FIFO e ordine rispetto alla saturazione; rifiuto di ingressi non validi (`bool`/`NaN`/`Inf`/J non positivo/ritardo negativo/tutti campioni saturi); asserzioni su errori e diagnostica dei 4 esperimenti; **identità bit-a-bit** di JSON e JSONL tra due esecuzioni consecutive (mediante `TemporaryDirectory` per file temporanei isolati).
 
-## 4. Risultati reali dei quattro esperimenti standard e diagnostica ingegneristica {#experiments}
+## 4. Risultati reali dei quattro esperimenti standard e diagnostica ingegneristica \{#experiments}
 
-### 4.1 Parametri predefiniti degli esperimenti (valori sintetici idealizzati) {#experiment-params}
+### 4.1 Parametri predefiniti degli esperimenti (valori sintetici idealizzati) \{#experiment-params}
 
 Tutti e quattro gli esperimenti adottano $\Delta t = 0.005\text{ s}$ (`200 Hz`), `substeps = 8`, `N_id = 1000` (`5.0 s`), `N_eval = 800` (`4.0 s`, set hold-out multisinusoidale con frequenze e fasi indipendenti), `d_max = 6`, $\lambda = 10^{-6}$, $v_0 = 0.08\text{ rad/s}$, `kappa_warn = 30.0`, rumore di misura $\sigma_q = 0.0005\text{ rad}$, $\sigma_{\dot{q}} = 0.004\text{ rad/s}$, $\sigma_\tau = 0.015\text{ N·m}$ e stima iniziale CAD approssimata `(J0=0.018, b0=0.06, tau_c0=0.10, d0=0)`:
 
@@ -161,7 +182,7 @@ Tutti e quattro gli esperimenti adottano $\Delta t = 0.005\text{ s}$ (`200 Hz`),
 | `friction_saturation` | Multisinuso a 4 frequenze (`scale=1.35`) | `0.032` | `0.22` | `0.72` | `1` (`5.0`) | `2.2` | Confrontare la distorsione con campioni saturi inclusi rispetto al filtraggio con maschera di saturazione |
 | `excitation_poor` | Rampa lenta a velocità quasi costante (`0.80 rad/s` + micro-oscillazione `0.002 rad`) | `0.032` | `0.18` | `0.35` | `1` (`5.0`) | `8.0` | Dimostrare collinearità ad alto condizionamento, residuo falsamente basso e blocco del flag `calibrated` |
 
-### 4.2 Tabella riepilogativa delle misure sui quattro esperimenti {#experiment-summary}
+### 4.2 Tabella riepilogativa delle misure sui quattro esperimenti \{#experiment-summary}
 
 Tutti i valori seguenti sono trascritti direttamente dall'output reale a terminale di `python3 run_sandbox.py --experiment all`:
 
@@ -174,7 +195,7 @@ Tutti i valori seguenti sono trascritti direttamente dall'output reale a termina
 
 Nota: nel controllo PD con feedforward ad anello chiuso di `nominal_id` e `delay_mismatch`, l'anticipo in feedforward è applicato per un numero intero di passi `lead = d_hat`; lo sfasamento residuo di mezzo passo ZOH pari a `0.5 * dt = 2.5 ms` spiega il piccolo errore residuo in velocità dopo l'identificazione (`0.04361` / `0.04911 rad/s`).
 
-### 4.3 Confronto diagnostico sulle tre modalità tipiche di fallimento {#failure-diagnosis}
+### 4.3 Confronto diagnostico sulle tre modalità tipiche di fallimento \{#failure-diagnosis}
 
 1. **Diagnostica del disallineamento di ritardo** (`delay_mismatch`, valore reale `d = 3 / 15.0 ms`): sulla finestra allineata comune `[7, 998]` (`992` passi), l'ipotesi ingenua a ritardo fisso `d = 0` non produce parametri negativi (`valid_raw = True`), ma schiaccia gravemente lo smorzamento a `b_hat = 0.05477` (errore relativo `-69.6%`) e gonfia l'attrito coulombiano a `tau_c_hat = 0.45161` (`+29.0%`), con `RMSE = 0.14244`; selezionando `d_hat = 3` tramite scansione a griglia, l'`RMSE` crolla a **`0.02893`** (riduzione di circa **4.92 volte**):
 
@@ -191,7 +212,7 @@ Nota: nel controllo PD con feedforward ad anello chiuso di `nominal_id` e `delay
 2. **Confronto tra attrito e maschera di saturazione di coppia** (`friction_saturation`, limite reale `tau_max = 2.20 N·m`): nella traiettoria di identificazione **`211/1000` passi** (`21.1%`) toccano la saturazione, e la maschera accoppiata ZOH scarta `221/992` passi (lasciandone `771`). **Senza maschera di saturazione** (`unmasked_saturated`), il regressore tratta i picchi di comando non limitati come coppia reale sull'albero, producendo `J_hat = 0.04161` (**sovrastima del `+30.0%`**), `b_hat = 0.48996` (**sovrastima del `+122.7%`**), `tau_c_hat = 0.50894` (**sottostima del `-29.3%`**) e `RMSE = 0.64958`; attivando la maschera di non saturazione i parametri rientrano a `J_hat = 0.03210` (`0.32%`), `b_hat = 0.22510` (`2.32%`), `tau_c_hat = 0.70854` (`1.59%`), con `RMSE = 0.03947` (**riduzione di circa 16.46 volte**).
 3. **Trappola della collinearità da scarsa eccitazione** (`excitation_poor`): sulla rampa lenta a velocità quasi costante, il candidato `d = 0` raggiunge sui dati di addestramento un `RMSE` di appena **`0.01913`** (addirittura **inferiore** allo `0.02671` dell'identificazione perfetta in `nominal_id`!), con tutti i parametri casualmente positivi (`valid_raw = True`). **Osservando soltanto l'errore di addestramento e i segni dei parametri ci si lascia ingannare facilmente.** Tuttavia, il numero di condizionamento della matrice regressore normalizzata per colonne calcolato via Jacobi sale a **`kappa = 35.878 > 30.0`**: la sandbox emette subito l'avviso `HIGH_CONDITION_NUMBER` e rifiuta di impostare `calibrated = True`. Passando al set hold-out indipendente, il problema emerge in pieno: gli errori sui parametri arrivano a `65.78% / 96.86% / 40.14%`, il ritardo è stimato erroneamente come `d_hat = 0`, e l'errore di inseguimento in velocità `dq RMSE` ad anello chiuso addirittura **peggiora** da `0.47977` a `0.54266 rad/s`!
 
-## 5. Confini onesti: divario tra modello semplificato a singolo giunto e identificazione reale a corpo intero {#limitations}
+## 5. Confini onesti: divario tra modello semplificato a singolo giunto e identificazione reale a corpo intero \{#limitations}
 
 Questa sandbox rimuove deliberatamente ogni complessità accessoria per mettere in luce la regressione e l'identificazione del ritardo; nel **trasferimento ingegneristico su robot reale occorre affrontare sei divari sostanziali**:
 
@@ -202,7 +223,7 @@ Questa sandbox rimuove deliberatamente ogni complessità accessoria per mettere 
 5. **Deriva termica e variazione della lubrificazione**: la resistenza del rame negli avvolgimenti cresce con la temperatura, i magneti permanenti si indeboliscono leggermente e la viscosità del grasso nel riduttore cala a caldo, facendo derivare $b$ e $\tau_c$ dopo alcuni minuti di funzionamento continuo; spesso servono calibrazioni distinte a freddo/caldo oppure adattamento online dei residui.
 6. **Confine tra sandbox didattica e accettazione di sicurezza**: questa sandbox a zero dipendenze su sola CPU verifica la logica algoritmica, gli allarmi sul numero di condizionamento e i contratti software, ma **non può mai sostituire** l'identificazione al banco dinamometrico, la misura con oscilloscopio/timestamp sul bus, il monitoraggio termico sotto carico e l'accettazione hardware di E-stop / STO.
 
-## 6. Collegamenti interni e letture di approfondimento {#related}
+## 6. Collegamenti interni e letture di approfondimento \{#related}
 
 - **Deployment quadrupedi e validazione cross-motore**: [Guida ingegneristica al deployment Sim2Real](/docs/practices/quadruped/sim2real-guide/placeholder) (contromisure al gap, scomposizione della latenza, rampa PD e arresto graduato L0–L3) · [Guida pratica alla validazione Sim2Sim](/docs/practices/quadruped/sim2sim/placeholder) (§2.5 percorso dell'attuatore e modello di ritardo FIFO discreto)
 - **Fisica hardware e perturbazioni degli attuatori**: [Attuatori, teleoperazione e selezione dei bus](/docs/foundations/hardware/actuators-teleop-and-bus-architecture) (inerzia riflessa $N^2 J_m$, efficienza inversa e inviluppo coppia-velocità) · [Ricerca di andature su CPU e stress test delle perturbazioni](/docs/practices/quadruped/servo-gait-cmaes/) (stress test in MuJoCo con ritardi `0/20/40 ms`, gioco meccanico e caduta di tensione) (attualmente in cinese)

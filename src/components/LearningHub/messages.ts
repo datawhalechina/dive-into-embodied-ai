@@ -82,7 +82,7 @@ export function hubText() {
     sim2real: translate({id: "hub.sim2real", message: "Sim2Real 工程部署指南"}),
     sim2realDescription: translate({id: "hub.sim2realDescription", message: "系统辨识、域随机化、安全门控与逐级真机上线流程。"}),
     sysidSandbox: translate({id: "hub.sysidSandbox", message: "SysID 执行器辨识与校准沙盒"}),
-    sysidSandboxDescription: translate({id: "hub.sysidSandboxDescription", message: "纯 Python 标准库 1-DoF 执行器系统辨识沙盒：10 项单测、ZOH 中点对齐、饱和掩码、Jacobi 条件数诊断、延迟扫描与欠激励拒标。"}),
+    sysidSandboxDescription: translate({id: "hub.sysidSandboxDescription", message: "纯 Python 标准库 1-DoF 执行器系统辨识沙盒与网页交互台（SysidActuatorPlayground）：10 项单测、ZOH 中点对齐、饱和掩码、Jacobi 条件数诊断、延迟扫描与欠激励拒标。"}),
     balanceControl: translate({id: "hub.balanceControl", message: "双足动态平衡与抗扰控制"}),
     balanceControlDescription: translate({id: "hub.balanceControlDescription", message: "质心/角动量恢复、外力推撞测试与网页实时仿真验证。"}),
     lipmSandbox: translate({id: "hub.lipmSandbox", message: "LIPM + Capture Point 抗推平衡沙盒"}),

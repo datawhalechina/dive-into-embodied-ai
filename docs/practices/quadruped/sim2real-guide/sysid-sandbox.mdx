@@ -3,8 +3,10 @@ title: "单关节执行器系统辨识（SysID）与残差校准沙盒"
 sidebar_label: "SysID 执行器辨识沙盒"
 sidebar_position: 5
 displayed_sidebar: practicesQuadrupedSidebar
-description: "基于纯 Python 3 标准库的单关节准直驱（QDD）/直流执行器系统辨识（SysID）教学沙盒：转动惯量、粘性阻尼、库仑摩擦与纯离散延迟建模，ZOH 中点对齐、列归一化岭回归与 3×3 Jacobi 条件数诊断、四组真实实验输出及与全身辨识的诚实边界。"
+description: "基于纯 Python 3 标准库的单关节准直驱（QDD）/直流执行器系统辨识（SysID）教学沙盒：转动惯量、粘性阻尼、库仑摩擦与纯离散延迟建模，ZOH 中点对齐、列归一化岭回归与 3×3 Jacobi 条件数诊断、交互式浏览器演示台、四组真实实验输出及与全身辨识的诚实边界。"
 ---
+
+import SysidActuatorPlayground from '@site/src/components/docs/practices/SysidActuatorPlayground';
 
 # 单关节执行器系统辨识（SysID）与残差校准沙盒
 
@@ -41,6 +43,25 @@ flowchart LR
 | `sysid.py` | 中心差分角加速度、ZOH 中点力矩对齐、饱和配对掩码过滤、列归一化回归子、纯标准库 `3×3` 对称 Jacobi 特征分解、部分主元高斯消元岭回归、统一窗口延迟扫描与 4 组标准实验 | `jacobi_eigenvalues_3x3`、`solve_linear_3x3`、`fit_ridge_for_delay`、`sweep_delay_and_identify`、`run_experiment` |
 | `run_sandbox.py` | CLI 入口，支持 `--experiment {nominal_id,delay_mismatch,friction_saturation,excitation_poor,all}`、`--json` 与 `--trace-out`；人类可读表头由运行时参数动态格式化 | `main`、`result_to_dict`、`format_human_report` |
 | `tests/test_sysid_sandbox.py` | 10 项确定性 `unittest`：AST 零第三方依赖与禁动态执行审计、Jacobi 谱与岭回归解析核对、FIFO/饱和顺序、输入拒收、4 组实验诊断与比特级 CLI 确定性校验 | `TestPureStdlibAndSecurity`、`TestNumericalPrimitives`、`TestSysIdExperiments`、`TestDeterminismAndCLI` |
+
+### 1.1 交互式浏览器演示台：QDD 执行器 SysID 岭回归与延迟标定 \{#interactive-playground}
+
+下方交互演示台以零外部依赖纯 TypeScript 1:1 镜像本沙盒的 `actuator_model.py` 与 `sysid.py`（含 CPython 兼容的确定性 `MT19937` + Box-Muller `gauss` 伪随机数生成器）。支持一键切换 4 组标准诊断实验（`nominal_id`、`delay_mismatch`、`friction_saturation`、`excitation_poor`）并重置，实时调节真实离散滞后 `d_ticks`（`0`–`6` 拍，对应 `0`–`30 ms`）、库仑摩擦 $\tau_c$、对数岭回归正则化系数 $\lambda$、激励幅值（在 `rich` 预设下缩放 4 频正弦幅值；在 `excitation_poor` 预设下控制叠加在 `0.80 rad/s` 斜坡上的微扰幅值 `wobble_amp`），以及开关饱和配对掩码 `exclude_saturated`。
+
+右侧实时联动四组无障碍 `<svg role="group">` 诊断视图与可展开延迟扫描明细表：
+
+- **（a）参数辨识值 vs 真值基准**：归一化展示 $(\hat{J}, \hat{b}, \hat{\tau}_c)$、CAD 初值、`naive_fixed_d0` 与 `unmasked_saturated` 菱形基线；原始解越界时直接向左延伸并置 `raw_physically_valid = False`，绝不做静默钳位；
+- **（b）统一窗口延迟扫描 RMSE 谷底曲线**：在 `[7, 998]` 上点击或键盘聚焦任意候选 `d`，对比最优 `d_hat`、真值 `d_true` 与可选未掩码饱和曲线；
+- **（c）条件数 $\kappa$ 对数仪表条与归一化 Gram 特征谱**：直观呈现 `kappa_warn = 30.0` 告警阈值与 $\lambda_{\min}$ 塌缩导致的共线性陷阱；
+- **（d）校准前后闭环 PD + FF 跟踪波形对照**：基于同一 `simulateActuator` 内核实时切换平滑五次阶跃响应与 4.0 s 独立多频正弦留出集追踪曲线。
+
+<SysidActuatorPlayground />
+
+:::note[浏览器代理数值对齐与合成参数免责声明]
+- **严格数值对齐核验**：本轮使用 `node`（原生 strip-types）直接对照 `python3 run_sandbox.py --experiment all --json`（`Python 3.14.5`）核验全部 4 组标准实验：`MT19937 + gauss(seed=42)` 前 20 次采样最大绝对误差为 **`0`**；涵盖 `selected_fit`、全部 7 档 `delay_sweep`、`baseline_fit`、`holdout`、`param_rel_errors` 与饱和统计在内共 **532** 个数值字段，实测 `maxAbsErr = 1.14e-13`、`maxRelErr = 5.11e-13`，离散字段、`calibrated` 与告警码集合完全一致。
+- **平滑阶跃波形说明**：图表（d）默认展示的平滑五次阶跃（`0 → 0.85 rad`，`0.18 s` 起跃、上升时间 `0.34 s`）由同一个 `simulateActuator` 内核实时积分产生，选择五次光滑过渡是为了同时激活惯量 $\ddot{q}$、阻尼 $\dot{q}$ 与库仑摩擦 $\tanh(\dot{q}/v_0)$ 三项前馈；切换至“留出集多频正弦”则与 Python CLI 闭环留出评测完全同源（评估窗 `[7, 798]`）。
+- **合成参数边界**：所有默认惯量、阻尼、摩擦、转矩上限与噪声标准差均为理想化教学合成参数，非测功台架实测数据；浏览器演示台与纯 CPU 沙盒均不可替代多刚体辨识、台架标定或硬件安全验收。
+:::
 
 ## 2. 单关节执行器代理模型与数学推导 \{#model-and-math}
 

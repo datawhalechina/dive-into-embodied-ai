@@ -204,10 +204,10 @@ export default function HomepageProjects(): React.JSX.Element {
     },
     {
       title: translate({id: 'home.more.sysidTitle', message: 'SysID 执行器辨识与校准沙盒'}),
-      description: translate({id: 'home.more.sysidShort', message: '纯标准库 10 项单测，验证 ZOH 中点对齐、饱和掩码、Jacobi 条件数诊断、延迟扫描与欠激励拒标。'}),
+      description: translate({id: 'home.more.sysidShort', message: '纯标准库 10 项单测 + SysidActuatorPlayground 网页交互台，验证 ZOH 中点对齐、饱和掩码、Jacobi 条件数诊断、延迟扫描与欠激励拒标。'}),
       to: '/docs/practices/quadruped/sim2real-guide/sysid-sandbox',
       icon: Gauge,
-      tiers: ['cpu'],
+      tiers: ['browser', 'cpu'],
     },
     {
       title: translate({id: 'home.more.debugTitle', message: '具身策略调试与失效诊断手册'}),

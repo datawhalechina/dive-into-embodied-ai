@@ -2646,7 +2646,7 @@
     "message": "Sandbox SysID di identificazione e calibrazione dell'attuatore"
   },
   "hub.sysidSandboxDescription": {
-    "message": "Sandbox di identificazione di sistema dell'attuatore (SysID) 1-DoF in sola libreria standard Python: 10 test unitari, allineamento al punto medio ZOH, maschera di saturazione, diagnostica del numero di condizionamento Jacobi, scansione del ritardo e rifiuto di scarsa eccitazione."
+    "message": "Sandbox di identificazione di sistema dell'attuatore (SysID) 1-DoF in sola libreria standard Python e console interattiva nel browser (SysidActuatorPlayground): 10 test unitari, allineamento al punto medio ZOH, maschera di saturazione, diagnostica del numero di condizionamento Jacobi, scansione del ritardo e rifiuto di scarsa eccitazione."
   },
   "hub.balanceControl": {
     "message": "Equilibrio dinamico bipede e recupero da spinte"
@@ -3618,7 +3618,7 @@
     "message": "Sandbox SysID di identificazione e calibrazione dell'attuatore"
   },
   "home.more.sysidShort": {
-    "message": "10 test unitari in sola libreria standard per verificare allineamento al punto medio ZOH, maschera di saturazione, diagnostica del numero di condizionamento Jacobi, scansione del ritardo e rifiuto di scarsa eccitazione."
+    "message": "10 test unitari in sola libreria standard + console interattiva SysidActuatorPlayground nel browser per verificare allineamento al punto medio ZOH, maschera di saturazione, diagnostica del numero di condizionamento Jacobi, scansione del ritardo e rifiuto di scarsa eccitazione."
   },
   "home.more.debugTitle": {
     "message": "Manuale di debug e diagnosi dei guasti per politiche incarnate"
@@ -6541,5 +6541,332 @@
   },
   "safetyEnvelopePlayground.diag.ssmHeading": {
     "message": "3. Scansione tempo di reazione T_r SSM ed errore round-trip inversione chiusa (v_h=1.60, v_r=0.80, a=5.00)"
+  },
+  "sysidPlayground.eyebrow": {
+    "message": "Console interattiva SysID attuatore · Mirror 1:1 in puro TypeScript del nucleo in libreria standard Python"
+  },
+  "sysidPlayground.title": {
+    "message": "Console di identificazione di sistema (SysID) per attuatore QDD: regressione ridge e calibrazione del ritardo"
+  },
+  "sysidPlayground.disclaimer": {
+    "message": "Avvertenza didattica: tutti i parametri fisici predefiniti (J = 0.032 kg·m², b = 0.18–0.22, τ_c = 0.35–0.72 N·m, τ_max, deviazioni standard del rumore) sono valori sintetici idealizzati a scopo didattico, non misure su banco dinamometrico; questo modello surrogato 1-DoF nel browser non sostituisce l'identificazione multi-corpo accoppiata, la calibrazione al banco o l'accettazione di sicurezza hardware E-stop / STO."
+  },
+  "sysidPlayground.presetsRegionLabel": {
+    "message": "Preset esperimenti SysID e ripristino"
+  },
+  "sysidPlayground.presetsLabel": {
+    "message": "4 esperimenti diagnostici standard"
+  },
+  "sysidPlayground.resetPreset": {
+    "message": "Ripristina preset"
+  },
+  "sysidPlayground.preset.nominalId": {
+    "message": "Identificazione nominale nominal_id"
+  },
+  "sysidPlayground.preset.delayMismatch": {
+    "message": "Disallineamento ritardo delay_mismatch"
+  },
+  "sysidPlayground.preset.frictionSaturation": {
+    "message": "Attrito e saturazione friction_saturation"
+  },
+  "sysidPlayground.preset.excitationPoor": {
+    "message": "Scarsa eccitazione excitation_poor"
+  },
+  "sysidPlayground.presetHint.nominalId": {
+    "message": "Eccitazione multisinusoidale ricca a 4 frequenze, nessuna saturazione di coppia, ritardo reale d = 2 passi (10 ms). Dopo l'allineamento al punto medio ZOH l'errore relativo su (J, b, τ_c) è < 1.4%, κ = 3.174 e il minimo della valle cade esattamente a d = 2."
+  },
+  "sysidPlayground.presetHint.delayMismatch": {
+    "message": "Ritardo puro discreto aumentato a d = 3 passi (15 ms). Osserva il marcatore a rombo naive_fixed_d0 nel grafico (a): assumendo ingenuamente d = 0, pur ottenendo stime tutte positive, lo smorzamento viene sottostimato di circa il 69.6% e l'RMSE di fit cresce quasi di 5 volte."
+  },
+  "sysidPlayground.presetHint.frictionSaturation": {
+    "message": "Attrito coulombiano elevato (0.72 N·m) con limite τ_max = 2.20 N·m (21.1% di campioni saturi). Prova a deselezionare «maschera accoppiata di saturazione di coppia» per osservare come i picchi non mascherati sovrastimino J del 30%, b del 123% e facciano esplodere l'RMSE di 16.5 volte."
+  },
+  "sysidPlayground.presetHint.excitationPoor": {
+    "message": "Rampa lenta a velocità quasi costante (0.80 rad/s). Qui il cursore controlla wobble_amp (predefinito 0.002 rad): sebbene l'RMSE in addestramento scenda a 0.01913 e tutti i segni siano positivi, κ = 35.878 > 30.0 rifiuta la calibrazione. Aumenta wobble_amp per vedere crollare κ e convergere i parametri."
+  },
+  "sysidPlayground.badge.calibrated": {
+    "message": "Calibrato · calibrated"
+  },
+  "sysidPlayground.badge.refused": {
+    "message": "Rifiutato · uncalibrated"
+  },
+  "sysidPlayground.badge.error": {
+    "message": "Degenerazione numerica · fit fallito"
+  },
+  "sysidPlayground.warning.highKappa": {
+    "message": "HIGH_CONDITION_NUMBER (κ > 30.0 rifiuto per collinearità)"
+  },
+  "sysidPlayground.warning.unphysical": {
+    "message": "UNPHYSICAL_RAW_ESTIMATE (stima grezza fuori dominio, nessuna troncatura silenziosa)"
+  },
+  "sysidPlayground.warning.saturation": {
+    "message": "SATURATION_DETECTED (rilevata saturazione di coppia)"
+  },
+  "sysidPlayground.error.insufficientSamples": {
+    "message": "Campioni non saturi insufficienti (< 3 passi): riduci ampiezza/attrito oppure disattiva temporaneamente la maschera di saturazione per confronto."
+  },
+  "sysidPlayground.error.degenerateRegressor": {
+    "message": "Colonna a energia nulla nel regressore (es. rampa pura a wobble_amp = 0): aumenta l'ampiezza di micro-oscillazione."
+  },
+  "sysidPlayground.error.singularSystem": {
+    "message": "Equazioni normali singolari o quasi singolari: aumenta la regolarizzazione ridge λ o l'ampiezza di eccitazione."
+  },
+  "sysidPlayground.error.invalidConfig": {
+    "message": "Configurazione parametri non valida: ripristina il preset corrente."
+  },
+  "sysidPlayground.paramsHeading": {
+    "message": "Regime di identificazione e iperparametri"
+  },
+  "sysidPlayground.delayLabel": {
+    "message": "Ritardo puro discreto d_ticks"
+  },
+  "sysidPlayground.delayHint": {
+    "message": "Con periodo di controllo dt = 5.0 ms, d = {d} passi corrisponde a {ms} ms di ritardo puro in ingresso."
+  },
+  "sysidPlayground.coulombLabel": {
+    "message": "Ampiezza di attrito coulombiano τ_c"
+  },
+  "sysidPlayground.lambdaLabel": {
+    "message": "Regolarizzazione ridge λ (scala log)"
+  },
+  "sysidPlayground.lambdaHint": {
+    "message": "Un λ troppo grande (es. ≥ 1e-2) comprime le stime normalizzate e introduce bias di regolarizzazione."
+  },
+  "sysidPlayground.ampRichLabel": {
+    "message": "Scala ampiezza di eccitazione"
+  },
+  "sysidPlayground.ampPoorLabel": {
+    "message": "Ampiezza micro-oscillazione wobble_amp"
+  },
+  "sysidPlayground.ampRichHint": {
+    "message": "In modalità rich scala il multisinuso a 4 frequenze; valori alti possono attivare il limite ±τ_max."
+  },
+  "sysidPlayground.ampPoorHint": {
+    "message": "In modalità excitation_poor regola la sinusoide a 0.2 Hz sovrapposta alla rampa a 0.80 rad/s (predefinito 0.002 rad)."
+  },
+  "sysidPlayground.maskToggleLabel": {
+    "message": "Attiva maschera accoppiata di saturazione di coppia (exclude_saturated)"
+  },
+  "sysidPlayground.maskToggleHint": {
+    "message": "Scarta l'intero passo se τ_cmd[k-d] o τ_cmd[k-d-1] tocca ±τ_max, evitando la contaminazione della media ZOH."
+  },
+  "sysidPlayground.runtimeSummaryLabel": {
+    "message": "Finestra / statistiche di saturazione"
+  },
+  "sysidPlayground.runtimeSatFmt": {
+    "message": "Saturi {sat}/{total} ({pct}%) · scartati {excl} · usati {used}/{win}"
+  },
+  "sysidPlayground.verdict.calibratedTitle": {
+    "message": "Calibrazione superata: validità fisica grezza e buon condizionamento"
+  },
+  "sysidPlayground.verdict.calibratedBody": {
+    "message": "Ritardo selezionato d_hat = {dhat} (reale {dtrue}), κ = {kappa} ≤ 30.0, energia residua hold-out {ered}, RMSE q ad anello chiuso {qred}."
+  },
+  "sysidPlayground.verdict.refusedTitle": {
+    "message": "Calibrazione rifiutata (calibrated = False)"
+  },
+  "sysidPlayground.verdict.refusedKappaBody": {
+    "message": "Numero di condizionamento κ = {kappa} > 30.0: nonostante un RMSE di fit di appena {rmse}, la forte collinearità può fuorviare il feedforward."
+  },
+  "sysidPlayground.verdict.refusedUnphysicalBody": {
+    "message": "La soluzione ridge grezza viola J > 0, b ≥ 0 o τ_c ≥ 0 (riportata senza troncatura silenziosa): uso diretto in feedforward bloccato."
+  },
+  "sysidPlayground.kpi.delay": {
+    "message": "Ritardo ottimale d_hat / reale"
+  },
+  "sysidPlayground.kpi.delaySub": {
+    "message": "{ms} ms (scansione 0..6 passi)"
+  },
+  "sysidPlayground.kpi.rmse": {
+    "message": "RMSE di fit in addestramento"
+  },
+  "sysidPlayground.kpi.rmseSub": {
+    "message": "usati {used} / finestra {win}"
+  },
+  "sysidPlayground.kpi.kappa": {
+    "message": "Condizionamento Jacobi κ"
+  },
+  "sysidPlayground.kpi.kappaOkSub": {
+    "message": "Soglia ≤ 30.0 (ben eccitato)"
+  },
+  "sysidPlayground.kpi.kappaWarnSub": {
+    "message": "Oltre 30.0 (forte collinearità)"
+  },
+  "sysidPlayground.kpi.raw": {
+    "message": "Validità fisica grezza"
+  },
+  "sysidPlayground.kpi.rawValid": {
+    "message": "Valida (True)"
+  },
+  "sysidPlayground.kpi.rawInvalid": {
+    "message": "Fuori dominio (False)"
+  },
+  "sysidPlayground.kpi.rawSub": {
+    "message": "Nessuna troncatura silenziosa"
+  },
+  "sysidPlayground.kpi.holdoutEnergy": {
+    "message": "Energia residua hold-out"
+  },
+  "sysidPlayground.kpi.holdoutQ": {
+    "message": "q RMSE hold-out ad anello chiuso"
+  },
+  "sysidPlayground.chartA.heading": {
+    "message": "(a) Parametri stimati vs riferimento vero e baseline"
+  },
+  "sysidPlayground.chartA.badge": {
+    "message": "Normalizzato al vero = 1.00×"
+  },
+  "sysidPlayground.chartA.title": {
+    "message": "Confronto dei parametri identificati J, b e τ_c rispetto al riferimento vero"
+  },
+  "sysidPlayground.chartA.desc": {
+    "message": "Barre normalizzate al valore vero 1.0 per i parametri stimati, linea verticale di riferimento, tacca iniziale CAD e marcatori a rombo per le baseline naive_fixed_d0 o unmasked_saturated; le stime grezze negative si estendono a sinistra senza troncatura silenziosa."
+  },
+  "sysidPlayground.chartA.legendTruth": {
+    "message": "Riferimento vero (1.00×)"
+  },
+  "sysidPlayground.chartA.legendEst": {
+    "message": "Stima corrente"
+  },
+  "sysidPlayground.chartA.legendInit": {
+    "message": "Stima iniziale CAD"
+  },
+  "sysidPlayground.chartA.legendD0": {
+    "message": "naive_fixed_d0"
+  },
+  "sysidPlayground.chartA.legendUnmasked": {
+    "message": "unmasked_saturated"
+  },
+  "sysidPlayground.chartB.heading": {
+    "message": "(b) Curva a valle dell'RMSE nella scansione del ritardo (d ∈ [0, 6])"
+  },
+  "sysidPlayground.chartB.badge": {
+    "message": "Finestra [7, 998] · punto medio ZOH"
+  },
+  "sysidPlayground.chartB.title": {
+    "message": "Curva dell'RMSE di fit al variare del ritardo discreto candidato d_ticks"
+  },
+  "sysidPlayground.chartB.desc": {
+    "message": "Mostra la curva RMSE per ritardi candidati da 0 a 6 passi con riferimento reale, minimo MSE d_hat e curva opzionale non mascherata; clicca o focalizza da tastiera i nodi per ispezionare i dettagli."
+  },
+  "sysidPlayground.chartB.legendMain": {
+    "message": "Scansione corrente"
+  },
+  "sysidPlayground.chartB.legendUnmasked": {
+    "message": "Confronto senza maschera"
+  },
+  "sysidPlayground.chartB.legendTrueD": {
+    "message": "Reale d_true"
+  },
+  "sysidPlayground.chartB.legendOpt": {
+    "message": "Ottimale d_hat"
+  },
+  "sysidPlayground.chartB.pillOpt": {
+    "message": "Ott. d={d}"
+  },
+  "sysidPlayground.chartB.pillTrue": {
+    "message": "Vero d={d}"
+  },
+  "sysidPlayground.chartB.pillD0": {
+    "message": "Base d=0"
+  },
+  "sysidPlayground.chartB.pillUnmasked": {
+    "message": "No mask d={d}"
+  },
+  "sysidPlayground.chartB.inspectHint": {
+    "message": "Clicca o focalizza un nodo sulla curva per ispezionare (J, b, τ_c), RMSE e κ di quel ritardo"
+  },
+  "sysidPlayground.chartB.inspectFmt": {
+    "message": "d={d} ({ms} ms): J={j} · b={b} · τ_c={tc} · RMSE={rmse} · κ={kappa} · valid={valid}"
+  },
+  "sysidPlayground.chartC.heading": {
+    "message": "(c) Barra logaritmica di condizionamento κ e spettro di Gram"
+  },
+  "sysidPlayground.chartC.badge": {
+    "message": "κ = √(λ_max / λ_min)"
+  },
+  "sysidPlayground.chartC.title": {
+    "message": "Indicatore logaritmico di κ e autovalori del regressore normalizzato per colonne"
+  },
+  "sysidPlayground.chartC.desc": {
+    "message": "Visualizza κ su scala logaritmica da 1 a 1000 con soglia di avviso a 30.0 e riporta gli autovalori ordinati λ_min, λ_mid e λ_max della matrice di Gram."
+  },
+  "sysidPlayground.chartC.gaugeLabel": {
+    "message": "Scala log κ [1, 1000]"
+  },
+  "sysidPlayground.chartC.warnPill": {
+    "message": "Soglia κ=30"
+  },
+  "sysidPlayground.chartC.eigLabel": {
+    "message": "Autovalori Gram (λ_min / λ_mid / λ_max): "
+  },
+  "sysidPlayground.chartD.heading": {
+    "message": "(d) Inseguimento PD + FF ad anello chiuso prima vs dopo la calibrazione"
+  },
+  "sysidPlayground.chartD.title": {
+    "message": "Confronto delle forme d'onda di inseguimento ad anello chiuso tra stima iniziale CAD e parametri identificati"
+  },
+  "sysidPlayground.chartD.desc": {
+    "message": "Confronta traiettoria di riferimento, feedforward CAD iniziale e feedforward identificato per q(t) sullo stesso nucleo simulateActuator; commutabile tra gradino regolare e multisinuso hold-out."
+  },
+  "sysidPlayground.wave.stepBtn": {
+    "message": "Risposta al gradino"
+  },
+  "sysidPlayground.wave.holdoutBtn": {
+    "message": "Multisinuso hold-out"
+  },
+  "sysidPlayground.chartD.legendRef": {
+    "message": "Riferimento q_ref"
+  },
+  "sysidPlayground.chartD.legendBefore": {
+    "message": "Prima (stima CAD)"
+  },
+  "sysidPlayground.chartD.legendAfter": {
+    "message": "Dopo (identificato)"
+  },
+  "sysidPlayground.chartD.metaFmt": {
+    "message": "q RMSE: {qb} → {qa} rad ({pct}) · dq RMSE: {dqb} → {dqa} rad/s"
+  },
+  "sysidPlayground.chartD.pillBefore": {
+    "message": "Prima RMSE {v}"
+  },
+  "sysidPlayground.chartD.pillAfter": {
+    "message": "Dopo RMSE {v}"
+  },
+  "sysidPlayground.chartD.stepNote": {
+    "message": "Gradino quintico regolare (0 → 0.85 rad, salita 0.34 s) per eccitare insieme inerzia, smorzamento e attrito coulombiano."
+  },
+  "sysidPlayground.chartD.holdoutNote": {
+    "message": "Set hold-out multisinusoidale indipendente da 4.0 s identico alla CLI Python (finestra [7, 798])."
+  },
+  "sysidPlayground.diag.title": {
+    "message": "Tabella completa di scansione del ritardo e baseline (d = 0..6)"
+  },
+  "sysidPlayground.diag.show": {
+    "message": "Espandi tabella"
+  },
+  "sysidPlayground.diag.hide": {
+    "message": "Comprimi tabella"
+  },
+  "sysidPlayground.diag.colD": {
+    "message": "d (passi)"
+  },
+  "sysidPlayground.diag.colMs": {
+    "message": "Ritardo (ms)"
+  },
+  "sysidPlayground.diag.colUsed": {
+    "message": "Usati/scart."
+  },
+  "sysidPlayground.diag.colValid": {
+    "message": "Grezzo valido"
+  },
+  "sysidPlayground.diag.baseHeading": {
+    "message": "Confronto baseline diagnostiche: "
+  },
+  "sysidPlayground.baseline.d0": {
+    "message": "naive_fixed_d0 (d = 0 fisso)"
+  },
+  "sysidPlayground.baseline.unmasked": {
+    "message": "unmasked_saturated (senza maschera)"
   }
 }
