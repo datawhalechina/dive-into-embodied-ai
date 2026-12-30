@@ -1658,7 +1658,7 @@ export default function BimanualImpedancePlayground(): React.JSX.Element {
                         {snap.separated && (
                           <text
                             x={fx(snap.posW[0])}
-                            y={fz(snap.posW[2] - HALF_BOX) + 16}
+                            y={fz(snap.posW[2] - HALF_BOX) + (snap.clamped ? 29 : 16)}
                             textAnchor="middle"
                             className={styles.svgTextDanger}>
                             {t.svgTagSepGap}

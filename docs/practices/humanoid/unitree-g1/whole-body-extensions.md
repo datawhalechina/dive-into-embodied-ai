@@ -39,7 +39,7 @@ description: "超越平地行走：真实复盘 Unitree G1 上 AMP 动作模仿�
 | **多姿态初始分布** | 只会从某一个仰面角度起，换侧躺就卡死 | 初始化均匀覆盖俯卧、仰卧、左右侧躺及随机关节扰动，而非依赖单一动捕起始帧 |
 | **落地前的代码核验** | 照搬论文超参却没发现框架里缺少某项内建奖励或 body 名称不匹配 | 上训前先在钉死版本的 `mjlab` 中逐项 `import` 核验所有奖励函数、传感器、`G1_ACTION_SCALE`（非统一常数 `0.25`，而与关节力矩/刚度相关）与真实连杆名 |
 
-关于双足前滚翻与趴地起身的完整课程实践，也可以直接对照站内 [MicroDuck 12 步跳墙与翻滚起身课程](/docs/practices/humanoid/microduck-rl/wall-curriculum) 中的**反向课程破局（midroll 初始化）**技巧。
+关于双足前滚翻与趴地起身的完整课程实践，也可以直接对照站内 [MicroDuck 12 步跳墙与翻滚起身课程](/docs/practices/humanoid/microduck-rl/wall-curriculum) 中的**反向课程破局**（midroll 初始化）技巧。
 
 ## 3. 全身控制与 VLA 融合：NVIDIA GR00T Whole-Body Control（SONIC） \{#groot-wbc}
 

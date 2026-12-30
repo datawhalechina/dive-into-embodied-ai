@@ -96,7 +96,7 @@ $$
 
 承接 [相机、LiDAR 与 IMU 的外参与投影](/docs/foundations/perception/sensor-projection#se3-and-frame-conventions)，`projection_calib.py` 严格采用列向量约定 $T_{CL} = T_{BC}^{-1} T_{BL}$ 与解析逆矩阵 $[R^\top,\; -R^\top \mathbf{t};\; \mathbf{0}^\top,\; 1]$（杜绝 $-\mathbf{t}$ 常见误写），内置 REP-103 正前向旋转矩阵 $R_{\text{base},\text{opt}}$ 并实时校验 $R^\top R = I_3$ 与 $\det(R)=+1$。
 
-在针孔与 Brown-Conrady 前向投影中，除严格校验 $Z_C > Z_{\min} > 0$（防止相机后方点倒映）与图像边界 $0 \le u < W,\; 0 \le v < H$ 外，本沙盒针对大视场畸变多项式的**非单调折返（fold-back）**给出了闭式检测条件：令 $u = r^2 = x_n^2 + y_n^2$，径向畸变映射 $f(r) = r(1 + k_1 r^2 + k_2 r^4 + k_3 r^6)$ 保持单调递增的充要条件为其在 $[0, r^2]$ 上导数恒正：
+在针孔与 Brown-Conrady 前向投影中，除严格校验 $Z_C > Z_{\min} > 0$（防止相机后方点倒映）与图像边界 $0 \le u < W,\; 0 \le v < H$ 外，本沙盒针对大视场畸变多项式的**非单调折返**（fold-back）给出了闭式检测条件：令 $u = r^2 = x_n^2 + y_n^2$，径向畸变映射 $f(r) = r(1 + k_1 r^2 + k_2 r^4 + k_3 r^6)$ 保持单调递增的充要条件为其在 $[0, r^2]$ 上导数恒正：
 
 $$
 \begin{equation}\label{eq:ssc-radial-fold}

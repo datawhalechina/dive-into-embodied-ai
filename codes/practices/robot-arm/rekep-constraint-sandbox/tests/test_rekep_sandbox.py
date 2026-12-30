@@ -176,6 +176,16 @@ class TestConstraintsAndFailClosed(unittest.TestCase):
         for spec in (align, obs, upright, dist):
             self.assertEqual(spec.fn(kp_nan), FAIL_CLOSED_VIOLATION)
 
+    def test_keep_level_upright_rejects_short_or_non_finite_ref_axis(self) -> None:
+        with self.assertRaises(ValueError):
+            make_keep_level_upright_constraint("bad_empty", 0, 1, ref_axis=())  # type: ignore[arg-type]
+        with self.assertRaises(ValueError):
+            make_keep_level_upright_constraint("bad_len1", 0, 1, ref_axis=(1.0,))  # type: ignore[arg-type]
+        with self.assertRaises(ValueError):
+            make_keep_level_upright_constraint("bad_bool", 0, 1, ref_axis=(True, 0.0))  # type: ignore[arg-type]
+        with self.assertRaises(ValueError):
+            make_keep_level_upright_constraint("bad_nan", 0, 1, ref_axis=(math.nan, 1.0))
+
 
 class TestOptimizer(unittest.TestCase):
     def test_jacobian_and_damping_stability(self) -> None:
@@ -321,6 +331,24 @@ class TestOptimizer(unittest.TestCase):
         self.assertEqual(bad_path.status, STATUS_INVALID_NAN)
         self.assertFalse(bad_path.safe_to_execute)
         self.assertEqual(bad_path.trajectory, ())
+
+    def test_solve_path_rejects_mismatched_custom_candidate_endpoints(self) -> None:
+        start = Pose2D(0.10, 0.18, 0.0)
+        goal = Pose2D(0.30, 0.18, 0.0)
+        kp0 = ((0.10, 0.18), (0.22, 0.20), (0.10, 0.28), (0.50, 0.18))
+        upright = make_keep_level_upright_constraint("up", 0, 2, min_cos_upright=0.94)
+
+        mismatched = [("bad_start", (Pose2D(0.15, 0.18, 0.0), Pose2D(0.20, 0.18, 0.0), goal))]
+        res_start = solve_path(start, goal, (upright,), kp0, start, DEFAULT_BOUNDS, candidate_paths=mismatched)
+        self.assertEqual(res_start.status, STATUS_INVALID_NAN)
+        self.assertFalse(res_start.safe_to_execute)
+        self.assertEqual(res_start.trajectory, ())
+
+        mismatched_goal = [("bad_goal", (start, Pose2D(0.20, 0.18, 0.0), Pose2D(0.35, 0.18, 0.0)))]
+        res_goal = solve_path(start, goal, (upright,), kp0, start, DEFAULT_BOUNDS, candidate_paths=mismatched_goal)
+        self.assertEqual(res_goal.status, STATUS_INVALID_NAN)
+        self.assertFalse(res_goal.safe_to_execute)
+        self.assertEqual(res_goal.trajectory, ())
 
 
 class TestBacktrackMonitor(unittest.TestCase):

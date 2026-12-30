@@ -175,14 +175,15 @@ def make_keep_level_upright_constraint(
     c(K) = min_cos_upright - cos(angle(u, ref_axis))  (<= 0 satisfied).
     Returns positive FAIL_CLOSED_VIOLATION on degenerate or non-finite axis.
     """
-    ref_norm = math.hypot(ref_axis[0], ref_axis[1])
     if (
         len(ref_axis) != 2
         or not all_finite(ref_axis)
-        or ref_norm < min_axis_norm
         or not math.isfinite(min_cos_upright)
         or not (-1.0 <= min_cos_upright <= 1.0)
     ):
+        raise ValueError(f"Invalid parameters for keep_level_upright constraint {name!r}")
+    ref_norm = math.hypot(ref_axis[0], ref_axis[1])
+    if not math.isfinite(ref_norm) or ref_norm < min_axis_norm:
         raise ValueError(f"Invalid parameters for keep_level_upright constraint {name!r}")
     rx, ry = ref_axis[0] / ref_norm, ref_axis[1] / ref_norm
     min_cos = float(min_cos_upright)

@@ -402,6 +402,27 @@ class TestCLI(unittest.TestCase):
         self.assertIn("Multi-Depth Perturbation Diagnosis", proc.stdout)
         self.assertIn("SO(3) Geodesic Parameter Guard Cases", proc.stdout)
 
+    def test_cli_clock_sync_title_reflects_custom_offset_and_skew(self) -> None:
+        proc = subprocess.run(
+            [
+                sys.executable,
+                str(SANDBOX_DIR / "run_sandbox.py"),
+                "--experiment",
+                "clock-sync",
+                "--offset-ms",
+                "12.5",
+                "--skew-ppm",
+                "80.0",
+            ],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        self.assertIn(
+            "Affine Clock Estimation (true offset=12.5 ms, skew=80.0 ppm + 5 spikes)",
+            proc.stdout,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

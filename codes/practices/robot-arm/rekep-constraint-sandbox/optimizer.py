@@ -1147,6 +1147,24 @@ def solve_path(
                 cost_history=(),
                 reason=f"Candidate {label!r} invalid or non-finite.",
             )
+        if candidate_paths is not None:
+            start_err = pose_delta(init_seq[0], q_start)
+            goal_err = pose_delta(init_seq[-1], q_goal)
+            if max(abs(v) for v in start_err) > 1e-9 or max(abs(v) for v in goal_err) > 1e-9:
+                return PathSolveResult(
+                    status=STATUS_INVALID_NAN,
+                    safe_to_execute=False,
+                    trajectory=(),
+                    selected_init=label,
+                    objective=None,
+                    max_hard_violation=None,
+                    path_length_m=None,
+                    conflicting_constraints=(),
+                    iterations=0,
+                    candidates_evaluated=idx + 1,
+                    cost_history=(),
+                    reason=f"Candidate {label!r} endpoints do not match q_start/q_goal.",
+                )
         nodes, obj, max_hard, violated, iters, stationary, hit_max_iter, non_finite, hist = _solve_path_single(
             init_seq, keypoints_0, pose_0, attached_indices, path_constraints, bounds, cfg
         )

@@ -111,7 +111,7 @@ class CandidateScore:
 class GuardDecision:
     """Outcome produced by AntiLoopVerifier."""
 
-    status: str  # OK | CYCLE_DETECTED | VISIT_CAP_EXCEEDED | NO_VALIDATED_BYPASS | STEP_BUDGET_EXHAUSTED
+    status: str  # OK | CYCLE_DETECTED | VISIT_CAP_EXCEEDED | NO_VALIDATED_BYPASS | CYCLE_GUARD_STOP | STEP_BUDGET_EXHAUSTED
     period: Optional[int] = None
     cycle_nodes: Tuple[str, ...] = ()
     node_id: Optional[str] = None

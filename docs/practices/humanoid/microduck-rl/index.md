@@ -45,7 +45,7 @@ import {ActionGallery, TrainingLoop, RewardLab} from '@site/src/components/docs/
 
 <TrainingLoop />
 
-**注意“走一步”和“学一次”的区别：**策略会连续输出很多步动作；PPO 收集一批经验后才更新网络。多个并行环境，相当于让许多小黄鸭同时练习，再一起贡献经验。
+**注意“走一步”和“学一次”的区别**：策略会连续输出很多步动作；PPO 收集一批经验后才更新网络。多个并行环境，相当于让许多小黄鸭同时练习，再一起贡献经验。
 
 ## 你来设计奖励
 
@@ -72,7 +72,7 @@ uv run python -c "import torch; print('CUDA available:', torch.cuda.is_available
 uv run list-envs
 ```
 
-**成功信号：**CUDA 检查输出 `True`，任务列表里能找到 `Mjlab-Velocity-Flat-MicroDuck`。后续命令都在这个代码目录下执行。依赖版本已经写入锁文件，首次运行先保持原配置。
+**成功信号**：CUDA 检查输出 `True`，任务列表里能找到 `Mjlab-Velocity-Flat-MicroDuck`。后续命令都在这个代码目录下执行。依赖版本已经写入锁文件，首次运行先保持原配置。
 
 :::info[我能直接下载视频里的模型吗？]
 
@@ -92,7 +92,7 @@ WANDB_MODE=offline uv run train Mjlab-Velocity-Flat-MicroDuck \
   --agent.upload-model False
 ```
 
-这一步会创建仿真环境、采样经验并执行 PPO 更新。**成功信号：**终端出现训练迭代信息，程序正常结束，并在 `logs/rsl_rl/tutorial_smoke/` 下留下训练记录。5 轮是检查能否运行，还不足以期待漂亮的步态。
+这一步会创建仿真环境、采样经验并执行 PPO 更新。**成功信号**：终端出现训练迭代信息，程序正常结束，并在 `logs/rsl_rl/tutorial_smoke/` 下留下训练记录。5 轮是检查能否运行，还不足以期待漂亮的步态。
 
 | 你遇到的现象 | 先检查什么 |
 | --- | --- |
@@ -138,7 +138,7 @@ printf '%s\n' "$CKPT"
 test -f "$CKPT" && echo "模型文件已找到"
 ```
 
-**成功信号：**输出一个真实存在的 `.pt` 文件路径和“模型文件已找到”。如果为空，先查看训练是否成功保存；不要继续执行回放命令。下面的命令需在同一个终端运行，以保留 `CKPT` 变量。
+**成功信号**：输出一个真实存在的 `.pt` 文件路径和“模型文件已找到”。如果为空，先查看训练是否成功保存；不要继续执行回放命令。下面的命令需在同一个终端运行，以保留 `CKPT` 变量。
 
 有图形桌面时，打开交互窗口：
 
@@ -159,7 +159,7 @@ uv run python scripts/render_mjlab_checkpoint.py \
   --frames 200 --lin-vel-x 0.15
 ```
 
-**成功信号：**生成 `/tmp/my-first-walk.mp4`。将视频下载到自己的电脑播放，观察它是否向前移动、是否频繁倒地、动作是否抖动。离屏渲染仍需要可用的 GPU/EGL 环境；“没有桌面”不等于“不需要显卡”。
+**成功信号**：生成 `/tmp/my-first-walk.mp4`。将视频下载到自己的电脑播放，观察它是否向前移动、是否频繁倒地、动作是否抖动。离屏渲染仍需要可用的 GPU/EGL 环境；“没有桌面”不等于“不需要显卡”。
 
 ## 给小黄鸭做一本成长相册
 

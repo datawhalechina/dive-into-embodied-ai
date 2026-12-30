@@ -368,7 +368,7 @@ def main() -> int:
             f"rejected={val['rejected_count']} reasons={val['rejected_reasons']}"
         )
         _print_table(
-            "Affine Clock Estimation (true offset=30.0 ms, skew=50.0 ppm + 5 spikes)",
+            f"Affine Clock Estimation (true offset={cs['true_offset_ms']:.1f} ms, skew={cs['true_skew_ppm']:.1f} ppm + 5 spikes)",
             [
                 {
                     "method": "centered_ols",
