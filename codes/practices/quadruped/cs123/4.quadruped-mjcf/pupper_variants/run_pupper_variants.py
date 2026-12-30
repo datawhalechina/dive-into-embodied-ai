@@ -493,11 +493,15 @@ def render_zoo_still(results: dict[str, VariantResult]) -> np.ndarray:
             data.xfrc_applied[:, :] = 0.0
 
         renderer = mujoco.Renderer(model, height=360, width=420)
-        camera = mujoco.MjvCamera()
-        camera.type = mujoco.mjtCamera.mjCAMERA_FIXED
-        camera.fixedcamid = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_CAMERA, "iso")
-        renderer.update_scene(data, camera=camera)
-        panels.append(_caption_single_frame(renderer.render(), label=result.spec.title))
+        try:
+            camera = mujoco.MjvCamera()
+            camera.type = mujoco.mjtCamera.mjCAMERA_FIXED
+            camera.fixedcamid = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_CAMERA, "iso")
+            renderer.update_scene(data, camera=camera)
+            frame = renderer.render()
+        finally:
+            renderer.close()
+        panels.append(_caption_single_frame(frame, label=result.spec.title))
     return np.concatenate(panels, axis=1)
 
 
