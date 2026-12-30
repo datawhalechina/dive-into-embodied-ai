@@ -65,7 +65,7 @@ flowchart LR
 
 ### 1.1 REP-105 Single-Parent TF Tree and Cross-Rate Time Synchronization \{#rep105-tf2}
 
-ROS 2 navigation strictly follows the **REP-105** coordinate-frame convention (see [tf2 Coordinate Transforms](/docs/foundations/robotics-and-ros2/tf2) (currently in Chinese) for fundamentals). Understanding the division of labor between the two dynamic transforms is the first prerequisite for diagnosing drift, ghosting, and pose jumps:
+ROS 2 navigation strictly follows the **REP-105** coordinate-frame convention (see [tf2 Coordinate Transforms](/docs/foundations/robotics-and-ros2/tf2) for fundamentals). Understanding the division of labor between the two dynamic transforms is the first prerequisite for diagnosing drift, ghosting, and pose jumps:
 
 | Transform Edge | Typical Publisher | Continuity & Drift Characteristics | Role in the Navigation Stack |
 | :--- | :--- | :--- | :--- |
@@ -480,7 +480,7 @@ flowchart TB
 ## 6. Prerequisites and Next Steps \{#next-steps}
 
 - **Track Overview**: [Mobile Manipulation](/docs/practices/mobile-manipulation/placeholder)
-- **ROS 2 & Coordinate Foundations**: [ROS 2 Tutorial Overview](/docs/foundations/robotics-and-ros2/intro) · [tf2 Coordinate Transforms](/docs/foundations/robotics-and-ros2/tf2) (currently in Chinese)
+- **ROS 2 & Coordinate Foundations**: [ROS 2 Tutorial Overview](/docs/foundations/robotics-and-ros2/intro) · [tf2 Coordinate Transforms](/docs/foundations/robotics-and-ros2/tf2)
 - **Perception Calibration & State Estimation (Four-Chapter Sequence)**: [Perception, Localization & Tactile Overview](/docs/foundations/perception/placeholder) · [1. Sensor Calibration & Sim2Real](/docs/foundations/perception/sensor-calibration-sim2real) · [2. Odometry, Timestamps & State Estimation](/docs/foundations/perception/odo-timestamps-state-estimation) · [3. Cameras, LiDAR & IMU Extrinsics and Projection](/docs/foundations/perception/sensor-projection) · [4. Online Calibration, Evaluation & Fault Diagnosis](/docs/foundations/perception/online-calibration-diagnosis)
 - **Control Theory Connection**: [5. MPC Controller Principles](/docs/foundations/controllers/mpc) · [Pure-CPU Receding-Horizon MPC / MPPI Obstacle-Avoidance Trajectory-Tracking Sandbox](/docs/practices/mobile-manipulation/navigation-basics/mpc-sandbox) (zero-dependency verification of velocity/acceleration hard constraints, dynamic obstacle clearance, myopic local minima vs. receding-horizon detours, `fail-closed` safe stop, and `H/λ/obstacle-speed` ablations)
 - **Next Mobile Manipulation Labs**: [Vision-Language Navigation (VLN) Lab →](/docs/practices/mobile-manipulation/vision-language-nav/placeholder) · [VLN Foundation Models Frontier Guide (NaVILA / Uni-NaVid / StreamVLN / InternVLA-N1) →](/docs/practices/mobile-manipulation/vision-language-nav/vln-foundation-models) · [Mobile Base + Robot Arm Coordinated Manipulation Lab →](/docs/practices/mobile-manipulation/mobile-manip-demo/placeholder)

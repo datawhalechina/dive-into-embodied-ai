@@ -65,7 +65,7 @@ flowchart LR
 
 ### 1.1 Albero a singolo genitore REP-105 e sincronizzazione temporale multifrequenza \{#rep105-tf2}
 
-La navigazione in ROS 2 segue rigorosamente la convenzione dei sistemi di riferimento **REP-105** (per i concetti di base si veda [Gestione delle trasformazioni di coordinate tf2](/docs/foundations/robotics-and-ros2/tf2), attualmente in cinese). Comprendere la suddivisione dei ruoli tra le due trasformazioni dinamiche è il primo passo per diagnosticare problemi di «deriva, sdoppiamenti fantasma e salti»:
+La navigazione in ROS 2 segue rigorosamente la convenzione dei sistemi di riferimento **REP-105** (per i concetti di base si veda [Gestione delle trasformazioni di coordinate tf2](/docs/foundations/robotics-and-ros2/tf2)). Comprendere la suddivisione dei ruoli tra le due trasformazioni dinamiche è il primo passo per diagnosticare problemi di «deriva, sdoppiamenti fantasma e salti»:
 
 | Arco di trasformazione | Publisher tipico | Continuità e comportamento di deriva | Ruolo nello stack di navigazione |
 | :--- | :--- | :--- | :--- |
@@ -480,7 +480,7 @@ flowchart TB
 ## 6. Basi correlate e passi successivi \{#next-steps}
 
 - **Panoramica dell'area**: [Panoramica sulla manipolazione mobile](/docs/practices/mobile-manipulation/placeholder)
-- **ROS 2 e fondamenta delle coordinate**: [Panoramica tutorial ROS 2](/docs/foundations/robotics-and-ros2/intro) · [Gestione delle trasformazioni di coordinate tf2](/docs/foundations/robotics-and-ros2/tf2) (attualmente in cinese)
+- **ROS 2 e fondamenta delle coordinate**: [Panoramica tutorial ROS 2](/docs/foundations/robotics-and-ros2/intro) · [Gestione delle trasformazioni di coordinate tf2](/docs/foundations/robotics-and-ros2/tf2)
 - **Calibrazione percettiva e stima di stato (serie di quattro capitoli)**: [Panoramica su localizzazione, tatto e sistemi di percezione](/docs/foundations/perception/placeholder) · [1. Calibrazione dei sensori e sim2real](/docs/foundations/perception/sensor-calibration-sim2real) · [2. ODO, timestamp e stima di stato](/docs/foundations/perception/odo-timestamps-state-estimation) · [3. Parametri estrinseci e proiezione di camera, LiDAR e IMU](/docs/foundations/perception/sensor-projection) · [4. Calibrazione online, valutazione e diagnostica dei guasti](/docs/foundations/perception/online-calibration-diagnosis)
 - **Raccordo con la teoria del controllo**: [5. Principi del controllore MPC](/docs/foundations/controllers/mpc) · [Sandbox di simulazione MPC / MPPI a orizzonte scorrevole su sola CPU per evitamento ostacoli e inseguimento di traiettoria](/docs/practices/mobile-manipulation/navigation-basics/mpc-sandbox) (verifica senza dipendenze di vincoli hard su velocità/accelerazione, margine di sicurezza con ostacoli dinamici, trappola di minimo locale vs deviazione a orizzonte scorrevole, arresto sicuro `fail-closed` e ablazioni `H/λ/velocità ostacolo`)
 - **Moduli pratici successivi della manipolazione mobile**: [Navigazione visione-linguaggio (VLN) in pratica →](/docs/practices/mobile-manipulation/vision-language-nav/placeholder) · [Guida avanzata ai modelli fondazionali VLN (NaVILA / Uni-NaVid / StreamVLN / InternVLA-N1) →](/docs/practices/mobile-manipulation/vision-language-nav/vln-foundation-models) · [Manipolazione coordinata base mobile + braccio robotico →](/docs/practices/mobile-manipulation/mobile-manip-demo/placeholder)

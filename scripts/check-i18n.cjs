@@ -142,6 +142,8 @@ const translatedPages = [
   'build/docs/foundations/robotics-and-ros2/ros2_engineering_basics.html',
   'build/docs/foundations/robotics-and-ros2/topics.html',
   'build/docs/foundations/robotics-and-ros2/services_actions.html',
+  'build/docs/foundations/robotics-and-ros2/parameters_launch.html',
+  'build/docs/foundations/robotics-and-ros2/tf2.html',
   'build/docs/practices/quadruped/quaddle-mujoco/controller-skills.html',
   'build/docs/foundations/controllers/intro.html',
   'build/docs/foundations/controllers/feedback-pid.html',
