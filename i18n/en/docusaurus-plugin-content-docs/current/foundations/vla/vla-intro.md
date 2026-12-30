@@ -71,20 +71,22 @@ Image observations + language instructions
 | 17 | Force-aware & visuo-tactile VLA frontier | How Sparsh self-supervised touch representations, ForceVLA dynamic routing, and Tactile-VLA break through vision-only contact blind spots |
 | 18 | Deformable object manipulation frontier | How SoftGym, GarmentLab, and DexGarmentLab advance cloth/garment simulation, data collection, HALO hierarchical policies, and Sim2Real, plus a pure-CPU cloth smoke sandbox |
 | 19 | Spatial-reasoning VLAs & next-gen open foundations | How MolmoAct / MolmoAct2, InternVLA-M1, GR00T N1.5/N1.6, and WALL-OSS-0.5 advance depth/trace reasoning, per-layer KV flow matching, FLARE implicit alignment, and gradient-bridged co-training |
+| 20 | VLA RL post-training frontier | How SimpleVLA-RL, RLinf / RLinf-VLA, and GRPO advance scaled simulation RL post-training via sparse outcome rewards, dynamic sampling, and heterogeneous GPU pipelines |
 
 ## 5. Reading guide \{#5-阅读建议}
 
-- Recommended sequence: `1 -> 2 -> 3 -> ... -> 19`
-- Engineering & deployment focus: prioritize `5 -> 10 -> 13 -> 14 -> 15 -> 16 -> 17 -> 18 -> 19 -> 11`
-- Open-weights selection focus: prioritize `5 -> 8 -> 14 -> 19 -> 15 -> 16 -> 17 -> 18 -> 13`
-- Action modeling focus: prioritize `6 -> 7 -> 8 -> 9 -> 15 -> 16 -> 17 -> 18 -> 19`
+- Recommended sequence: `1 -> 2 -> 3 -> ... -> 20`
+- Engineering & deployment focus: prioritize `5 -> 10 -> 13 -> 14 -> 15 -> 16 -> 17 -> 18 -> 19 -> 20 -> 11`
+- Open-weights selection focus: prioritize `5 -> 8 -> 14 -> 19 -> 20 -> 15 -> 16 -> 17 -> 18 -> 13`
+- Action modeling focus: prioritize `6 -> 7 -> 8 -> 9 -> 15 -> 16 -> 17 -> 18 -> 19 -> 20`
 - Contact & force/tactile manipulation focus: prioritize `6 -> 7 -> 8 -> 13 -> 15 -> 17 -> 18`
-- Data & scaling focus: prioritize `4 -> 8 -> 9 -> 16 -> 19 -> 18 -> 11`
-- Frontier trends focus: prioritize `1 -> 9 -> 11 -> 12 -> 15 -> 16 -> 17 -> 18 -> 19`
+- Data & scaling focus: prioritize `4 -> 8 -> 9 -> 16 -> 19 -> 18 -> 11 -> 20`
+- RL post-training focus: prioritize `5 -> 8 -> 11 -> 14 -> 20`
+- Frontier trends focus: prioritize `1 -> 9 -> 11 -> 12 -> 15 -> 16 -> 17 -> 18 -> 19 -> 20`
 
 ## 6. Chapter directory \{#6-章节目录}
 
-The series guide and all 19 chapters (Chapters 1–19) are translated into English.
+The series guide and all 20 chapters (Chapters 1–20) are translated into English.
 
 - [1. A line from language to action](/docs/foundations/vla/vla_landscape)
 - [2. RT-1: why 3 Hz, why 256 bins](/docs/foundations/vla/rt1_architecture)
@@ -105,6 +107,7 @@ The series guide and all 19 chapters (Chapters 1–19) are translated into Engli
 - [17. Force-Aware and Visuo-Tactile VLA Frontier: Sparsh, ForceVLA, and Tactile-VLA](/docs/foundations/vla/tactile-and-force-aware-vla)
 - [18. Deformable Object Manipulation Frontier: SoftGym, GarmentLab, and DexGarmentLab](/docs/foundations/vla/deformable-object-manipulation)
 - [19. Spatial-Reasoning VLAs and Next-Generation Open Foundations: MolmoAct / MolmoAct2, InternVLA-M1, GR00T N1.5/N1.6, and WALL-OSS-0.5](/docs/foundations/vla/action-reasoning-and-nextgen-open-vlas)
+- [20. VLA RL Post-Training Frontier: SimpleVLA-RL, RLinf / RLinf-VLA, and Scaling GRPO](/docs/foundations/vla/vla-rl-post-training)
 
 ## 7. Reading Together with the World Models (WAM) Track \{#world-model-bridge}
 

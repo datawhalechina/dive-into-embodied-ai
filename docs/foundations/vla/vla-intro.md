@@ -71,16 +71,18 @@ displayed_sidebar: foundationsVlaSidebar
 | 17 | 力感知与视触觉 VLA 前沿 | Sparsh 自监督触觉表征、ForceVLA 动态路由与 Tactile-VLA 如何突破纯视觉接触盲区 |
 | 18 | 可变形物体操作前沿 | SoftGym、GarmentLab 与 DexGarmentLab 在布料/衣物仿真、数据采集、HALO 分层策略与 Sim2Real 的演进及纯 CPU 布料冒烟沙盒 |
 | 19 | 空间推理型 VLA 与新一代开源基座 | MolmoAct / MolmoAct2、InternVLA-M1、GR00T N1.5/N1.6 与 WALL-OSS-0.5 的深度/轨迹推理、逐层 KV 流匹配、FLARE 隐式对齐与梯度桥接共训 |
+| 20 | VLA 强化学习后训练前沿 | SimpleVLA-RL、RLinf / RLinf-VLA 与 GRPO 如何以稀疏结果奖励、动态采样与异构 GPU 流水线推进规模化仿真 RL 后训练 |
 
 ## 5. 阅读建议
 
-- 推荐顺序:`1 -> 2 -> 3 -> ... -> 19`
-- 若偏工程部署:优先读 `5 -> 10 -> 13 -> 14 -> 15 -> 16 -> 17 -> 18 -> 19 -> 11`
-- 若偏开源选型:优先读 `5 -> 8 -> 14 -> 19 -> 15 -> 16 -> 17 -> 18 -> 13`
-- 若偏动作建模:优先读 `6 -> 7 -> 8 -> 9 -> 15 -> 16 -> 17 -> 18 -> 19`
+- 推荐顺序:`1 -> 2 -> 3 -> ... -> 20`
+- 若偏工程部署:优先读 `5 -> 10 -> 13 -> 14 -> 15 -> 16 -> 17 -> 18 -> 19 -> 20 -> 11`
+- 若偏开源选型:优先读 `5 -> 8 -> 14 -> 19 -> 20 -> 15 -> 16 -> 17 -> 18 -> 13`
+- 若偏动作建模:优先读 `6 -> 7 -> 8 -> 9 -> 15 -> 16 -> 17 -> 18 -> 19 -> 20`
 - 若偏接触与力/触觉操作:优先读 `6 -> 7 -> 8 -> 13 -> 15 -> 17 -> 18`
-- 若偏数据与扩规模:优先读 `4 -> 8 -> 9 -> 16 -> 19 -> 18 -> 11`
-- 若偏前沿趋势:优先读 `1 -> 9 -> 11 -> 12 -> 15 -> 16 -> 17 -> 18 -> 19`
+- 若偏数据与扩规模:优先读 `4 -> 8 -> 9 -> 16 -> 19 -> 18 -> 11 -> 20`
+- 若偏强化学习后训练:优先读 `5 -> 8 -> 11 -> 14 -> 20`
+- 若偏前沿趋势:优先读 `1 -> 9 -> 11 -> 12 -> 15 -> 16 -> 17 -> 18 -> 19 -> 20`
 
 ## 6. 章节目录
 
@@ -103,6 +105,7 @@ displayed_sidebar: foundationsVlaSidebar
 - [17. 力感知与视触觉 VLA 前沿：Sparsh、ForceVLA 与 Tactile-VLA](/docs/foundations/vla/tactile-and-force-aware-vla)
 - [18. 可变形物体操作前沿：SoftGym、GarmentLab 与 DexGarmentLab](/docs/foundations/vla/deformable-object-manipulation)
 - [19. 空间推理型 VLA 与新一代开源基座演进：MolmoAct / MolmoAct2、InternVLA-M1、GR00T N1.5/N1.6 与 WALL-OSS-0.5](/docs/foundations/vla/action-reasoning-and-nextgen-open-vlas)
+- [20. VLA 强化学习后训练前沿：SimpleVLA-RL、RLinf / RLinf-VLA 与 GRPO 规模化](/docs/foundations/vla/vla-rl-post-training)
 
 ## 7. 与世界模型（WAM）主线的协同阅读 \{#world-model-bridge}
 
