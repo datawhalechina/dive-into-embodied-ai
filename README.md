@@ -3,17 +3,26 @@
 </div>
 
 <h1 align="center">Dive into Embodied AI</h1>
-<p align="center"><b>具身智能入门与全栈工程实践开源教程</b></p>
+<p align="center"><b>具身智能入门与全栈工程实践开源教程 · 零配置浏览器实验室 × 纯 CPU 沙盒 × 三语同步</b></p>
 
 <p align="center">
   <b>中文</b> · <a href="README.en.md" lang="en">English</a> · <a href="README.it.md" lang="it">Italiano</a>
 </p>
 
+<!-- Hero CTA: for-the-badge primary navigation -->
 <p align="center">
-  <a href="https://datawhalechina.github.io/dive-into-embodied-ai/"><img alt="在线教程" src="https://img.shields.io/badge/Docs-%E5%9C%A8%E7%BA%BF%E6%95%99%E7%A8%8B-2563eb?style=flat-square" /></a>
+  <a href="https://datawhalechina.github.io/dive-into-embodied-ai/"><img alt="互动首页" src="https://img.shields.io/badge/%E4%BA%92%E5%8A%A8%E9%A6%96%E9%A1%B5-OPEN%20SITE-0066cc?style=for-the-badge" /></a>
+  <a href="https://datawhalechina.github.io/dive-into-embodied-ai/labs"><img alt="交互游乐场 18 个实验室" src="https://img.shields.io/badge/%E4%BA%A4%E4%BA%92%E6%B8%B8%E4%B9%90%E5%9C%BA-18%20LABS-6d28d9?style=for-the-badge" /></a>
+  <a href="https://datawhalechina.github.io/dive-into-embodied-ai/simulation"><img alt="3D 在线仿真 7 款机器人" src="https://img.shields.io/badge/3D%20%E5%9C%A8%E7%BA%BF%E4%BB%BF%E7%9C%9F-7%20ROBOTS-0f766e?style=for-the-badge" /></a>
+  <a href="https://datawhalechina.github.io/dive-into-embodied-ai/foundations"><img alt="理论技能树" src="https://img.shields.io/badge/%E7%90%86%E8%AE%BA%E6%8A%80%E8%83%BD%E6%A0%91-FOUNDATIONS-2563eb?style=for-the-badge" /></a>
+  <a href="https://datawhalechina.github.io/dive-into-embodied-ai/practices"><img alt="项目实战" src="https://img.shields.io/badge/%E9%A1%B9%E7%9B%AE%E5%AE%9E%E6%88%98-PRACTICES-c2410c?style=for-the-badge" /></a>
+</p>
+
+<!-- Telemetry matrix: compact flat-square badges -->
+<p align="center">
   <a href="#内容大纲"><img alt="中英意三语支持" src="https://img.shields.io/badge/i18n-%E4%B8%AD%E6%96%87%20%7C%20EN%20%7C%20IT-0f766e?style=flat-square" /></a>
-  <a href="https://datawhalechina.github.io/dive-into-embodied-ai/simulation"><img alt="浏览器在线仿真 7 款机器人" src="https://img.shields.io/badge/Browser%20Sim-7%20Robots-4f46e5?style=flat-square" /></a>
-  <a href="#零配置浏览器交互实验室"><img alt="浏览器交互实验室 16 个在线" src="https://img.shields.io/badge/Interactive%20Labs-16%20Live-7c3aed?style=flat-square" /></a>
+  <a href="#内容大纲"><img alt="中文源文档 219 篇" src="https://img.shields.io/badge/Docs-219-2563eb?style=flat-square" /></a>
+  <a href="#零配置浏览器交互实验室"><img alt="交互实验室 18 个组件" src="https://img.shields.io/badge/Interactive%20Labs-18-7c3aed?style=flat-square" /></a>
   <a href="#纯-cpu-可复现-python-沙盒矩阵"><img alt="纯 CPU 零依赖沙盒 13 套 177 项单测" src="https://img.shields.io/badge/CPU%20Sandboxes-13%20Suites%20%C2%B7%20177%20Tests-334155?style=flat-square" /></a>
   <a href="http://creativecommons.org/licenses/by-nc-sa/4.0/"><img alt="许可协议 CC BY-NC-SA 4.0" src="https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-64748b?style=flat-square" /></a>
 </p>
@@ -31,13 +40,53 @@
 </p>
 
 > [!TIP]
-> **📖 在线阅读：[进入完整教程 →](https://datawhalechina.github.io/dive-into-embodied-ai/)** ｜ **🎮 在线仿真：[7 款机器人 →](https://datawhalechina.github.io/dive-into-embodied-ai/simulation)** ｜ **🕹️ 交互游乐场：[打开 /labs 展厅（18 个组件） →](https://datawhalechina.github.io/dive-into-embodied-ai/labs)** ｜ **🧪 交互实验室：[16 个零配置实验 →](#零配置浏览器交互实验室)** ｜ **💻 纯 CPU 沙盒：[13 套 · 177 项零依赖单测 →](#纯-cpu-可复现-python-沙盒矩阵)**
+> **⚡ 零配置直达：[打开 /labs 交互游乐场（18 个组件） →](https://datawhalechina.github.io/dive-into-embodied-ai/labs)** ｜ **🎮 [7 款机器人 3D 在线仿真 →](https://datawhalechina.github.io/dive-into-embodied-ai/simulation)** ｜ **🧭 [30 秒选路线 →](https://datawhalechina.github.io/dive-into-embodied-ai/#learning-paths)** ｜ **💻 [13 套纯 CPU 沙盒 · 177 项单测 →](#纯-cpu-可复现-python-沙盒矩阵)** ｜ **📘 [Quaddle 46 技能互动课（另附） →](https://datawhalechina.github.io/dive-into-embodied-ai/docs/practices/quadruped/quaddle-mujoco#live-demo)**
+
+<a id="全新互动官网导览"></a>
+
+## ✨ 全新互动官网导览
+
+改版后的官网不再是静态文档目录，而是**打开即玩、边拖边学的具身智能工程实验台**：
+
+<table width="100%">
+  <tr>
+    <td width="50%" valign="top">
+      <b>🕹️ 首屏三模式物理微沙盒舞台</b><br/>
+      <code>IK+CBF</code> · <code>LIPM</code> · <code>仿真回放</code><br/><br/>
+      不用登录或安装任何环境，在首页首屏直接切换三大模式：<br/>
+      • <b>拖动抓目标（IK+CBF）</b>：实时纯 CPU 双连杆逆运动学（<code>L1=0.62 m</code> / <code>L2=0.50 m</code>）与可开关 CBF 安全围栏（<code>R+m=0.22 m</code>）绕障抓环<br/>
+      • <b>推一下人形（LIPM）</b>：G1 / MicroDuck 双尺度倒立摆，拖拽施加冲量观察瞬时捕获点（DCM）与迈步救回<br/>
+      • <b>3D 仿真预览</b>：Unitree G1、MicroDuck 与 ACT 双臂的 <b>MuJoCo 仿真回放</b>（非真机实拍）<br/><br/>
+      <a href="https://datawhalechina.github.io/dive-into-embodied-ai/"><b>前往首屏试玩 →</b></a>
+    </td>
+    <td width="50%" valign="top">
+      <b>🧭 30 秒交互式路线测验</b><br/>
+      <code>4 背景</code> × <code>5 硬件</code> × <code>5 目标</code> → <code>6 条主线</code><br/><br/>
+      勾选当前背景方向、可用硬件条件（仅浏览器 / 纯 CPU / NVIDIA 显卡 / AMD 云算力 / 已有真机）与目标机器人，按<b>浏览器本地确定性规则</b>实时打分，生成 3 步学习主线与 2 条备选方案，支持键盘方向键操作与本地进度恢复。<br/><br/>
+      <a href="https://datawhalechina.github.io/dive-into-embodied-ai/#learning-paths"><b>测测我的路线 →</b></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <b>🧩 非对称 Bento 旗舰项目墙（5 档硬件筛选）</b><br/>
+      <code>全部</code> · <code>浏览器零配置</code> · <code>纯 CPU</code> · <code>单卡 GPU</code> · <code>真机</code><br/><br/>
+      首页精选实战采用 <b>4 张旗舰 Bento 展卡 + 3 张「仿真回放」海报卡（明确标注非真机实拍）+ 18 张工程沙盒与专题手册卡</b>，按 5 档硬件门槛即时过滤；配合 <b><code>/foundations</code> 理论技能树与 <code>/practices</code> 实战中心</b>，快速按主题与硬件定位缺口。<br/><br/>
+      <a href="https://datawhalechina.github.io/dive-into-embodied-ai/foundations"><b>浏览技能树 →</b></a> · <a href="https://datawhalechina.github.io/dive-into-embodied-ai/practices"><b>进入实战中心 →</b></a>
+    </td>
+    <td width="50%" valign="top">
+      <b>🏆 /labs 游乐场探索打卡与 6 枚成就徽章</b><br/>
+      <code>18 个即点即玩组件</code> · <code>localStorage 本地保存</code><br/><br/>
+      一站聚合五大主题全部 18 个交互组件（安全闯关 3 + VLA 大脑 3 + 物理与平衡 7 + 导航感知 2 + 强化学习 3），支持关键词搜索、三维筛选与<b>「随机开玩一局」</b>；点开自动打卡并解锁 <b>6 枚本地成就徽章</b>（初次点火 / 安全守门员 / 大脑驯兽师 / 平衡大师 / 寻路先锋 / 游乐场全通），隐私模式自动降级。<br/><br/>
+      <a href="https://datawhalechina.github.io/dive-into-embodied-ai/labs"><b>打开 /labs 游乐场 →</b></a>
+    </td>
+  </tr>
+</table>
 
 <a id="项目定位"></a>
 
 ## 🎯 项目定位
 
-一套面向入门与工程进阶的具身智能开源教程：围绕机器人在真实世界中完成**感知—决策—控制**闭环，系统串联 VLM 多模态底座与感知标定/视触觉、经典控制（1–9 章，含 Pinocchio / Crocoddyl / cuRobo）与强化学习、VLA 1–23 章（含双臂与全身、人类视频与跨本体、视触觉与力感知、可变形物体操作、空间推理型 VLA 与新一代开源基座、RL 后训练前沿、3D 空间表征/跨本体扩散与长程记忆 VLA、自适应动作分块与异步实时纠偏 VLA、推理加速/量化压缩与投机解码前沿）及端侧三频部署、世界模型 0–7 章（含综述地图、视频与 3DGS Real-to-Sim、物理评测、WAM / V-JEPA 2-AC 与 RL 仿真器/评测代理）、RUA（Robot-Use Agent）0–8 章（含 ROS 2 MCP 桥接、多机协同编排、Code as Policies / MOKA / ReKep 约束规划、实时 Harness/RUABench 与安全对齐/抗越狱护栏/CBF）、仿真引擎 1–7 章（含 GPU 选型、Newton 可微多求解器与 VLABench/RoboMME/RoboChallenge 评测基准）与硬件生态/物理安全工程（1–3 章），并通过零配置浏览器交互实验室、纯 CPU 可复现沙盒、GPU 并行训练与真机指南，把原理落到可运行、可验证的代码上（全站共 219 篇中文文档，其中 163 篇已译英文、141 篇已译意大利语；56 篇仅中文、22 篇仅中英）。
+一套面向入门与工程进阶的具身智能开源教程：围绕机器人在真实世界中完成**感知—决策—控制**闭环，系统串联 VLM 多模态底座与感知标定/视触觉、经典控制（1–9 章，含 Pinocchio / Crocoddyl / cuRobo）与强化学习、VLA 1–23 章（含双臂与全身、人类视频与跨本体、视触觉与力感知、可变形物体操作、空间推理型 VLA 与新一代开源基座、RL 后训练前沿、3D 空间表征/跨本体扩散与长程记忆 VLA、自适应动作分块与异步实时纠偏 VLA、推理加速/量化压缩与投机解码前沿）及端侧三频部署、世界模型 0–7 章（含综述地图、视频与 3DGS Real-to-Sim、物理评测、WAM / V-JEPA 2-AC 与 RL 仿真器/评测代理）、RUA（Robot-Use Agent）0–8 章（含 ROS 2 MCP 桥接、多机协同编排、Code as Policies / MOKA / ReKep 约束规划、实时 Harness/RUABench 与安全对齐/抗越狱护栏/CBF）、仿真引擎 1–7 章（含 GPU 选型、Newton 可微多求解器与 VLABench/RoboMME/RoboChallenge 评测基准）与硬件生态/物理安全工程（1–3 章），并通过零配置浏览器交互实验室、纯 CPU 可复现沙盒、GPU 并行训练与真机指南，把原理落到可运行、可验证的代码上（全站共 **219** 篇中文源文档，其中 **163** 篇已译英文、**141** 篇已译意大利语；**56** 篇仅中文、**22** 篇仅中英）。
 
 <a id="新手入门"></a>
 
@@ -45,15 +94,15 @@
 
 具身智能跨学科、模块多，**不必等所有理论都学完再动手**，建议按下面三步循序推进：
 
-1. **先建学习地图**：快速浏览 [具身导论](docs/introduction/intro.md) 与焕新的 [具身智能技术路线全景图](docs/overview/embodied-ai-roadmap.md)（含 **L0–L3 分层架构全景图、四档硬件门槛渐进路径与核心专题速查表**），先摸清核心概念、常见技能、载体形态与技术栈分工，建立全局视野（也可以先打开 [零配置浏览器交互实验室](#零配置浏览器交互实验室) 直接动手体验）。
-2. **带着问题补理论**：从最感兴趣的方向切入，带着具体问题进入 [理论基础](https://datawhalechina.github.io/dive-into-embodied-ai/foundations) 查漏补缺，遇到异常直接对照 [具身策略调试与失效诊断手册](docs/overview/embodied-debugging-playbook.md)。
+1. **先建学习地图**：快速浏览 [具身导论](docs/introduction/intro.md) 与焕新的 [具身智能技术路线全景图](docs/overview/embodied-ai-roadmap.md)（含 **L0–L3 分层架构全景图、四档硬件门槛渐进路径与核心专题速查表**），或直接在 [官网 30 秒路线测验](https://datawhalechina.github.io/dive-into-embodied-ai/#learning-paths) 匹配个人主线。
+2. **带着问题补理论**：从最感兴趣的方向切入，打开 [理论技能树](https://datawhalechina.github.io/dive-into-embodied-ai/foundations) 查漏补缺，遇到异常直接对照 [具身策略调试与失效诊断手册](docs/overview/embodied-debugging-playbook.md)。
 3. **用实战解决真问题**：选一个 [项目实战](https://datawhalechina.github.io/dive-into-embodied-ai/practices) 在纯 CPU 沙盒、仿真或真机中跑通闭环，在复现、调参与排错中解决实际工程问题。
 
 ### 按硬件门槛分层直达
 
 | 硬件门槛 | 推荐切入路径 | 代表入口 |
 | :--- | :--- | :--- |
-| **浏览器零配置**（无需安装环境） | 打开即玩 **16 个独立交互实验**：7 款机器人 RL 行走与外力推撞在线仿真、10 大新交互演示台（含双臂协同阻抗、VLN 拓扑规划、ReKep 2D 约束、物理安全包络、CBF-QP 安全滤波台与 QDD 执行器 SysID 标定台）、Quaddle 互动课，以及 CS123 经典控制/运动学与外参标定 4 个微实验 | [交互实验室矩阵](#零配置浏览器交互实验室) · [在线仿真](https://datawhalechina.github.io/dive-into-embodied-ai/simulation) · [Quaddle 互动课](https://datawhalechina.github.io/dive-into-embodied-ai/docs/practices/quadruped/quaddle-mujoco#live-demo) |
+| **浏览器零配置**（无需安装环境） | 打开即玩 **18 个交互实验室组件**（12 三语 UI + 6 仅中文 UI）：含 7 款机器人 MuJoCo WASM 在线仿真、安全围栏/CBF-QP/安全包络、VLA 动作分块与三频时序、ReKep 2D、LIPM/SysID/双臂阻抗、VLN 拓扑、CS123 PD/FK/IK、外参标定、DQN 可视化、CartPole Pyodide 与 MicroDuck 互动课（另附 Quaddle 46 技能互动课） | [/labs 游乐场](https://datawhalechina.github.io/dive-into-embodied-ai/labs) · [18 实验室速览表](#零配置浏览器交互实验室) · [3D 在线仿真](https://datawhalechina.github.io/dive-into-embodied-ai/simulation) · [Quaddle 互动课](https://datawhalechina.github.io/dive-into-embodied-ai/docs/practices/quadruped/quaddle-mujoco#live-demo) |
 | **纯 CPU 零 / 轻依赖**（任意笔记本） | 约 40 秒内跑通 13 套纯标准库沙盒（177 项单测）验证契约/约束/安全包络/CBF-QP/异步 RUA 时延/MPC-MPPI 避障/力学/布料/拓扑/全身协同 IK/平衡/时钟与外参标定/执行器 SysID，或用轻依赖 MuJoCo + NumPy 跑步态搜索与扰动压测 | [纯 CPU 沙盒矩阵](#纯-cpu-可复现-python-沙盒矩阵) · [Quaddle 路线 A](docs/practices/quadruped/quaddle-mujoco/robot-harness.md) · [具身排错手册](docs/overview/embodied-debugging-playbook.md) |
 | **单卡 GPU**（CUDA / AMD ROCm） | 微调端侧 VLA、训练双臂模仿学习与 GPU 并行腿足/人形 RL 策略 | [Quaddle SmolVLA](docs/practices/quadruped/quaddle-mujoco/vla-training.md) · [ACT 双臂](docs/practices/vla/act/index.md) · [π₀.₅ + RECAP](docs/practices/vla/recap/index.md) · [GPU 仿真选型](docs/foundations/simulation/6.gpu-simulators-and-world-models.md) · [Newton 与评测基准](docs/foundations/simulation/7.newton-physics-and-nextgen-benchmarks.md) · [AMD ROCm 专区](docs/practices/amd/intro.md) |
 | **真机部署与系统集成** | 核算执行器/总线与物理安全（STO / 故障树），选型开源灵巧手/双臂/低成本人形本体，对齐关节零位与延迟预算，打通 ROS 2 MCP 与分级急停验收 | [执行器与总线](docs/foundations/hardware/1.actuators-teleop-and-bus-architecture.md) · [物理安全与 FTA](docs/foundations/hardware/2.physical-safety-and-fault-trees.md) · [开源本体生态](docs/foundations/hardware/3.open-source-hardware-ecosystem.md) · [SO-101 + LeRobot](docs/practices/robot-arm/data-collection/so101-lerobot-real/index.md) · [OpenCat 串口桥接](docs/practices/quadruped/quaddle-mujoco/sim2real-opencat.md) · [Sim2Real 指南](docs/practices/quadruped/sim2real-guide/placeholder.md) · [ROS 2 MCP](docs/foundations/agentic-robotics/4.ros2-mcp-and-skill-servers.md) |
@@ -62,26 +111,32 @@
 
 ## 🧪 零配置浏览器交互实验室
 
-无需安装 Python、CUDA 或 MuJoCo，打开浏览器即可交互验证强化学习行走、安全围栏、动作分块平滑、三频异步降级、倒立摆抗推边界、双臂协同阻抗内力分配、VLN 拓扑规划与防死循环探索、ReKep 2D 关系关键点约束绕障、协作机器人物理安全包络、CBF-QP 安全滤波死锁恢复与 QDD 执行器系统辨识（SysID）岭回归和延迟标定。
+无需安装 Python、CUDA 或 MuJoCo，打开 **[/labs 交互游乐场](https://datawhalechina.github.io/dive-into-embodied-ai/labs)** 即可一站式启动全部 **18 个浏览器交互实验室组件**（**安全闯关 3 + VLA 大脑 3 + 物理与平衡 7 + 导航感知 2 + 强化学习 3 = 18**；其中 **12 个三语 UI + 6 个仅中文 UI**），并与 `src/components/LabsArcade/data.ts` 严格 1:1 对齐。
 
-| 交互实验室 | 核心实验内容 | 在线直达 | 本地源码文档 |
-| :--- | :--- | :--- | :--- |
-| **7 款机器人 MuJoCo WASM 在线仿真** | 免安装操控 `Quaddle` / `Go2` / `G1` / `H1` / `H1-2` / `Pupper v3` / `MicroDuck`，切换 4 大物理场景与 4 套 360° 全景背景并触发外力推撞恢复 | [在线仿真实验室 →](https://datawhalechina.github.io/dive-into-embodied-ai/simulation) | [模型库说明](simulation/README.md) |
-| **RUA 安全围栏演示台（`RuaSafetyPlayground`）** | 对比 `naive` vs `harness` 安全围栏，实时注入丢包超时、旧帧、定位漂移等故障，观察制动限速、`UNKNOWN_STATE` 隔离与自恢复 | [打开演示台 →](https://datawhalechina.github.io/dive-into-embodied-ai/docs/practices/robot-arm/rua-mcp-sandbox#interactive-playground) | [RUA MCP 沙盒](docs/practices/robot-arm/rua-mcp-sandbox/index.md) |
-| **Action Chunking 与 RTC 平滑台（`ActionChunkingPlayground`）** | 拖动推理延迟 `d`、执行地平线 `s` 与导引参数 `β`，直观比较硬切换跳变、接缝 Inpainting 与 RTC 异步平滑轨迹 | [打开演示台 →](https://datawhalechina.github.io/dive-into-embodied-ai/docs/foundations/vla/rtc_realtime_execution#action-chunking-playground) | [VLA 第 10 章 RTC](docs/foundations/vla/10.rtc_realtime_execution.md) |
-| **端侧三频时序与降级模拟器（`TriRateTimelinePlayground`）** | 可视化 `Agent 1 Hz / VLA 50 Hz / PD 500 Hz` 无锁三缓冲 SPSC 时序、推理抖动与四级安全降级状态机 | [打开演示台 →](https://datawhalechina.github.io/dive-into-embodied-ai/docs/foundations/vla/edge-deployment-and-tri-rate-architecture#interactive-timeline-playground) | [VLA 第 13 章三频](docs/foundations/vla/13.edge-deployment-and-tri-rate-architecture.md) |
-| **LIPM + Capture Point 平衡台（`LipmBalancePlayground`）** | 切换 G1 / MicroDuck 尺度与推力冲量，实时观察瞬时捕获点（DCM）、非对称足底边界、有界 CMP 髋策略与多步捕获恢复 | [打开演示台 →](https://datawhalechina.github.io/dive-into-embodied-ai/docs/practices/humanoid/balance-control/lipm-sandbox#interactive-playground) | [LIPM 抗推沙盒](docs/practices/humanoid/balance-control/lipm-sandbox.md) |
-| **双臂协同阻抗与内力演示台（`BimanualImpedancePlayground`）** | 1:1 镜像 500 Hz 6-DoF 闭链沙盒：切换 7 组预设，实时调内力目标/摩擦系数/标定偏差与外力脉冲，检视库伦摩擦锥、零空间内力钳位与 `m/mm` 缩放不变性 | [打开演示台 →](https://datawhalechina.github.io/dive-into-embodied-ai/docs/practices/robot-arm/bimanual-impedance-sandbox#interactive-playground) | [双臂阻抗沙盒](docs/practices/robot-arm/bimanual-impedance-sandbox/index.md) |
-| **VLN 拓扑规划与防死循环探索台（`VlnTopoPlayground`）** | 1:1 镜像纯标准库拓扑规划沙盒：5 组室内场景 × 3 种策略单步回放，点击边或按键实时封路/解封走廊、调节 `α / β / γ / λ` 与访问上限，观察 Dijkstra 绕行、候选隔离而不断边与诚实停机判据 | [打开演示台 →](https://datawhalechina.github.io/dive-into-embodied-ai/docs/practices/mobile-manipulation/vision-language-nav/topo-sandbox#interactive-playground) | [VLN 拓扑沙盒](docs/practices/mobile-manipulation/vision-language-nav/topo-sandbox.md) |
-| **ReKep 2D 关系关键点约束与绕障台（`RekepConstraintPlayground`）** | 1:1 镜像纯标准库阻尼 LM 求解器：切换 4 组预设，实时调障碍圆盘/安全裕度、开关段中点防隧穿约束对比弦隧穿拒收、对比 `straight_only` vs `multi_init` 并回放迭代快照 | [打开演示台 →](https://datawhalechina.github.io/dive-into-embodied-ai/docs/practices/robot-arm/rekep-constraint-sandbox#interactive-playground) | [ReKep 2D 沙盒](docs/practices/robot-arm/rekep-constraint-sandbox/index.mdx) |
-| **协作机器人物理安全包络与碰撞能量台（`SafetyEnvelopePlayground`）** | 1:1 镜像纯标准库 100 Hz 安全包络仿真器：切换 6 组教学预设，实时调速度/质量/接触面积/缓冲刚度与传感帧龄，对比夹挤与压强先越界、SSM 堆叠分解、`5.0 vs 1.5 m/s²` 制动曲线、40 ms 抱闸滞后与免节流急停/严格布尔复位演练 | [打开演示台 →](https://datawhalechina.github.io/dive-into-embodied-ai/docs/practices/robot-arm/safety-envelope-sandbox#interactive-playground) | [安全包络沙盒](docs/practices/robot-arm/safety-envelope-sandbox/index.mdx) |
-| **CBF-QP 控制屏障安全滤波与死锁恢复台（`CbfSafetyFilterPlayground`）** | 1:1 镜像纯标准库 100 Hz 2D CBF-QP 滤波求解器：切换 5 组预设，实时调 `α`（含 `α·Δt ≤ 1` 欧拉告警）、`u_max`、障碍几何与漂移 `d`，同步联动 2D 工作空间矢量、`h(x)` 时间序列、控制空间可行半空间、浏览器绕行逃逸开关与严格布尔复位微演练 | [打开演示台 →](https://datawhalechina.github.io/dive-into-embodied-ai/docs/practices/robot-arm/cbf-safety-filter-sandbox#interactive-playground) | [CBF-QP 沙盒](docs/practices/robot-arm/cbf-safety-filter-sandbox/index.mdx) |
-| **QDD 执行器 SysID 岭回归与延迟标定台（`SysidActuatorPlayground`）** | 1:1 镜像纯标准库 1-DoF 执行器 SysID 沙盒：切换 4 组诊断预设，实时调滞后 `d_ticks`、库仑摩擦 `τ_c`、对数正则化 `λ`、激励/微扰幅值与饱和掩码，检视参数误差、延迟 RMSE 谷底、`κ` 对数仪表与闭环 PD+FF 阶跃/留出波形对照 | [打开演示台 →](https://datawhalechina.github.io/dive-into-embodied-ai/docs/practices/quadruped/sim2real-guide/sysid-sandbox#interactive-playground) | [SysID 执行器沙盒](docs/practices/quadruped/sim2real-guide/sysid-sandbox.mdx) |
-| **CS123 控制与运动学微实验（PD / FK / IK）** | 三个独立浏览器页面：实时调 `Kp / Kd` 看响应曲线、拖关节角看正运动学、拖目标点看阻尼最小二乘（DLS）逆解奇异行为 | [PD](https://datawhalechina.github.io/dive-into-embodied-ai/cs123/pd-playground) · [FK](https://datawhalechina.github.io/dive-into-embodied-ai/cs123/fk-playground) · [IK](https://datawhalechina.github.io/dive-into-embodied-ai/cs123/ik-playground) | [CS123 四足](docs/practices/quadruped/cs123/0.intro.md) |
-| **传感器外参在线标定实验室** | 交互式体验相机—雷达/本体外参微调与重投影误差可视化，理解标定残差如何破坏下游感知与抓取 | [标定实验 →](https://datawhalechina.github.io/dive-into-embodied-ai/perception/sensor-calibration-playground) | [标定与 sim2real](docs/foundations/perception/1.sensor-calibration-sim2real.md) |
-| **Quaddle 浏览器互动课（46 项手柄技能）** | 基于官方 `@mujoco/mujoco` WASM 与未修改闭链 MJCF 模型，支持 `WASD` 行走、虚拟手柄与 48 步宏录制 | [30 秒试玩 →](https://datawhalechina.github.io/dive-into-embodied-ai/docs/practices/quadruped/quaddle-mujoco#live-demo) | [Quaddle 课程](docs/practices/quadruped/quaddle-mujoco/index.md) |
+| 主题 | 实验室与组件名 | UI 语言 | 难度 | 核心实验内容 | 在线直达 | 本地源码文档 |
+| :--- | :--- | :---: | :---: | :--- | :--- | :--- |
+| 🛡️ **安全闯关** (3) | **RUA 安全围栏演示台** (`RuaSafetyPlayground`) | 三语 UI | 入门 | 对比 `naive` vs `harness` 安全围栏，注入丢包超时、旧帧与定位漂移，观察制动限速、`UNKNOWN_STATE` 隔离与自恢复 | [打开 →](https://datawhalechina.github.io/dive-into-embodied-ai/docs/practices/robot-arm/rua-mcp-sandbox#interactive-playground) | [RUA MCP 沙盒](docs/practices/robot-arm/rua-mcp-sandbox/index.md) |
+| 🛡️ **安全闯关** | **CBF-QP 安全滤波台** (`CbfSafetyFilterPlayground`) | 三语 UI | 进阶 | 1:1 镜像 100 Hz 2D CBF-QP 滤波求解器：调 `α`（含 `α·Δt ≤ 1` 告警）、`u_max`、障碍几何与漂移 `d`，联动半空间可行域、双障碍死锁与绕行逃逸开关 | [打开 →](https://datawhalechina.github.io/dive-into-embodied-ai/docs/practices/robot-arm/cbf-safety-filter-sandbox#interactive-playground) | [CBF-QP 沙盒](docs/practices/robot-arm/cbf-safety-filter-sandbox/index.mdx) |
+| 🛡️ **安全闯关** | **物理安全包络与碰撞能量台** (`SafetyEnvelopePlayground`) | 三语 UI | 进阶 | 1:1 镜像 100 Hz 安全包络仿真器：6 组预设，联动速度/质量/接触面积/缓冲刚度与帧龄，对比夹挤与压强越界、SSM 分解与 40 ms 抱闸滞后 | [打开 →](https://datawhalechina.github.io/dive-into-embodied-ai/docs/practices/robot-arm/safety-envelope-sandbox#interactive-playground) | [安全包络沙盒](docs/practices/robot-arm/safety-envelope-sandbox/index.mdx) |
+| 🧠 **VLA 大脑** (3) | **Action Chunking 与 RTC 平滑台** (`ActionChunkingPlayground`) | 三语 UI | 进阶 | 拖动推理延迟 `d`、执行地平线 `s` 与导引参数 `β`，同轴对比硬切换跳变、接缝 Inpainting 与 RTC 异步平滑轨迹 | [打开 →](https://datawhalechina.github.io/dive-into-embodied-ai/docs/foundations/vla/rtc_realtime_execution#action-chunking-playground) | [VLA 第 10 章 RTC](docs/foundations/vla/10.rtc_realtime_execution.md) |
+| 🧠 **VLA 大脑** | **端侧三频时序与降级模拟器** (`TriRateTimelinePlayground`) | 三语 UI | 深入 | 可视化 `Agent 1 Hz / VLA 50 Hz / PD 500 Hz` 无锁三缓冲 SPSC 时序、推理抖动与 `L0–L3` 四级安全降级状态机 | [打开 →](https://datawhalechina.github.io/dive-into-embodied-ai/docs/foundations/vla/edge-deployment-and-tri-rate-architecture#interactive-timeline-playground) | [VLA 第 13 章三频](docs/foundations/vla/13.edge-deployment-and-tri-rate-architecture.md) |
+| 🧠 **VLA 大脑** | **ReKep 2D 关系约束与绕障台** (`RekepConstraintPlayground`) | 三语 UI | 深入 | 1:1 镜像阻尼 LM 求解器：对比弦隧穿拒收与段中点防隧穿约束、切换 `straight_only` vs `multi_init` 并回放迭代快照 | [打开 →](https://datawhalechina.github.io/dive-into-embodied-ai/docs/practices/robot-arm/rekep-constraint-sandbox#interactive-playground) | [ReKep 2D 沙盒](docs/practices/robot-arm/rekep-constraint-sandbox/index.mdx) |
+| ⚙️ **物理与平衡** (7) | **7 款机器人 MuJoCo WASM 在线仿真** ★ (`SimulationLab`) | 三语 UI | 入门 | 免安装操控 `Quaddle` / `Pupper v3` / `MicroDuck` / `Go2` / `G1` / `H1` / `H1-2`（`0.15 m`–`1.80 m`），4 大物理场景、4 套全景背景与实时外力推撞恢复 | [独立页 →](https://datawhalechina.github.io/dive-into-embodied-ai/simulation) | [仿真导论](docs/foundations/simulation/1.intro.md) · [模型库](simulation/README.md) |
+| ⚙️ **物理与平衡** | **LIPM + Capture Point 平衡台** (`LipmBalancePlayground`) | 三语 UI | 进阶 | 切换 G1 / MicroDuck 尺度与推力冲量，实时观察瞬时捕获点（DCM）、非对称足底边界、有界 CMP 髋策略与多步捕获恢复 | [打开 →](https://datawhalechina.github.io/dive-into-embodied-ai/docs/practices/humanoid/balance-control/lipm-sandbox#interactive-playground) | [LIPM 抗推沙盒](docs/practices/humanoid/balance-control/lipm-sandbox.md) |
+| ⚙️ **物理与平衡** | **QDD 执行器 SysID 标定台** (`SysidActuatorPlayground`) | 三语 UI | 深入 | 1:1 镜像 1-DoF 执行器 SysID 沙盒：调滞后 `d_ticks`、库仑摩擦 `τ_c` 与岭回归 `λ`，检视延迟 RMSE 谷底、`κ` 条件数仪表与留出波形对照 | [打开 →](https://datawhalechina.github.io/dive-into-embodied-ai/docs/practices/quadruped/sim2real-guide/sysid-sandbox#interactive-playground) | [SysID 执行器沙盒](docs/practices/quadruped/sim2real-guide/sysid-sandbox.mdx) |
+| ⚙️ **物理与平衡** | **双臂协同阻抗与内力演示台** (`BimanualImpedancePlayground`) | 三语 UI | 深入 | 1:1 镜像 500 Hz 6-DoF 闭链沙盒：7 组预设，调内力目标/摩擦系数与外力脉冲，检视库伦摩擦锥、零空间内力钳位与 `m/mm` 缩放不变性 | [打开 →](https://datawhalechina.github.io/dive-into-embodied-ai/docs/practices/robot-arm/bimanual-impedance-sandbox#interactive-playground) | [双臂阻抗沙盒](docs/practices/robot-arm/bimanual-impedance-sandbox/index.md) |
+| ⚙️ **物理与平衡** | **PD / PID 闭环控制实验室** (`PdPlayground`) | 仅中文 UI | 入门 | 从执行器、齿轮传动到 PID 悬停、单关节机械臂与积分饱和，实时调 `Kp / Ki / Kd` 观察响应曲线与误差 | [独立页 →](https://datawhalechina.github.io/dive-into-embodied-ai/cs123/pd-playground) | [CS123 第 1 章](docs/practices/quadruped/cs123/1.pid-control.mdx) |
+| ⚙️ **物理与平衡** | **FK 正运动学实验室** (`FkPlayground`) | 仅中文 UI | 入门 | 拖动 3-DoF 平面臂关节角，理解位姿、齐次变换、工作空间散点与雅可比矩阵 | [独立页 →](https://datawhalechina.github.io/dive-into-embodied-ai/cs123/fk-playground) | [CS123 第 2 章](docs/practices/quadruped/cs123/2.forward-kinematics.md) |
+| ⚙️ **物理与平衡** | **IK 逆运动学实验室** (`IkPlayground`) | 仅中文 UI | 进阶 | 拖动目标点观察解析解与 DLS 阻尼最小二乘数值逆解、奇异位形及轨迹跟踪误差 | [独立页 →](https://datawhalechina.github.io/dive-into-embodied-ai/cs123/ik-playground) | [CS123 第 3 章](docs/practices/quadruped/cs123/3.inverse-kinematics.md) |
+| 🧭 **导航感知** (2) | **VLN 拓扑规划防死循环台** (`VlnTopoPlayground`) | 三语 UI | 进阶 | 5 组室内图 × 3 种策略单步回放，点击或按键实时封路/解封走廊，对比 Dijkstra 绕行、候选隔离与诚实停机判据 | [打开 →](https://datawhalechina.github.io/dive-into-embodied-ai/docs/practices/mobile-manipulation/vision-language-nav/topo-sandbox#interactive-playground) | [VLN 拓扑沙盒](docs/practices/mobile-manipulation/vision-language-nav/topo-sandbox.md) |
+| 🧭 **导航感知** | **传感器外参在线标定实验** (`SensorCalibrationPlayground`) | 仅中文 UI | 进阶 | 把相机外参偏航误差映射到机械臂、移动车与四足任务误差，调节增益观察重投影残差与收敛验收 | [独立页 →](https://datawhalechina.github.io/dive-into-embodied-ai/perception/sensor-calibration-playground) | [标定与 sim2real](docs/foundations/perception/1.sensor-calibration-sim2real.md) |
+| 🎯 **强化学习** (3) | **DQN 价值迭代可视化** (`DqnViz`) | 仅中文 UI | 入门 | 在 5×5 网格中运行训练与评估，直观观察 Q 值热力图、经验回放池、`ε`-贪婪探索与 TD 损失曲线 | [打开 →](https://datawhalechina.github.io/dive-into-embodied-ai/docs/foundations/rl-for-robotics/dqn) | [RL 第 6 章 DQN](docs/foundations/rl-for-robotics/6.dqn.mdx) |
+| 🎯 **强化学习** | **CartPole-v1 浏览器 Python** (`CartPolePyodide`) | 三语 UI | 入门 | 通过 Pyodide 在浏览器直接运行 Gymnasium 风格的 CartPole 倒立摆 `reset/step` 交互循环 | [打开 →](https://datawhalechina.github.io/dive-into-embodied-ai/docs/foundations/simulation/gymnasium) | [仿真第 4 章 Gymnasium](docs/foundations/simulation/4.gymnasium.mdx) |
+| 🎯 **强化学习** | **MicroDuck 奖励与训练互动课** (`MicroDuckLesson`) | 仅中文 UI | 入门 | 一站切换三大教学组件：奖励权重权衡实验、PPO 五步训练闭环演示与仿真策略回放画廊 | [打开 →](https://datawhalechina.github.io/dive-into-embodied-ai/docs/practices/humanoid/microduck-rl) | [MicroDuck RL](docs/practices/humanoid/microduck-rl/index.md) |
 
-> 注：全站主徽章与上表统计的 **16 个独立浏览器交互实验**（共 14 行）由 **11 个内嵌多语言实验室**（`RuaSafetyPlayground`、`ActionChunkingPlayground`、`TriRateTimelinePlayground`、`LipmBalancePlayground`、`BimanualImpedancePlayground`、`VlnTopoPlayground`、`RekepConstraintPlayground`、`SafetyEnvelopePlayground`、`CbfSafetyFilterPlayground`、`SysidActuatorPlayground` 与 `QuaddleSimulator`）+ **1 个 7 机器人在线仿真实验室**（`/simulation`）+ **4 个仅中文独立微实验页面**（CS123 的 PD / FK / IK 与传感器外参标定）组成。独立的 **[/labs 交互实验室游乐场](https://datawhalechina.github.io/dive-into-embodied-ai/labs)** 主展厅共汇集 **18 个实验室组件**（不含另附的 `QuaddleSimulator` 46 技能互动课；在其余 10 个内嵌实验、`/simulation` 与 4 个仅中文独立微实验页面之外，额外纳入 `CartPolePyodide`、`DqnViz`、`MicroDuckLesson` 这 3 个章内教学微件，共 12 个三语 UI + 6 个仅中文 UI）。11 个内嵌实验室及在线仿真实验室均已接入站点多语言（EN / IT 译文词条完整；其中 Quaddle 互动课正文页面当前已译英文，意大利语仍为中文回退）。
+> [!NOTE]
+> **延伸互动课（另附，不计入 18）**：**Quaddle 46 技能互动课（`QuaddleSimulator`）** —— 基于官方 `@mujoco/mujoco` WASM 与未修改闭链 MJCF 模型，支持 `WASD` 行走、虚拟手柄与 48 步宏录制，组件 UI 已接入三语词条。为避免口径混淆，主列表严格统计 `/labs` 展厅的 **18 个实验室组件（12 三语 UI + 6 仅中文 UI）**，Quaddle 互动课作为配套延伸单独列出：
+> [体验 Quaddle 46 技能互动课 →](https://datawhalechina.github.io/dive-into-embodied-ai/docs/practices/quadruped/quaddle-mujoco#live-demo) · [课程源码文档](docs/practices/quadruped/quaddle-mujoco/index.md)
 
 <a id="纯-cpu-可复现-python-沙盒矩阵"></a>
 
@@ -109,34 +164,34 @@
 > [!NOTE]
 > **验证边界说明**：前 13 套纯标准库沙盒（共 **177 项单测**）均在 `python3 -m unittest discover` 下实测通过（合计约 `39.83 s`：除 `mpc-nav-sandbox` 外的 12 套实测 `15.75 s` + `mpc-nav-sandbox` 实测 `24.08 s`），用于确定性验证接口契约、约束优化、简化安全包络直觉、2D CBF-QP 滤波、异步 Action-Stop 调度时延对照、滚动时域 MPC/MPPI 避障、平面 6-DoF 全身 IK / 零空间协调、数值守恒、积分器稳定性、时钟偏斜/外参几何、执行器 SysID 辨识诊断、状态机与简化力学边界；`servo-gait-cmaes`（`tests/test_servo_gait.py` 含 **5 项** `pytest` 用例）需自备或复用 CS123 `.venv` 中的 MuJoCo 3.x + NumPy。纯 CPU 沙盒**不能替代**专业 PBD/XPBD/FEM 软体引擎、多刚体完整接触动力学仿真、Nav2 MPPI 生产控制器、GPU 策略训练或真机台架/认证安全 PLC/STO 安全验收。
 
-## 🗺️ 全站学习全景图
+## 🗺️ 全站学习全景图（L0–L3）
 
-> 如需按硬件门槛推进并横向速查全站核心专题，推荐打开站内 **[具身智能技术路线全景图 →](docs/overview/embodied-ai-roadmap.md)**（含 **L0–L3 分层架构全景图、四档硬件门槛渐进路径与核心专题速查表**）。
+> 如需按硬件门槛推进并横向速查全站核心专题，推荐打开站内 **[具身智能技术路线全景图 →](docs/overview/embodied-ai-roadmap.md)**（含 **L0–L3 分层架构全景图、四档硬件门槛渐进路径与核心专题速查表**）及交互式 **[理论技能树 →](https://datawhalechina.github.io/dive-into-embodied-ai/foundations)**。
 
 ```mermaid
 flowchart TB
-    subgraph L0["1. 具身导论与资源枢纽"]
+    subgraph L0["L0 · 具身导论与资源枢纽"]
         INTRO["具身导论 1-7 · 领域资源（论文 / 数据 / 开源 / 工具）· 路线图 · 排错手册"]
     end
 
-    subgraph L1["2. 感知、控制与工程底座"]
+    subgraph L1["L1 · 感知、控制与工程底座"]
         SENS["VLM 0-6（三语）· 传感器标定 · 视触觉与灵巧手"]
         CTRL["控制器 1-9 · PID / LQR / MPC / 阻抗力控 / Pinocchio·Crocoddyl·cuRobo"]
         ENG["仿真引擎 1-7（含 GPU 选型 / Newton 与评测基准）· ROS 2 · 硬件生态与安全 1-3 · CAN & MCU"]
     end
 
-    subgraph L2["3. 大脑决策与前沿架构"]
+    subgraph L2["L2 · 大脑决策与前沿架构"]
         RL["强化学习 RL 1-13 · HIL-SERL / RLPD · 模仿学习与速查"]
         VLA["VLA 1-23 章 · RTC / 三频异步 (10,13) · 开源横评 (14) · 双臂/跨本体/视触觉/软体/空间推理/RL 后训练/3D 与记忆/自适应分块/推理加速与量化 (15-23)"]
         WM["世界模型 0-7 · DreamerV3 / CarDreamer · 视频/3DGS Real2Sim · 物理评测 · WAM / V-JEPA 2-AC · RL 仿真器/评测代理"]
         RUA["RUA 0-8 章 · 运行时与安全 · ROS 2 MCP · 多机协同 · 约束规划 · 实时 Harness/RUABench · SafeVLA/CBF"]
     end
 
-    subgraph L3["4. 多载体实战、交互实验室与纯 CPU 沙盒"]
+    subgraph L3["L3 · 多载体实战、/labs 游乐场与纯 CPU 沙盒"]
         LEGGED["四足 / 双足与人形 · G1 · WBC 基座与全身遥操作/HOI 前沿 · MicroDuck / Flamingo / CS123 / Quaddle / SysID"]
         MOB["移动操作 · SLAM / Nav2 / MPC·MPPI 避障沙盒 / VLN 与基础模型前沿 / 拓扑·标定·全身 IK 沙盒 / 协同"]
         ARM["机械臂与数据飞轮 · LeRobot / MimicGen·BEHAVIOR-1K / ACT / RECAP / SO-101 / ReKep 2D / 安全包络 / CBF-QP 交互台 / 异步 RUA 时延 / 双臂阻抗交互台与布料沙盒"]
-        LAB["16 个独立交互实验（11 内嵌多语言 + 1 在线仿真 + 4 独立微实验）· 13 套零依赖沙盒（177 项单测）· CPU 步态搜索"]
+        LAB["/labs 游乐场 18 个组件（12 三语 + 6 仅中文 UI，另附 Quaddle 互动课）· 13 套零依赖沙盒（177 项单测）· CPU 步态搜索"]
     end
 
     L0 --> L1
@@ -176,13 +231,15 @@ flowchart TB
 
 ## 🎬 精选实战 Demo
 
+> 下表前 8 格为仿真 / 评测环境策略回放画面（非真机实拍），右下角 `ReBot-Act` 为真机实验记录。
+
 <table align="center">
   <tr>
     <td align="center" width="33%">
       <a href="docs/practices/humanoid/unitree-g1/index.md">
         <img src="docs/practices/humanoid/unitree-g1/figs/unitree-g1-push.gif" height="200" alt="Unitree G1 12-DoF 人形机器人在 MuJoCo 中行走并抵抗 0.55 m/s 侧向推撞" />
       </a>
-      <br/><sub><b><a href="docs/practices/humanoid/unitree-g1/index.md">Unitree G1 · 12-DoF 人形运控</a></b><br/>LSTM 步态 · Sim2Sim 与 0.55 m/s 抗推撞恢复</sub>
+      <br/><sub><b><a href="docs/practices/humanoid/unitree-g1/index.md">Unitree G1 · 12-DoF 人形运控</a></b><br/>MuJoCo · LSTM 步态与 0.55 m/s 抗推撞恢复</sub>
     </td>
     <td align="center" width="33%">
       <a href="docs/practices/amd/microduck-rl/index.md">
@@ -228,7 +285,7 @@ flowchart TB
       <a href="docs/practices/vla/act/index.md">
         <img src="docs/practices/vla/act/figs/act_50k_success.gif" height="200" alt="ACT 在 ALOHA 仿真中完成双臂方块交接" />
       </a>
-      <br/><sub><b><a href="docs/practices/vla/act/index.md">ACT · ALOHA 双臂交接</a></b><br/>动作分块模仿学习 · MuJoCo 闭环评测</sub>
+      <br/><sub><b><a href="docs/practices/vla/act/index.md">ACT · ALOHA 双臂交接</a></b><br/>MuJoCo ALOHA · 动作分块模仿学习闭环评测</sub>
     </td>
     <td align="center" width="33%">
       <img src="assets/rebot_act_training.gif" height="200" alt="ReBot-Act 机械臂 ACT 策略真机抓取与放置" />
@@ -243,21 +300,21 @@ flowchart TB
 
 ## 🗂️ 内容大纲
 
-教程按网站顶部的四个栏目组织，推荐在网页版阅读以获得全文搜索、交互演示与一键复制 Markdown：
+教程按网站核心栏目组织，推荐在网页版阅读以获得全文搜索、交互游乐场、探索打卡与一键复制 Markdown：
 
 | 栏目 | 适合什么时候看 | 核心内容 | 入口 |
 | :--- | :--- | :--- | :--- |
 | **🧭 具身导论** | 刚入门，先建全局地图 | 什么是具身智能、发展脉络、技能与载体、核心挑战、技术栈、就业岗位、**技术路线全景图（L0–L3 / 硬件路径 / 专题速查）**与领域资源 | [开始阅读](https://datawhalechina.github.io/dive-into-embodied-ai/docs/introduction/intro) · [本地目录](docs/introduction/intro.md) |
-| **📐 理论基础** | 带着问题查原理、补底座 | 大脑（RL 1–13 / VLA 1–23 / 世界模型 0–7 / RUA 0–8）、小脑（控制器 1–9）、感官（VLM 0–6 全量三语 / 感知标定 / 视触觉）、工程（仿真 1–7 / ROS 2 / 硬件生态与安全 1–3 / CAN & MCU） | [理论目录](https://datawhalechina.github.io/dive-into-embodied-ai/foundations) · [技能树](docs/foundations/intro.md) |
-| **🛠️ 项目实战** | 跑通代码、解决真实问题 | **13 套纯标准库沙盒**（177 项单测）、具身排错手册与数据飞轮、Unitree G1 · WBC 基座与全身遥操作/HOI 前沿、四足（CS123 / Go2 MJX / Quaddle / CPU 步态搜索 / SysID 沙盒 / Sim2Sim & Sim2Real）、双足与轮腿（MicroDuck / Flamingo）、移动操作（SLAM / Nav2 / MPC-MPPI 避障沙盒 / VLN 与基础模型 / 标定与全身 IK 沙盒 / 协同）、机械臂与 VLA、SO-101 与 AMD ROCm | [项目目录](https://datawhalechina.github.io/dive-into-embodied-ai/practices) · [实战总览](docs/practices/intro.md) |
-| **🎮 在线仿真** | 零配置直接上手体验 | **16 个独立交互实验**：1 个 7 款机器人在线仿真实验室（Quaddle / Go2 / G1 / H1 / H1-2 / Pupper v3 / MicroDuck）+ 11 个内嵌多语言实验室 + 4 个仅中文独立微实验页面（见 [模型库说明](simulation/README.md)） | [立即体验](https://datawhalechina.github.io/dive-into-embodied-ai/simulation) · [实验矩阵](#零配置浏览器交互实验室) |
+| **📐 理论基础** | 带着问题查原理、补底座 | 大脑（RL 1–13 / VLA 1–23 / 世界模型 0–7 / RUA 0–8）、小脑（控制器 1–9）、感官（VLM 0–6 全量三语 / 感知标定 / 视触觉）、工程（仿真 1–7 / ROS 2 / 硬件生态与安全 1–3 / CAN & MCU） | [理论技能树](https://datawhalechina.github.io/dive-into-embodied-ai/foundations) · [本地目录](docs/foundations/intro.md) |
+| **🛠️ 项目实战** | 跑通代码、解决真实问题 | **13 套纯标准库沙盒**（177 项单测）、具身排错手册与数据飞轮、Unitree G1 · WBC 基座与全身遥操作/HOI 前沿、四足（CS123 / Go2 MJX / Quaddle / CPU 步态搜索 / SysID 沙盒 / Sim2Sim & Sim2Real）、双足与轮腿（MicroDuck / Flamingo）、移动操作（SLAM / Nav2 / MPC-MPPI 避障沙盒 / VLN 与基础模型 / 标定与全身 IK 沙盒 / 协同）、机械臂与 VLA、SO-101 与 AMD ROCm | [项目中心](https://datawhalechina.github.io/dive-into-embodied-ai/practices) · [实战总览](docs/practices/intro.md) |
+| **🕹️ /labs 游乐场与 3D 仿真** | 零配置直接上手体验 | **`/labs` 展厅 18 个实验室组件**（12 三语 UI + 6 仅中文 UI，含 **7 款机器人 MuJoCo WASM 在线仿真** 与 6 枚本地成就徽章）+ 另附 Quaddle 46 技能互动课（见 [模型库说明](simulation/README.md)） | [打开 /labs](https://datawhalechina.github.io/dive-into-embodied-ai/labs) · [3D 在线仿真](https://datawhalechina.github.io/dive-into-embodied-ai/simulation) · [实验速览表](#零配置浏览器交互实验室) |
 
 <details open>
 <summary>重点章节与全量实战直达链接</summary>
 
 - **具身导论、资源枢纽与排错手册**：[1. 什么是具身智能](docs/introduction/1.what-is-embodied-ai.md) · [2. 发展脉络](docs/introduction/2.history.md) · [3. 机器人的技能](docs/introduction/3.tasks-and-skills.md) · [4. 具身智能的载体](docs/introduction/4.embodiments.md) · [5. 核心挑战](docs/introduction/5.challenges.md) · [6. 技术栈](docs/introduction/6.tech-stack.md) · [7. 就业岗位](docs/introduction/7.careers.md) · [领域资源枢纽](docs/introduction/resources/index.md) · [具身智能技术路线全景图（L0–L3 / 硬件门槛路径 / 专题速查）](docs/overview/embodied-ai-roadmap.md) · [具身策略调试与失效诊断手册](docs/overview/embodied-debugging-playbook.md)
-- **理论基础（大脑与前沿）**：[强化学习（1–13 章）](docs/foundations/rl-for-robotics/1.intro.md) · [13. HIL-SERL 与 RLPD 真机在线 RL](docs/foundations/rl-for-robotics/13.hil-serl-and-online-robot-rl.md) · [VLA 大模型（1–23 章）](docs/foundations/vla/vla-intro.md) · [10. RTC 与交互台](docs/foundations/vla/10.rtc_realtime_execution.md) · [13. 端侧三频与交互台](docs/foundations/vla/13.edge-deployment-and-tri-rate-architecture.md) · [14. 开源 VLA 横评](docs/foundations/vla/14.open-weights-vla-and-humanoid-models.md) · [15. 双臂与全身](docs/foundations/vla/15.bimanual-and-loco-manipulation.md) · [16. 人类视频与跨本体](docs/foundations/vla/16.human-video-and-cross-embodiment-data.md) · [17. 视触觉与力感知 VLA（Sparsh / ForceVLA / Tactile-VLA）](docs/foundations/vla/17.tactile-and-force-aware-vla.md) · [18. 可变形物体操作](docs/foundations/vla/18.deformable-object-manipulation.md) · [19. 空间推理型 VLA 与新一代开源基座](docs/foundations/vla/19.action-reasoning-and-nextgen-open-vlas.md) · [20. VLA 强化学习后训练前沿（SimpleVLA-RL / RLinf / GRPO）](docs/foundations/vla/20.vla-rl-post-training.md) · [21. 3D 空间表征、跨本体扩散与长程记忆 VLA](docs/foundations/vla/21.spatial-3d-and-memory-vlas.md) · [22. 自适应动作分块与异步实时纠偏 VLA](docs/foundations/vla/22.adaptive-action-chunking-and-correction.md) · [23. VLA 推理加速、量化压缩与投机解码前沿](docs/foundations/vla/23.vla-inference-acceleration-and-quantization.md) · [世界模型导读（0–7 章）](docs/foundations/world-model/0.intro.md) · [1. 综述与地图（仅中文）](docs/foundations/world-model/1.survey-and-map.md) · [4. 视频模型与 3DGS Real-to-Sim](docs/foundations/world-model/4.video-world-models-and-real2sim.md) · [5. 物理感知与策略自动评测](docs/foundations/world-model/5.world-model-eval-and-physics.md) · [6. WAM 与 V-JEPA 2-AC](docs/foundations/world-model/6.world-action-models-and-vjepa2.md) · [7. RL 仿真器与评测代理（DreamDojo / Ctrl-World / WoVR / GigaWorld-1）](docs/foundations/world-model/7.world-models-as-rl-simulators.md) · [RUA 与 Agentic Robotics（0–8 章）](docs/foundations/agentic-robotics/0.intro.md) · [4. ROS 2 原生 MCP 桥接](docs/foundations/agentic-robotics/4.ros2-mcp-and-skill-servers.md) · [5. 多机协同 RUA 编排](docs/foundations/agentic-robotics/5.multi-robot-rua-orchestration.md) · [6. 约束式与代码化规划（Code as Policies / MOKA / ReKep）](docs/foundations/agentic-robotics/6.constraint-and-code-as-policies.md) · [7. 实时 Harness 与 RUABench](docs/foundations/agentic-robotics/7.realtime-rua-harnesses-and-benchmarks.md) · [8. 安全对齐与 CBF（SafeVLA / RoboGuard / OSCBF / VLSA）](docs/foundations/agentic-robotics/8.safety-alignment-and-cbf-guardrails.md)
-- **理论基础（控制、感知与工程）**：[控制器（1–9 章）](docs/foundations/controllers/intro.md) · [9. 最优控制与规划工程栈](docs/foundations/controllers/9.optimal-control-and-motion-gen-stack.md) · [VLM 与视觉（0–6 章全量三语）](docs/foundations/vlm/0.intro.md) · [6. VLM→VLA](docs/foundations/vlm/6.vlm_to_vla.md) · [定位与触觉感知总览](docs/foundations/perception/placeholder.md) · [传感器标定与 sim2real（1–4 章）](docs/foundations/perception/1.sensor-calibration-sim2real.md) · [视触觉与灵巧手操作](docs/foundations/perception/tactile-and-dexterous-manipulation.md) · [仿真工具（1–7 章）](docs/foundations/simulation/1.intro.md) · [6. GPU 仿真引擎与世界基础模型选型](docs/foundations/simulation/6.gpu-simulators-and-world-models.md) · [7. Newton 可微物理与下一代评测基准](docs/foundations/simulation/7.newton-physics-and-nextgen-benchmarks.md) · [ROS 2 基础](docs/foundations/robotics-and-ros2/0.intro.md)（[配套代码](codes/foundations/robotics-and-ros2/README.md)） · [机械结构入门](docs/foundations/hardware/placeholder.md) · [1. 执行器、遥操作与总线选型](docs/foundations/hardware/1.actuators-teleop-and-bus-architecture.md) · [2. 物理安全工程与故障树分析](docs/foundations/hardware/2.physical-safety-and-fault-trees.md) · [3. 开源本体硬件生态](docs/foundations/hardware/3.open-source-hardware-ecosystem.md) · [CAN 与 MCU 通信](docs/foundations/communication/can-mcu.md)
+- **理论基础（大脑与前沿）**：[强化学习（1–13 章）](docs/foundations/rl-for-robotics/1.intro.md) · [6. DQN 与可视化](docs/foundations/rl-for-robotics/6.dqn.mdx) · [13. HIL-SERL 与 RLPD 真机在线 RL](docs/foundations/rl-for-robotics/13.hil-serl-and-online-robot-rl.md) · [VLA 大模型（1–23 章）](docs/foundations/vla/vla-intro.md) · [10. RTC 与交互台](docs/foundations/vla/10.rtc_realtime_execution.md) · [13. 端侧三频与交互台](docs/foundations/vla/13.edge-deployment-and-tri-rate-architecture.md) · [14. 开源 VLA 横评](docs/foundations/vla/14.open-weights-vla-and-humanoid-models.md) · [15. 双臂与全身](docs/foundations/vla/15.bimanual-and-loco-manipulation.md) · [16. 人类视频与跨本体](docs/foundations/vla/16.human-video-and-cross-embodiment-data.md) · [17. 视触觉与力感知 VLA（Sparsh / ForceVLA / Tactile-VLA）](docs/foundations/vla/17.tactile-and-force-aware-vla.md) · [18. 可变形物体操作](docs/foundations/vla/18.deformable-object-manipulation.md) · [19. 空间推理型 VLA 与新一代开源基座](docs/foundations/vla/19.action-reasoning-and-nextgen-open-vlas.md) · [20. VLA 强化学习后训练前沿（SimpleVLA-RL / RLinf / GRPO）](docs/foundations/vla/20.vla-rl-post-training.md) · [21. 3D 空间表征、跨本体扩散与长程记忆 VLA](docs/foundations/vla/21.spatial-3d-and-memory-vlas.md) · [22. 自适应动作分块与异步实时纠偏 VLA](docs/foundations/vla/22.adaptive-action-chunking-and-correction.md) · [23. VLA 推理加速、量化压缩与投机解码前沿](docs/foundations/vla/23.vla-inference-acceleration-and-quantization.md) · [世界模型导读（0–7 章）](docs/foundations/world-model/0.intro.md) · [1. 综述与地图（仅中文）](docs/foundations/world-model/1.survey-and-map.md) · [4. 视频模型与 3DGS Real-to-Sim](docs/foundations/world-model/4.video-world-models-and-real2sim.md) · [5. 物理感知与策略自动评测](docs/foundations/world-model/5.world-model-eval-and-physics.md) · [6. WAM 与 V-JEPA 2-AC](docs/foundations/world-model/6.world-action-models-and-vjepa2.md) · [7. RL 仿真器与评测代理（DreamDojo / Ctrl-World / WoVR / GigaWorld-1）](docs/foundations/world-model/7.world-models-as-rl-simulators.md) · [RUA 与 Agentic Robotics（0–8 章）](docs/foundations/agentic-robotics/0.intro.md) · [4. ROS 2 原生 MCP 桥接](docs/foundations/agentic-robotics/4.ros2-mcp-and-skill-servers.md) · [5. 多机协同 RUA 编排](docs/foundations/agentic-robotics/5.multi-robot-rua-orchestration.md) · [6. 约束式与代码化规划（Code as Policies / MOKA / ReKep）](docs/foundations/agentic-robotics/6.constraint-and-code-as-policies.md) · [7. 实时 Harness 与 RUABench](docs/foundations/agentic-robotics/7.realtime-rua-harnesses-and-benchmarks.md) · [8. 安全对齐与 CBF（SafeVLA / RoboGuard / OSCBF / VLSA）](docs/foundations/agentic-robotics/8.safety-alignment-and-cbf-guardrails.md)
+- **理论基础（控制、感知与工程）**：[控制器（1–9 章）](docs/foundations/controllers/intro.md) · [9. 最优控制与规划工程栈](docs/foundations/controllers/9.optimal-control-and-motion-gen-stack.md) · [VLM 与视觉（0–6 章全量三语）](docs/foundations/vlm/0.intro.md) · [6. VLM→VLA](docs/foundations/vlm/6.vlm_to_vla.md) · [定位与触觉感知总览](docs/foundations/perception/placeholder.md) · [传感器标定与 sim2real（1–4 章）](docs/foundations/perception/1.sensor-calibration-sim2real.md) · [视触觉与灵巧手操作](docs/foundations/perception/tactile-and-dexterous-manipulation.md) · [仿真工具（1–7 章）](docs/foundations/simulation/1.intro.md) · [4. Gymnasium 与 Pyodide](docs/foundations/simulation/4.gymnasium.mdx) · [6. GPU 仿真引擎与世界基础模型选型](docs/foundations/simulation/6.gpu-simulators-and-world-models.md) · [7. Newton 可微物理与下一代评测基准](docs/foundations/simulation/7.newton-physics-and-nextgen-benchmarks.md) · [ROS 2 基础](docs/foundations/robotics-and-ros2/0.intro.md)（[配套代码](codes/foundations/robotics-and-ros2/README.md)） · [机械结构入门](docs/foundations/hardware/placeholder.md) · [1. 执行器、遥操作与总线选型](docs/foundations/hardware/1.actuators-teleop-and-bus-architecture.md) · [2. 物理安全工程与故障树分析](docs/foundations/hardware/2.physical-safety-and-fault-trees.md) · [3. 开源本体硬件生态](docs/foundations/hardware/3.open-source-hardware-ecosystem.md) · [CAN 与 MCU 通信](docs/foundations/communication/can-mcu.md)
 - **人形与双足**：[Unitree G1 人形运控实战（4 篇）](docs/practices/humanoid/unitree-g1/index.md) · [MicroDuck RL & 跳墙课程](docs/practices/humanoid/microduck-rl/index.md) · [Flamingo 两轮足（7 篇）](docs/practices/humanoid/flamingo-isaaclab/0.intro.md) · [双足动态平衡与抗扰](docs/practices/humanoid/balance-control/placeholder.md) · [LIPM 抗推平衡沙盒（12 项单测）](docs/practices/humanoid/balance-control/lipm-sandbox.md) · [人形全身运动跟踪](docs/practices/humanoid/motion-tracking/placeholder.md) · [人形 WBC 基座前沿（HOVER / ExBody2 / ASAP / GEAR-SONIC）](docs/practices/humanoid/motion-tracking/wbc-foundation-models.md) · [人形全身遥操作与 HOI 前沿（OmniH2O / TWIST2 / AMO / CLONE / HDMI）](docs/practices/humanoid/motion-tracking/whole-body-teleop-and-hoi.md) · [双足与人形高层任务规划](docs/practices/humanoid/task-planning-demo/placeholder.md)
 - **四足与移动操作**：[CS123 四足（8 章）](docs/practices/quadruped/cs123/0.intro.md) · [CPU 步态搜索与执行器扰动压测（5 项用例）](docs/practices/quadruped/servo-gait-cmaes/index.md) · [Go2 运控 MJX（ROCm / CUDA）](docs/practices/amd/unitree-rl-mjx/index.md) · [Quaddle 全栈课程（控制 · VLA · Harness）](docs/practices/quadruped/quaddle-mujoco/index.md) · [petoi at family](docs/practices/quadruped/petoi-at-family/index.md) · [Sim2Sim 验证指南](docs/practices/quadruped/sim2sim/placeholder.md) · [Sim2Real 工程部署指南](docs/practices/quadruped/sim2real-guide/placeholder.md) · [SysID 执行器辨识沙盒（10 项单测 + 交互台）](docs/practices/quadruped/sim2real-guide/sysid-sandbox.mdx) · [移动操作总览](docs/practices/mobile-manipulation/placeholder.md)（[SLAM / Nav2](docs/practices/mobile-manipulation/navigation-basics/placeholder.md) · [MPC / MPPI 避障沙盒（14 项单测）](docs/practices/mobile-manipulation/navigation-basics/mpc-sandbox.md) · [VLN](docs/practices/mobile-manipulation/vision-language-nav/placeholder.md) · [VLN 基础模型前沿](docs/practices/mobile-manipulation/vision-language-nav/vln-foundation-models.md) · [VLN 拓扑规划沙盒（12 项单测 + 交互台）](docs/practices/mobile-manipulation/vision-language-nav/topo-sandbox.md) · [传感器同步与标定沙盒（15 项单测）](docs/practices/mobile-manipulation/sensor-sync-calib-sandbox/index.md) · [全身协同 IK 沙盒（13 项单测）](docs/practices/mobile-manipulation/mobile-manip-demo/whole-body-ik-sandbox.md) · [协同操作](docs/practices/mobile-manipulation/mobile-manip-demo/placeholder.md)）
 - **机械臂、VLA 与 AMD 专区**：[MuJoCo 机械臂抓放](docs/practices/robot-arm/mujoco-arm-pick-place/index.md) · [RUA 机械臂 MCP 沙盒（25 项单测）](docs/practices/robot-arm/rua-mcp-sandbox/index.md) · [ReKep 2D 约束沙盒（13 项单测 + 交互台）](docs/practices/robot-arm/rekep-constraint-sandbox/index.mdx) · [物理安全包络沙盒（16 项单测 + 交互台）](docs/practices/robot-arm/safety-envelope-sandbox/index.mdx) · [CBF-QP 安全滤波沙盒（12 项单测 + 交互台）](docs/practices/robot-arm/cbf-safety-filter-sandbox/index.mdx) · [异步 RUA 时延沙盒（12 项单测）](docs/practices/robot-arm/async-rua-latency-sandbox/index.md) · [双臂协同阻抗与内力沙盒（11 项单测 + 交互台）](docs/practices/robot-arm/bimanual-impedance-sandbox/index.md) · [纯 CPU 布料冒烟沙盒（12 项单测）](codes/practices/robot-arm/deformable-cloth-sandbox) · [具身数据飞轮与开源评测基准](docs/practices/robot-arm/imitation-learning/placeholder.md) · [自动化轨迹生成与 BEHAVIOR-1K](docs/practices/robot-arm/imitation-learning/automated-data-and-behavior1k.md) · [π₀.₅ + RECAP](docs/practices/vla/recap/index.md) · [ACT 双臂](docs/practices/vla/act/index.md) · [ROS 2 机械臂控制](docs/practices/robot-arm/ros2-arm-control/placeholder.md) · [LeRobot + SO-101 真机](docs/practices/robot-arm/data-collection/so101-lerobot-real/index.md) · [AMD ROCm 专区](docs/practices/amd/intro.md)
