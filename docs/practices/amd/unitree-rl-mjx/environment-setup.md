@@ -74,7 +74,7 @@ uv pip install --extra-index-url https://stable.repo.amd.com/rocm/whl-next/ \
 
 ## 云端（AMD AUP 平台） \{#aup-cloud}
 
-在 [AUP Learning Cloud](../aup-learning-cloud.md) 上选择带 ROCm 的 GPU 实例镜像后，安装步骤与本地完全相同。仓库中的 `notebooks/go2_training_demo.ipynb` 提供从安装检查到训练出图的一键流程，适合作为实例可用性的自检。
+在 [AUP Learning Cloud](/docs/practices/amd/aup-learning-cloud) 上选择带 ROCm 的 GPU 实例镜像后，安装步骤与本地完全相同。仓库中的 `notebooks/go2_training_demo.ipynb` 提供从安装检查到训练出图的一键流程，适合作为实例可用性的自检。
 
 ## `gfx1201`（RDNA4）已知约束 \{#rdna4-constraints}
 

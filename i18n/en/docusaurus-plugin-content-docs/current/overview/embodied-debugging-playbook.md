@@ -394,7 +394,7 @@ After any non-trivial failure in simulation or the hardware lab, copy or print t
   - [Quaddle Ch. 10: Fault Injection & VLA-in-Harness](/docs/practices/quadruped/quaddle-mujoco/harness-vla-faults) · [Ch. 11: OpenCat Serial Bridge](/docs/practices/quadruped/quaddle-mujoco/sim2real-opencat) · [Ch. 12: System ID & Staged Acceptance](/docs/practices/quadruped/quaddle-mujoco/sim2real-acceptance)
 - **Cross-Simulator Contracts, Hardware Safety & RL Reward Dynamics**:
   - [Quadruped Sim2Sim Validation Guide](/docs/practices/quadruped/sim2sim/placeholder) · [Quadruped Sim2Real Engineering Deployment Guide](/docs/practices/quadruped/sim2real-guide/placeholder) · [CPU Gait Search & Actuator Perturbation Stress-Testing](/docs/practices/quadruped/servo-gait-cmaes/)
-  - [Go2 Locomotion: ONNX Export & Official-Stack Sim2Sim](/docs/practices/amd/unitree-rl-mjx/sim2sim) (currently in Chinese) · [Unitree G1: Reward Functions & 10,000-Iter Training Dynamics](/docs/practices/humanoid/unitree-g1/reward-and-training) · [Unitree G1: Sim2Sim & Browser LSTM Deployment](/docs/practices/humanoid/unitree-g1/sim2sim-and-web)
+  - [Go2 Locomotion: ONNX Export & Official-Stack Sim2Sim](/docs/practices/amd/unitree-rl-mjx/sim2sim) · [Unitree G1: Reward Functions & 10,000-Iter Training Dynamics](/docs/practices/humanoid/unitree-g1/reward-and-training) · [Unitree G1: Sim2Sim & Browser LSTM Deployment](/docs/practices/humanoid/unitree-g1/sim2sim-and-web)
   - [RUA Robot Arm MCP Sandbox](/docs/practices/robot-arm/rua-mcp-sandbox) · [RL & Control Introduction](/docs/foundations/rl-for-robotics/intro)
 
 **CPU-Only Offline Reproducible Troubleshooting Commands** (run from repo root or respective subproject after setting up per README):

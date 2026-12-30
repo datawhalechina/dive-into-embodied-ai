@@ -13,7 +13,7 @@ Tutti i comandi vanno eseguiti dalla directory `codes/practices/amd/unitree-rl-m
 
 ## Addestramento di verifica (smoke run) \{#smoke-training}
 
-Verifica dapprima l'intera pipeline con circa 40 milioni di passi (sulle macchine ROCm è obbligatorio includere la variabile `XLA_FLAGS` indicata nella [sezione precedente](./environment-setup#rdna4-constraints), attualmente in cinese):
+Verifica dapprima l'intera pipeline con circa 40 milioni di passi (sulle macchine ROCm è obbligatorio includere la variabile `XLA_FLAGS` indicata nella [sezione precedente](./environment-setup#rdna4-constraints)):
 
 ```bash
 XLA_FLAGS=--xla_gpu_enable_command_buffer= \
@@ -208,5 +208,5 @@ Una versione interattiva completa eseguibile in un solo clic è disponibile in `
 
 ## Navigazione e approfondimenti \{#navigation}
 
-- Sequenza del tutorial: [← 1. Configurazione ambiente e vincoli hardware](./environment-setup) (attualmente in cinese) · [Panoramica locomozione Go2](/docs/practices/amd/unitree-rl-mjx) · [3. Esportazione ONNX e Sim2Sim sullo stack ufficiale →](./sim2sim) (attualmente in cinese)
+- Sequenza del tutorial: [← 1. Configurazione ambiente e vincoli hardware](./environment-setup) · [Panoramica locomozione Go2](/docs/practices/amd/unitree-rl-mjx) · [3. Esportazione ONNX e Sim2Sim sullo stack ufficiale →](./sim2sim)
 - Collegamenti tra moduli: [Panoramica progetti AMD](/docs/practices/amd/intro) · [Fondamenti dell'algoritmo PPO](/docs/foundations/rl-for-robotics/ppo) · [Panoramica dei controllori](/docs/foundations/controllers/intro) · [Architettura di inferenza asincrona a tre frequenze](/docs/foundations/vla/edge-deployment-and-tri-rate-architecture) · [Roadmap di validazione Sim2Sim per quadrupedi](/docs/practices/quadruped/sim2sim/placeholder) · [Flamingo ONNX e Sim2Sim](/docs/practices/humanoid/flamingo-isaaclab/onnx-and-sim2sim)

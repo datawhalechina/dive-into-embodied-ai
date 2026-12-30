@@ -21,7 +21,7 @@ This repository has connected and archived six cross-engine and cross-runtime tr
 
 | Transfer Pipeline | Platform | Policy / Model Format | Verification Method | Repo Entry Point |
 | :--- | :--- | :--- | :--- | :--- |
-| **MuJoCo MJX / JAX → Official `unitree_mujoco` + C++ Controller** | Unitree Go2 | ONNX (baked `Sub`/`Div`, `opset 17`) + `deploy.yaml` | 256-sample $\mu \pm 3\sigma$ static contract (`< 1e-5`) + closed-loop velocity tracking comparison | [Go2 ONNX Export & Official Stack Sim2Sim](/docs/practices/amd/unitree-rl-mjx/sim2sim) (currently in Chinese) |
+| **MuJoCo MJX / JAX → Official `unitree_mujoco` + C++ Controller** | Unitree Go2 | ONNX (baked `Sub`/`Div`, `opset 17`) + `deploy.yaml` | 256-sample $\mu \pm 3\sigma$ static contract (`< 1e-5`) + closed-loop velocity tracking comparison | [Go2 ONNX Export & Official Stack Sim2Sim](/docs/practices/amd/unitree-rl-mjx/sim2sim) |
 | **MuJoCo MJX → Browser MuJoCo WASM** | Unitree Go2 | `policies/go2/velocity/v0/exported/policy.onnx` + `scene_go2.xml` | 5-command 50 Hz closed-loop automated regression (1500 inferences) | [Online Simulation Lab](/simulation) & `simulation/runtime/go2.mjs` |
 | **Isaac Lab (PhysX 5) → Native MuJoCo** | Flamingo Wheeled Biped | ONNX (fused `EmpiricalNormalization`, `opset 11`) | TorchScript vs. ORT error `< 1e-5` + 50 Hz closed-loop & keyboard teleop | [Flamingo Policy Export & MuJoCo Sim2Sim](/docs/practices/humanoid/flamingo-isaaclab/onnx-and-sim2sim) |
 | **SB3 PyTorch (Python MuJoCo) → Browser MuJoCo WASM** | Pupper v3 | ONNX (unnormalized, `Clip[-1,1]`, `opset 17`) + `config.json` | **256 Gaussian-sampled ONNX numerical contract verification (`< 1e-5`) + 3 multi-yaw physics reference fixtures (`reference.json`)** | [Online Simulation Lab](/simulation) & `scripts/export-pupper-web.py` |
@@ -212,7 +212,7 @@ Real solver and friction parameters across archived models and scenes in this re
 
 **Empirical steady-state tracking comparison: Go2 MJX → Official `unitree_mujoco` Stack**
 
-Measured on both stacks using the exact same checkpoint (steady-state mean after discarding the first 2 s transient; source: [Go2 Sim2Sim Empirical Analysis](/docs/practices/amd/unitree-rl-mjx/sim2sim#sim2sim-results) (currently in Chinese)):
+Measured on both stacks using the exact same checkpoint (steady-state mean after discarding the first 2 s transient; source: [Go2 Sim2Sim Empirical Analysis](/docs/practices/amd/unitree-rl-mjx/sim2sim#sim2sim-results)):
 
 | Command Segment | Target Command | Inside MJX Training Env | Official Stack Sim2Sim | Attenuation & Attribution |
 | :--- | :--- | :---: | :---: | :--- |
@@ -434,7 +434,7 @@ npm run check:simulation
 
 - **Proceed to Hardware Deployment**: After passing cross-engine verification, continue to the [Quadruped Sim2Real Engineering Deployment Guide](/docs/practices/quadruped/sim2real-guide/placeholder) for joint-zero verification, latency instrumentation, and safe bring-up, or start with the pure-CPU, zero-dependency [SysID Actuator Sandbox](/docs/practices/quadruped/sim2real-guide/sysid-sandbox) to master inertia, damping, friction, and pure-delay identification.
 - **Single-Factor Actuator Perturbation Stress-Testing**: Run [CPU Gait Search & Actuator Perturbation Stress-Testing](/docs/practices/quadruped/servo-gait-cmaes/) without a GPU to test torque-speed droop, `0/20/40 ms` delay, backlash, and battery sag.
-- **End-to-End Cross-Engine Tutorials**: [Unitree Go2 MJX → Official Stack Sim2Sim](/docs/practices/amd/unitree-rl-mjx/sim2sim) (currently in Chinese) · [Flamingo Isaac Lab → MuJoCo Sim2Sim](/docs/practices/humanoid/flamingo-isaaclab/onnx-and-sim2sim) · [Unitree G1 Sim2Sim & Browser LSTM Deployment](/docs/practices/humanoid/unitree-g1/sim2sim-and-web).
+- **End-to-End Cross-Engine Tutorials**: [Unitree Go2 MJX → Official Stack Sim2Sim](/docs/practices/amd/unitree-rl-mjx/sim2sim) · [Flamingo Isaac Lab → MuJoCo Sim2Sim](/docs/practices/humanoid/flamingo-isaaclab/onnx-and-sim2sim) · [Unitree G1 Sim2Sim & Browser LSTM Deployment](/docs/practices/humanoid/unitree-g1/sim2sim-and-web).
 - **Closed-Chain & Hardware System Identification**: [Petoi Quaddle Digital Twin Modeling](/docs/practices/quadruped/quaddle-mujoco/modeling) · [Quaddle Physical Limits & Version Notes](/docs/practices/quadruped/quaddle-mujoco/physical-limits) · [Quaddle System ID & Four-Gate Acceptance](/docs/practices/quadruped/quaddle-mujoco/sim2real-acceptance).
 - **Sibling Track & Interactive Lab**: [Whole-Body Humanoid Motion Tracking](/docs/practices/humanoid/motion-tracking/placeholder) · [Online Simulation Lab](/simulation) (zero-setup browser playground for Go2 / Pupper v3 / G1 / Quaddle).
 - **Cross-Layer Troubleshooting Overview**: [Embodied Policy Debugging and Failure Diagnosis Playbook (Sudden Sim2Real Instability, Contract Mismatches & Power/Thermal Limits)](/docs/overview/embodied-debugging-playbook#sim2real-instability).

@@ -28,9 +28,9 @@ The source code lives under `codes/practices/amd/unitree-rl-mjx/`, aligned term-
 
 > **Evidence Traceability and Scope Boundaries**:
 > - All Gen-1 archived data come from `codes/practices/amd/unitree-rl-mjx/benchmarks/results/` (`train-go2-r9700-full-seed0..2/`, `train-go2-a40-full-seed0..2/`, and `2026-08-10-walltime-decomposition.json`). Any GPU with **8 GB VRAM** can complete a full training run.
-> - Gen-2 ROCm 10.1 / 10.2 figures trace to measured logs recorded in [1. Environment Setup and Hardware Constraints](/docs/practices/amd/unitree-rl-mjx/environment-setup#local-install) (currently in Chinese). Because the repository has not yet archived a standalone `eval.json` from `benchmarks/eval_policy.py` on Gen-2, its `51.20` return must only be compared apples-to-apples against Gen-1 `metrics.jsonl` final **`51.20`**—never mixed with the `58.81 / 58.82` from 32-episode `eval.json`.
+> - Gen-2 ROCm 10.1 / 10.2 figures trace to measured logs recorded in [1. Environment Setup and Hardware Constraints](/docs/practices/amd/unitree-rl-mjx/environment-setup#local-install). Because the repository has not yet archived a standalone `eval.json` from `benchmarks/eval_policy.py` on Gen-2, its `51.20` return must only be compared apples-to-apples against Gen-1 `metrics.jsonl` final **`51.20`**—never mixed with the `58.81 / 58.82` from 32-episode `eval.json`.
 > - The repository ships a pretrained artifact `policies/go2/velocity/v0/` (containing `exported/policy.onnx` and `params/deploy.yaml`, without `params.bin`), derived from `train-go2-r9700-full-seed1/params.bin` (`eval.json` linear velocity error `0.216 m/s`, export parity `max |JAX - ONNX| = 1.67e-06`), letting you jump straight into Sim2Sim without training.
-> - For closed-loop comparisons in the official C++ deployment stack, see [3. ONNX Export and Official-Stack Sim2Sim](/docs/practices/amd/unitree-rl-mjx/sim2sim#sim2sim-results) (currently in Chinese) (`sim2sim-go2-v1/`): forward `vx=1.0` shifts from `0.930` in MJX to **`0.847`**, lateral `vy=0.4` drops from `0.296` to **`0.182`**, and in-place yaw `wz=0.8` drops from `0.805` to **`0.410`**.
+> - For closed-loop comparisons in the official C++ deployment stack, see [3. ONNX Export and Official-Stack Sim2Sim](/docs/practices/amd/unitree-rl-mjx/sim2sim#sim2sim-results) (`sim2sim-go2-v1/`): forward `vx=1.0` shifts from `0.930` in MJX to **`0.847`**, lateral `vy=0.4` drops from `0.296` to **`0.182`**, and in-place yaw `wz=0.8` drops from `0.805` to **`0.410`**.
 
 ## End-to-End Architecture: MJX Training → ONNX Export → Official C++ Deployment Stack {#architecture}
 
@@ -81,9 +81,9 @@ Follow these 3 steps in order to complete environment setup, GPU parallel traini
 
 | Chapter | Core Content |
 | :--- | :--- |
-| [1. Environment Setup and Hardware Constraints](/docs/practices/amd/unitree-rl-mjx/environment-setup) (currently in Chinese) | Install ROCm 7.2.4 / 10.1 / 10.2, CUDA, or CPU backends via `uv`, fetch Go2 visual meshes with SHA-256 verification, and review `gfx1201` constraints and VRAM requirements |
+| [1. Environment Setup and Hardware Constraints](/docs/practices/amd/unitree-rl-mjx/environment-setup) | Install ROCm 7.2.4 / 10.1 / 10.2, CUDA, or CPU backends via `uv`, fetch Go2 visual meshes with SHA-256 verification, and review `gfx1201` constraints and VRAM requirements |
 | [2. Train the Go2 Velocity Policy](/docs/practices/amd/unitree-rl-mjx/training) | `rsl_rl ↔ brax` PPO configuration mapping, substrate workaround mechanisms, two-generation stack wall-time and evaluation comparison, offline GIF rendering, and training troubleshooting |
-| [3. ONNX Export and Official-Stack Sim2Sim](/docs/practices/amd/unitree-rl-mjx/sim2sim) (currently in Chinese) | Export ONNX and run numerical parity contract checks, build unmodified official `unitree_mujoco` and `go2_ctrl` C++ stacks, test via FIFO headless gamepad, and compare steady-state tracking errors |
+| [3. ONNX Export and Official-Stack Sim2Sim](/docs/practices/amd/unitree-rl-mjx/sim2sim) | Export ONNX and run numerical parity contract checks, build unmodified official `unitree_mujoco` and `go2_ctrl` C++ stacks, test via FIFO headless gamepad, and compare steady-state tracking errors |
 
 ## Repository Layout {#repo-layout}
 

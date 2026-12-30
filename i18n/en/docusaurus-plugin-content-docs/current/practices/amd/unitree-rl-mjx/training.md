@@ -13,7 +13,7 @@ All commands run inside `codes/practices/amd/unitree-rl-mjx/` by default.
 
 ## Smoke Training {#smoke-training}
 
-Run a ~40M-step smoke test first to verify the full pipeline (ROCm machines must pass the `XLA_FLAGS` setting from the [previous section](./environment-setup#rdna4-constraints) (currently in Chinese)):
+Run a ~40M-step smoke test first to verify the full pipeline (ROCm machines must pass the `XLA_FLAGS` setting from the [previous section](./environment-setup#rdna4-constraints)):
 
 ```bash
 XLA_FLAGS=--xla_gpu_enable_command_buffer= \
@@ -208,5 +208,5 @@ For an end-to-end interactive notebook, see `notebooks/go2_training_demo.ipynb` 
 
 ## Navigation and Further Reading {#navigation}
 
-- Tutorial sequence: [← 1. Environment Setup and Hardware Constraints](./environment-setup) (currently in Chinese) · [Go2 Locomotion Overview](/docs/practices/amd/unitree-rl-mjx) · [3. ONNX Export and Official-Stack Sim2Sim →](./sim2sim) (currently in Chinese)
+- Tutorial sequence: [← 1. Environment Setup and Hardware Constraints](./environment-setup) · [Go2 Locomotion Overview](/docs/practices/amd/unitree-rl-mjx) · [3. ONNX Export and Official-Stack Sim2Sim →](./sim2sim)
 - Cross-module links: [AMD Track Overview](/docs/practices/amd/intro) · [PPO Algorithm](/docs/foundations/rl-for-robotics/ppo) · [Controllers Overview](/docs/foundations/controllers/intro) · [Tri-Rate Asynchronous Inference Architecture](/docs/foundations/vla/edge-deployment-and-tri-rate-architecture) · [Quadruped Sim2Sim Validation Roadmap](/docs/practices/quadruped/sim2sim/placeholder) · [Flamingo ONNX and Sim2Sim](/docs/practices/humanoid/flamingo-isaaclab/onnx-and-sim2sim)
