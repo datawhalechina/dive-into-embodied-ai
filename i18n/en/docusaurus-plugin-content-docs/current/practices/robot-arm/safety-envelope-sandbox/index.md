@@ -218,6 +218,7 @@ python3 run_sandbox.py --experiment all --trace-out outputs/safety_trace.jsonl
 ## 5. Related Reading & Next Steps \{#references}
 
 - [Physical safety engineering & fault-tree analysis](/docs/foundations/hardware/physical-safety-and-fault-trees) (primary theory source: standards evolution, §2.3 worked examples, STO / SS1 dual chains, FTA, and the 5-stage hardware sign-off checklist)
+- [RUA Chapter 8: Safety Alignment, Anti-Jailbreak Guardrails, and Control Barrier Functions](/docs/foundations/agentic-robotics/safety-alignment-and-cbf-guardrails) (defense-in-depth bridge from semantic alignment and LTL anti-jailbreak guardrails to CBF-QP / HOCBF continuous-control safety filtering)
 - [RUA Robot-Arm MCP Sandbox](/docs/practices/robot-arm/rua-mcp-sandbox) (25 CPU-only unit tests verifying MCP JSON-RPC 2.0 contracts, braking speed limits, and `UNKNOWN_STATE` self-recovery)
 - [ReKep-Style 2D Relational Keypoint Constraint Optimization Sandbox](/docs/practices/robot-arm/rekep-constraint-sandbox) (11 CPU-only unit tests verifying $\mathrm{SE}(2)$ rigid attachment, anti-tunneling obstacle avoidance, and bounded backtrack monitoring)
 - [Robot arm series overview](/docs/practices/robot-arm/placeholder)

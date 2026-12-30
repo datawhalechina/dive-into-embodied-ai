@@ -218,6 +218,7 @@ python3 run_sandbox.py --experiment all --trace-out outputs/safety_trace.jsonl
 ## 5. 关联阅读与下一步 \{#references}
 
 - [物理安全工程与故障树分析](/docs/foundations/hardware/physical-safety-and-fault-trees)（理论主源：标准演进、§2.3 示例算例、STO / SS1 双链路、FTA 与五阶段真机验收签核表）
+- [RUA 第 8 章：安全对齐、抗越狱护栏与控制屏障函数](/docs/foundations/agentic-robotics/safety-alignment-and-cbf-guardrails)（从语义对齐、LTL 抗越狱护栏到 CBF-QP / HOCBF 连续控制安全滤波的纵深防御衔接）
 - [RUA 机械臂 MCP 沙盒实战](/docs/practices/robot-arm/rua-mcp-sandbox)（25 项纯 CPU 单测，验证 MCP JSON-RPC 2.0 契约、制动限速与 `UNKNOWN_STATE` 自恢复）
 - [ReKep 风格 2D 关系关键点约束优化沙盒](/docs/practices/robot-arm/rekep-constraint-sandbox)（11 项纯 CPU 单测，验证 $\mathrm{SE}(2)$ 刚体附着、防隧穿避障与有界回溯监控）
 - [机械臂系列总览](/docs/practices/robot-arm/placeholder)

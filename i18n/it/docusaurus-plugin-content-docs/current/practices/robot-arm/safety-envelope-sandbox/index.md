@@ -218,6 +218,7 @@ python3 run_sandbox.py --experiment all --trace-out outputs/safety_trace.jsonl
 ## 5. Letture correlate e passi successivi \{#references}
 
 - [Ingegneria della sicurezza fisica e analisi ad albero dei guasti](/docs/foundations/hardware/physical-safety-and-fault-trees) (fonte teorica principale: evoluzione delle norme, esempi numerici §2.3, doppia catena STO / SS1, FTA e scheda di accettazione su hardware reale in cinque fasi)
+- [RUA Capitolo 8: Allineamento alla sicurezza, barriere anti-jailbreak e funzioni barriera di controllo](/docs/foundations/agentic-robotics/safety-alignment-and-cbf-guardrails) (raccordo di difesa in profondità dall'allineamento semantico e dalle barriere LTL anti-jailbreak fino al filtraggio di sicurezza continuo CBF-QP / HOCBF)
 - [Sandbox MCP per RUA su bracci robotici](/docs/practices/robot-arm/rua-mcp-sandbox) (25 unit test su sola CPU per verificare contratti MCP JSON-RPC 2.0, limitazione con distanza di frenata e auto-ripristino da `UNKNOWN_STATE`)
 - [Sandbox di ottimizzazione a vincoli relazionali sui punti chiave 2D in stile ReKep](/docs/practices/robot-arm/rekep-constraint-sandbox) (11 unit test su sola CPU per verificare attacco rigido $\mathrm{SE}(2)$, evitamento ostacoli anti-tunneling e monitoraggio con backtracking limitato)
 - [Serie bracci robotici](/docs/practices/robot-arm/placeholder)
