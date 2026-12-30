@@ -80,4 +80,4 @@ You do not need a complete classical control theory background before starting t
 - Experience with [Getting started with MuJoCo](/docs/foundations/simulation/mujoco), or at least an understanding of how a simulator steps forward.
 - If working with robot arms, a basic grasp of [Kinematics and coordinate transforms](/docs/foundations/robotics-and-ros2/kinematics_transform).
 
-If you want to get hands-on right away, start with [Actuators and PD control](/docs/practices/quadruped/cs123/pid-control) (currently in Chinese). That chapter runs single-joint closed-loop response, overshoot, damping, and steady-state error experiments, making it the best first building block for understanding controllers.
+If you want to get hands-on right away, start with [Actuators and PD control](/docs/practices/quadruped/cs123/pid-control). That chapter runs single-joint closed-loop response, overshoot, damping, and steady-state error experiments, making it the best first building block for understanding controllers.

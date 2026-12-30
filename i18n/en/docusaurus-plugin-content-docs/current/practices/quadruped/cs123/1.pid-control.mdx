@@ -1,0 +1,661 @@
+---
+sidebar_position: 1
+id: pid-control
+title: 1. Actuators & PD control
+description: "PID position control for a single-DoF joint: from motor models to your first control response curve in MuJoCo simulation."
+displayed_sidebar: practicesCs123CourseSidebar
+---
+
+import Figure from '@site/src/components/Figure';
+import DocTable from '@site/src/components/DocTable';
+
+# 1. Actuators & PD control
+
+## Chapter goals \{#本章目标}
+
+- Understand what position error, velocity error, the P gain, and the D gain each do
+- Stabilize a hinge joint in MuJoCo from any initial angle to a target angle
+- Plot a joint angle step-response curve and explain overshoot, underdamping, and steady-state error
+- Understand why almost all industrial actuators run PD / PID at the lowest layer
+
+## Prerequisites \{#前置阅读}
+
+- [Simulation & Visualization · Getting started with MuJoCo](/docs/foundations/simulation/mujoco)
+- For hands-on visual intuition, try [**Interactive mode**](/cs123/pd-playground) (the micro-lab page currently uses a Chinese UI)
+
+## 1.1 Actuators \{#11-执行器}
+
+An **actuator** is a core component of robotics and can be intuitively understood as the "muscles" of a system. Its job is to convert some form of energy (electrical, hydraulic, pneumatic, etc.) into physical motion, changing the state of the controlled plant (for example, enabling a robot to walk or grasp).
+
+### 1.1.1 Operating principles \{#111-工作原理}
+
+At a basic level, an actuator amplifies a low-power electrical command into mechanical motion and reports its actual state back to the controller via sensors. This breaks down into four steps:
+
+1. **Input signal**: An upper-level controller (PC, embedded MCU, or dedicated driver board) sends target values (position, velocity, or torque) to the actuator at a fixed rate, typically over PWM, CAN, EtherCAT, or similar buses.
+2. **Energy conversion**: Internal mechanisms amplify the input signal and convert it into another form of energy—electric motors convert current through magnetic fields into torque, hydraulic cylinders convert oil pressure into thrust, and pneumatic muscles convert air pressure into contraction force.
+3. **Mechanical output**: The output appears as linear displacement, rotation angle, force, or torque acting directly on a joint, wheel, or end effector.
+4. **Feedback loop**: Almost all modern actuators integrate encoders, current sensors, or torque sensors to feed the actual state back to the controller, closing the control loop.
+
+<Figure
+  caption="Actuator workflow: input signal → energy conversion → mechanical output → feedback loop"
+  width={800}>
+
+![Actuator workflow: input signal → energy conversion → mechanical output → feedback loop](@site/docs/practices/quadruped/cs123/figs/actuator-workflow.webp)
+
+</Figure>
+
+### 1.1.2 Actuator types \{#112-执行器分类}
+
+By energy source, common actuators fall into three main categories, as shown in [Table 1](#tab-actuator-types):
+
+<DocTable id="tab-actuator-types" caption="Three main categories of actuators by energy source">
+
+| Category | Examples | Typical applications | Characteristics |
+|---|---|---|---|
+| Electric | Brushed DC, **Brushless DC (BLDC)**, Stepper | Robot arms, legged robots, drones | High control precision and fast response; the dominant choice in embodied AI |
+| Hydraulic | Boston Dynamics Atlas | Heavy loads, high impact/burst power | Highest power density, but expensive, prone to oil leaks, and noisy |
+| Pneumatic | Soft grippers, McKibben artificial muscles | Compliant manipulation, bio-inspired robots | Lightweight, inexpensive, intrinsically compliant, but poor control precision |
+
+</DocTable>
+
+**Electric actuators** are mechanically simple, precise, and responsive. Combined with encoders and modern current loops, they achieve millisecond-scale position, velocity, and torque control, making them the clear standard across embodied AI from robot arms to legged robots.
+
+**Hydraulic actuators** drive pistons using high-pressure fluid, achieving an order of magnitude higher power density than electric motors and withstanding heavy loads and transient impacts. The trade-offs are high system complexity, cost, leakage risk, and noise—making them common mainly on platforms like Atlas that prioritize extreme power density.
+
+**Pneumatic actuators** run on compressed air, offering intrinsic compliance, low cost, and low weight for soft grasping and artificial muscles. However, air compressibility degrades closed-loop precision, making sub-millimeter positioning difficult.
+
+Electric actuators are further divided into brushed DC, brushless DC (BLDC), stepper, and servo motors. Among them, BLDC motors have become the first choice in modern robotics thanks to high efficiency, long service life, and low maintenance, as shown in [Figure 2](#fig-electric-actuators):
+
+<Figure
+  id="fig-electric-actuators"
+  caption="Overview of common electric actuators"
+  width={800}>
+
+![Overview of common electric actuators](@site/docs/practices/quadruped/cs123/figs/electric-actuators.webp)
+
+</Figure>
+
+### 1.1.3 Gearboxes \{#113-齿轮箱}
+
+A **gearbox**, often called a **reducer** or transmission in robotics and mechanical engineering, can be thought of intuitively as a robot's **multi-speed bicycle gear system**.
+
+It sits between the power source (such as a motor) and the driven output (such as a manipulator joint or wheel), meshing gears of different sizes to trade rotational speed for torque.
+
+Robots almost always need a gearbox because typical motors like BLDCs "spin fast with low torque" (thousands of RPM and tenths of a N·m), whereas joints require "slower, stronger motion" (tens of rad/s and several to tens of N·m). Bridging the two requires the conversion below:
+
+$$
+\begin{equation}\label{eq:gear_ratio}
+\tau_{out} = N\,\eta\,\tau_{motor},\qquad \omega_{out} = \frac{\omega_{motor}}{N},\qquad I_{reflected} = N^2\,I_{motor}
+\end{equation}
+$$
+
+<Figure
+  caption="Gear transmission animation: the driving and driven gears counter-rotate at a fixed ratio, yielding slower but higher-torque output"
+  width={640}>
+
+![Gear transmission animation: the driving and driven gears counter-rotate at a fixed ratio, yielding slower but higher-torque output](@site/docs/practices/quadruped/cs123/figs/gear-ratio-demo.gif)
+
+</Figure>
+
+Where the symbols denote:
+
+- $\tau_{motor}, \omega_{motor}$: motor-side output torque (N·m) and angular velocity (rad/s)
+- $\tau_{out}, \omega_{out}$: joint-side torque and angular velocity after gearbox reduction
+- $N$: **Gear ratio**, the ratio of motor speed to joint speed; common robot joints range from 6:1 to 160:1
+- $\eta$: **Transmission efficiency**, output power divided by input power; roughly 90% for planetary gearboxes and 70–80% for harmonic drives (strain-wave gears)
+- $I_{motor}$: rotor moment of inertia (kg·m²)
+- $I_{reflected}$: **Reflected inertia**, the rotor inertia seen at the joint side after amplification by the gearbox
+
+A gearbox with ratio $N$ multiplies torque by $N$ and divides speed by $N$.
+
+## 1.2 Control systems \{#12-控制系统}
+
+**Control** is a general concept describing how we intervene in a system's inputs so its output reaches a desired state. In other words, it answers: "What commands should we send to the actuators so the physical system behaves the way we want?" Common architectures include open-loop control and closed-loop control, the latter also known as feedback control because it adjusts inputs using real-time measurements of system state.
+
+### 1.2.1 Open-loop control \{#121-开环控制}
+
+In **open-loop control**, the control command depends only on the desired target $q_d$ and time $t$, without reading the system's current state $q$, as shown in Eq. $\eqref{eq:open_loop}$:
+
+$$
+\begin{equation}\label{eq:open_loop}
+u(t) = f(q_d, t)
+\end{equation}
+$$
+
+Household washing machines, microwave ovens, and stepper motors driven by a fixed pulse sequence are classic examples—the command sequence is hardcoded in advance, and where the output actually lands does not alter subsequent commands.
+
+<Figure
+  caption="Open-loop control: commands flow one way with no state feedback from the output"
+  width={800}>
+
+![Open-loop control: commands flow one way with no state feedback from the output](@site/docs/practices/quadruped/cs123/figs/open-loop-control.webp)
+
+</Figure>
+
+The main advantage of open-loop control is **simplicity**—no sensors are needed to close a feedback path. Its drawback is **complete inability to adapt to disturbances**: if a robot arm receives an open-loop command to "rotate to 90°" and encounters friction, an unexpected payload, or an obstacle, it stops away from 90° and never corrects itself.
+
+### 1.2.2 Closed-loop control \{#122-闭环控制}
+
+In **closed-loop control** (also called **feedback control**), the control input is computed in real time from the measured error $e = q_d - q$, as shown in Eq. $\eqref{eq:closed_loop}$:
+
+$$
+\begin{equation}\label{eq:closed_loop}
+u(t) = g\bigl(e(t)\bigr)
+\end{equation}
+$$
+
+At every sampling period, sensors measure the current $q$, the controller computes $e$ and outputs $u$, the actuator applies $u$ to the plant, and on the next tick the sensors measure again—closing the loop **Controller → Actuator → Plant → Sensor → Controller**.
+
+<Figure
+  caption="Closed-loop control: sensors feed the measured state back so the controller can correct errors"
+  width={800}>
+
+![Closed-loop control: sensors feed the measured state back so the controller can correct errors](@site/docs/practices/quadruped/cs123/figs/closed-loop-control.webp)
+
+</Figure>
+
+The defining capability of closed-loop control is **self-correction**. Regardless of where a disturbance comes from—an extra 1 kg payload, battery voltage sag, or a bump against a table—as long as it causes a nonzero error $e \ne 0$, the controller senses and corrects it on the very next cycle.
+
+Both Bang-Bang control and PID control discussed next belong to closed-loop control; they differ in how $g(\cdot)$ is defined. Bang-Bang looks only at the sign of the error, whereas PID incorporates the error's magnitude, past history, and rate of change into a richer feedback law.
+
+## 1.3 Bang-Bang control \{#13-bang-bang-控制}
+
+**Bang-Bang control** (also known as on-off or two-position control) is the simplest form of closed-loop control, defined by Eq. $\eqref{eq:bang_bang}$:
+
+$$
+\begin{equation}\label{eq:bang_bang}
+\tau(t) = \tau_{max}\,\mathrm{sign}\bigl(e(t)\bigr),\qquad e(t) = q_d - q(t)
+\end{equation}
+$$
+
+<Figure
+  caption="Bang-Bang control: switching between ±τ_max solely by error sign creates a limit cycle across the target"
+  width={800}>
+
+![Bang-Bang control: switching between ±τ\_max solely by error sign creates a limit cycle across the target](@site/docs/practices/quadruped/cs123/figs/bang-bang-control.webp)
+
+</Figure>
+
+Bang-Bang logic looks solely at the sign of $e$ and ignores its magnitude: if the joint is to the left of the target ($e > 0$), pull right at full torque $\tau = +\tau_{max}$; if it is to the right ($e < 0$), pull left at full torque $\tau = -\tau_{max}$; only at $e = 0$ is $\tau = 0$.
+
+Like driving with a gas pedal and a brake pedal that you either floor or release completely, every time the system crosses the target, the actuator snaps from $+\tau_{max}$ to $-\tau_{max}$ in an instant—often producing a sharp mechanical clunk ("Bang!"), which gives the controller its name.
+
+Crude as it sounds, as long as the plant is sufficiently "slow," Bang-Bang is the cheapest and most reliable solution. A home air conditioner is a classic example: room temperature drops below the setpoint → turn compressor on → heats/cools past the setpoint by a degree or two → turn compressor off → drifts back → repeat. Because the cycle spans minutes, we barely notice the small swings while saving on sensors and tuning.
+
+In short, **when the plant's response time is much longer than the switching chatter period, Bang-Bang is optimal**.
+
+In robotics, however, a lightweight joint has a mechanical time constant of tens of milliseconds while motor torque switches nearly instantaneously—inverting the timescale ratio. Consequently, Bang-Bang traps the joint in a **limit cycle** around the target: the joint never comes to rest, and current oscillates violently between $\pm\tau_{max}$, which is destructive for both mechanical wear and energy efficiency.
+
+<Figure
+  caption="Limit-cycle time response: the joint oscillates periodically around q_d with amplitude Δq"
+  width={800}>
+
+![Limit-cycle time response: the joint oscillates periodically around q\_d with amplitude Δq](@site/docs/practices/quadruped/cs123/figs/bang-bang-limit-cycle.webp)
+
+</Figure>
+
+## 1.4 PID control \{#14-pid-控制}
+
+PID control (Proportional-Integral-Derivative control) is the most classic and widely used feedback algorithm in industrial control, given by Eq. $\eqref{eq:pid}$:
+
+$$
+\begin{equation}\label{eq:pid}
+\tau(t) = K_p\,e(t) + K_i\int_0^t e(s)\,ds + K_d\,\dot e(t),\qquad e(t) = q_d(t) - q(t)
+\end{equation}
+$$
+
+PID splits control into three terms corresponding to the present, past, and future of the error. Imagine driving a car and trying to stop precisely on a painted white line:
+
+**1. Proportional (P) — "Present error"**
+
+- **Logic**: Larger error produces larger output.
+- **Car analogy**: When 10 m from the line, press the throttle hard; at 1 m away, press gently.
+- **Drawback**: P alone cannot eliminate steady-state error. Very close to the line, the output shrinks so much that friction can stop the car short of the target.
+
+**2. Integral (I) — "Accumulated past error"**
+
+- **Logic**: As long as an error persists, the output keeps accumulating over time until the error reaches zero.
+- **Car analogy**: If the car stalls 10 cm short of the line, the integral term notices the persistent gap and gradually increases throttle until the car rolls onto the line.
+- **Drawback**: Prone to overshoot. Because the integral carries accumulated history, built-up effort may not unwind immediately upon reaching the line, pushing the car past it.
+
+**3. Derivative (D) — "Future error trend"**
+
+- **Logic**: Predicts where the error is heading. The faster the error is shrinking, the more "braking" resistance it applies.
+- **Car analogy**: Even if the car is still some distance from the line, if it is approaching rapidly (error decreasing quickly), the D term applies the brakes early to prevent overshooting.
+- **Drawback**: Sensitive to sensor noise. Noisy measurements cause sharp spikes in the derivative term.
+
+<Figure
+  caption="Three PID terms: how present (P), past (I), and future (D) shape the step response"
+  width={800}>
+
+![Three PID terms: how present (P), past (I), and future (D) shape the step response](@site/docs/practices/quadruped/cs123/figs/pid-three-terms.webp)
+
+</Figure>
+
+## 1.5 PD control \{#15-pd-控制}
+
+In industrial robotics, **the integral term is actually enabled quite rarely**. Reasons include integral windup, the physical spring-damper equivalence of PD, and gravity feedforward substitution—making PD control far more common in practice.
+
+### 1.5.1 Integral windup \{#151-积分饱和}
+
+**Integral windup** occurs when a persistent error cannot be cleared, causing the integral term to accumulate far beyond the actuator's physical limits. In pure math it is just a growing number, but in the physical world actuators have torque caps and environments have obstacles—if a joint gets blocked, the integral winds up until the obstruction suddenly clears, unleashing all stored effort at once.
+
+Imagine commanding a joint to 90° while a tabletop blocks it at 45°:
+
+- With **PD**, the joint exerts a bounded constant push (the P term acts like a stretched spring) and presses safely against the obstacle.
+- With **PID**, as long as the error persists, the I term keeps growing until the motor hits its hardware torque limit. The moment the obstacle is removed, the accumulated integral releases violently, flinging the joint—creating both hardware damage and human safety hazards.
+
+<Figure
+  caption="Integral windup: once an obstruction clears, accumulated I effort releases and causes violent overshoot"
+  width={800}>
+
+![Integral windup: once an obstruction clears, accumulated I effort releases and causes violent overshoot](@site/docs/practices/quadruped/cs123/figs/integral-windup.webp)
+
+</Figure>
+
+### 1.5.2 Spring-damper analogy \{#152-弹簧-阻尼器}
+
+Modern robot control places high value on compliance and safe physical interaction, and the PD law is strictly equivalent to a virtual spring-damper:
+
+$$
+\begin{equation}\label{eq:pd}
+\tau = K_p\,(q_d - q) + K_d\,(\dot q_d - \dot q)
+\end{equation}
+$$
+
+- $K_p$ corresponds to the virtual spring **stiffness**—larger $K_p$ makes the joint "stiffer";
+- $K_d$ corresponds to the **damping** coefficient—larger $K_d$ adds more viscous resistance during motion and suppresses oscillation.
+
+<Figure
+  caption="PD as a virtual spring-damper: K_p sets restoring stiffness and K_d sets damping, together shaping step response"
+  width={800}>
+
+![PD as a virtual spring-damper: K\_p sets restoring stiffness and K\_d sets damping, together shaping step response](@site/docs/practices/quadruped/cs123/figs/pd-spring-damper.webp)
+
+</Figure>
+
+This physical intuition aligns PD naturally with **impedance control**: to make a robot grasp objects gently like a human hand, simply lower $K_p$ and $K_d$ so the system behaves like a soft spring. Adding an integral term breaks this clean spring-damper equivalence.
+
+### 1.5.3 Replacing integral action with dynamics feedforward \{#153-动力学前馈替代积分}
+
+In classical control, the I term's primary job is removing steady-state error. In robot manipulators, the main source of steady-state error is gravity (pulling joints downward even near the target, leaving pure P slightly short). Rather than blindly integrating error to fight gravity, modern robotics computes the required compensation directly from a **dynamics model**. This is **computed torque control**, adding dynamics feedforward onto PD:
+
+$$
+\begin{equation}\label{eq:computed_torque}
+\tau = M(q)\,\ddot q_d + C(q,\dot q)\,\dot q_d + G(q) + K_p\,e + K_d\,\dot e
+\end{equation}
+$$
+
+- $G(q)$ is the gravity compensation term, directly canceling gravity at the current pose;
+- $M(q)\,\ddot q_d + C(q,\dot q)\,\dot q_d$ provides inertia and Coriolis feedforward.
+
+Once the physics model cancels steady-state bias directly, the integral term becomes unnecessary and would only add phase lag and instability.
+
+### 1.5.4 PD tuning \{#154-pd-调参}
+
+Even though PD has only two gains, $K_p$ and $K_d$, choosing them well is a subtle craft. They determine whether a joint oscillates (underdamped), settles as fast as possible without overshoot (critically damped), or creeps slowly (overdamped)—halving or doubling a gain can change settling time by an order of magnitude.
+
+Theoretical analysis gives a clean tuning guide. Model a single joint as a rigid body rotating about a fixed axis with moment of inertia $I$, ignoring gravity and friction. Its equation of motion is Eq. $\eqref{eq:joint_dynamics}$:
+
+$$
+\begin{equation}\label{eq:joint_dynamics}
+I\,\ddot q = \tau
+\end{equation}
+$$
+
+where $\tau$ is total torque on the joint—simply the PD controller output here. Substituting $\tau = K_p\,(q_d - q) + K_d\,(\dot q_d - \dot q)$ for a stationary target ($\dot q_d = 0$) yields Eq. $\eqref{eq:pd_dynamics}$:
+
+$$
+\begin{equation}\label{eq:pd_dynamics}
+I\,\ddot q = -K_p\,(q - q_d) - K_d\,\dot q
+\end{equation}
+$$
+
+Rearranging gives a standard second-order linear system, Eq. $\eqref{eq:pd_second_order}$:
+
+$$
+\begin{equation}\label{eq:pd_second_order}
+I\,\ddot q + K_d\,\dot q + K_p\,(q - q_d) = 0
+\end{equation}
+$$
+
+This matches the classic spring-damper equation from physics:
+
+- $K_p$ is the **spring stiffness**—pulling the joint back toward $q_d$; larger means "stiffer."
+- $K_d$ is the **damping coefficient**—dissipating kinetic energy; larger means "more viscous."
+
+From this we read off two fundamental control parameters in Eq. $\eqref{eq:omega_zeta}$:
+
+$$
+\begin{equation}\label{eq:omega_zeta}
+\omega_n = \sqrt{\frac{K_p}{I}},\qquad \zeta = \frac{K_d}{2\sqrt{K_p\,I}}
+\end{equation}
+$$
+
+$\omega_n$ is the **natural frequency** (how fast the system tends to respond), and $\zeta$ is the **damping ratio** (how well oscillations are suppressed):
+
+| $\zeta$ | Regime | Intuition |
+|---|---|---|
+| $\zeta < 1$ | Underdamped | Overshoots target and oscillates back and forth |
+| $\zeta = 1$ | Critically damped | Fastest response without overshoot |
+| $\zeta > 1$ | Overdamped | No oscillation, but sluggish |
+
+In short, a straightforward tuning recipe is to first choose $K_p$ for the desired speed of response, then set $K_d = 2\zeta\sqrt{K_p I}$ with $\zeta \in [0.7, 1.0]$ for a fast, non-oscillatory response.
+
+## 1.6 MuJoCo implementation \{#16-mujoco-实现}
+
+Enough theory—let's run $\tau = K_p\,(q_d - q) + K_d\,(\dot q_d - \dot q)$ in MuJoCo. First we will use MuJoCo's built-in `position` actuator, then implement PD manually on a `motor` actuator to inspect the individual effects of $K_p$ and $K_d$.
+
+### 1.6.1 Actuator models \{#161-执行器模型}
+
+MuJoCo uses `<actuator>` tags to translate control signals `ctrl[i]` into generalized forces at joints. Three common patterns apply to single-joint control:
+
+| Tag | Meaning of `ctrl[i]` | Internal computation |
+|---|---|---|
+| `<motor>` | Direct joint torque $\tau$ | No feedback; we implement PD in Python |
+| `<position kp=.. kv=..>` | Target position $q_d$ | Computes $\tau = k_p(q_d - q) - k_v \dot q$ internally |
+| `<velocity kv=..>` | Target velocity $\dot q_d$ | Computes $\tau = k_v(\dot q_d - \dot q)$ internally |
+
+- Use `motor` + custom feedback when you want to **inspect each PD term** and plot clean curves.
+- Use `position` when you just want a joint to track target angles reliably (the shortest setup, and the most common configuration for Pupper and robot arms).
+- `velocity` is more common for wheeled bases and speed loops.
+
+In this chapter we test both: first `position`, then `motor` + manual PD to isolate $K_p$ and $K_d$.
+
+### 1.6.2 Single-pendulum PD \{#162-单摆-pd}
+
+Let's build a minimal working PD example with two files: `pendulum.xml` for physics and `pd_single_joint.py` for writing `ctrl`. We intentionally define both actuator styles in the same MJCF file and toggle between them in Python so you can verify firsthand that MuJoCo's built-in `position` actuator and manual `motor` + PD are identical.
+
+Save the following as `pendulum.xml`: a 0.5 m link hangs via a hinge joint in the world frame, rotating about the $y$-axis under downward gravity. Two actuators are declared in `<actuator>`:
+
+- `pos_act` (Option A): MuJoCo's built-in PD with `kp / kv`.
+- `tor_act` (Option B): pure torque channel where Python computes PD.
+
+```xml
+<mujoco model="single_pendulum">
+  <!-- Gravity points downward along -z; timestep=0.002 advances physics every 2 ms -->
+  <option gravity="0 0 -9.81" timestep="0.002"/>
+
+  <worldbody>
+    <!-- Body origin at world (0,0,1); joint has no pos, so it sits at this origin -->
+    <body name="link" pos="0 0 1">
+      <!-- Hinge rotates only around y-axis; damping is passive joint damping, not controller Kd -->
+      <joint name="hinge" type="hinge" axis="0 1 0" damping="0.02"/>
+      <!-- fromto is in body-local coordinates: capsule centerline runs 0.5 m downward -->
+      <geom type="capsule" fromto="0 0 0 0 0 -0.5" size="0.04" mass="1"/>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <!-- Option A: position actuator. ctrl[0] takes target angle q_des; kp=Kp, kv=Kd velocity damping -->
+    <position name="pos_act" joint="hinge" kp="20" kv="1" ctrlrange="-3.14 3.14"/>
+
+    <!-- Option B: motor actuator. ctrl[1] takes raw torque tau computed by PD in Python -->
+    <motor    name="tor_act" joint="hinge" ctrlrange="-5 5"/>
+  </actuator>
+</mujoco>
+```
+
+The Python script `pd_single_joint.py` runs a three-step loop: read `qpos / qvel` → compute PD → write `ctrl`, then call `mj_step`. `use_motor` at the top selects the mode (default `True`, Option B); in that mode we zero out `pos_act`'s gains so both actuators do not stack torques on the same joint.
+
+```python
+from pathlib import Path
+import time
+
+import mujoco
+import mujoco.viewer
+import numpy as np
+
+model = mujoco.MjModel.from_xml_path(str(Path(__file__).with_name("pendulum.xml")))
+data = mujoco.MjData(model)
+
+q_des = 0.8           # Target angle (rad), ~45.8 deg; tracked by both position actuator and manual PD
+Kp, Kd = 20.0, 1.0    # Manual PD proportional/derivative gains, matching XML kp/kv for comparison
+
+use_motor = True      # True: write ctrl[1] (manual PD via motor); False: write ctrl[0] (position actuator)
+
+if use_motor:
+    # Both pos_act and tor_act exist in the MJCF.
+    # Zero out pos_act so it does not add built-in PD torque on top of our manual PD torque.
+    pos_act_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_ACTUATOR, "pos_act")
+    model.actuator_gainprm[pos_act_id, :] = 0.0  # Clear position actuator kp gain
+    model.actuator_biasprm[pos_act_id, :] = 0.0  # Clear position actuator kv/bias terms
+
+log = []
+with mujoco.viewer.launch_passive(model, data) as viewer:
+    while viewer.is_running() and data.time < 8.0:
+        step_start = time.time()
+
+        q = data.qpos[0]     # Current hinge angle q (single joint in XML)
+        dq = data.qvel[0]    # Current hinge angular velocity dq/dt
+
+        if use_motor:
+            # Motor mode: compute tau = Kp(q_des - q) + Kd(0 - dq) manually.
+            # Desired velocity is 0 so the pendulum settles at the target angle.
+            tau = Kp * (q_des - q) + Kd * (0.0 - dq)
+            data.ctrl[1] = np.clip(tau, -5.0, 5.0)   # Write tor_act; matches XML ctrlrange="-5 5"
+        else:
+            # Position mode: send only target angle; MuJoCo applies internal kp/kv PD torque.
+            data.ctrl[0] = q_des                      # Write pos_act; bounded by ctrlrange="-3.14 3.14"
+
+        mujoco.mj_step(model, data)
+        viewer.sync()
+        log.append((data.time, q, dq, data.ctrl.copy()))
+
+        # Pace simulation to wall-clock time so the viewer runs in real time
+        dt_left = model.opt.timestep - (time.time() - step_start)
+        if dt_left > 0:
+            time.sleep(dt_left)
+```
+
+Save the XML as `pendulum.xml` and the Python script as `pd_single_joint.py` in the same directory, then run:
+
+macOS:
+
+```bash
+mjpython pd_single_joint.py
+```
+
+Linux / Windows:
+
+```bash
+python pd_single_joint.py
+```
+
+The viewer opens and the pendulum swings up from vertical to settle near $q_d \approx 0.8$ rad—our first closed-loop response.
+
+<div align="center">
+
+![Single-pendulum PD response](@site/docs/practices/quadruped/cs123/figs/pd_single_joint.gif)
+
+*With $K_p=20,\ K_d=1$, steady state sits slightly below $q_d$; that offset is the steady-state error examined in [§1.6.4](/docs/practices/quadruped/cs123/pid-control#164-实验扰动误差).*
+
+</div>
+
+### 1.6.3 Experiment: Gain response \{#163-实验增益响应}
+
+Looking at just a single curve with $K_p=20,\ K_d=1$ in [§1.6.2](/docs/practices/quadruped/cs123/pid-control#162-单摆-pd), $K_p$ and $K_d$ still feel like arbitrary knobs. Next, we hold $K_p$ fixed and sweep $K_d$ across underdamped, near-critical, and overdamped regimes to see each knob's role clearly.
+
+Save the following script as `pd_experiments.py` alongside `pendulum.xml`. It runs headless physics and generates the plots for Experiments 1 and 2:
+
+```python
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+import mujoco
+import numpy as np
+
+q_des = 0.8
+
+
+def make_model():
+    # Reload a fresh model per run so state/parameters never leak across experiments.
+    model = mujoco.MjModel.from_xml_path(str(Path(__file__).with_name("pendulum.xml")))
+
+    # Use the motor channel for manual PD; disable the XML position actuator
+    # so two controllers do not stack torque on the same joint.
+    pos_act_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_ACTUATOR, "pos_act")
+    model.actuator_gainprm[pos_act_id, :] = 0.0  # Clear position actuator kp
+    model.actuator_biasprm[pos_act_id, :] = 0.0  # Clear position actuator kv/bias
+    return model
+
+
+def run_pd(Kp, Kd, disturbance=False):
+    model = make_model()
+    data = mujoco.MjData(model)
+    ts, qs = [], []  # Record time and angle for plotting
+
+    while data.time < 8.0:
+        q = data.qpos[0]   # Current joint angle
+        dq = data.qvel[0]  # Current joint angular velocity
+
+        # Manual PD: desired velocity is 0, so D term is Kd * (0 - dq).
+        tau = Kp * (q_des - q) + Kd * (0.0 - dq)
+
+        # Write motor ctrl[1]; clip matches XML ctrlrange="-5 5".
+        data.ctrl[1] = np.clip(tau, -5.0, 5.0)
+
+        # Used in Experiment 2: apply constant external torque after 3 s to inspect steady-state error.
+        data.qfrc_applied[0] = 2.0 if disturbance and data.time > 3.0 else 0.0
+
+        mujoco.mj_step(model, data)
+        ts.append(data.time)
+        qs.append(data.qpos[0])
+
+    return np.array(ts), np.array(qs)
+
+
+plt.figure(figsize=(8, 4))
+# Experiment 1: hold Kp fixed and sweep Kd across underdamped / near-critical / overdamped regimes.
+for Kd, label in [(0.5, "A: Kd=0.5"), (12.0, "B: Kd=12"), (40.0, "C: Kd=40")]:
+    t, q = run_pd(Kp=40.0, Kd=Kd)
+    plt.plot(t, q, label=label)
+plt.axhline(q_des, linestyle="--", color="black", label="target")
+plt.xlabel("time (s)")
+plt.ylabel("q (rad)")
+plt.legend()
+plt.grid(True)
+plt.tight_layout()
+plt.savefig("pd_kd_sweep.png", dpi=200)
+
+plt.figure(figsize=(8, 4))
+# Experiment 2: apply a constant disturbance and compare pure P vs. PD steady-state error.
+for Kd, label in [(0.0, "P only"), (1.0, "PD")]:
+    t, q = run_pd(Kp=20.0, Kd=Kd, disturbance=True)
+    plt.plot(t, q, label=label)
+plt.axhline(q_des, linestyle="--", color="black", label="target")
+plt.axvline(3.0, linestyle=":", color="gray", label="disturbance")
+plt.xlabel("time (s)")
+plt.ylabel("q (rad)")
+plt.legend()
+plt.grid(True)
+plt.tight_layout()
+plt.savefig("pd_disturbance_error.png", dpi=200)
+```
+
+Run:
+
+```bash
+python pd_experiments.py
+```
+
+Experiment 1 tests three parameter sets:
+
+| Case | $K_p$ | $K_d$ | Expected $\zeta$ | Observed behavior |
+|---|---|---|---|---|
+| A Underdamped | 40 | 0.5 | ≈ 0.04 | Overshoots and oscillates repeatedly |
+| B Near-critical | 40 | 12 | ≈ 0.95 | Settles fastest with minimal overshoot |
+| C Overdamped | 40 | 40 | ≈ 3.16 | Rises monotonically, but slowly |
+
+(Estimating $\zeta$ via $I \approx m L^2/3 \approx 0.083$; use MuJoCo's `mj_fullM` for exact inertia.)
+
+<Figure
+  caption="Experiment 1: single-pendulum response curves with fixed Kp=40 and varying Kd"
+  width={800}>
+
+![Experiment 1: single-pendulum response curves with fixed Kp=40 and varying Kd](@site/docs/practices/quadruped/cs123/figs/pd-kd-sweep.webp)
+
+</Figure>
+
+Comparing the three curves highlights three key lessons:
+
+1. **$K_p$ sets the scale of restoring torque.** $K_p$ must first be large enough to counter gravitational torque $\tau_g = m g L/2 \cdot \sin q_d$ so the pendulum reaches near $q_d$; even then, a steady-state offset remains—addressed in [§1.6.4](/docs/practices/quadruped/cs123/pid-control#164-实验扰动误差), and tuning $K_d$ does not remove it.
+2. **$K_d$ is active controller damping, distinct from MJCF `damping`.** The latter is passive physical joint damping defined in XML, independent of the controller. Keep XML `damping` small when isolating the effect of $K_d$.
+3. **Excessive $K_p$ breaks simulation before real hardware.** If high-frequency noise or divergence appears above a certain $K_p$, `timestep` can no longer resolve $\omega_n = \sqrt{K_p / I}$—the PD formula itself isn't wrong; lowering `timestep` or reducing $K_p$ fixes it.
+
+### 1.6.4 Experiment: Disturbance steady-state error \{#164-实验扰动误差}
+
+Experiment 2 uses the same `pd_experiments.py`, adding a constant external torque after 3 s:
+
+```python
+data.qfrc_applied[0] = 2.0 if disturbance and data.time > 3.0 else 0.0
+```
+
+<Figure
+  caption="Experiment 2: applying a constant disturbance at 3 s leaves a steady-state error for both P and PD"
+  width={800}>
+
+![Experiment 2: applying a constant disturbance at 3 s leaves a steady-state error for both P and PD](@site/docs/practices/quadruped/cs123/figs/pd-disturbance-error.webp)
+
+</Figure>
+
+Two distinct behaviors emerge:
+
+- **Pure P control** ($K_d = 0$): The joint settles at a **new offset position away from $q_d$**, separated by $\Delta q = \tau_{dist}/K_p$—the classic "steady-state error."
+- **PD control**: Reaches that same shifted equilibrium with less oscillation, but **the steady-state error remains**—because once the error becomes constant, the derivative term drops to zero and provides no extra corrective torque.
+
+Eliminating this offset requires adding an integral term $K_i \int (q_d - q)\,dt$, upgrading PD to PID. For this chapter, seeing firsthand why PD alone cannot reject a constant disturbance is the key takeaway.
+
+## Summary \{#小结}
+
+This chapter traced single-joint low-level feedback control along the path: Actuators → Control Systems → Bang-Bang → PID → PD → MuJoCo Implementation. Five key takeaways:
+
+- **Hardware shapes the second-order plant PD actually controls.** Motor datasheets list rotor torque, speed, and inertia, but PD tuning sees the gearbox-amplified reflected inertia $N^2 I_{motor}$. Quasi-direct drive (QDD) and high-ratio harmonic drives behave very differently under PD—most sim-to-real mismatches stem from these physical numbers rather than the control equation.
+
+- **Bang-Bang → PID → PD form one continuous progression.** Bang-Bang uses only error sign and $\pm\tau_{max}$, inevitably causing limit cycles on fast robot joints; P scales output smoothly with error but leaves steady-state offset; I accumulates past error to remove offset; D predicts error rate to brake ahead of overshoot. The three terms address present, past, and future.
+
+- **Robotics favors PD over PID** for three reasons: integral windup creates sudden violent release hazards when an obstacle clears; PD maps cleanly to a virtual spring-damper for safe impedance/compliant control; and the dominant steady-state bias in manipulators (gravity) is better canceled accurately via dynamics feedforward than blind error integration.
+
+- **PD tuning treats the closed loop as a second-order oscillator:** $\omega_n = \sqrt{K_p / I}$ sets speed of response, and $\zeta = K_d / 2\sqrt{K_p I}$ sets damping. Pick $K_p$ for desired speed, then choose $K_d$ with $\zeta \in [0.7, 1.0]$; on physical robots, account further for friction, backlash, and loop latency.
+
+- **MuJoCo's `position` actuator runs an internal PD (`kp` / `kv`),** while `motor` + custom PD exposes each term clearly. Remember that `timestep` is the physics step rather than the control period—to match real hardware control rates, update `ctrl` once every $N$ physics steps.
+
+We can now drive a single-DoF joint smoothly to any target angle—the foundation for everything ahead. In [§5](/docs/practices/quadruped/cs123/gait-control) (currently in Chinese), we apply this exact PD loop across every joint of a quadruped to generate a trot gait; later RL and LLM chapters learn higher-level policies $\pi(q,\dot q,\dots)\to \tau$, typically sitting right on top of this same inner PD loop.
+
+## Reflection questions \{#思考}
+
+1. In Experiment 1 Case A ($K_p = 40, K_d = 0.5$), the response oscillates heavily. If you keep $K_p = 40$ and want near-critical damping, roughly what value of $K_d$ is needed? (Hint: estimate pendulum inertia with $I \approx m L^2 / 3$, then substitute into $K_d = 2\zeta\sqrt{K_p I}$.)
+
+2. A quasi-direct-drive (QDD) quadruped has gear ratio $N = 6$, while a collaborative robot arm uses a harmonic drive with $N = 100$, both with identical motor rotor inertia. What happens if you transfer the exact same $K_p, K_d$ directly between them, and why?
+
+3. [§1.5.2](/docs/practices/quadruped/cs123/pid-control#152-弹簧-阻尼器) calls $K_d$ the "damping coefficient," while [§1.6.3](/docs/practices/quadruped/cs123/pid-control#163-实验增益响应) emphasizes that "$K_d$ is not MJCF `damping`." How do these two "dampings" differ physically? Can increasing MJCF `damping` replace controller $K_d$?
+
+4. Since computed torque control cancels gravity steady-state error using dynamics feedforward, can every robot abandon the I term completely? In what scenarios is an integral term still necessary?
+
+5. `position` actuators and `motor` + manual PD are mathematically identical, yet debugging them feels very different. If you need to tell whether an overshoot came from excessive $K_p$, insufficient $K_d$, or torque saturation, which approach would you choose and why?
+
+## Hands-on lab \{#动手任务}
+
+We can now stabilize a single joint with PD. Lab 1 hooks that same PD controller onto Pupper's HFE joint and inspects it **in the frequency domain**—sweeping sinusoidal targets across frequencies to measure $\omega_n$ and $\zeta$ from [§1.5](/docs/practices/quadruped/cs123/pid-control#15-pd-控制) on a Bode plot and observe torque saturation flattening high-frequency response.
+
+<div align="center">
+
+![Lab 1 teaser: HFE tracking a 0.3 Hz sine wave](@site/docs/practices/quadruped/cs123/figs/lab1_hfe_sine.gif)
+
+*HFE joint tracking a 0.3 Hz sine target: left shows the Pupper single-leg response, right plots live amplitude and phase points onto the Bode diagram. At low frequencies $|G|\approx 1$ and phase $\approx 0$; at higher frequencies gain drops and phase approaches $-180°$—the frequency-domain fingerprint of $\omega_n$ and $\zeta$ from [§1.5](/docs/practices/quadruped/cs123/pid-control#15-pd-控制).*
+
+</div>
+
+Four tasks to complete:
+
+- [ ] Attach PD to the HFE joint in `shared/models/leg.xml` and hold a constant target $q_d = 0.3$
+- [ ] Read reflected inertia $I_\text{hfe}$ via `mj_fullM` and compute $K_d = 2\zeta\sqrt{K_p I}$ automatically with $\zeta = 0.7$
+- [ ] Sweep seven frequencies $f \in \{0.2, 0.5, 1, 2, 3, 5, 8\}$ Hz, log steady-state amplitude and phase lag, and plot a dual-axis magnitude/phase Bode diagram
+- [ ] Locate the $-3$ dB bandwidth—which pitfall from [§1.6.3](/docs/practices/quadruped/cs123/pid-control#163-实验增益响应) explains why the high-frequency curve departs from a first-order low-pass shape?
+
+See [`exercises/lab_1_pid_bode/`](https://github.com/datawhalechina/dive-into-embodied-ai/tree/master/codes/practices/quadruped/cs123/exercises/lab_1_pid_bode) for the starter code, tests, and submission checklist.
+
+## References \{#参考资料}
+
+- CS123 Lab 1: [Hello PD](https://github.com/cs123-stanford/cs123-stanford-2023/blob/main/docs/schedule/labs/fall-23/lab-1.rst)
+- MuJoCo Documentation · [Actuators](https://mujoco.readthedocs.io/en/stable/XMLreference.html#actuator)

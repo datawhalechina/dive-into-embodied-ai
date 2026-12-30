@@ -104,7 +104,7 @@ The quantitative baselines below trace strictly to [Pupper Locomotion](./locomot
 
 ## Scope Boundaries and Prerequisites {#prerequisites}
 
-This project focuses on training, inference, and complete experimentation on AMD platforms, and does not repeat **PD control, forward/inverse kinematics, or Pupper modeling and assembly**. If you have not completed those fundamentals yet, start with [Build a Quadruped from Scratch](/docs/practices/quadruped/cs123/intro) (currently in Chinese) and [Policy Training Basics](/docs/practices/quadruped/cs123/rl-gait) (currently in Chinese). Subsequent experiments reuse Pupper's simulation model, low-level control interfaces, visual perception, and language control directly.
+This project focuses on training, inference, and complete experimentation on AMD platforms, and does not repeat **PD control, forward/inverse kinematics, or Pupper modeling and assembly**. If you have not completed those fundamentals yet, start with [Build a Quadruped from Scratch](/docs/practices/quadruped/cs123/intro) (Ch. 0–2 translated; Ch. 3–8 currently in Chinese) and [Policy Training Basics](/docs/practices/quadruped/cs123/rl-gait) (currently in Chinese). Subsequent experiments reuse Pupper's simulation model, low-level control interfaces, visual perception, and language control directly.
 
 ## Recommended Learning Order {#learning-order}
 

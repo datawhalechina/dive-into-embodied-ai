@@ -1,0 +1,662 @@
+---
+sidebar_position: 1
+id: pid-control
+title: "1. Attuatori e controllo PD"
+description: "Controllo di posizione PID per un giunto a singolo grado di libertà: dal modello del motore alla prima curva di risposta in simulazione MuJoCo."
+displayed_sidebar: practicesCs123CourseSidebar
+---
+
+import Figure from '@site/src/components/Figure';
+import DocTable from '@site/src/components/DocTable';
+
+# 1. Attuatori e controllo PD
+
+## Obiettivi del capitolo \{#本章目标}
+
+- Comprendere che ruolo svolgono l'errore di posizione, l'errore di velocità, il guadagno P e il guadagno D
+- Riuscire a stabilizzare in MuJoCo un giunto `hinge` portandolo da qualsiasi angolo iniziale all'angolo desiderato
+- Saper tracciare la curva dell'angolo di giunto nel tempo e spiegare sovraelongazione, risposta sottosmorzata ed errore a regime
+- Capire perché in ambito industriale quasi tutti gli attuatori usano al livello più basso un controllore PD o PID
+
+## Letture propedeutiche \{#前置阅读}
+
+- [Simulazione e visualizzazione · Primi passi con MuJoCo](/docs/foundations/simulation/mujoco)
+- Per costruire un'intuizione ancora più immediata, puoi provare la [**Modalità interattiva**](/cs123/pd-playground) (la pagina del micro-laboratorio interattivo ha attualmente un'interfaccia in cinese)
+
+## 1.1 Attuatori \{#11-执行器}
+
+L'**attuatore** (*Actuator*) è un componente centrale della robotica e può essere pensato intuitivamente come il «muscolo» del sistema. Il suo compito principale è convertire una forma di energia (elettrica, idraulica, pneumatica, ecc.) in movimento fisico, modificando così lo stato del sistema controllato (ad esempio permettendo al robot di camminare o afferrare un oggetto).
+
+### 1.1.1 Principio di funzionamento \{#111-工作原理}
+
+Il principio di base di un attuatore consiste nell'amplificare un segnale elettrico di bassa potenza in un'azione meccanica, per poi restituire al controllore lo stato effettivo tramite sensori. Il processo si può scomporre in quattro fasi:
+
+1. **Segnale di ingresso**: il controllore di livello superiore (PC, MCU embedded o scheda driver dedicata) invia a frequenza fissa un riferimento (posizione, velocità o coppia) all'attuatore, tipicamente tramite protocolli come PWM, CAN o EtherCAT.
+2. **Conversione di energia**: il meccanismo interno dell'attuatore amplifica il segnale d'ingresso e lo converte in un'altra forma di energia — un motore elettrico trasforma la corrente in coppia tramite campo magnetico, un cilindro idraulico trasforma la pressione dell'olio in spinta, un muscolo pneumatico trasforma la pressione dell'aria in forza di contrazione.
+3. **Generazione dell'azione**: l'uscita si manifesta come spostamento, rotazione angolare, spinta o coppia, applicata direttamente a un giunto, una ruota o un organo terminale.
+4. **Anello di retroazione**: gli attuatori moderni integrano quasi sempre encoder, sensori di corrente o sensori di coppia che riportano lo stato effettivo al controllore, consentendo di chiudere l'anello di retroazione.
+
+<Figure
+  caption="Flusso di funzionamento di un attuatore: segnale di ingresso → conversione di energia → generazione dell'azione → anello di retroazione"
+  width={800}>
+
+![Flusso di funzionamento di un attuatore: segnale di ingresso → conversione di energia → generazione dell'azione → anello di retroazione](@site/docs/practices/quadruped/cs123/figs/actuator-workflow.webp)
+
+</Figure>
+
+### 1.1.2 Classificazione degli attuatori \{#112-执行器分类}
+
+In base alla fonte di energia, gli attuatori comuni si dividono in tre grandi categorie, riassunte nella [Tabella 1](#tab-actuator-types):
+
+<DocTable id="tab-actuator-types" caption="Tre grandi categorie di attuatori in base alla fonte di energia">
+
+| Categoria | Esempi tipici | Scenari tipici | Caratteristiche |
+|---|---|---|---|
+| Elettrici | CC a spazzole, **motore brushless CC (BLDC)**, passo-passo | Bracci robotici, robot legged, droni | Alta precisione di controllo, risposta rapida; scelta dominante nell'IA incarnata |
+| Idraulici | Boston Dynamics Atlas | Carichi pesanti, picchi di potenza elevati | Massima densità di potenza, ma costosi, soggetti a perdite d'olio e rumorosi |
+| Pneumatici | Pinze morbide, muscoli artificiali McKibben | Manipolazione cedevole, biomimetica | Leggeri, economici, intrinsecamente cedevoli, ma scarsa precisione di controllo |
+
+</DocTable>
+
+Gli **attuatori elettrici** hanno struttura semplice, elevata precisione di controllo e risposta rapida; abbinati a encoder e moderni anelli di corrente raggiungono controlli di posizione, velocità e coppia nell'ordine del millisecondo. Sono la scelta dominante assoluta nell'IA incarnata, dai bracci robotici ai robot quadrupedi e bipedi.
+
+Gli **attuatori idraulici** sfruttano olio ad alta pressione per spingere un pistone, raggiungendo una densità di potenza di un ordine di grandezza superiore ai motori elettrici e sopportando carichi gravosi e urti istantanei; il prezzo da pagare è un sistema complesso, costoso, soggetto a trafilamenti e rumoroso, diffuso ormai solo su piattaforme che estremizzano la densità di potenza come i modelli idraulici storici di Atlas.
+
+Gli **attuatori pneumatici** utilizzano aria compressa: sono intrinsecamente cedevoli, economici e leggeri, adatti a pinze morbide e muscoli biomimetici; tuttavia l'elevata comprimibilità dell'aria penalizza la precisione ad anello chiuso, rendendo difficile il posizionamento sub-millimetrico.
+
+Tra gli attuatori elettrici rientrano motori CC a spazzole, motori brushless CC (BLDC), motori passo-passo e servomotori; i motori BLDC, grazie all'elevata efficienza, alla lunga durata e alla ridotta manutenzione, sono la prima scelta nella robotica moderna, come illustrato in [Figura 2](#fig-electric-actuators):
+
+<Figure
+  id="fig-electric-actuators"
+  caption="Schema illustrativo dei principali attuatori elettrici"
+  width={800}>
+
+![Schema illustrativo dei principali attuatori elettrici](@site/docs/practices/quadruped/cs123/figs/electric-actuators.webp)
+
+</Figure>
+
+### 1.1.3 Riduttore (scatola ingranaggi) \{#113-齿轮箱}
+
+Il riduttore o scatola ingranaggi (*Gearbox* / *Reducer*), chiamato anche trasmissione, può essere immaginato intuitivamente come il **cambio a ingranaggi di una bicicletta**.
+
+La sua funzione principale è collegare la sorgente di potenza (il motore) all'elemento mosso (un giunto del braccio robotico o una ruota), modificando **velocità** e **coppia** attraverso l'ingranamento fisico di ruote dentate di dimensioni diverse.
+
+In robotica è quasi indispensabile perché motori comuni come i BLDC «girano velocissimi con coppia ridotta» (migliaia di RPM, decimi di N·m), mentre i giunti richiedono un moto «lento ma potente» (una decina di rad/s, da qualche N·m fino a decine di N·m), rendendo necessario un fattore di conversione:
+
+$$
+\begin{equation}\label{eq:gear_ratio}
+\tau_{out} = N\,\eta\,\tau_{motor},\qquad \omega_{out} = \frac{\omega_{motor}}{N},\qquad I_{reflected} = N^2\,I_{motor}
+\end{equation}
+$$
+
+<Figure
+  caption="Animazione di una trasmissione ad ingranaggi: la ruota motrice e la ruota condotta ruotano in senso opposto secondo un rapporto fisso; l'uscita gira più lentamente ma con coppia maggiore"
+  width={640}>
+
+![Animazione di una trasmissione ad ingranaggi: la ruota motrice e la ruota condotta ruotano in senso opposto secondo un rapporto fisso; l'uscita gira più lentamente ma con coppia maggiore](@site/docs/practices/quadruped/cs123/figs/gear-ratio-demo.gif)
+
+</Figure>
+
+Il significato dei simboli è il seguente:
+
+- $\tau_{motor}, \omega_{motor}$: coppia (N·m) e velocità angolare (rad/s) all'albero motore
+- $\tau_{out}, \omega_{out}$: coppia e velocità angolare al giunto dopo il riduttore
+- $N$: **rapporto di riduzione** (*Gear Ratio*), rapporto tra velocità angolare lato motore e lato giunto; nei giunti robotici varia tipicamente da 6:1 a 160:1
+- $\eta$: **rendimento di trasmissione** (*Efficiency*), rapporto potenza in uscita / potenza in ingresso; circa 90% per riduttori epicicloidali e circa 70–80% per un riduttore armonico
+- $I_{motor}$: momento d'inerzia del rotore del motore (kg·m²)
+- $I_{reflected}$: **inerzia riflessa** (*Reflected Inertia*), inerzia del rotore vista dal lato del giunto dopo l'amplificazione del riduttore
+
+Un riduttore con rapporto di riduzione $N$ amplifica idealmente la coppia di $N$ volte e riduce la velocità di $N$ volte.
+
+## 1.2 Sistemi di controllo \{#12-控制系统}
+
+Il **controllo** è il concetto generale che descrive come intervenire sull'ingresso di un sistema affinché la sua uscita raggiunga lo stato desiderato. In altre parole, risponde alla domanda: «Quale comando dobbiamo inviare all'attuatore per far sì che l'oggetto fisico si comporti come vogliamo?». Le strategie fondamentali si dividono in controllo ad anello aperto e controllo ad anello chiuso (detto anche controllo in retroazione, perché usa misure in tempo reale dello stato per correggere l'ingresso).
+
+### 1.2.1 Controllo ad anello aperto \{#121-开环控制}
+
+Nel **controllo ad anello aperto** (*Open-loop Control*), il comando dipende esclusivamente dal riferimento desiderato $q_d$ e dal tempo $t$, senza leggere lo stato attuale $q$ del sistema, come espresso dall'equazione $\eqref{eq:open_loop}$:
+
+$$
+\begin{equation}\label{eq:open_loop}
+u(t) = f(q_d, t)
+\end{equation}
+$$
+
+Lavatrici domestiche, forni a microonde e motori passo-passo pilotati con un numero fisso di impulsi sono esempi classici: la sequenza di comandi è fissata a priori nel programma e la posizione effettivamente raggiunta dall'uscita non influenza in alcun modo i comandi successivi.
+
+<Figure
+  caption="Controllo ad anello aperto: il comando procede in una sola direzione, senza ritorno dello stato dall'uscita"
+  width={800}>
+
+![Controllo ad anello aperto: il comando procede in una sola direzione, senza ritorno dello stato dall'uscita](@site/docs/practices/quadruped/cs123/figs/open-loop-control.webp)
+
+</Figure>
+
+Il vantaggio del controllo ad anello aperto è la **semplicità**, poiché non richiede sensori né un percorso di retroazione. Il suo limite è **l'incapacità di compensare qualsiasi disturbo esterno**: se un braccio riceve il comando ad anello aperto «ruota fino a 90°» ma incontra attrito, carico extra o un ostacolo, si fermerà lontano da 90° senza correggersi mai.
+
+### 1.2.2 Controllo ad anello chiuso \{#122-闭环控制}
+
+Il **controllo ad anello chiuso** (*Closed-loop Control*), detto anche **controllo in retroazione** (*Feedback Control*), calcola in tempo reale l'ingresso di controllo in base all'errore misurato $e = q_d - q$, come nell'equazione $\eqref{eq:closed_loop}$:
+
+$$
+\begin{equation}\label{eq:closed_loop}
+u(t) = g\bigl(e(t)\bigr)
+\end{equation}
+$$
+
+A ogni periodo di campionamento il sensore misura l'attuale $q$, il controllore calcola $e$ ed emette $u$, l'attuatore applica $u$ al sistema controllato e al passo successivo il sensore rileva il nuovo stato: il ciclo **controllore → attuatore → sistema controllato → sensore → controllore** chiude così l'anello.
+
+<Figure
+  caption="Controllo ad anello chiuso: il sensore rimanda indietro lo stato misurato e il controllore corregge di conseguenza"
+  width={800}>
+
+![Controllo ad anello chiuso: il sensore rimanda indietro lo stato misurato e il controllore corregge di conseguenza](@site/docs/practices/quadruped/cs123/figs/closed-loop-control.webp)
+
+</Figure>
+
+La capacità chiave dell'anello chiuso è **l'autocorrezione**: non importa quale sia la sorgente del disturbo — un carico aggiuntivo di 1 kg, un calo di tensione della batteria o un urto con il tavolo — finché genera uno scostamento $e \ne 0$ rispetto al riferimento, il controllore lo rileva al passo successivo e interviene per compensarlo.
+
+Sia il controllo Bang-Bang sia il controllo PID che vedremo tra poco appartengono al controllo ad anello chiuso; differiscono soltanto nella scelta della funzione $g(\cdot)$. Il Bang-Bang osserva unicamente il segno dell'errore, mentre il PID sfrutta ampiezza, storia passata e tendenza istantanea dell'errore per formare una legge di retroazione molto più raffinata.
+
+## 1.3 Controllo Bang-Bang (on-off) \{#13-bang-bang-控制}
+
+Il **controllo Bang-Bang** (detto anche controllo a due posizioni o on-off) è la forma più elementare di controllo ad anello chiuso, definita dall'equazione $\eqref{eq:bang_bang}$:
+
+$$
+\begin{equation}\label{eq:bang_bang}
+\tau(t) = \tau_{max}\,\mathrm{sign}\bigl(e(t)\bigr),\qquad e(t) = q_d - q(t)
+\end{equation}
+$$
+
+<Figure
+  caption="Controllo Bang-Bang: commuta tra ±τ_max guardando solo il segno dell'errore; attraversando il bersaglio il giunto entra in un ciclo limite"
+  width={800}>
+
+![Controllo Bang-Bang: commuta tra ±τ\_max guardando solo il segno dell'errore; attraversando il bersaglio il giunto entra in un ciclo limite](@site/docs/practices/quadruped/cs123/figs/bang-bang-control.webp)
+
+</Figure>
+
+La logica del Bang-Bang guarda solo il segno dell'errore $e$, ignorandone completamente l'ampiezza: se il giunto è a sinistra del bersaglio ($e > 0$), spinge al massimo verso destra con $\tau = +\tau_{max}$; se è a destra ($e < 0$), spinge al massimo verso sinistra con $\tau = -\tau_{max}$; se si trova esattamente sul bersaglio ($e = 0$), applica $\tau = 0$.
+
+È come guidare un'auto avendo acceleratore e freno solo binari: o giù a tavoletta, o completamente rilasciati. Ogni volta che il sistema attraversa il riferimento, l'attuatore commuta in un istante da $+\tau_{max}$ a $-\tau_{max}$, generando spesso un colpo secco meccanico all'inversione (*Bang!*), da cui il nome.
+
+Per quanto sembri rozzo, quando l'oggetto controllato è sufficientemente «lento», il Bang-Bang è la soluzione più economica e affidabile. Il climatizzatore domestico ne è l'esempio più intuitivo: temperatura sotto soglia → accendi il compressore → supera la soglia di uno o due gradi → spegni il compressore → la stanza si raffredda lentamente → scende sotto soglia → riaccendi. L'intero ciclo dura minuti e la lieve oscillazione termica passa inosservata, evitando sensori costosi e tarature complesse.
+
+In generale, **quando il tempo di risposta dell'impianto è molto maggiore del tempo di commutazione, il Bang-Bang funziona egregiamente**.
+
+Nel controllo robotico accade però l'opposto: un giunto leggero ha una costante di tempo meccanica di poche decine di millisecondi, mentre la coppia del motore commuta pressoché istantaneamente. Le due scale temporali si invertono e il Bang-Bang intrappola il giunto in un **ciclo limite** (*Limit Cycle*) attorno al bersaglio: il giunto non si ferma mai, mentre la corrente continua a rimbalzare tra $\pm\tau_{max}$, con effetti disastrosi su usura meccanica ed efficienza energetica.
+
+<Figure
+  caption="Andamento temporale del ciclo limite: il giunto oscilla periodicamente attorno a q_d con ampiezza Δq"
+  width={800}>
+
+![Andamento temporale del ciclo limite: il giunto oscilla periodicamente attorno a q\_d con ampiezza Δq](@site/docs/practices/quadruped/cs123/figs/bang-bang-limit-cycle.webp)
+
+</Figure>
+
+## 1.4 Controllo PID \{#14-pid-控制}
+
+Il controllo PID (*Proportional-Integral-Derivative Control*) è l'algoritmo in retroazione più diffuso e classico dell'ingegneria del controllo industriale, espresso dall'equazione $\eqref{eq:pid}$:
+
+$$
+\begin{equation}\label{eq:pid}
+\tau(t) = K_p\,e(t) + K_i\int_0^t e(s)\,ds + K_d\,\dot e(t),\qquad e(t) = q_d(t) - q(t)
+\end{equation}
+$$
+
+Il controllo PID si scompone in tre termini, ciascuno legato a una dimensione temporale dell'errore — presente, passato e futuro. Immaginiamo di guidare un'auto e di volerla arrestare esattamente su una linea bianca:
+
+**1. Proporzionale (Proportional, P) — «l'errore attuale»**
+
+- **Logica**: maggiore è l'errore, maggiore è l'azione di comando.
+- **In auto**: a 10 metri dalla linea premi forte sull'acceleratore; a 1 metro premi appena.
+- **Limite**: la sola azione P non elimina l'errore a regime. Quando l'auto è vicinissima alla linea, il comando diventa piccolissimo e l'attrito può fermare il veicolo prima di raggiungerla.
+
+**2. Integrale (Integral, I) — «l'errore accumulato nel passato»**
+
+- **Logica**: finché persiste un errore, l'uscita si accumula nel tempo finché l'errore non si annulla.
+- **In auto**: se l'auto resta bloccata 10 centimetri prima della linea, il termine integrale «si accorge» che l'errore continua a esistere e aumenta gradualmente la spinta finché le ruote non arrivano sulla linea bianca.
+- **Limite**: favorisce la **sovraelongazione** (*Overshoot*). Poiché l'integrale ha una sorta di inerzia di memoria, quando l'auto raggiunge finalmente la linea la spinta accumulata non si è ancora scaricata del tutto, facendola andare oltre.
+
+**3. Derivativo (Derivative, D) — «la tendenza futura dell'errore»**
+
+- **Logica**: anticipa la variazione dell'errore. Più velocemente l'errore diminuisce, maggiore è la «resistenza frenante» che genera.
+- **In auto**: anche se manca ancora distanza alla linea, se la velocità è troppo alta (cioè l'errore si sta riducendo molto rapidamente), il termine derivativo ordina di «rallentare in anticipo» o frenare per evitare di superare la linea.
+- **Limite**: è molto sensibile al rumore. Se la misura del sensore salta o vibra, la derivata produce oscillazioni violente nel comando.
+
+<Figure
+  caption="Scomposizione dei tre termini PID: effetto di presente (P), passato (I) e futuro (D) sulla risposta al gradino"
+  width={800}>
+
+![Scomposizione dei tre termini PID: effetto di presente \(P\), passato \(I\) e futuro \(D\) sulla risposta al gradino](@site/docs/practices/quadruped/cs123/figs/pid-three-terms.webp)
+
+</Figure>
+
+## 1.5 Controllo PD \{#15-pd-控制}
+
+Nella pratica robotica e industriale, **i casi in cui si attiva davvero il termine integrale non sono poi così frequenti**: tra saturazione integrale, equivalenza fisica molla-smorzatore e compensazione di gravità tramite feedforward dinamico, nella maggior parte dei giunti si preferisce il controllo PD.
+
+### 1.5.1 Saturazione integrale (integral windup) \{#151-积分饱和}
+
+La **saturazione integrale** (*Integral Windup*) si verifica quando un errore non riesce a ridursi per un tempo prolungato: il termine integrale continua a crescere fino a superare di gran lunga i limiti fisici dell'attuatore. Nei conti puramente matematici è solo un numero che diventa grande, ma nel mondo fisico i motori hanno una coppia massima e nell'ambiente ci sono ostacoli: se il giunto resta bloccato, l'integrale si carica senza controllo e si scarica tutto insieme nell'istante in cui l'ostacolo scompare.
+
+Immagina un giunto con riferimento a 90° che a 45° urta contro il bordo di un tavolo:
+
+- Con un **PD**, il giunto applica una spinta costante e limitata (il termine P si comporta come una molla tesa), appoggiandosi in sicurezza all'ostacolo.
+- Con un **PID**, finché l'errore resta bloccato l'integrale continua ad accumularsi, portando la coppia richiesta fino al tetto hardware del motore. Appena il tavolo viene spostato, tutta la carica accumulata si libera di colpo e il giunto scatta violentemente oltre il bersaglio, con rischi concreti sia per l'integrità del robot sia per la sicurezza delle persone.
+
+<Figure
+  caption="Saturazione integrale: alla rimozione dell'ostacolo l'integrale accumulato si scarica bruscamente causando una forte sovraelongazione"
+  width={800}>
+
+![Saturazione integrale: alla rimozione dell'ostacolo l'integrale accumulato si scarica bruscamente causando una forte sovraelongazione](@site/docs/practices/quadruped/cs123/figs/integral-windup.webp)
+
+</Figure>
+
+### 1.5.2 Modello molla-smorzatore \{#152-弹簧-阻尼器}
+
+La robotica moderna attribuisce grande importanza alla **cedevolezza** (*Compliance*) e alla sicurezza nell'interazione fisica. La legge PD equivale esattamente a un sistema «molla-smorzatore virtuale»:
+
+$$
+\begin{equation}\label{eq:pd}
+\tau = K_p\,(q_d - q) + K_d\,(\dot q_d - \dot q)
+\end{equation}
+$$
+
+- $K_p$ corrisponde alla **rigidezza** (*stiffness*) della molla virtuale: più è grande, più il giunto è «duro»;
+- $K_d$ corrisponde allo **smorzamento** (*damping*) dello smorzatore virtuale: più è grande, maggiore è la resistenza durante il moto e minore la tendenza a oscillare.
+
+<Figure
+  caption="Equivalente molla-smorzatore del PD: K_p determina la rigidezza di richiamo, K_d lo smorzamento; insieme modellano la risposta al gradino"
+  width={800}>
+
+![Equivalente molla-smorzatore del PD: K\_p determina la rigidezza di richiamo, K\_d lo smorzamento; insieme modellano la risposta al gradino](@site/docs/practices/quadruped/cs123/figs/pd-spring-damper.webp)
+
+</Figure>
+
+Questa intuizione fisica lega naturalmente il PD al **controllo di impedenza** (*Impedance Control*): per rendere un braccio robotico morbido al contatto come una mano umana basta abbassare $K_p$ e $K_d$. Introdurre un termine integrale distruggerebbe invece questa corrispondenza pulita con un elemento passivo molla-smorzatore.
+
+### 1.5.3 Feedforward dinamico al posto dell'azione integrale \{#153-动力学前馈替代积分}
+
+Nel controllo classico il compito principale del termine I è azzerare l'errore a regime, la cui fonte primaria in un braccio robotico è proprio la gravità (anche vicinissimo all'angolo desiderato, il peso tira verso il basso e un semplice controllo P resta sempre leggermente indietro). La robotica moderna non compensa la gravità accumulando ciecamente l'errore passato, ma la calcola analiticamente tramite il **modello dinamico**: è il **controllo a coppia calcolata** (*Computed Torque Control*), che aggiunge al PD un termine di feedforward dinamico:
+
+$$
+\begin{equation}\label{eq:computed_torque}
+\tau = M(q)\,\ddot q_d + C(q,\dot q)\,\dot q_d + G(q) + K_p\,e + K_d\,\dot e
+\end{equation}
+$$
+
+- $G(q)$ è il termine di compensazione della gravità, calcolato direttamente nella configurazione corrente per annullare la coppia gravitazionale;
+- $M(q)\,\ddot q_d + C(q,\dot q)\,\dot q_d$ è il feedforward legato a matrice d'inerzia e forze di Coriolis/centrifughe.
+
+Una volta assorbito l'errore a regime tramite un modello fisico accurato, il termine integrale diventa superfluo e introdurrebbe solo ritardo di fase e potenziale instabilità.
+
+### 1.5.4 Taratura del PD \{#154-pd-调参}
+
+Anche se la legge PD ha soltanto due parametri ($K_p$ e $K_d$), sceglierli bene è un'arte delicata. Da questa coppia dipende se il giunto oscillerà in regime sottosmorzato, raggiungerà il bersaglio nel modo più rapido possibile con smorzamento critico o procederà lentamente in regime sovrasmorzato: raddoppiare o dimezzare un guadagno può cambiare il tempo di risposta di un ordine di grandezza.
+
+Possiamo guidare la taratura partendo dal modello più semplice possibile di un singolo giunto: un corpo rigido di momento d'inerzia $I$ che ruota attorno a un asse fisso, trascurando gravità e attrito. La sua equazione dinamica è data dall'equazione $\eqref{eq:joint_dynamics}$:
+
+$$
+\begin{equation}\label{eq:joint_dynamics}
+I\,\ddot q = \tau
+\end{equation}
+$$
+
+dove $\tau$ è la coppia totale agente sul giunto — qui coincidente con l'uscita del controllore PD. Sostituendo $\tau = K_p\,(q_d - q) + K_d\,(\dot q_d - \dot q)$ con riferimento statico ($\dot q_d = 0$), si ottiene l'equazione dinamica ad anello chiuso $\eqref{eq:pd_dynamics}$:
+
+$$
+\begin{equation}\label{eq:pd_dynamics}
+I\,\ddot q = -K_p\,(q - q_d) - K_d\,\dot q
+\end{equation}
+$$
+
+Riordinando i termini riconosciamo immediatamente un sistema lineare del secondo ordine, mostrato nell'equazione $\eqref{eq:pd_second_order}$:
+
+$$
+\begin{equation}\label{eq:pd_second_order}
+I\,\ddot q + K_d\,\dot q + K_p\,(q - q_d) = 0
+\end{equation}
+$$
+
+È esattamente la stessa equazione dell'oscillatore meccanico molla-smorzatore della fisica di base:
+
+- $K_p$ è la **rigidezza della molla**: richiama il giunto verso $q_d$; più è grande, più il sistema è «rigido».
+- $K_d$ è il **coefficiente di smorzamento**: dissipa energia cinetica; più è grande, più il moto è «frenato».
+
+Da qui ricaviamo due grandezze fondamentali dell'ingegneria del controllo, riportate nell'equazione $\eqref{eq:omega_zeta}$:
+
+$$
+\begin{equation}\label{eq:omega_zeta}
+\omega_n = \sqrt{\frac{K_p}{I}},\qquad \zeta = \frac{K_d}{2\sqrt{K_p\,I}}
+\end{equation}
+$$
+
+$\omega_n$ è la **frequenza naturale** (quanto velocemente il sistema tende a oscillare) e $\zeta$ è il **coefficiente di smorzamento** (quanto le oscillazioni vengono smorzate), come riepilogato nella tabella seguente:
+
+| $\zeta$ | Comportamento | Intuizione |
+|---|---|---|
+| $\zeta < 1$ | Sottosmorzato (*underdamped*) | Supera il bersaglio e oscilla avanti e indietro |
+| $\zeta = 1$ | Smorzamento critico (*critical*) | Più veloce possibile senza sovraelongazione |
+| $\zeta > 1$ | Sovrasmorzato (*overdamped*) | Non oscilla, ma risponde lentamente |
+
+In sintesi, la regola pratica di taratura è scegliere prima $K_p$ in base alla rapidità di risposta desiderata e poi calcolare $K_d = 2\zeta\sqrt{K_p I}$ con $\zeta \in [0.7, 1.0]$ per ottenere una risposta né oscillante né pigra.
+
+## 1.6 Implementazione in MuJoCo \{#16-mujoco-实现}
+
+Chiusa la parte teorica, portiamo davvero in MuJoCo la formula $\tau = K_p\,(q_d - q) + K_d\,(\dot q_d - \dot q)$: prima useremo l'attuatore integrato `position` per osservare l'effetto complessivo, poi implementeremo manualmente il PD su un attuatore `motor` per separare con chiarezza il ruolo di $K_p$ e $K_d$.
+
+### 1.6.1 Modelli di attuatore \{#161-执行器模型}
+
+MuJoCo usa i tag `<actuator>` per tradurre il segnale di controllo `ctrl[i]` in una **forza generalizzata** (*Generalized Force*) applicata al giunto. Per un controllo PD su singolo giunto esistono tre scritture tipiche:
+
+| Tag | Significato di `ctrl[i]` | Calcolo interno di MuJoCo |
+|---|---|---|
+| `<motor>` | Coppia diretta al giunto $\tau$ | Nessuna retroazione interna; il PD si scrive in Python |
+| `<position kp=.. kv=..>` | Posizione desiderata $q_d$ | Calcola internamente $\tau = k_p(q_d - q) - k_v \dot q$ |
+| `<velocity kv=..>` | Velocità desiderata $\dot q_d$ | Calcola internamente $\tau = k_v(\dot q_d - \dot q)$ |
+
+- Se vogliamo **ispezionare ogni singolo termine del PD** e tracciare facilmente le curve, usiamo `motor` + retroazione scritta da noi.
+- Se vogliamo solo che il giunto insegua stabilmente un angolo, usiamo `position` (la forma più compatta e la più usata per Pupper e bracci robotici).
+- `velocity` è invece più comune su ruote differenziali e anelli di velocità.
+
+In questo capitolo le proveremo entrambe: prima vedremo `position`, poi scriveremo il PD a mano con `motor` per isolare esattamente cosa fanno $K_p$ e $K_d$.
+
+### 1.6.2 PD su pendolo singolo \{#162-单摆-pd}
+
+Costruiamo ora un esempio minimo funzionante con soli due file: `pendulum.xml` descrive la fisica e `pd_single_joint.py` scrive `ctrl`. Inseriamo volutamente nello stesso file MJCF entrambe le varianti del PD, selezionabili in Python con un flag booleano, per toccare con mano che l'attuatore `position` di MuJoCo e `motor` + PD manuale fanno esattamente la stessa cosa.
+
+Salva il codice seguente come `pendulum.xml`: un'asta lunga 0,5 m appesa nel sistema mondo tramite un giunto `hinge` attorno all'asse $y$, soggetta a gravità verso il basso. In `<actuator>` definiamo due attuatori:
+
+- `pos_act` (Variante A): usa il PD integrato in MuJoCo con parametri `kp / kv`.
+- `tor_act` (Variante B): canale di pura coppia; il PD viene calcolato in Python e scritto su `ctrl`.
+
+```xml
+<mujoco model="single_pendulum">
+  <!-- Gravità lungo l'asse z verso il basso; timestep=0.002 avanza la simulazione di 2 ms per passo -->
+  <option gravity="0 0 -9.81" timestep="0.002"/>
+
+  <worldbody>
+    <!-- L'origine del body è alle coordinate mondo (0,0,1); senza pos sul joint, il giunto coincide con questa origine -->
+    <body name="link" pos="0 0 1">
+      <!-- hinge consente solo la rotazione attorno all'asse y; damping è lo smorzamento fisico del giunto, non il Kd del controllore -->
+      <joint name="hinge" type="hinge" axis="0 1 0" damping="0.02"/>
+      <!-- fromto è in coordinate locali del body: capsula da (0,0,0) a (0,0,-0.5), lunga 0,5 m verso il basso -->
+      <geom type="capsule" fromto="0 0 0 0 0 -0.5" size="0.04" mass="1"/>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <!-- Variante A: attuatore position. ctrl[0] riceve l'angolo desiderato q_des; kp corrisponde a Kp, kv al termine di smorzamento Kd -->
+    <position name="pos_act" joint="hinge" kp="20" kv="1" ctrlrange="-3.14 3.14"/>
+
+    <!-- Variante B: attuatore motor. ctrl[1] riceve direttamente la coppia tau; la legge PD è calcolata in Python -->
+    <motor    name="tor_act" joint="hinge" ctrlrange="-5 5"/>
+  </actuator>
+</mujoco>
+```
+
+Lo script corrispondente `pd_single_joint.py` esegue tre operazioni nel ciclo principale: legge `qpos / qvel` → calcola il PD → scrive `ctrl`, lasciando poi avanzare la fisica con `mj_step`. La variabile `use_motor` in cima sceglie la variante (predefinita `True`, cioè Variante B); in questo caso azzeriamo prima i guadagni di `pos_act`, altrimenti entrambi gli attuatori applicherebbero coppia sul giunto falsando la risposta.
+
+```python
+from pathlib import Path
+import time
+
+import mujoco
+import mujoco.viewer
+import numpy as np
+
+model = mujoco.MjModel.from_xml_path(str(Path(__file__).with_name("pendulum.xml")))
+data = mujoco.MjData(model)
+
+q_des = 0.8           # Angolo desiderato (rad), circa 45,8°; usato sia da position sia dal PD manuale
+Kp, Kd = 20.0, 1.0    # Guadagni proporzionale/derivativo manuali; allineati a kp/kv nel file XML per il confronto
+
+use_motor = True      # True: scrive ctrl[1] con PD manuale su motor; False: scrive ctrl[0] usando position
+
+if use_motor:
+    # Il file MJCF definisce sia pos_act sia tor_act.
+    # Se non disattiviamo pos_act, continuerà a sommare la propria coppia PD interna su ctrl[0],
+    # falsando la risposta del solo attuatore motor.
+    pos_act_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_ACTUATOR, "pos_act")
+    model.actuator_gainprm[pos_act_id, :] = 0.0  # Azzera il guadagno kp dell'attuatore position
+    model.actuator_biasprm[pos_act_id, :] = 0.0  # Azzera il termine kv/bias dell'attuatore position
+
+log = []
+with mujoco.viewer.launch_passive(model, data) as viewer:
+    while viewer.is_running() and data.time < 8.0:
+        step_start = time.time()
+
+        q = data.qpos[0]     # Angolo corrente del giunto hinge (unico joint nel file XML)
+        dq = data.qvel[0]    # Velocità angolare corrente dq/dt
+
+        if use_motor:
+            # Modalità motor: calcola tau = Kp(q_des - q) + Kd(0 - dq).
+            # La velocità target è 0 perché vogliamo fermarci all'angolo desiderato.
+            tau = Kp * (q_des - q) + Kd * (0.0 - dq)
+            data.ctrl[1] = np.clip(tau, -5.0, 5.0)   # Scrive tor_act; il clip riflette ctrlrange="-5 5" nell'XML
+        else:
+            # Modalità position: passa solo l'angolo desiderato; MuJoCo calcola la coppia con kp/kv.
+            data.ctrl[0] = q_des                      # Scrive pos_act; limitato da ctrlrange="-3.14 3.14"
+
+        mujoco.mj_step(model, data)
+        viewer.sync()
+        log.append((data.time, q, dq, data.ctrl.copy()))
+
+        # Sincronizza la simulazione con il tempo reale affinché il viewer scorra alla velocità corretta
+        dt_left = model.opt.timestep - (time.time() - step_start)
+        if dt_left > 0:
+            time.sleep(dt_left)
+```
+
+Salva l'XML come `pendulum.xml` e lo script come `pd_single_joint.py` nella stessa cartella, poi esegui:
+
+macOS:
+
+```bash
+mjpython pd_single_joint.py
+```
+
+Linux / Windows:
+
+```bash
+python pd_single_joint.py
+```
+
+Si aprirà il viewer e vedrai l'asta sollevarsi dalla verticale fino a stabilizzarsi vicino a $q_d \approx 0.8\text{ rad}$: questa è la curva di risposta fondamentale del capitolo.
+
+<div align="center">
+
+![Risposta PD su pendolo singolo](@site/docs/practices/quadruped/cs123/figs/pd_single_joint.gif)
+
+*$K_p=20,\ K_d=1$: il valore a regime resta leggermente scostato da $q_d$; quello scarto è proprio l'errore a regime analizzato in [§1.6.4](/docs/practices/quadruped/cs123/pid-control#164-实验扰动误差).*
+
+</div>
+
+### 1.6.3 Esperimento: risposta al variare dei guadagni \{#163-实验增益响应}
+
+Guardando solo la singola esecuzione di [§1.6.2](/docs/practices/quadruped/cs123/pid-control#162-单摆-pd) con $K_p=20,\ K_d=1$, i due parametri sembrano ancora manopole scelte «a occhio finché non esplode nulla». Ora fissiamo $K_p$ e facciamo scorrere $K_d$ attraverso i tre regimi — sottosmorzato, prossimo allo smorzamento critico e sovrasmorzato — per vedere chiaramente l'effetto individuale di ciascun guadagno.
+
+Salva lo script seguente come `pd_experiments.py` nella stessa cartella di `pendulum.xml`. Esegue la fisica in MuJoCo senza aprire il viewer e genera i grafici degli Esperimenti 1 e 2:
+
+```python
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+import mujoco
+import numpy as np
+
+q_des = 0.8
+
+
+def make_model():
+    # Ricarica un modello pulito per ogni prova, evitando che stati o parametri residui contaminino il test successivo.
+    model = mujoco.MjModel.from_xml_path(str(Path(__file__).with_name("pendulum.xml")))
+
+    # Qui usiamo esclusivamente il canale motor con PD manuale:
+    # disattiviamo l'attuatore position presente nell'XML per non sommare due coppie di controllo.
+    pos_act_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_ACTUATOR, "pos_act")
+    model.actuator_gainprm[pos_act_id, :] = 0.0  # Azzera il guadagno kp di position
+    model.actuator_biasprm[pos_act_id, :] = 0.0  # Azzera il termine kv/bias di position
+    return model
+
+
+def run_pd(Kp, Kd, disturbance=False):
+    model = make_model()
+    data = mujoco.MjData(model)
+    ts, qs = [], []  # Registra solo tempo e angolo per tracciare la risposta
+
+    while data.time < 8.0:
+        q = data.qpos[0]   # Angolo corrente del giunto
+        dq = data.qvel[0]  # Velocità angolare corrente
+
+        # PD manuale: velocità desiderata nulla, quindi il termine D vale Kd * (0 - dq).
+        tau = Kp * (q_des - q) + Kd * (0.0 - dq)
+
+        # Scrive ctrl[1] dell'attuatore motor; il clip corrisponde a ctrlrange="-5 5" nell'XML.
+        data.ctrl[1] = np.clip(tau, -5.0, 5.0)
+
+        # Usato nell'Esperimento 2: applica un disturbo esterno costante dopo 3 s per verificare l'errore a regime.
+        data.qfrc_applied[0] = 2.0 if disturbance and data.time > 3.0 else 0.0
+
+        mujoco.mj_step(model, data)
+        ts.append(data.time)
+        qs.append(data.qpos[0])
+
+    return np.array(ts), np.array(qs)
+
+
+plt.figure(figsize=(8, 4))
+# Esperimento 1: fissa Kp e varia solo Kd tra regime sottosmorzato, quasi critico e sovrasmorzato.
+for Kd, label in [(0.5, "A: Kd=0.5"), (12.0, "B: Kd=12"), (40.0, "C: Kd=40")]:
+    t, q = run_pd(Kp=40.0, Kd=Kd)
+    plt.plot(t, q, label=label)
+plt.axhline(q_des, linestyle="--", color="black", label="target")
+plt.xlabel("time (s)")
+plt.ylabel("q (rad)")
+plt.legend()
+plt.grid(True)
+plt.tight_layout()
+plt.savefig("pd_kd_sweep.png", dpi=200)
+
+plt.figure(figsize=(8, 4))
+# Esperimento 2: applica un disturbo esterno costante e confronta solo P rispetto a PD.
+for Kd, label in [(0.0, "P only"), (1.0, "PD")]:
+    t, q = run_pd(Kp=20.0, Kd=Kd, disturbance=True)
+    plt.plot(t, q, label=label)
+plt.axhline(q_des, linestyle="--", color="black", label="target")
+plt.axvline(3.0, linestyle=":", color="gray", label="disturbance")
+plt.xlabel("time (s)")
+plt.ylabel("q (rad)")
+plt.legend()
+plt.grid(True)
+plt.tight_layout()
+plt.savefig("pd_disturbance_error.png", dpi=200)
+```
+
+Esegui:
+
+```bash
+python pd_experiments.py
+```
+
+L'Esperimento 1 confronta tre set di parametri:
+
+| Caso | $K_p$ | $K_d$ | $\zeta$ atteso | Comportamento osservato |
+|---|---|---|---|---|
+| A Sottosmorzato | 40 | 0.5 | ≈ 0.04 | Supera ripetutamente il bersaglio oscillando avanti e indietro |
+| B Quasi critico | 40 | 12 | ≈ 0.95 | Arriva più velocemente e pressoché senza sovraelongazione |
+| C Sovrasmorzato | 40 | 40 | ≈ 3.16 | Sale in modo monotono, ma lentamente |
+
+(Stimando $\zeta$ con $I \approx m L^2/3 \approx 0.083$; per la matrice d'inerzia esatta puoi leggere `mj_fullM` in MuJoCo.)
+
+<Figure
+  caption="Esperimento 1: risposta del pendolo singolo fissando Kp=40 e variando soltanto Kd"
+  width={800}>
+
+![Esperimento 1: risposta del pendolo singolo fissando Kp=40 e variando soltanto Kd](@site/docs/practices/quadruped/cs123/figs/pd-kd-sweep.webp)
+
+</Figure>
+
+Confrontando le tre curve sullo stesso grafico emergono subito tre fenomeni chiave:
+
+1. **$K_p$ determina l'ordine di grandezza della coppia di richiamo**. Prima di tutto $K_p$ deve essere abbastanza grande da vincere la coppia gravitazionale $\tau_g = m g L/2 \cdot \sin q_d$ per portare il pendolo vicino a $q_d$; anche così, il valore a regime resta comunque leggermente inferiore — questo scostamento è l'errore a regime che scomporremo in [§1.6.4](/docs/practices/quadruped/cs123/pid-control#164-实验扰动误差), e variare $K_d$ non lo elimina.
+2. **$K_d$ è uno smorzamento attivo del controllore, diverso dal `damping` del file MJCF**. Quest'ultimo è lo smorzamento fisico passivo del giunto, fissato nell'XML e indipendente dal controllore; per osservare in modo pulito l'effetto di $K_d$, conviene tenere piccolo il `damping` fisico in modo da non mescolare i due effetti.
+3. **Un $K_p$ troppo grande fa divergere la simulazione prima ancora che l'hardware reale soffra**. Se aumentando $K_p$ compaiono oscillazioni ad alta frequenza o divergenza numerica, significa che `timestep` è troppo grande rispetto a $\omega_n = \sqrt{K_p / I}$, non che la formula PD sia sbagliata: ridurre `timestep` o abbassare $K_p$ risolve il problema.
+
+### 1.6.4 Esperimento: errore a regime sotto disturbo \{#164-实验扰动误差}
+
+L'Esperimento 2 usa lo stesso script `pd_experiments.py`, applicando però a partire dal terzo secondo una coppia esterna costante sul giunto:
+
+```python
+data.qfrc_applied[0] = 2.0 if disturbance and data.time > 3.0 else 0.0
+```
+
+<Figure
+  caption="Esperimento 2: applicando un disturbo esterno costante dopo 3 s, sia P sia PD lasciano un errore a regime"
+  width={800}>
+
+![Esperimento 2: applicando un disturbo esterno costante dopo 3 s, sia P sia PD lasciano un errore a regime](@site/docs/practices/quadruped/cs123/figs/pd-disturbance-error.webp)
+
+</Figure>
+
+Osserviamo due comportamenti nettamente distinti:
+
+- **Solo P** ($K_d = 0$): il giunto si assesta in una **nuova posizione scostata da $q_d$**, con uno scarto esattamente pari a $\Delta q = \tau_{dist}/K_p$. Questo è l'**errore a regime**.
+- **Controllo PD**: raggiunge quella stessa posizione scostata con oscillazioni molto più ridotte rispetto al solo P, ma **l'errore a regime permane invariato** — perché appena l'errore diventa costante la sua derivata è nulla, quindi il termine D non genera alcuna coppia correttiva aggiuntiva.
+
+Per annullare anche quello scostamento serve il termine integrale $K_i \int (q_d - q)\,dt$, passando così dal PD al PID. In questo capitolo ci basta aver visto dal vivo perché il solo PD non può eliminare un disturbo costante.
+
+## Riepilogo \{#小结}
+
+In questo capitolo abbiamo percorso l'intera catena del controllo in retroazione di basso livello su singolo giunto: attuatore → sistema di controllo → Bang-Bang → PID → PD → implementazione in MuJoCo. I punti chiave da portare con sé sono cinque:
+
+- **È l'hardware a definire il sistema del secondo ordine effettivamente controllato dal PD**. Nella scelta del motore si guardano coppia, velocità e precisione, ma nella taratura PD entra in gioco l'inerzia riflessa amplificata dal riduttore $N^2 I_{motor}$. Le architetture ad **azionamento quasi diretto (QDD)** e quelle ad alto rapporto con **riduttore armonico** mostrano risposte PD profondamente diverse: la maggior parte dei disallineamenti Sim2Real nasce da questi numeri, non dalle formule.
+
+- **Bang-Bang → PID → PD formano una progressione continua di controllo**. Il Bang-Bang guarda solo il segno dell'errore e commuta tra $\pm\tau_{max}$, finendo inevitabilmente in un ciclo limite sui giunti robotici; il termine P rende l'uscita proporzionale all'errore ma lascia un errore a regime; I accumula l'errore passato per eliminarlo; D anticipa l'andamento dell'errore frenando in anticipo. I tre termini coprono le tre dimensioni del tempo: presente, passato e futuro.
+
+- **In robotica si usa quasi sempre PD anziché PID** per tre motivi: la saturazione integrale rischia di far scattare violentemente il giunto quando un ostacolo viene rimosso; la legge PD equivale esattamente a un sistema molla-smorzatore virtuale, abilitando in modo naturale cedevolezza e controllo di impedenza; la principale causa di errore a regime nei bracci robotici è la gravità, che può essere compensata analiticamente tramite feedforward dinamico senza accumulare errori con I.
+
+- **L'ossatura della taratura PD è trattare l'anello chiuso come un oscillatore del secondo ordine**: $\omega_n = \sqrt{K_p / I}$ controlla la rapidità e $\zeta = K_d / 2\sqrt{K_p I}$ lo smorzamento. Scegliendo prima $K_p$ per la banda desiderata e poi $K_d$ con $\zeta \in [0.7, 1.0]$, si ottiene una risposta rapida e senza oscillazioni eccessive (sul robot reale si aggiungono poi attriti, giochi meccanici e ritardi di campionamento).
+
+- **In MuJoCo l'attuatore `position` implementa internamente un PD** (`kp` / `kv`), mentre per ispezionare separatamente i contributi di P e D si usa `motor` + PD scritto a mano. Inoltre `timestep` è il passo di integrazione fisica, non necessariamente il periodo del controllore: per replicare la frequenza di controllo reale occorre aggiornare `ctrl` ogni $N$ passi `timestep`.
+
+A questo punto sappiamo stabilizzare un singolo giunto a 1 DoF su qualsiasi angolo desiderato — la base su cui poggia tutto il resto del corso. Nel [§5](/docs/practices/quadruped/cs123/gait-control) (attualmente in cinese) applicheremo lo stesso PD a tutti i giunti del quadrupede per ottenere l'andatura al trotto; più avanti, anche le politiche RL e il controllo tramite LLM cercheranno semplicemente una legge $\pi(q,\dot q,\dots)\to \tau$ di livello superiore, lasciando quasi sempre questo stesso anello PD alla base.
+
+## Domande di riflessione \{#思考}
+
+1. Nell'Esperimento 1 il caso A usa $K_p = 40, K_d = 0.5$ e oscilla vistosamente. Se volessimo mantenere $K_p = 40$ portando la risposta vicino allo smorzamento critico, quanto dovrebbe valere all'incirca $K_d$? (Suggerimento: stima prima $I \approx m L^2 / 3$ per il pendolo e poi applica $K_d = 2\zeta\sqrt{K_p I}$.)
+
+2. Un quadrupede ad azionamento quasi diretto (QDD) ha rapporto di riduzione $N = 6$, mentre un braccio collaborativo usa un riduttore armonico con $N = 100$, a parità di inerzia del rotore del motore. Se trasferissimo identici $K_p$ e $K_d$ dall'uno all'altro, come cambierebbe la risposta e perché?
+
+3. Il [§1.5.2](/docs/practices/quadruped/cs123/pid-control#152-弹簧-阻尼器) chiama $K_d$ «coefficiente di smorzamento», mentre il [§1.6.3](/docs/practices/quadruped/cs123/pid-control#163-实验增益响应) sottolinea che «$K_d$ non è il `damping` del file MJCF». Qual è la differenza fisica tra questi due «smorzamenti»? Aumentare soltanto `damping` nell'MJCF potrebbe sostituire il $K_d$ del controllore?
+
+4. Dal momento che il controllo a coppia calcolata può eliminare con il feedforward dinamico l'errore a regime dovuto alla gravità, significa che qualsiasi robot può rinunciare del tutto al termine I? In quali scenari resta invece indispensabile mantenerlo?
+
+5. L'attuatore `position` e `motor` + PD manuale sono matematicamente equivalenti, ma offrono un'esperienza di debug molto diversa. Se dovessi capire se una certa sovraelongazione dipende da un $K_p$ eccessivo, da un $K_d$ troppo piccolo o dalla saturazione di coppia, quale delle due modalità sceglieresti e perché?
+
+## Esercizio pratico \{#动手任务}
+
+Ora sappiamo stabilizzare un singolo giunto con il PD. Nel Lab 1 colleghiamo lo stesso PD al giunto HFE di Pupper per **osservarlo nel dominio della frequenza**: applicando ingressi sinusoidali a varie frequenze ricaveremo sul diagramma di Bode la coppia $\omega_n, \zeta$ vista al [§1.5](/docs/practices/quadruped/cs123/pid-control#15-pd-控制), e vedremo dal vivo come la saturazione di coppia appiattisce la risposta alle alte frequenze.
+
+<div align="center">
+
+![Anteprima Lab 1: HFE insegue una sinusoide a 0,3 Hz](@site/docs/practices/quadruped/cs123/figs/lab1_hfe_sine.gif)
+
+*Il giunto HFE insegue un riferimento sinusoidale a 0,3 Hz: a sinistra la risposta della singola gamba di Pupper, a destra i due punti corrispondenti (modulo e fase) riportati in tempo reale sul diagramma di Bode. A bassa frequenza $|G|\approx 1$ e fase $\approx 0$; salendo in frequenza il guadagno cala e la fase scende verso $-180°$ — l'impronta in frequenza di $\omega_n, \zeta$ del [§1.5](/docs/practices/quadruped/cs123/pid-control#15-pd-控制).*
+
+</div>
+
+Quattro attività da completare:
+
+- [ ] Collegare il PD al giunto HFE in `shared/models/leg.xml` e stabilizzare prima la gamba al riferimento costante $q_d = 0.3$
+- [ ] Leggere l'inerzia riflessa $I_\text{hfe}$ tramite `mj_fullM` e calcolare automaticamente $K_d = 2\zeta\sqrt{K_p I}$ con $\zeta = 0.7$
+- [ ] Eseguire uno sweep su sette frequenze $f \in \{0.2, 0.5, 1, 2, 3, 5, 8\}\text{ Hz}$, registrando ampiezza a regime e sfasamento per tracciare il diagramma di Bode (modulo e fase)
+- [ ] Individuare la banda a $-3\text{ dB}$ e spiegare a quale insidia del [§1.6.3](/docs/practices/quadruped/cs123/pid-control#163-实验增益响应) corrisponde la deviazione ad alta frequenza rispetto a un filtro passa-basso del primo ordine
+
+Starter completo, test e lista di verifica sono disponibili in [`exercises/lab_1_pid_bode/`](https://github.com/datawhalechina/dive-into-embodied-ai/tree/master/codes/practices/quadruped/cs123/exercises/lab_1_pid_bode).
+
+## Riferimenti \{#参考资料}
+
+- CS123 Lab 1: [Hello PD](https://github.com/cs123-stanford/cs123-stanford-2023/blob/main/docs/schedule/labs/fall-23/lab-1.rst)
+- Documentazione MuJoCo · [Actuators](https://mujoco.readthedocs.io/en/stable/XMLreference.html#actuator)

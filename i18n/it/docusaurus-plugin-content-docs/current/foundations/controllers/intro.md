@@ -80,4 +80,4 @@ Prima di iniziare questo percorso non è necessario aver già completato un cors
 - Aver letto [Primi passi con MuJoCo](/docs/foundations/simulation/mujoco) o sapere almeno come un simulatore fa avanzare un passo temporale.
 - Se lavori con bracci robotici, è consigliabile aver visto prima [Cinematica e trasformazioni di coordinate](/docs/foundations/robotics-and-ros2/kinematics_transform).
 
-Se preferisci partire subito dalla pratica, puoi iniziare da [Attuatori e controllo PD](/docs/practices/quadruped/cs123/pid-control) (attualmente in cinese): quel capitolo mostra in esecuzione la risposta ad anello chiuso di un singolo giunto, la sovraelongazione, lo smorzamento e l'errore a regime, rappresentando il miglior primo tassello per comprendere i controllori.
+Se preferisci partire subito dalla pratica, puoi iniziare da [Attuatori e controllo PD](/docs/practices/quadruped/cs123/pid-control): quel capitolo mostra in esecuzione la risposta ad anello chiuso di un singolo giunto, la sovraelongazione, lo smorzamento e l'errore a regime, rappresentando il miglior primo tassello per comprendere i controllori.

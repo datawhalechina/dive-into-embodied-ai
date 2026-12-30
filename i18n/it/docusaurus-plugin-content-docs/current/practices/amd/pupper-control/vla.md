@@ -110,7 +110,7 @@ In caso di fallimento del compito, isolare il problema lungo i 5 livelli seguent
 
 ## Riutilizzo delle capacità esistenti \{#reuse}
 
-Questa linea non ripete costruzione di Pupper, cinematica o controllo di basso livello. Prima di iniziare completa [Costruisci un quadrupede da zero](/docs/practices/quadruped/cs123/intro) (attualmente in cinese) oppure prepara un modello e un'interfaccia delle abilità equivalenti:
+Questa linea non ripete costruzione di Pupper, cinematica o controllo di basso livello. Prima di iniziare completa [Costruisci un quadrupede da zero](/docs/practices/quadruped/cs123/intro) (cap. 0–2 in italiano; cap. 3–8 attualmente in cinese) oppure prepara un modello e un'interfaccia delle abilità equivalenti:
 
 - Basi di visione e linguaggio: [Percezione visiva CS123](/docs/practices/quadruped/cs123/perception) (attualmente in cinese) e [Controllo linguistico CS123](/docs/practices/quadruped/cs123/llm-control) (attualmente in cinese);
 - Backend della politica motoria: [Pupper Locomotion](./locomotion) (attualmente in cinese);

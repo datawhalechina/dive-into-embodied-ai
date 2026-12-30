@@ -104,7 +104,7 @@ Le baseline quantitative seguenti sono rigorosamente tracciate su [Pupper Locomo
 
 ## Confini di contenuto e tutorial propedeutici \{#prerequisites}
 
-Questo progetto si concentra su addestramento, inferenza ed esperimenti completi sulla piattaforma AMD, senza ripetere **controllo PD, cinematica diretta/inversa, modellazione e costruzione di Pupper**. Se non hai ancora completato queste basi, inizia da [Costruisci un quadrupede da zero](/docs/practices/quadruped/cs123/intro) (attualmente in cinese) e [Basi di addestramento delle politiche](/docs/practices/quadruped/cs123/rl-gait) (attualmente in cinese). Gli esperimenti successivi riutilizzano direttamente il modello di simulazione Pupper, l'interfaccia di controllo di basso livello, la percezione visiva e il controllo linguistico di quel percorso.
+Questo progetto si concentra su addestramento, inferenza ed esperimenti completi sulla piattaforma AMD, senza ripetere **controllo PD, cinematica diretta/inversa, modellazione e costruzione di Pupper**. Se non hai ancora completato queste basi, inizia da [Costruisci un quadrupede da zero](/docs/practices/quadruped/cs123/intro) (cap. 0–2 in italiano; cap. 3–8 attualmente in cinese) e [Basi di addestramento delle politiche](/docs/practices/quadruped/cs123/rl-gait) (attualmente in cinese). Gli esperimenti successivi riutilizzano direttamente il modello di simulazione Pupper, l'interfaccia di controllo di basso livello, la percezione visiva e il controllo linguistico di quel percorso.
 
 ## Ordine di studio consigliato \{#learning-order}
 
