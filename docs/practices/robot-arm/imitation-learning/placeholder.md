@@ -152,7 +152,7 @@ sample = dataset[100]
 | 数据层 | 典型构成 | 核心价值 | 固有短板 |
 | :--- | :--- | :--- | :--- |
 | **第一层：真机数据** | 专家示教、自主部署 rollout、人工纠偏（human-gated DAgger） | 光学、接触、摩擦与执行器滞后完全真实；直接反映真实部署的偏离状态与失败分布 | 采集吞吐受物理时间限制、场景与物体多样性成本高 |
-| **第二层：仿真合成轨迹** | 脚本专家轨迹、RL 策略 rollout、域随机化生成数据 | 可并发低成本扩展物体位姿、光照、布局、扰动恢复轨迹，天然带特权真值用于管线回归 | 视觉渲染、软体/接触摩擦与传感器噪声存在 Sim2Real Gap |
+| **第二层：仿真合成轨迹** | 脚本专家轨迹、RL 策略 rollout、域随机化与物体中心程序化扩增数据 | 可并发低成本扩展物体位姿、光照、布局、扰动恢复轨迹，天然带特权真值用于管线回归（单/双臂扩增与过滤审计见 [自动化轨迹生成与 BEHAVIOR-1K](/docs/practices/robot-arm/imitation-learning/automated-data-and-behavior1k)） | 视觉渲染、软体/接触摩擦与传感器噪声存在 Sim2Real Gap |
 | **第三层：人类视频 / Web 多模态** | 第一视角人类操作视频、图文描述、VQA 与目标框标注 | 提供海量常识物体语义、开放世界视觉泛化与多阶段子任务先验（对照 π₀.₅ 的 `WD`/`HL` 作用） | 缺少对齐的机器人低层动作与本体状态标签 |
 
 ### 4.2 粗对齐与两阶段“预训练 → 微调”范式 \{#two-stage-mixing}
@@ -377,6 +377,7 @@ $$
 - **安全关键策略与接触边界验收**：接入 **VLA-Arena**，强制同时报告 **SR** 与 **CC**，并对齐本仓 RUA 硬安全围栏。
 - **通用家庭预训练、长程复合与抗遗忘**：迁移到 **RoboCasa365**，按 `Atomic-Seen` / `Composite-Seen` / `Composite-Unseen` 分项披露。
 - **双臂协同与强域随机化 Sim2Real**：采用 **RoboTwin 2.0**，同时输出 `demo_clean` 与 `demo_randomized` 双轨结果，并锁定本体名称。
+- **小样本程序化扩增与长程家务多物理场评测**：关于 **MimicGen**（$\mathrm{SE}(3)$ 子任务重锚定）、**DexMimicGen**（双臂并行异步/协同/顺序约束）与 **BEHAVIOR-1K**（OmniGibson、`BDDL` 一阶逻辑与 `Object States`）的机制拆解、纯 CPU 离线质量审计与互补矩阵，详见 [自动化轨迹生成与长程家务基准](/docs/practices/robot-arm/imitation-learning/automated-data-and-behavior1k)。
 
 ### 7.3 可复现与防数据泄露评测报告模板 \{#reproducible-eval-template}
 
@@ -510,6 +511,7 @@ $$
 - **ACT 双臂操作实战**：[ACT 双臂操作训练实战（CUDA）](/docs/practices/vla/act) · [ACT 双臂操作训练（AMD ROCm）](/docs/practices/amd/vla-act)
 - **LeRobot 数据格式与低成本真机采数**：[LeRobot 中文课程讲义](/docs/practices/robot-arm/data-collection/lerobot-course) · [SO-101 + LeRobot 真机教程](/docs/practices/robot-arm/data-collection/so101-lerobot-real)
 - **长时程后训练与轻量 VLA 闭环**：[π₀.₅ + RECAP（LIBERO 复现）](/docs/practices/vla/recap) · [Quaddle 第 6 章：VLA 数据工程](/docs/practices/quadruped/quaddle-mujoco/vla-data) · [Quaddle 第 7 章：SmolVLA 微调与 Temporal Ensembling](/docs/practices/quadruped/quaddle-mujoco/vla-training)
+- **数据飞轮与程序化扩增延伸**：[自动化轨迹生成与长程家务基准：MimicGen、DexMimicGen 与 BEHAVIOR-1K](/docs/practices/robot-arm/imitation-learning/automated-data-and-behavior1k)
 - **执行安全与契约校验**：[RUA 机械臂 MCP 沙盒实战](/docs/practices/robot-arm/rua-mcp-sandbox) · [机械臂系列总览](/docs/practices/robot-arm/placeholder)
 - **数据资源与开源基准索引**：[具身数据集](/docs/introduction/resources/datasets)
 - **理论底座与论文精读**：[数据工程与模仿学习理论](/docs/foundations/rl-for-robotics/imitation-learning) · [ACT 原理精读](/docs/foundations/vla/act_action_chunking) · [Diffusion Policy 原理精读](/docs/foundations/vla/diffusion_policy) · [Open X-Embodiment 与数据扩展](/docs/foundations/vla/openx_data_scaling) · [π₀ 架构与训练配方](/docs/foundations/vla/pi0_foundation_model) · [π₀.₅ 开放世界与分层执行](/docs/foundations/vla/pi05_open_world) · [π₀.₆ 在线闭环与优势策略](/docs/foundations/vla/pi06_online_learning) · [人类第一视角视频迁移与超大规模真机数据（VLA 第 16 章）](/docs/foundations/vla/human-video-and-cross-embodiment-data) · [物理感知世界模型与策略自动评测（RoboScape / WorldEval / dWorldEval）](/docs/foundations/world-model/world-model-eval-and-physics)

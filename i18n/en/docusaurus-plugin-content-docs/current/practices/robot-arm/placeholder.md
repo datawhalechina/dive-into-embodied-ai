@@ -25,7 +25,7 @@ Centered on robot arms and bimanual tabletop manipulation, this track connects t
 | RUA & safe execution | [Physical safety envelope & collision energy sandbox](/docs/practices/robot-arm/safety-envelope-sandbox) | Pure Python 3 standard-library 100 Hz physical safety envelope (closed-form SSM inverse, two-body collision force/pressure & clamping, reflected inertia, deceleration-envelope faults, and strict E-stop reset; 16 unit tests) |
 | RUA & safe execution | [Control Barrier Function (CBF-QP) real-time safety filter sandbox](/docs/practices/robot-arm/cbf-safety-filter-sandbox) | Pure Python 3 standard-library 100 Hz 2D point-mass CBF-QP filter (closed-form single-constraint projection, exact 2D active-set KKT, two-obstacle symmetric deadlock, and drift+saturation infeasible `fail-closed`; 12 unit tests) |
 | Bimanual & compliant control | [Bimanual impedance & internal-force sandbox](/docs/practices/robot-arm/bimanual-impedance-sandbox) | Pure Python 3 standard-library `500 Hz` 6-DoF bimanual transport sandbox, weighted pseudoinverse with `m/mm` invariance, null-space clamping & friction-cone anti-slip rescue |
-| Engineering extensions | [ROS 2 arm control](/docs/practices/robot-arm/ros2-arm-control/placeholder) / [Embodied data flywheel & benchmarks](/docs/practices/robot-arm/imitation-learning/placeholder) | `ros2_control` + MoveIt 2 real-arm control stack, plus LeRobot dataset structure, collection modalities, data-mixing recipes, and five open manipulation benchmarks |
+| Engineering extensions | [ROS 2 arm control](/docs/practices/robot-arm/ros2-arm-control/placeholder) / [Embodied data flywheel & benchmarks](/docs/practices/robot-arm/imitation-learning/placeholder) / [Automated trajectory generation & BEHAVIOR-1K](/docs/practices/robot-arm/imitation-learning/automated-data-and-behavior1k) | `ros2_control` + MoveIt 2 real-arm control stack, LeRobot data flywheel & five open benchmarks, plus MimicGen / DexMimicGen trajectory augmentation & BEHAVIOR-1K long-horizon household evaluation |
 
 ## 🎬 Demos \{#demos}
 
@@ -77,6 +77,7 @@ Bridge the final mile from understanding datasets and mastering toolchains to sa
 | [SO-101 + LeRobot hardware tutorial](/docs/practices/robot-arm/data-collection/so101-lerobot-real) | Ubuntu setup, USB serial & power troubleshooting, safe homing tests, and real-arm motion playback checklist |
 | [ROS 2 arm control guide](/docs/practices/robot-arm/ros2-arm-control/placeholder) | `ros2_control` hardware interfaces, MoveIt 2 trajectory planning, and safe arm execution pipelines |
 | [Imitation Learning in Practice: Embodied Data Flywheel and Open Benchmarks](/docs/practices/robot-arm/imitation-learning/placeholder) | `LeRobotDataset` format and pitfalls, UMI vs. leader-follower teleoperation comparison, real/sim/human-video data-mixing recipes, five open benchmarks compared, and an anti-overfitting evaluation checklist |
+| [Automated Trajectory Generation & Long-Horizon Household Benchmarks](/docs/practices/robot-arm/imitation-learning/automated-data-and-behavior1k) | MimicGen $\mathrm{SE}(3)$ subtask augmentation, DexMimicGen bimanual asynchronous/coordination/sequential constraints, BEHAVIOR-1K (OmniGibson / BDDL / Object States), and a pure-CPU quality audit checklist |
 
 ### 4. RUA runtime & safe execution \{#rua-safety}
 

@@ -25,7 +25,7 @@ displayed_sidebar: practicesRobotArmSidebar
 | RUA 与安全执行 | [物理安全包络与碰撞能量沙盒](./safety-envelope-sandbox) | 纯 Python 3 标准库实现 100 Hz 物理安全包络（SSM 闭式反解、两体碰撞力/压强与夹挤、反射惯量、减速度违背与严格急停复位，16 项单测） |
 | RUA 与安全执行 | [控制屏障函数（CBF-QP）实时安全滤波沙盒](./cbf-safety-filter-sandbox) | 纯 Python 3 标准库实现 100 Hz 2D 点质量 CBF-QP 滤波（闭式单约束投影、精确 2D 有效集 KKT、双障碍对称死锁与漂移饱和不可行 `fail-closed`，12 项单测） |
 | 双臂协同与柔顺力控 | [双臂协同阻抗控制与内力分配沙盒](./bimanual-impedance-sandbox) | 纯 Python 3 标准库实现 `500 Hz` 6-DoF 双臂搬运沙盒、加权伪逆与 `m/mm` 不变性、零空间钳位与摩擦锥防滑救援 |
-| 工程扩展 | [ROS 2 机械臂控制](./ros2-arm-control/placeholder) / [具身数据飞轮与评测基准](./imitation-learning/placeholder) | `ros2_control` + MoveIt 2 真机控制链路与 LeRobot 数据格式、采集形态、混训配方及五大开源基准全景 |
+| 工程扩展 | [ROS 2 机械臂控制](./ros2-arm-control/placeholder) / [具身数据飞轮与评测基准](./imitation-learning/placeholder) / [自动化轨迹生成与 BEHAVIOR-1K](/docs/practices/robot-arm/imitation-learning/automated-data-and-behavior1k) | `ros2_control` + MoveIt 2 真机控制链路、LeRobot 数据飞轮与五大开源基准，以及 MimicGen / DexMimicGen 轨迹扩增与 BEHAVIOR-1K 长程家务评测 |
 
 ## 🎬 典型演示 \{#demos}
 
@@ -77,6 +77,7 @@ displayed_sidebar: practicesRobotArmSidebar
 | [SO-101 + LeRobot 真机教程](./data-collection/so101-lerobot-real) | Ubuntu 环境配置、USB 串口与供电排查、Home 回零安全测试与真机动作回放清单 |
 | [ROS 2 机械臂控制实战](./ros2-arm-control/placeholder) | `ros2_control` 硬件接口、MoveIt 2 轨迹规划与机械臂安全执行链路 |
 | [具身数据飞轮与开源评测基准全景](./imitation-learning/placeholder) | LeRobotDataset 格式与陷阱、UMI vs 主从遥操作对比、真机/仿真/人类视频混训配方、五大开源基准横向对照与防评测过拟合清单 |
+| [自动化轨迹生成与长程家务基准](/docs/practices/robot-arm/imitation-learning/automated-data-and-behavior1k) | MimicGen $\mathrm{SE}(3)$ 子任务扩增、DexMimicGen 双臂异步/协同/顺序约束、BEHAVIOR-1K（OmniGibson / BDDL / Object States）与纯 CPU 质量审计清单 |
 
 ### 4. RUA 运行时与安全执行 \{#rua-safety}
 

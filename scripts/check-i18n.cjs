@@ -191,6 +191,7 @@ const translatedPages = [
   'build/docs/practices/robot-arm/bimanual-impedance-sandbox.html',
   'build/docs/practices/robot-arm/mujoco-arm-pick-place.html',
   'build/docs/practices/robot-arm/imitation-learning/placeholder.html',
+  'build/docs/practices/robot-arm/imitation-learning/automated-data-and-behavior1k.html',
   'build/docs/practices/robot-arm/ros2-arm-control/placeholder.html',
   'build/docs/practices/robot-arm/data-collection/so101-lerobot-real.html',
   'build/docs/practices/quadruped/sim2real-guide/placeholder.html',

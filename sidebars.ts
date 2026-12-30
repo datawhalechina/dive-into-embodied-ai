@@ -274,6 +274,7 @@ const sidebars: SidebarsConfig = {
         'practices/vla/act/index',
         'practices/vla/recap/index',
         'practices/robot-arm/imitation-learning/placeholder',
+        'practices/robot-arm/imitation-learning/automated-data-and-behavior1k',
         { type: 'link', label: 'ACT 双臂操作训练（AMD）', href: '/docs/practices/amd/vla-act' },
       ],
     },
