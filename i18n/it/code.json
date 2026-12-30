@@ -7975,5 +7975,350 @@
   },
   "heroStage.sim.note": {
     "message": "Replay registrati da MuJoCo / MuJoCo Warp (mjlab): usa il link in alto a destra per avviare la simulazione nel browser o aprire il tutorial completo."
+  },
+  "quiz.kicker": {
+    "message": "Quiz di 30 secondi sul percorso embodied"
+  },
+  "quiz.heading": {
+    "message": "Scopri il tuo percorso embodied in 30 secondi."
+  },
+  "quiz.subtitle": {
+    "message": "Seleziona profilo, hardware e robot obiettivo per ottenere in tempo reale un percorso principale in 3 passi e alternative basate su regole locali; usa le frecce della tastiera per cambiare scelta."
+  },
+  "quiz.q.background": {
+    "message": "Qual è il tuo profilo attuale?"
+  },
+  "quiz.q.hardware": {
+    "message": "Quale hardware hai a disposizione?"
+  },
+  "quiz.q.goal": {
+    "message": "Che tipo di robot vuoi costruire per primo?"
+  },
+  "quiz.bg.beginner.label": {
+    "message": "Principiante / Primo approccio"
+  },
+  "quiz.bg.beginner.hint": {
+    "message": "Prima l'intuizione, poi la teoria"
+  },
+  "quiz.bg.algo.label": {
+    "message": "Algoritmi / IA"
+  },
+  "quiz.bg.algo.hint": {
+    "message": "Pratico con PyTorch e training"
+  },
+  "quiz.bg.control.label": {
+    "message": "Hardware / Meccanica / Controllo"
+  },
+  "quiz.bg.control.hint": {
+    "message": "Esperto di motori, embedded o PID"
+  },
+  "quiz.bg.software.label": {
+    "message": "Software / Ingegneria di sistema"
+  },
+  "quiz.bg.software.hint": {
+    "message": "Pratico con Python / backend"
+  },
+  "quiz.hw.browser.label": {
+    "message": "Solo browser"
+  },
+  "quiz.hw.browser.hint": {
+    "message": "Zero setup, subito pronto"
+  },
+  "quiz.hw.cpu.label": {
+    "message": "Solo CPU locale"
+  },
+  "quiz.hw.cpu.hint": {
+    "message": "Gira su un portatile standard"
+  },
+  "quiz.hw.nvidia.label": {
+    "message": "GPU NVIDIA"
+  },
+  "quiz.hw.nvidia.hint": {
+    "message": "GPU singola CUDA ≥ 8 GB"
+  },
+  "quiz.hw.amd.label": {
+    "message": "AMD / Compute cloud"
+  },
+  "quiz.hw.amd.hint": {
+    "message": "ROCm o cloud AUP"
+  },
+  "quiz.hw.robot.label": {
+    "message": "Kit robot reale già pronto"
+  },
+  "quiz.hw.robot.hint": {
+    "message": "Braccio robotico o quadrupede"
+  },
+  "quiz.goal.quadruped.label": {
+    "message": "Anello di controllo quadrupede"
+  },
+  "quiz.goal.quadruped.hint": {
+    "message": "Andature, cinematica e simulazione"
+  },
+  "quiz.goal.vla.label": {
+    "message": "Bracci robotici e VLA"
+  },
+  "quiz.goal.vla.hint": {
+    "message": "Action chunking e modelli VLA"
+  },
+  "quiz.goal.humanoid.label": {
+    "message": "Locomozione bipede umanoide"
+  },
+  "quiz.goal.humanoid.hint": {
+    "message": "Camminata PPO e recupero spinte"
+  },
+  "quiz.goal.agentic.label": {
+    "message": "RUA e navigazione autonoma"
+  },
+  "quiz.goal.agentic.hint": {
+    "message": "Guardrail, MCP e pianificazione topologica"
+  },
+  "quiz.goal.sim2real.label": {
+    "message": "Sim2Real su robot reale"
+  },
+  "quiz.goal.sim2real.hint": {
+    "message": "Calibrazione, latenza e sicurezza"
+  },
+  "quiz.result.liveAnnounce": {
+    "message": "Percorso consigliato: {route}, {score}% di affinità da regole"
+  },
+  "quiz.result.kicker": {
+    "message": "Percorso consigliato"
+  },
+  "quiz.result.restored": {
+    "message": "Ultima scelta ripristinata"
+  },
+  "quiz.result.matchBadge": {
+    "message": "{score}% di affinità (regole)"
+  },
+  "quiz.result.ruleLabel": {
+    "message": "Punteggio da regole locali (su 100)"
+  },
+  "quiz.result.ruleNote": {
+    "message": "Punteggio deterministico basato sulle 3 risposte; salvato solo in questo browser (degrada automaticamente in navigazione anonima)."
+  },
+  "quiz.result.startCta": {
+    "message": "Inizia dal passo 01"
+  },
+  "quiz.result.resetBtn": {
+    "message": "Ripristina quiz"
+  },
+  "quiz.result.altTitle": {
+    "message": "Esplora anche i percorsi alternativi"
+  },
+  "quiz.route.quadruped.label": {
+    "message": "Quadrupede da zero ad anello chiuso"
+  },
+  "quiz.route.quadruped.tagline": {
+    "message": "Inizia in simulazione nel browser senza GPU, poi completa gli 8 capitoli CS123 su PD, cinematica diretta/inversa e andatura."
+  },
+  "quiz.route.quadruped.s1Title": {
+    "message": "Gioca 3 min in simulazione online"
+  },
+  "quiz.route.quadruped.s1Desc": {
+    "message": "Guida G1, Go2 e MicroDuck senza installazioni e testa il recupero da spinte esterne"
+  },
+  "quiz.route.quadruped.s2Title": {
+    "message": "Scorri l'introduzione embodied"
+  },
+  "quiz.route.quadruped.s2Desc": {
+    "message": "Inquadra compiti chiave, piattaforme robotiche e intero stack in 20 minuti"
+  },
+  "quiz.route.quadruped.s3Title": {
+    "message": "Costruisci il tuo primo quadrupede da zero"
+  },
+  "quiz.route.quadruped.s3Desc": {
+    "message": "Completa l'anello di controllo con laboratori interattivi PD / FK / IK"
+  },
+  "quiz.route.vla.label": {
+    "message": "VLA in 22 capitoli e manipolazione"
+  },
+  "quiz.route.vla.tagline": {
+    "message": "Parti dal percorso completo in 22 capitoli + introduzione, passando dal deploy asincrono tri-frequenza al training ACT bimanuale su ALOHA."
+  },
+  "quiz.route.vla.s1Title": {
+    "message": "Percorso VLA: 22 capitoli + guida"
+  },
+  "quiz.route.vla.s1Desc": {
+    "message": "Copre RT-1 / ACT / π₀.₅–π₀.₇, visuo-tattile, post-training RL, memoria 3D e action chunking adattivo"
+  },
+  "quiz.meta.vla22": {
+    "message": "Solo CPU · 22 cap. + intro"
+  },
+  "quiz.route.vla.s2Title": {
+    "message": "Deploy edge tri-frequenza e RTC"
+  },
+  "quiz.route.vla.s2Desc": {
+    "message": "Analizza il disaccoppiamento asincrono 1 / 50 / 500 Hz e la macchina a stati di fallback nella timeline interattiva"
+  },
+  "quiz.meta.triRate": {
+    "message": "Browser · Lab interattivo"
+  },
+  "quiz.route.vla.s3Title": {
+    "message": "Addestramento bimanuale ACT"
+  },
+  "quiz.route.vla.s3Desc": {
+    "message": "Addestra una politica di action chunking su dimostrazioni ALOHA con valutazione su 20 episodi"
+  },
+  "quiz.route.humanoid.label": {
+    "message": "Locomozione umanoide con RL"
+  },
+  "quiz.route.humanoid.tagline": {
+    "message": "Costruisci prima l'intuizione fisica del Capture Point LIPM, poi passa a G1 (10k iterazioni PPO), Sim2Sim e curriculum MicroDuck."
+  },
+  "quiz.route.humanoid.s1Title": {
+    "message": "Laboratorio equilibrio anti-spinta LIPM"
+  },
+  "quiz.route.humanoid.s1Desc": {
+    "message": "Regola l'impulso della spinta per osservare Capture Point DCM, strategia d'anca CMP e limiti di instabilità da ritardo"
+  },
+  "quiz.meta.lipm": {
+    "message": "Browser + solo CPU"
+  },
+  "quiz.route.humanoid.s2Title": {
+    "message": "Riproduci la locomozione Unitree G1"
+  },
+  "quiz.route.humanoid.s2Desc": {
+    "message": "Esplora 16 ricompense, 10k iterazioni PPO, Sim2Sim e inferenza LSTM nel browser"
+  },
+  "quiz.route.humanoid.s3Title": {
+    "message": "Apprendimento per rinforzo bipede MicroDuck"
+  },
+  "quiz.route.humanoid.s3Desc": {
+    "message": "Combina il lab interattivo sulle ricompense con il curriculum in 12 passi per salto e rialzata"
+  },
+  "quiz.meta.warpGpu": {
+    "message": "GPU singola · PPO"
+  },
+  "quiz.route.rua.label": {
+    "message": "Agenti RUA e navigazione autonoma"
+  },
+  "quiz.route.rua.tagline": {
+    "message": "Senza GPU, collega la teoria dei cap. 0–8 (9 doc) con la sandbox MCP di sicurezza senza dipendenze e la pianificazione topologica VLN."
+  },
+  "quiz.route.rua.s1Title": {
+    "message": "Teoria agenti RUA (cap. 0–8)"
+  },
+  "quiz.route.rua.s1Desc": {
+    "message": "Tutti i 9 documenti su guardrail a runtime, ROS 2 MCP, coordinamento multi-robot, vincoli, Harness in tempo reale e protezione CBF"
+  },
+  "quiz.meta.rua9": {
+    "message": "Solo CPU · cap. 0–8 (9 doc)"
+  },
+  "quiz.route.rua.s2Title": {
+    "message": "Sandbox MCP per braccio RUA"
+  },
+  "quiz.route.rua.s2Desc": {
+    "message": "25 test unitari deterministici in puro Python, limite di velocità da frenata e isolamento UNKNOWN_STATE"
+  },
+  "quiz.meta.mcpLab": {
+    "message": "Browser + solo CPU"
+  },
+  "quiz.route.rua.s3Title": {
+    "message": "Sandbox topologica VLN anti-ciclo"
+  },
+  "quiz.route.rua.s3Desc": {
+    "message": "Verifica in tempo reale deviazioni Dijkstra su blocchi stradali, penalità di visita e criteri di arresto onesto"
+  },
+  "quiz.meta.vlnLab": {
+    "message": "Browser + solo CPU"
+  },
+  "quiz.route.hw.label": {
+    "message": "Controllo hardware e Sim2Real reale"
+  },
+  "quiz.route.hw.tagline": {
+    "message": "Collega l'intuizione del controllo classico alle politiche RL, poi porta quadrupedi e braccio SO-101 su hardware reale con checklist E-stop graduale."
+  },
+  "quiz.route.hw.s1Title": {
+    "message": "Collega il controllo al RL"
+  },
+  "quiz.route.hw.s1Desc": {
+    "message": "Costruisci il ponte concettuale tra funzioni di ricompensa, reti di politica e simulazione parallela"
+  },
+  "quiz.route.hw.s2Title": {
+    "message": "Guida al deployment Sim2Real per quadrupedi"
+  },
+  "quiz.route.hw.s2Desc": {
+    "message": "Verifica ordine dei giunti, polarità dello zero, latenza di comunicazione e checklist E-stop a livelli L0–L3"
+  },
+  "quiz.route.hw.s3Title": {
+    "message": "SO-101 + LeRobot su hardware reale"
+  },
+  "quiz.route.hw.s3Desc": {
+    "message": "Completa collegamento del braccio, controllo seriale, raccolta dati in teleoperazione e riproduzione delle azioni"
+  },
+  "quiz.route.amd.label": {
+    "message": "AMD ROCm e compute cloud"
+  },
+  "quiz.route.amd.tagline": {
+    "message": "Parti da JupyterHub cloud senza installazioni ed esegui l'addestramento di Go2 MJX e MicroDuck su AMD Radeon / ROCm."
+  },
+  "quiz.route.amd.s1Title": {
+    "message": "Apri l'ambiente cloud AUP"
+  },
+  "quiz.route.amd.s1Desc": {
+    "message": "Collegamento diretto dal browser a JupyterHub e ambiente ROCm preconfigurato"
+  },
+  "quiz.route.amd.s2Title": {
+    "message": "Quadrupede Go2 MJX (ROCm 10.2)"
+  },
+  "quiz.route.amd.s2Desc": {
+    "message": "Addestrabile con 8 GB di VRAM, convergenza completa su R9700 in ~4,5 h con ponte diretto allo stack Sim2Sim ufficiale"
+  },
+  "quiz.route.amd.s3Title": {
+    "message": "MicroDuck RL · AMD ROCm"
+  },
+  "quiz.route.amd.s3Desc": {
+    "message": "Compila MuJoCo Warp su R9700, risolvi i contatti dinamici e addestra il bipede con PPO"
+  },
+  "home.bento.labsKicker": {
+    "message": "Ingresso arcade · /labs"
+  },
+  "home.bento.labsTitle": {
+    "message": "Sala dei 18 laboratori interattivi"
+  },
+  "home.bento.labsDesc": {
+    "message": "Un unico spazio con sfide di sicurezza, chunking VLA e timeline tri-frequenza, equilibrio LIPM, calibrazione SysID, pianificazione topologica VLN e micro-sandbox RL, subito interattivi con tracciamento locale dei progressi."
+  },
+  "home.bento.labsTag": {
+    "message": "Matrice 6×3 · Subito giocabile"
+  },
+  "home.bento.simKicker": {
+    "message": "WebGL 3D · MuJoCo WASM"
+  },
+  "home.bento.simTag": {
+    "message": "7 robot · Recupero da spinte"
+  },
+  "home.bento.ruaKicker": {
+    "message": "Percorso teorico · 9 doc"
+  },
+  "home.bento.ruaTitle": {
+    "message": "Stack completo RUA & Agentic (cap. 0–8)"
+  },
+  "home.bento.ruaDesc": {
+    "message": "Collega il passaggio da VLA a RUA, runtime a bassa latenza, ROS 2 MCP, coordinamento multi-robot, vincoli ReKep, benchmark Harness in tempo reale e difesa in profondità SafeVLA / CBF-QP."
+  },
+  "home.bento.ruaTag": {
+    "message": "Cap. 0–8 · Guardrail e MCP"
+  },
+  "home.bento.vlaKicker": {
+    "message": "Politiche end-to-end · 22 cap. + intro"
+  },
+  "home.bento.vlaTag": {
+    "message": "1 / 50 / 500 Hz · SPSC & RTC"
+  },
+  "home.bento.simRolloutBadge": {
+    "message": "Rollout simulato"
+  },
+  "home.bento.rolloutHeading": {
+    "message": "Rollout di politiche simulate in evidenza"
+  },
+  "home.bento.rolloutNote": {
+    "message": "Tutte le anteprime qui sotto mostrano rollout di politiche in simulazione, non riprese su hardware reale."
+  },
+  "home.bento.directoryHeading": {
+    "message": "Sandbox ingegneristiche e manuali tematici"
+  },
+  "home.bento.directoryNote": {
+    "message": "Copre sandbox solo CPU senza dipendenze, navigazione mobile, identificazione del controllo e checklist su hardware reale."
   }
 }

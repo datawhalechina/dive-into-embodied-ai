@@ -7838,5 +7838,350 @@
   },
   "heroStage.sim.note": {
     "message": "Recorded MuJoCo / MuJoCo Warp (mjlab) simulation replays. Use the link above for zero-setup browser simulation or full project guides."
+  },
+  "quiz.kicker": {
+    "message": "30-Second Embodied Path Quiz"
+  },
+  "quiz.heading": {
+    "message": "Find your embodied AI path in 30 seconds."
+  },
+  "quiz.subtitle": {
+    "message": "Pick your background, hardware, and target robot to match a 3-step learning track and alternatives via deterministic local rules; supports arrow-key navigation."
+  },
+  "quiz.q.background": {
+    "message": "What is your current background?"
+  },
+  "quiz.q.hardware": {
+    "message": "What hardware do you have available?"
+  },
+  "quiz.q.goal": {
+    "message": "What robot do you want to build first?"
+  },
+  "quiz.bg.beginner.label": {
+    "message": "Complete beginner"
+  },
+  "quiz.bg.beginner.hint": {
+    "message": "Intuition first, math second"
+  },
+  "quiz.bg.algo.label": {
+    "message": "Algorithm / AI"
+  },
+  "quiz.bg.algo.hint": {
+    "message": "Knows PyTorch & training"
+  },
+  "quiz.bg.control.label": {
+    "message": "Hardware / Mech / Control"
+  },
+  "quiz.bg.control.hint": {
+    "message": "Knows motors, embedded, or PID"
+  },
+  "quiz.bg.software.label": {
+    "message": "Software / Systems"
+  },
+  "quiz.bg.software.hint": {
+    "message": "Knows Python / backend"
+  },
+  "quiz.hw.browser.label": {
+    "message": "Browser only"
+  },
+  "quiz.hw.browser.hint": {
+    "message": "Zero setup, play immediately"
+  },
+  "quiz.hw.cpu.label": {
+    "message": "Local CPU only"
+  },
+  "quiz.hw.cpu.hint": {
+    "message": "Runs on a standard laptop"
+  },
+  "quiz.hw.nvidia.label": {
+    "message": "NVIDIA GPU"
+  },
+  "quiz.hw.nvidia.hint": {
+    "message": "Single CUDA GPU ≥ 8 GB"
+  },
+  "quiz.hw.amd.label": {
+    "message": "AMD / Cloud compute"
+  },
+  "quiz.hw.amd.hint": {
+    "message": "ROCm or AUP cloud"
+  },
+  "quiz.hw.robot.label": {
+    "message": "Real robot kit"
+  },
+  "quiz.hw.robot.hint": {
+    "message": "Robot arm or quadruped"
+  },
+  "quiz.goal.quadruped.label": {
+    "message": "Quadruped control loop"
+  },
+  "quiz.goal.quadruped.hint": {
+    "message": "Gaits, kinematics & sim"
+  },
+  "quiz.goal.vla.label": {
+    "message": "Robot arms & VLA"
+  },
+  "quiz.goal.vla.hint": {
+    "message": "Action chunking & VLAs"
+  },
+  "quiz.goal.humanoid.label": {
+    "message": "Humanoid locomotion"
+  },
+  "quiz.goal.humanoid.hint": {
+    "message": "PPO walking & push recovery"
+  },
+  "quiz.goal.agentic.label": {
+    "message": "RUA & autonomous nav"
+  },
+  "quiz.goal.agentic.hint": {
+    "message": "Guardrails, MCP & topo planning"
+  },
+  "quiz.goal.sim2real.label": {
+    "message": "Sim2Real hardware"
+  },
+  "quiz.goal.sim2real.hint": {
+    "message": "SysID, latency & safety checks"
+  },
+  "quiz.route.quadruped.label": {
+    "message": "Zero-to-Quadruped Control Loop"
+  },
+  "quiz.route.quadruped.tagline": {
+    "message": "Start in browser simulation with no GPU, then follow the 8-chapter CS123 loop through PD, FK/IK, and gaits."
+  },
+  "quiz.route.quadruped.s1Title": {
+    "message": "Play 3 min in online simulation"
+  },
+  "quiz.route.quadruped.s1Desc": {
+    "message": "Control G1, Go2, and MicroDuck with zero setup and trigger push recovery"
+  },
+  "quiz.route.quadruped.s2Title": {
+    "message": "Skim the Introduction"
+  },
+  "quiz.route.quadruped.s2Desc": {
+    "message": "Map core tasks, robot embodiments, and the full stack in 20 minutes"
+  },
+  "quiz.route.quadruped.s3Title": {
+    "message": "Build a quadruped from scratch"
+  },
+  "quiz.route.quadruped.s3Desc": {
+    "message": "Complete the control loop with interactive PD, FK, and IK playgrounds"
+  },
+  "quiz.route.vla.label": {
+    "message": "22-Chapter VLA & Arm Manipulation"
+  },
+  "quiz.route.vla.tagline": {
+    "message": "Enter via the 22-chapter + intro VLA track, connecting tri-rate async edge deployment with closed-loop ALOHA bimanual ACT training."
+  },
+  "quiz.route.vla.s1Title": {
+    "message": "22-chapter VLA + intro track"
+  },
+  "quiz.route.vla.s1Desc": {
+    "message": "Covers RT-1 / ACT / π₀.₅–π₀.₇, visuo-tactile sensing, RL post-training, 3D memory, and adaptive action chunking"
+  },
+  "quiz.meta.vla22": {
+    "message": "CPU-only · 22 ch + intro"
+  },
+  "quiz.route.vla.s2Title": {
+    "message": "Tri-rate edge deployment & RTC"
+  },
+  "quiz.route.vla.s2Desc": {
+    "message": "Break down 1 Hz / 50 Hz / 500 Hz async decoupling and fallback state machines on an interactive timeline"
+  },
+  "quiz.meta.triRate": {
+    "message": "Browser · Interactive lab"
+  },
+  "quiz.route.vla.s3Title": {
+    "message": "ACT bimanual manipulation training"
+  },
+  "quiz.route.vla.s3Desc": {
+    "message": "Train action-chunking policies on ALOHA demos and run 20-episode simulation evals"
+  },
+  "quiz.route.humanoid.label": {
+    "message": "Humanoid RL Locomotion"
+  },
+  "quiz.route.humanoid.tagline": {
+    "message": "Build physical intuition for inverted-pendulum capture points, then advance to 10k-iter G1 PPO, Sim2Sim, and MicroDuck curriculum training."
+  },
+  "quiz.route.humanoid.s1Title": {
+    "message": "LIPM push-recovery balance lab"
+  },
+  "quiz.route.humanoid.s1Desc": {
+    "message": "Drag push impulses to inspect DCM capture points, CMP hip strategy, and latency instability bounds"
+  },
+  "quiz.meta.lipm": {
+    "message": "Browser + CPU-only"
+  },
+  "quiz.route.humanoid.s2Title": {
+    "message": "Reproduce Unitree G1 locomotion"
+  },
+  "quiz.route.humanoid.s2Desc": {
+    "message": "Inspect 16 rewards, 10k PPO curves, Sim2Sim, and browser LSTM inference"
+  },
+  "quiz.route.humanoid.s3Title": {
+    "message": "MicroDuck bipedal RL"
+  },
+  "quiz.route.humanoid.s3Desc": {
+    "message": "Combine interactive reward design with a 12-step curriculum for wall-jumping and stand-up"
+  },
+  "quiz.meta.warpGpu": {
+    "message": "Single GPU · PPO"
+  },
+  "quiz.route.rua.label": {
+    "message": "RUA Agents & Autonomous Navigation"
+  },
+  "quiz.route.rua.tagline": {
+    "message": "No GPU needed: connect Ch. 0–8 (9 docs) theory with zero-dependency MCP safety guardrails and VLN topological planning sandboxes."
+  },
+  "quiz.route.rua.s1Title": {
+    "message": "RUA agent theory (Ch. 0–8)"
+  },
+  "quiz.route.rua.s1Desc": {
+    "message": "All 9 docs cover runtime safety fences, ROS 2 MCP, multi-robot coordination, constraint planning, real-time harnesses, and CBF guardrails"
+  },
+  "quiz.meta.rua9": {
+    "message": "CPU-only · Ch. 0–8 (9 docs)"
+  },
+  "quiz.route.rua.s2Title": {
+    "message": "RUA robot-arm MCP sandbox"
+  },
+  "quiz.route.rua.s2Desc": {
+    "message": "25 deterministic pure-Python unit tests, braking speed limits, and UNKNOWN_STATE isolation drills"
+  },
+  "quiz.meta.mcpLab": {
+    "message": "Browser + CPU-only"
+  },
+  "quiz.route.rua.s3Title": {
+    "message": "VLN topological loop-guard sandbox"
+  },
+  "quiz.route.rua.s3Desc": {
+    "message": "Block edges live to verify Dijkstra detours, visit-penalized scoring, and honest halting"
+  },
+  "quiz.meta.vlnLab": {
+    "message": "Browser + CPU-only"
+  },
+  "quiz.route.hw.label": {
+    "message": "Hardware Control & Sim2Real"
+  },
+  "quiz.route.hw.tagline": {
+    "message": "Map classical control intuition onto RL policies, then advance quadruped and SO-101 arm bring-up via staged E-stop checklists."
+  },
+  "quiz.route.hw.s1Title": {
+    "message": "Connect control intuition to RL"
+  },
+  "quiz.route.hw.s1Desc": {
+    "message": "Bridge reward functions, policy networks, and parallel simulation"
+  },
+  "quiz.route.hw.s2Title": {
+    "message": "Quadruped Sim2Real deployment guide"
+  },
+  "quiz.route.hw.s2Desc": {
+    "message": "Verify joint ordering, sign/zero offsets, comms latency, and L0–L3 staged E-stop checks"
+  },
+  "quiz.route.hw.s3Title": {
+    "message": "SO-101 + LeRobot real hardware"
+  },
+  "quiz.route.hw.s3Desc": {
+    "message": "Verify arm connectivity, serial ports, teleop data collection, and action playback"
+  },
+  "quiz.route.amd.label": {
+    "message": "AMD ROCm & Cloud Compute"
+  },
+  "quiz.route.amd.tagline": {
+    "message": "Start from zero-install cloud JupyterHub and run Go2 MJX and MicroDuck training on the AMD Radeon / ROCm stack."
+  },
+  "quiz.route.amd.s1Title": {
+    "message": "Open AUP cloud compute"
+  },
+  "quiz.route.amd.s1Desc": {
+    "message": "Connect in your browser to JupyterHub and a preconfigured ROCm environment"
+  },
+  "quiz.route.amd.s2Title": {
+    "message": "Go2 quadruped MJX (ROCm 10.2)"
+  },
+  "quiz.route.amd.s2Desc": {
+    "message": "Trains in 8 GB VRAM; ~4.5h full run on R9700 exporting straight to the official Sim2Sim stack"
+  },
+  "quiz.route.amd.s3Title": {
+    "message": "MicroDuck RL · AMD ROCm"
+  },
+  "quiz.route.amd.s3Desc": {
+    "message": "Build MuJoCo Warp on R9700, fix dynamic contacts, and train bipedal PPO"
+  },
+  "quiz.result.liveAnnounce": {
+    "message": "Matched recommended path: {route}, {score}% rule match"
+  },
+  "quiz.result.kicker": {
+    "message": "Recommended track"
+  },
+  "quiz.result.restored": {
+    "message": "Restored previous match"
+  },
+  "quiz.result.matchBadge": {
+    "message": "{score}% match"
+  },
+  "quiz.result.ruleLabel": {
+    "message": "Local rule score (out of 100)"
+  },
+  "quiz.result.ruleNote": {
+    "message": "Deterministic weighted score from your 3 choices, saved only in this browser (gracefully skipped in private mode)."
+  },
+  "quiz.result.startCta": {
+    "message": "Start from step 1"
+  },
+  "quiz.result.resetBtn": {
+    "message": "Reset quiz"
+  },
+  "quiz.result.altTitle": {
+    "message": "Explore alternative paths"
+  },
+  "home.bento.labsKicker": {
+    "message": "Labs Arcade · /labs"
+  },
+  "home.bento.labsTitle": {
+    "message": "18 Interactive Labs Arcade"
+  },
+  "home.bento.labsDesc": {
+    "message": "All-in-one hub for safety drills, VLA action chunking & tri-rate timing, LIPM push recovery, SysID calibration, VLN topological planning, and RL micro-sandboxes—instant play with local progress tracking."
+  },
+  "home.bento.labsTag": {
+    "message": "6×3 widget grid · Zero-setup play"
+  },
+  "home.bento.simKicker": {
+    "message": "WebGL 3D · MuJoCo WASM"
+  },
+  "home.bento.simTag": {
+    "message": "7 robots · Push perturbations"
+  },
+  "home.bento.ruaKicker": {
+    "message": "Theory Track · 9 docs"
+  },
+  "home.bento.ruaTitle": {
+    "message": "RUA & Agentic Full Stack (Ch. 0–8)"
+  },
+  "home.bento.ruaDesc": {
+    "message": "Connects the VLA-to-RUA paradigm, low-latency runtimes, ROS 2 MCP, multi-robot coordination, ReKep constraint planning, real-time Harness benchmarks, and SafeVLA / CBF-QP defense-in-depth."
+  },
+  "home.bento.ruaTag": {
+    "message": "Ch. 0–8 · Guardrails & MCP"
+  },
+  "home.bento.vlaKicker": {
+    "message": "End-to-End Policies · 22 ch + intro"
+  },
+  "home.bento.vlaTag": {
+    "message": "1 / 50 / 500 Hz · SPSC & RTC"
+  },
+  "home.bento.simRolloutBadge": {
+    "message": "Sim rollout"
+  },
+  "home.bento.rolloutHeading": {
+    "message": "Featured Simulation Policy Rollouts"
+  },
+  "home.bento.rolloutNote": {
+    "message": "All thumbnails below show simulated policy rollouts, not real-robot hardware tests."
+  },
+  "home.bento.directoryHeading": {
+    "message": "Engineering Sandboxes & Topic Guides"
+  },
+  "home.bento.directoryNote": {
+    "message": "Covers zero-dependency CPU-only sandboxes, mobile navigation, actuator SysID, and real-hardware checklists."
   }
 }
