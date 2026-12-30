@@ -31,7 +31,7 @@
 </p>
 
 > [!TIP]
-> **📖 在线阅读：[进入完整教程 →](https://datawhalechina.github.io/dive-into-embodied-ai/)** ｜ **🎮 在线仿真：[7 款机器人 →](https://datawhalechina.github.io/dive-into-embodied-ai/simulation)** ｜ **🧪 交互实验室：[16 个零配置实验 →](#零配置浏览器交互实验室)** ｜ **💻 纯 CPU 沙盒：[13 套 · 177 项零依赖单测 →](#纯-cpu-可复现-python-沙盒矩阵)**
+> **📖 在线阅读：[进入完整教程 →](https://datawhalechina.github.io/dive-into-embodied-ai/)** ｜ **🎮 在线仿真：[7 款机器人 →](https://datawhalechina.github.io/dive-into-embodied-ai/simulation)** ｜ **🕹️ 交互游乐场：[打开 /labs 展厅（18 个组件） →](https://datawhalechina.github.io/dive-into-embodied-ai/labs)** ｜ **🧪 交互实验室：[16 个零配置实验 →](#零配置浏览器交互实验室)** ｜ **💻 纯 CPU 沙盒：[13 套 · 177 项零依赖单测 →](#纯-cpu-可复现-python-沙盒矩阵)**
 
 <a id="项目定位"></a>
 
@@ -81,7 +81,7 @@
 | **传感器外参在线标定实验室** | 交互式体验相机—雷达/本体外参微调与重投影误差可视化，理解标定残差如何破坏下游感知与抓取 | [标定实验 →](https://datawhalechina.github.io/dive-into-embodied-ai/perception/sensor-calibration-playground) | [标定与 sim2real](docs/foundations/perception/1.sensor-calibration-sim2real.md) |
 | **Quaddle 浏览器互动课（46 项手柄技能）** | 基于官方 `@mujoco/mujoco` WASM 与未修改闭链 MJCF 模型，支持 `WASD` 行走、虚拟手柄与 48 步宏录制 | [30 秒试玩 →](https://datawhalechina.github.io/dive-into-embodied-ai/docs/practices/quadruped/quaddle-mujoco#live-demo) | [Quaddle 课程](docs/practices/quadruped/quaddle-mujoco/index.md) |
 
-> 注：全站主徽章统计的 **16 个独立浏览器交互实验**（下表共 14 行）由 **11 个内嵌多语言实验室**（`RuaSafetyPlayground`、`ActionChunkingPlayground`、`TriRateTimelinePlayground`、`LipmBalancePlayground`、`BimanualImpedancePlayground`、`VlnTopoPlayground`、`RekepConstraintPlayground`、`SafetyEnvelopePlayground`、`CbfSafetyFilterPlayground`、`SysidActuatorPlayground` 与 `QuaddleSimulator`）+ **1 个 7 机器人在线仿真实验室**（`/simulation`）+ **4 个仅中文独立微实验页面**（CS123 的 PD / FK / IK 与传感器外参标定）组成。其余章内教学微件（如 `CartPolePyodide`、`DqnViz`、`MicroDuckLesson`）不计入主徽章数；11 个内嵌实验室及在线仿真实验室均已接入站点多语言（EN / IT 译文词条完整；其中 Quaddle 互动课正文页面当前已译英文，意大利语仍为中文回退）。
+> 注：全站主徽章与上表统计的 **16 个独立浏览器交互实验**（共 14 行）由 **11 个内嵌多语言实验室**（`RuaSafetyPlayground`、`ActionChunkingPlayground`、`TriRateTimelinePlayground`、`LipmBalancePlayground`、`BimanualImpedancePlayground`、`VlnTopoPlayground`、`RekepConstraintPlayground`、`SafetyEnvelopePlayground`、`CbfSafetyFilterPlayground`、`SysidActuatorPlayground` 与 `QuaddleSimulator`）+ **1 个 7 机器人在线仿真实验室**（`/simulation`）+ **4 个仅中文独立微实验页面**（CS123 的 PD / FK / IK 与传感器外参标定）组成。独立的 **[/labs 交互实验室游乐场](https://datawhalechina.github.io/dive-into-embodied-ai/labs)** 主展厅共汇集 **18 个实验室组件**（不含另附的 `QuaddleSimulator` 46 技能互动课；在其余 10 个内嵌实验、`/simulation` 与 4 个仅中文独立微实验页面之外，额外纳入 `CartPolePyodide`、`DqnViz`、`MicroDuckLesson` 这 3 个章内教学微件，共 12 个三语 UI + 6 个仅中文 UI）。11 个内嵌实验室及在线仿真实验室均已接入站点多语言（EN / IT 译文词条完整；其中 Quaddle 互动课正文页面当前已译英文，意大利语仍为中文回退）。
 
 <a id="纯-cpu-可复现-python-沙盒矩阵"></a>
 

@@ -47,6 +47,7 @@ const sources = [
   'src/components/SimulationLab/messages.ts',
   'src/components/QuaddleSimulator/messages.ts',
   'src/components/LearningHub/messages.ts',
+  'src/components/LabsArcade/messages.ts',
   ...walk('src/theme/DocItem/TOC').filter(file => /\.tsx?$/.test(file)),
   ...walk('src/components/docs/introduction').filter(file => /\.tsx?$/.test(file)),
   ...walk('src/components/docs/practices/RuaSafetyPlayground').filter(file => /\.tsx?$/.test(file)),
@@ -278,6 +279,25 @@ for (const locale of locales) {
   if (locale !== defaultLocale) assert(!hasHan(simulationMain.textContent), `${locale}: simulation UI contains Chinese text`);
   assert(attributes(simulation.querySelector('nav.navbar'), 'a[href]', 'href').includes(`${baseUrl}${prefix(locale)}simulation`), `${locale}: missing simulation navigation`);
   for (const alternate of locales) assert(attributes(simulation.querySelector('nav.navbar'), 'a[href]', 'href').includes(`${baseUrl}${prefix(alternate)}simulation`), `${locale}: missing simulation language switch to ${alternate}`);
+  const labsPage = parse(`build/${prefix(locale)}labs.html`);
+  const labsMain = labsPage.querySelector('[data-labs-arcade]');
+  assert(labsMain?.querySelector('h1'), `${locale}: missing labs page content`);
+  const labsNav = labsPage.querySelector('nav.navbar');
+  const labsNavHrefs = attributes(labsNav, 'a[href]', 'href');
+  assert(labsNavHrefs.includes(`${baseUrl}${prefix(locale)}labs`), `${locale}: missing labs navbar link`);
+  for (const alternate of locales) assert(labsNavHrefs.includes(`${baseUrl}${prefix(alternate)}labs`), `${locale}: missing labs language switch to ${alternate}`);
+  if (locale !== defaultLocale) assert(!hasHan(labsMain.textContent), `${locale}: labs page contains Chinese text`);
+  const originalLabs = parse('build/labs.html').querySelector('[data-labs-arcade]');
+  assert.deepEqual(anchors(labsMain), anchors(originalLabs), `${locale}: labs section anchors differ`);
+  for (const href of attributes(labsMain, 'a[href]', 'href')) {
+    if (href.startsWith('#')) {
+      assert(labsMain.querySelector(`[id="${href.slice(1)}"]`), `${locale}: missing labs anchor ${href}`);
+    } else if (href.startsWith(baseUrl)) {
+      assert(href.startsWith(`${baseUrl}${prefix(locale)}`), `${locale}: labs link loses locale: ${href}`);
+      const route = href.slice(baseUrl.length).split('#')[0].replace(/\/$/, '');
+      assert(fs.existsSync(path.join(root, 'build', `${route}.html`)) || fs.existsSync(path.join(root, 'build', route, 'index.html')), `${locale}: missing labs destination ${href}`);
+    }
+  }
   const page = parse(`build/${prefix(locale)}index.html`);
   const main = page.querySelector('main');
   assert.equal(page.documentElement.lang, locale, `${locale}: wrong page language`);

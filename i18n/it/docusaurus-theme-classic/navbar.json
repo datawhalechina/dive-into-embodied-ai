@@ -13,5 +13,8 @@
   },
   "item.label.理论基础": {
     "message": "Fondamenti"
+  },
+  "item.label.交互实验室": {
+    "message": "Laboratori"
   }
 }

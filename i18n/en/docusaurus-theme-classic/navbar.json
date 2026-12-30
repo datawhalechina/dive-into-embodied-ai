@@ -8,6 +8,9 @@
   "item.label.在线仿真": {
     "message": "Simulation"
   },
+  "item.label.交互实验室": {
+    "message": "Labs"
+  },
   "item.label.项目实战": {
     "message": "Projects"
   },

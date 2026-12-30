@@ -163,6 +163,12 @@ const config: Config = {
           className: 'navbar-simulation',
         },
         {
+          to: '/labs',
+          label: '交互实验室',
+          position: 'left',
+          className: 'navbar-labs',
+        },
+        {
           type: 'localeDropdown',
           position: 'right',
         },
@@ -187,6 +193,7 @@ const config: Config = {
             { label: '具身导论', to: '/docs/introduction/intro' },
             { label: '理论基础', to: '/foundations' },
             { label: '项目实战', to: '/practices' },
+            { label: '交互实验室', to: '/labs' },
           ],
         },
         {

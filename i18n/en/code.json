@@ -7224,6 +7224,468 @@
   "cartpole.code.toggle": {
     "message": "Web-adapted code"
   },
+  "labs.page.title": {
+    "message": "Interactive Labs Arcade"
+  },
+  "labs.page.description": {
+    "message": "Explore 18 zero-setup browser labs for embodied AI: safety challenges, VLA brain, physics & balance, navigation & perception, and reinforcement learning, with instant launch and progress badges."
+  },
+  "labs.hero.eyebrow": {
+    "message": "Zero-Setup Browser Arcade · 18 Interactive Labs"
+  },
+  "labs.hero.title": {
+    "message": "Playable Embodied AI Labs, Right in Your Browser"
+  },
+  "labs.hero.subtitle": {
+    "message": "No Python or CUDA setup required. Drag constraints, inject faults, push robots, and inspect live response curves to build physical intuition from equations."
+  },
+  "labs.hero.startRandom": {
+    "message": "Launch Random Lab"
+  },
+  "labs.hero.jumpCatalog": {
+    "message": "Browse All Labs"
+  },
+  "labs.hero.simulationLink": {
+    "message": "Open 3D Simulation"
+  },
+  "labs.telemetry.title": {
+    "message": "Exploration Telemetry"
+  },
+  "labs.telemetry.subtitle": {
+    "message": "Opening any lab checks it off automatically, or you can toggle status manually. Progress stays in your browser's local storage."
+  },
+  "labs.telemetry.explored": {
+    "message": "Explored Labs"
+  },
+  "labs.telemetry.badges": {
+    "message": "Unlocked Badges"
+  },
+  "labs.telemetry.ratio": {
+    "message": "{done} / {total}"
+  },
+  "labs.telemetry.reset": {
+    "message": "Reset Progress"
+  },
+  "labs.telemetry.resetConfirm": {
+    "message": "Confirm Reset"
+  },
+  "labs.telemetry.resetCancel": {
+    "message": "Cancel"
+  },
+  "labs.telemetry.storageNote": {
+    "message": "Labs still run normally in private mode or with storage disabled, though progress won't persist after refresh."
+  },
+  "labs.quaddleTip.label": {
+    "message": "Companion Lesson"
+  },
+  "labs.quaddleTip.body": {
+    "message": "The main arcade gathers 18 standalone browser lab components (no inflated counts). Want to try Quaddle's 46 controller skills and closed-chain MJCF control? Jump straight to the companion interactive lesson."
+  },
+  "labs.quaddleTip.cta": {
+    "message": "Try Quaddle 46-Skill Lesson"
+  },
+  "labs.quaddleTip.meta": {
+    "message": "Bonus · Browser WASM Simulation"
+  },
+  "labs.badges.title": {
+    "message": "Exploration Badges"
+  },
+  "labs.badges.subtitle": {
+    "message": "Complete category tracks or clear the full arcade to unlock each achievement badge."
+  },
+  "labs.badges.unlocked": {
+    "message": "Unlocked"
+  },
+  "labs.badges.locked": {
+    "message": "Locked"
+  },
+  "labs.badges.progress": {
+    "message": "{current} / {target}"
+  },
+  "labs.catalog.title": {
+    "message": "Bento Lab Gallery"
+  },
+  "labs.catalog.subtitle": {
+    "message": "Filter across five tracks, launch any card inline on demand, or jump to its companion chapter for full derivations."
+  },
+  "labs.filter.searchLabel": {
+    "message": "Search labs"
+  },
+  "labs.filter.searchPlaceholder": {
+    "message": "Search by name, keyword, or component (e.g. CBF, LIPM, IK)"
+  },
+  "labs.filter.categoryLabel": {
+    "message": "Track"
+  },
+  "labs.filter.categoryAll": {
+    "message": "All Tracks"
+  },
+  "labs.filter.localeLabel": {
+    "message": "UI Language"
+  },
+  "labs.filter.localeAll": {
+    "message": "All Languages"
+  },
+  "labs.filter.localeTrilingual": {
+    "message": "Trilingual UI"
+  },
+  "labs.filter.localeZhUi": {
+    "message": "ZH-Only UI"
+  },
+  "labs.filter.statusLabel": {
+    "message": "Status"
+  },
+  "labs.filter.statusAll": {
+    "message": "All"
+  },
+  "labs.filter.statusTodo": {
+    "message": "To Explore"
+  },
+  "labs.filter.statusDone": {
+    "message": "Explored"
+  },
+  "labs.filter.reset": {
+    "message": "Reset Filters"
+  },
+  "labs.filter.resultCount": {
+    "message": "Showing {shown} / {total} labs"
+  },
+  "labs.empty.title": {
+    "message": "No matching labs found"
+  },
+  "labs.empty.body": {
+    "message": "Try clearing your search query or relaxing the language and status filters."
+  },
+  "labs.empty.reset": {
+    "message": "Show All 18 Labs"
+  },
+  "labs.difficulty.beginner": {
+    "message": "Beginner"
+  },
+  "labs.difficulty.intermediate": {
+    "message": "Intermediate"
+  },
+  "labs.difficulty.advanced": {
+    "message": "Advanced"
+  },
+  "labs.duration.minutes": {
+    "message": "~{minutes} min"
+  },
+  "labs.lang.trilingual": {
+    "message": "Trilingual UI"
+  },
+  "labs.lang.zhUi": {
+    "message": "ZH UI"
+  },
+  "labs.card.featured": {
+    "message": "Featured"
+  },
+  "labs.card.openLab": {
+    "message": "Play Now"
+  },
+  "labs.card.readDoc": {
+    "message": "Tutorial"
+  },
+  "labs.card.standalone": {
+    "message": "Standalone"
+  },
+  "labs.card.markDone": {
+    "message": "Mark Explored"
+  },
+  "labs.card.markTodo": {
+    "message": "Unmark Explored"
+  },
+  "labs.card.done": {
+    "message": "Explored"
+  },
+  "labs.card.todo": {
+    "message": "To Explore"
+  },
+  "labs.runner.close": {
+    "message": "Close lab"
+  },
+  "labs.runner.loading": {
+    "message": "Loading interactive lab on demand…"
+  },
+  "labs.runner.errorTitle": {
+    "message": "Failed to load lab"
+  },
+  "labs.runner.errorBody": {
+    "message": "This browser could not load the interactive module. You can still open the companion tutorial or standalone page."
+  },
+  "labs.runner.fallbackNotice": {
+    "message": "Language notice: this legacy interactive widget currently ships with a Chinese UI only; its container below is tagged as Simplified Chinese (zh-Hans)."
+  },
+  "labs.runner.openDoc": {
+    "message": "Open Companion Chapter"
+  },
+  "labs.runner.openStandalone": {
+    "message": "Open Fullscreen Page"
+  },
+  "labs.runner.keyboardHint": {
+    "message": "Press Esc anytime to close and return to the card"
+  },
+  "labs.runner.exploredBadge": {
+    "message": "Checked Off"
+  },
+  "labs.runner.toggleDone": {
+    "message": "Toggle Status"
+  },
+  "labs.simPanel.title": {
+    "message": "7-Robot MuJoCo WASM Online Simulation"
+  },
+  "labs.simPanel.subtitle": {
+    "message": "To keep this page fast and lightweight, the full Three.js and MuJoCo WASM engine launches on demand in its dedicated fullscreen simulation route—complete with 4 physics arenas, 4 panoramic scenes, and live push-recovery tests."
+  },
+  "labs.simPanel.launch": {
+    "message": "Launch Fullscreen 3D Sim (/simulation)"
+  },
+  "labs.simPanel.quaddle": {
+    "message": "Open Quaddle 46-Skill Lesson"
+  },
+  "labs.simPanel.statsHint": {
+    "message": "Spanning from the 0.15 m desktop linkage quadruped to 1.80 m full-size humanoids:"
+  },
+  "labs.duck.tabLabel": {
+    "message": "MicroDuck interactive lab tabs"
+  },
+  "labs.duck.tabReward": {
+    "message": "Reward Design Lab"
+  },
+  "labs.duck.tabLoop": {
+    "message": "Training Loop"
+  },
+  "labs.duck.tabGallery": {
+    "message": "Action Gallery"
+  },
+  "labs.category.safety.label": {
+    "message": "Safety Challenges"
+  },
+  "labs.category.safety.desc": {
+    "message": "Fault injection, control barrier filtering, and physical safety envelopes"
+  },
+  "labs.category.vla.label": {
+    "message": "VLA Brain"
+  },
+  "labs.category.vla.desc": {
+    "message": "Action chunking smoothing, tri-rate async timing, and relational keypoint constraints"
+  },
+  "labs.category.physics.label": {
+    "message": "Physics & Balance"
+  },
+  "labs.category.physics.desc": {
+    "message": "3D simulation, LIPM push recovery, bimanual impedance, SysID, and control/kinematics"
+  },
+  "labs.category.navigation.label": {
+    "message": "Navigation & Perception"
+  },
+  "labs.category.navigation.desc": {
+    "message": "Anti-loop semantic topological planning and online extrinsic sensor calibration"
+  },
+  "labs.category.rl.label": {
+    "message": "Reinforcement Learning"
+  },
+  "labs.category.rl.desc": {
+    "message": "DQN value iteration, Pyodide CartPole, and MicroDuck reward engineering"
+  },
+  "labs.badge.firstSpark.title": {
+    "message": "First Spark"
+  },
+  "labs.badge.firstSpark.desc": {
+    "message": "Open and explore any 1 interactive lab"
+  },
+  "labs.badge.safetyKeeper.title": {
+    "message": "Safety Inspector"
+  },
+  "labs.badge.safetyKeeper.desc": {
+    "message": "Complete all 3 Safety Challenges labs"
+  },
+  "labs.badge.brainTamer.title": {
+    "message": "Brain Tamer"
+  },
+  "labs.badge.brainTamer.desc": {
+    "message": "Complete all 3 VLA Brain labs"
+  },
+  "labs.badge.balanceMaster.title": {
+    "message": "Balance Keeper"
+  },
+  "labs.badge.balanceMaster.desc": {
+    "message": "Complete all 7 Physics & Balance labs"
+  },
+  "labs.badge.pathfinder.title": {
+    "message": "Pathfinder"
+  },
+  "labs.badge.pathfinder.desc": {
+    "message": "Complete all 2 Navigation & Perception labs"
+  },
+  "labs.badge.arcadeClear.title": {
+    "message": "Arcade Master"
+  },
+  "labs.badge.arcadeClear.desc": {
+    "message": "Explore all 18 interactive labs across the arcade"
+  },
+  "labs.item.ruaSafety.title": {
+    "message": "RUA Safety Guardrails Sandbox"
+  },
+  "labs.item.ruaSafety.tagline": {
+    "message": "Compare naive execution against harness guardrails, inject dropped, stale, or drifting frames, and watch brake speed clamping and UNKNOWN_STATE recovery."
+  },
+  "labs.item.ruaSafety.tags": {
+    "message": "MCP · Fault Injection · E-Stop Reset"
+  },
+  "labs.item.cbfSafetyFilter.title": {
+    "message": "CBF-QP Safety Filter Sandbox"
+  },
+  "labs.item.cbfSafetyFilter.tagline": {
+    "message": "Tune barrier gain α and velocity caps to inspect half-space feasible sets, symmetric two-obstacle deadlocks, and detour recovery."
+  },
+  "labs.item.cbfSafetyFilter.tags": {
+    "message": "Control Barrier · QP · Deadlock Recovery"
+  },
+  "labs.item.safetyEnvelope.title": {
+    "message": "Physical Safety Envelope & Collision Energy Lab"
+  },
+  "labs.item.safetyEnvelope.tagline": {
+    "message": "Couple speed, mass, and contact area to inspect pinching pressure limits, SSM separation, and the 40 ms brake-lag curve."
+  },
+  "labs.item.safetyEnvelope.tags": {
+    "message": "SSM · Contact Pressure · Brake Lag"
+  },
+  "labs.item.actionChunking.title": {
+    "message": "Action Chunking & RTC Smoothing Sandbox"
+  },
+  "labs.item.actionChunking.tagline": {
+    "message": "Drag inference delay d and execution horizon s to compare hard-switch jumps, temporal ensembling, and RTC async blending on the same axes."
+  },
+  "labs.item.actionChunking.tags": {
+    "message": "RTC · Mask Weights · ZOH Underrun"
+  },
+  "labs.item.triRateTimeline.title": {
+    "message": "Tri-Rate Async Timing & Degradation Simulator"
+  },
+  "labs.item.triRateTimeline.tagline": {
+    "message": "Visualize 1 Hz Agent / 50 Hz VLA / 500 Hz PD lock-free triple-buffer timing, jitter, and the L0–L3 degradation state machine."
+  },
+  "labs.item.triRateTimeline.tags": {
+    "message": "SPSC · Monotonic Clock · L0–L3"
+  },
+  "labs.item.rekepConstraint.title": {
+    "message": "ReKep 2D Relational Constraint & Detour Lab"
+  },
+  "labs.item.rekepConstraint.tagline": {
+    "message": "Compare chord-tunneling rejection vs. midpoint constraints across damped-LM multi-start detours, conflict rejection, and bounded backtracking."
+  },
+  "labs.item.rekepConstraint.tags": {
+    "message": "SE(2) · Damped LM · Anti-Tunneling"
+  },
+  "labs.item.simulationLab.title": {
+    "message": "7-Robot MuJoCo WASM Online Simulation"
+  },
+  "labs.item.simulationLab.tagline": {
+    "message": "Control Quaddle, Go2, Pupper v3, MicroDuck, and Unitree G1 / H1 / H1-2 with zero install—featuring 4 physics arenas, 4 panoramic scenes, and live push-recovery."
+  },
+  "labs.item.simulationLab.tags": {
+    "message": "MuJoCo WASM · ONNX · Push Recovery"
+  },
+  "labs.item.lipmBalance.title": {
+    "message": "LIPM + Capture Point Balance Lab"
+  },
+  "labs.item.lipmBalance.tagline": {
+    "message": "Switch between G1 and MicroDuck scales and push impulses to observe instantaneous Capture Point, CMP hip strategy, and multi-step recovery."
+  },
+  "labs.item.lipmBalance.tags": {
+    "message": "DCM · Friction Cone · Latency Instability"
+  },
+  "labs.item.sysidActuator.title": {
+    "message": "QDD Actuator SysID Calibration Lab"
+  },
+  "labs.item.sysidActuator.tagline": {
+    "message": "Adjust lag, Coulomb friction, and ridge regularization λ to inspect the delay RMSE valley, condition-number gauge, and holdout waveforms."
+  },
+  "labs.item.sysidActuator.tags": {
+    "message": "Ridge Regression · Delay Sweep · Closed-Loop"
+  },
+  "labs.item.bimanualImpedance.title": {
+    "message": "Bimanual Cooperative Impedance & Internal-Force Lab"
+  },
+  "labs.item.bimanualImpedance.tagline": {
+    "message": "Vary target internal force, friction coefficient, and external impulses to inspect Coulomb friction cones, null-space clamping, and scale invariance."
+  },
+  "labs.item.bimanualImpedance.tags": {
+    "message": "6-DoF Closed Chain · Friction Cone · Null Space"
+  },
+  "labs.item.cs123Pd.title": {
+    "message": "PD / PID Closed-Loop Control Lab"
+  },
+  "labs.item.cs123Pd.tagline": {
+    "message": "Progress from actuators and gear trains to PID hover, single-joint arm control, and integrator windup with live gain tuning."
+  },
+  "labs.item.cs123Pd.tags": {
+    "message": "Kp / Ki / Kd · Integrator Windup"
+  },
+  "labs.item.cs123Fk.title": {
+    "message": "FK Forward Kinematics Lab"
+  },
+  "labs.item.cs123Fk.tagline": {
+    "message": "Drag 3-DoF planar arm joint angles to build intuition for poses, homogeneous transforms, workspace point clouds, and the Jacobian."
+  },
+  "labs.item.cs123Fk.tags": {
+    "message": "3-DoF · Homogeneous Transforms · Jacobian"
+  },
+  "labs.item.cs123Ik.title": {
+    "message": "IK Inverse Kinematics Lab"
+  },
+  "labs.item.cs123Ik.tagline": {
+    "message": "Drag target poses to compare analytical solutions against DLS damped least-squares IK, singularities, and trajectory tracking error."
+  },
+  "labs.item.cs123Ik.tags": {
+    "message": "DLS Damping · Singularities · Inverse Kinematics"
+  },
+  "labs.item.vlnTopo.title": {
+    "message": "VLN Topological Anti-Loop Planning Lab"
+  },
+  "labs.item.vlnTopo.tagline": {
+    "message": "Block or reopen corridors across 5 indoor graphs in real time to compare Dijkstra detours, candidate quarantine, and honest stopping criteria."
+  },
+  "labs.item.vlnTopo.tags": {
+    "message": "Dijkstra · Frontier Scoring · Cycle Guard"
+  },
+  "labs.item.sensorCalibration.title": {
+    "message": "Online Sensor Extrinsic Calibration Lab"
+  },
+  "labs.item.sensorCalibration.tagline": {
+    "message": "Map camera extrinsic yaw offsets to arm, mobile base, and quadruped task errors, and tune gains to verify convergence acceptance."
+  },
+  "labs.item.sensorCalibration.tags": {
+    "message": "Yaw Offset · Online Update · Acceptance"
+  },
+  "labs.item.dqnViz.title": {
+    "message": "DQN Value Iteration Visualizer"
+  },
+  "labs.item.dqnViz.tagline": {
+    "message": "Run training and evaluation on a 5×5 grid to inspect Q-value heatmaps, replay buffer, ε-greedy exploration, and TD loss curves."
+  },
+  "labs.item.dqnViz.tags": {
+    "message": "Q-Values · Replay Buffer · ε-Greedy"
+  },
+  "labs.item.cartpolePyodide.title": {
+    "message": "CartPole-v1 Browser Python"
+  },
+  "labs.item.cartpolePyodide.tagline": {
+    "message": "Run a Gymnasium-style CartPole inverted-pendulum reset/step loop directly in your browser via Pyodide."
+  },
+  "labs.item.cartpolePyodide.tags": {
+    "message": "Pyodide · Gymnasium · Inverted Pendulum"
+  },
+  "labs.item.microduckLesson.title": {
+    "message": "MicroDuck Reward & Training Lesson"
+  },
+  "labs.item.microduckLesson.tagline": {
+    "message": "Switch across three teaching widgets: reward weight trade-off lab, 5-step PPO training loop demo, and simulated policy playback gallery."
+  },
+  "labs.item.microduckLesson.tags": {
+    "message": "Reward Design · PPO Loop · Video"
+  },
   "home.stat.chapters": {
     "message": "Chinese chapters"
   },

@@ -7361,6 +7361,468 @@
   "cartpole.script.comment2": {
     "message": "perché pygame non funziona in Pyodide; il rendering è gestito dal Canvas della pagina"
   },
+  "labs.page.title": {
+    "message": "Arcade dei laboratori interattivi"
+  },
+  "labs.page.description": {
+    "message": "Raccoglie 18 esperimenti di IA incarnata nel browser senza configurazione: sfide di sicurezza, cervello VLA, fisica ed equilibrio, navigazione e percezione, apprendimento per rinforzo, pronti all'uso con monitoraggio dei progressi."
+  },
+  "labs.hero.eyebrow": {
+    "message": "Zero configurazione nel browser · 18 laboratori interattivi"
+  },
+  "labs.hero.title": {
+    "message": "Un arcade di IA incarnata pronto all'uso"
+  },
+  "labs.hero.subtitle": {
+    "message": "Senza configurare Python o CUDA, trascina vincoli, inietta guasti, spingi i robot e osserva le curve di risposta direttamente nel browser, trasformando le formule astratte in intuizione pratica."
+  },
+  "labs.hero.startRandom": {
+    "message": "Avvia un lab casuale"
+  },
+  "labs.hero.jumpCatalog": {
+    "message": "Esplora tutti i laboratori"
+  },
+  "labs.hero.simulationLink": {
+    "message": "Vai alla simulazione 3D online"
+  },
+  "labs.telemetry.title": {
+    "message": "Cruscotto di esplorazione"
+  },
+  "labs.telemetry.subtitle": {
+    "message": "Apri un laboratorio qualsiasi per registrarlo automaticamente, oppure segnalo manualmente; i progressi restano salvati solo in locale nel browser."
+  },
+  "labs.telemetry.explored": {
+    "message": "Laboratori esplorati"
+  },
+  "labs.telemetry.badges": {
+    "message": "Badge sbloccati"
+  },
+  "labs.telemetry.ratio": {
+    "message": "{done} / {total}"
+  },
+  "labs.telemetry.reset": {
+    "message": "Reimposta progressi"
+  },
+  "labs.telemetry.resetConfirm": {
+    "message": "Conferma azzeramento"
+  },
+  "labs.telemetry.resetCancel": {
+    "message": "Annulla"
+  },
+  "labs.telemetry.storageNote": {
+    "message": "In navigazione privata o con archiviazione disabilitata puoi comunque provare i laboratori, ma i progressi non saranno salvati al ricaricamento."
+  },
+  "labs.quaddleTip.label": {
+    "message": "Lezione interattiva correlata"
+  },
+  "labs.quaddleTip.body": {
+    "message": "L'elenco principale raccoglie esattamente 18 componenti di laboratorio nel browser; per provare le 46 abilità da gamepad di Quaddle e il controllo MJCF a catena chiusa in tempo reale, apri la lezione interattiva dedicata."
+  },
+  "labs.quaddleTip.cta": {
+    "message": "Prova la lezione Quaddle 46 abilità"
+  },
+  "labs.quaddleTip.meta": {
+    "message": "Extra · Simulazione WASM nel browser"
+  },
+  "labs.badges.title": {
+    "message": "Badge di esplorazione"
+  },
+  "labs.badges.subtitle": {
+    "message": "Completa una categoria o l'intero sito per sbloccare i relativi badge di traguardo."
+  },
+  "labs.badges.unlocked": {
+    "message": "Sbloccato"
+  },
+  "labs.badges.locked": {
+    "message": "Bloccato"
+  },
+  "labs.badges.progress": {
+    "message": "{current} / {target}"
+  },
+  "labs.catalog.title": {
+    "message": "Galleria Bento dei laboratori"
+  },
+  "labs.catalog.subtitle": {
+    "message": "Filtra per i cinque temi principali, apri una scheda per eseguire il laboratorio su questa pagina o vai al capitolo corrispondente per la derivazione completa."
+  },
+  "labs.filter.searchLabel": {
+    "message": "Cerca laboratori"
+  },
+  "labs.filter.searchPlaceholder": {
+    "message": "Cerca per nome, parole chiave o componente (es. CBF, LIPM, IK)"
+  },
+  "labs.filter.categoryLabel": {
+    "message": "Tema del laboratorio"
+  },
+  "labs.filter.categoryAll": {
+    "message": "Tutti i temi"
+  },
+  "labs.filter.localeLabel": {
+    "message": "Lingua interfaccia"
+  },
+  "labs.filter.localeAll": {
+    "message": "Tutte le lingue"
+  },
+  "labs.filter.localeTrilingual": {
+    "message": "Interfaccia trilingue"
+  },
+  "labs.filter.localeZhUi": {
+    "message": "Solo interfaccia cinese"
+  },
+  "labs.filter.statusLabel": {
+    "message": "Stato esplorazione"
+  },
+  "labs.filter.statusAll": {
+    "message": "Tutti gli stati"
+  },
+  "labs.filter.statusTodo": {
+    "message": "Da esplorare"
+  },
+  "labs.filter.statusDone": {
+    "message": "Esplorati"
+  },
+  "labs.filter.reset": {
+    "message": "Reimposta filtri"
+  },
+  "labs.filter.resultCount": {
+    "message": "Mostrati {shown} / {total} laboratori"
+  },
+  "labs.empty.title": {
+    "message": "Nessun laboratorio corrispondente"
+  },
+  "labs.empty.body": {
+    "message": "Prova a cancellare i termini di ricerca o ad allargare i filtri di lingua e stato."
+  },
+  "labs.empty.reset": {
+    "message": "Mostra tutti i 18 laboratori"
+  },
+  "labs.difficulty.beginner": {
+    "message": "Base"
+  },
+  "labs.difficulty.intermediate": {
+    "message": "Intermedio"
+  },
+  "labs.difficulty.advanced": {
+    "message": "Avanzato"
+  },
+  "labs.duration.minutes": {
+    "message": "Circa {minutes} min"
+  },
+  "labs.lang.trilingual": {
+    "message": "UI trilingue"
+  },
+  "labs.lang.zhUi": {
+    "message": "Solo UI ZH"
+  },
+  "labs.card.featured": {
+    "message": "In evidenza"
+  },
+  "labs.card.openLab": {
+    "message": "Avvia ora"
+  },
+  "labs.card.readDoc": {
+    "message": "Tutorial"
+  },
+  "labs.card.standalone": {
+    "message": "Pagina dedicata"
+  },
+  "labs.card.markDone": {
+    "message": "Segna come esplorato"
+  },
+  "labs.card.markTodo": {
+    "message": "Rimuovi segno esplorato"
+  },
+  "labs.card.done": {
+    "message": "Esplorato"
+  },
+  "labs.card.todo": {
+    "message": "Da esplorare"
+  },
+  "labs.runner.close": {
+    "message": "Chiudi laboratorio"
+  },
+  "labs.runner.loading": {
+    "message": "Caricamento su richiesta del componente interattivo…"
+  },
+  "labs.runner.errorTitle": {
+    "message": "Caricamento del laboratorio non riuscito"
+  },
+  "labs.runner.errorBody": {
+    "message": "Il browser non è riuscito a caricare questo modulo interattivo; puoi aprire direttamente il tutorial associato o la pagina dedicata."
+  },
+  "labs.runner.fallbackNotice": {
+    "message": "Nota trasparente: questo widget interattivo legacy è al momento disponibile solo in cinese; il contenuto sottostante è contrassegnato come cinese semplificato (zh-Hans)."
+  },
+  "labs.runner.openDoc": {
+    "message": "Vai al capitolo"
+  },
+  "labs.runner.openStandalone": {
+    "message": "Apri pagina a schermo intero"
+  },
+  "labs.runner.keyboardHint": {
+    "message": "Premi Esc in qualsiasi momento per chiudere e tornare alla scheda"
+  },
+  "labs.runner.exploredBadge": {
+    "message": "Registrato"
+  },
+  "labs.runner.toggleDone": {
+    "message": "Cambia stato esplorazione"
+  },
+  "labs.simPanel.title": {
+    "message": "Simulazione online MuJoCo WASM con 7 robot"
+  },
+  "labs.simPanel.subtitle": {
+    "message": "Per mantenere leggera questa pagina, il motore pesante Three.js + MuJoCo WASM si avvia su richiesta nella pagina dedicata a schermo intero. Include 4 scenari fisici, 4 ambienti panoramici e test di recupero da spinta in tempo reale."
+  },
+  "labs.simPanel.launch": {
+    "message": "Avvia simulazione 3D a schermo intero (/simulation)"
+  },
+  "labs.simPanel.quaddle": {
+    "message": "Vai alla lezione Quaddle 46 abilità"
+  },
+  "labs.simPanel.statsHint": {
+    "message": "Dal quadrupede da tavolo a leveraggi da 0,15 m all'umanoide bipede a scala reale da 1,80 m:"
+  },
+  "labs.duck.tabLabel": {
+    "message": "Selettore esperimenti interattivi MicroDuck"
+  },
+  "labs.duck.tabReward": {
+    "message": "Laboratorio ricompense"
+  },
+  "labs.duck.tabLoop": {
+    "message": "Ciclo di addestramento"
+  },
+  "labs.duck.tabGallery": {
+    "message": "Galleria azioni"
+  },
+  "labs.category.safety.label": {
+    "message": "Sfide di sicurezza"
+  },
+  "labs.category.safety.desc": {
+    "message": "Iniezione di guasti, filtraggio con barriere di controllo e confini dell'inviluppo fisico di sicurezza"
+  },
+  "labs.category.vla.label": {
+    "message": "Cervello VLA"
+  },
+  "labs.category.vla.desc": {
+    "message": "Smoothing con Action Chunking, temporizzazione asincrona a tre frequenze e vincoli relazionali sui punti chiave"
+  },
+  "labs.category.physics.label": {
+    "message": "Fisica ed equilibrio"
+  },
+  "labs.category.physics.desc": {
+    "message": "Simulazione 3D, equilibrio anti-spinta LIPM, impedenza bimanuale, SysID e controllo/cinematica"
+  },
+  "labs.category.navigation.label": {
+    "message": "Navigazione e percezione"
+  },
+  "labs.category.navigation.desc": {
+    "message": "Pianificazione topologica semantica anti-ciclo e calibrazione online degli estrinseci dei sensori"
+  },
+  "labs.category.rl.label": {
+    "message": "Apprendimento per rinforzo"
+  },
+  "labs.category.rl.desc": {
+    "message": "Iterazione del valore DQN, pendolo inverso in Pyodide e progettazione delle ricompense per MicroDuck"
+  },
+  "labs.badge.firstSpark.title": {
+    "message": "Prima scintilla"
+  },
+  "labs.badge.firstSpark.desc": {
+    "message": "Apri ed esplora 1 laboratorio qualsiasi"
+  },
+  "labs.badge.safetyKeeper.title": {
+    "message": "Ispettore sicurezza"
+  },
+  "labs.badge.safetyKeeper.desc": {
+    "message": "Completa tutti e 3 i laboratori di «Sfide di sicurezza»"
+  },
+  "labs.badge.brainTamer.title": {
+    "message": "Domatore VLA"
+  },
+  "labs.badge.brainTamer.desc": {
+    "message": "Completa tutti e 3 i laboratori di «Cervello VLA»"
+  },
+  "labs.badge.balanceMaster.title": {
+    "message": "Maestro dell'equilibrio"
+  },
+  "labs.badge.balanceMaster.desc": {
+    "message": "Completa tutti e 7 i laboratori di «Fisica ed equilibrio»"
+  },
+  "labs.badge.pathfinder.title": {
+    "message": "Esploratore"
+  },
+  "labs.badge.pathfinder.desc": {
+    "message": "Completa tutti e 2 i laboratori di «Navigazione e percezione»"
+  },
+  "labs.badge.arcadeClear.title": {
+    "message": "Maestro dell'arcade"
+  },
+  "labs.badge.arcadeClear.desc": {
+    "message": "Completa tutti i 18 laboratori interattivi del sito"
+  },
+  "labs.item.ruaSafety.title": {
+    "message": "Sandbox barriere di sicurezza RUA"
+  },
+  "labs.item.ruaSafety.tagline": {
+    "message": "Confronta esecuzione naive e harness di sicurezza: inietta perdita di pacchetti, frame obsoleti e deriva, osservando frenata, limitazione della velocità e ripristino isolato da UNKNOWN_STATE."
+  },
+  "labs.item.ruaSafety.tags": {
+    "message": "MCP · Iniezione guasti · Arresto d'emergenza"
+  },
+  "labs.item.cbfSafetyFilter.title": {
+    "message": "Laboratorio filtro di sicurezza CBF-QP"
+  },
+  "labs.item.cbfSafetyFilter.tagline": {
+    "message": "Regola il coefficiente di barriera α e il limite di velocità per osservare il semispazio ammissibile, lo stallo simmetrico tra due ostacoli e il recupero con aggiramento."
+  },
+  "labs.item.cbfSafetyFilter.tags": {
+    "message": "Barriera di controllo · QP · Recupero stallo"
+  },
+  "labs.item.safetyEnvelope.title": {
+    "message": "Inviluppo fisico di sicurezza ed energia d'urto"
+  },
+  "labs.item.safetyEnvelope.tagline": {
+    "message": "Combina velocità, massa e area di contatto per confrontare il superamento della pressione di schiacciamento, la scomposizione SSM e le curve di ritardo freno di 40 ms."
+  },
+  "labs.item.safetyEnvelope.tags": {
+    "message": "SSM · Pressione d'urto · Ritardo freno"
+  },
+  "labs.item.actionChunking.title": {
+    "message": "Banco Action Chunking e smoothing RTC"
+  },
+  "labs.item.actionChunking.tagline": {
+    "message": "Regola la latenza di inferenza d e l'orizzonte di esecuzione s per confrontare sullo stesso asse salti a commutazione netta, ensemble temporale e traiettorie asincrone RTC."
+  },
+  "labs.item.actionChunking.tags": {
+    "message": "RTC · Maschera pesi · Underrun ZOH"
+  },
+  "labs.item.triRateTimeline.title": {
+    "message": "Simulatore temporizzazione a 3 frequenze e degradazione"
+  },
+  "labs.item.triRateTimeline.tagline": {
+    "message": "Visualizza il triplo buffer lock-free Agent 1 Hz / VLA 50 Hz / PD 500 Hz, il jitter e la macchina a stati di degradazione L0–L3."
+  },
+  "labs.item.triRateTimeline.tags": {
+    "message": "SPSC · Clock monotonico · L0-L3"
+  },
+  "labs.item.rekepConstraint.title": {
+    "message": "Laboratorio ReKep: vincoli relazionali 2D e aggiramento"
+  },
+  "labs.item.rekepConstraint.tagline": {
+    "message": "Confronta il rifiuto del tunneling di corda con il vincolo al punto medio del segmento e prova l'ottimizzazione LM smorzata multi-start, il rifiuto dei conflitti e il backtracking limitato."
+  },
+  "labs.item.rekepConstraint.tags": {
+    "message": "SE(2) · LM smorzato · Anti-tunneling"
+  },
+  "labs.item.simulationLab.title": {
+    "message": "Simulazione online MuJoCo WASM con 7 robot"
+  },
+  "labs.item.simulationLab.tagline": {
+    "message": "Controlla senza installazione Quaddle, Go2, Pupper v3, MicroDuck e Unitree G1 / H1 / H1-2, con 4 scenari fisici, 4 sfondi panoramici e test di spinta esterna in tempo reale."
+  },
+  "labs.item.simulationLab.tags": {
+    "message": "MuJoCo WASM · ONNX · Recupero da spinta"
+  },
+  "labs.item.lipmBalance.title": {
+    "message": "Laboratorio equilibrio LIPM + Capture Point"
+  },
+  "labs.item.lipmBalance.tagline": {
+    "message": "Passa tra le scale G1 e MicroDuck e varia l'impulso di spinta per osservare il Capture Point istantaneo, la strategia d'anca CMP e il recupero multi-passo."
+  },
+  "labs.item.lipmBalance.tags": {
+    "message": "DCM · Cono d'attrito · Instabilità da ritardo"
+  },
+  "labs.item.sysidActuator.title": {
+    "message": "Console di calibrazione SysID per attuatore QDD"
+  },
+  "labs.item.sysidActuator.tagline": {
+    "message": "Regola ritardo, attrito coulombiano e regolarizzazione ridge λ per esaminare il minimo RMSE del ritardo, l'indicatore di condizionamento e le curve hold-out."
+  },
+  "labs.item.sysidActuator.tags": {
+    "message": "Regressione ridge · Scansione ritardo · Verifica"
+  },
+  "labs.item.bimanualImpedance.title": {
+    "message": "Console impedenza cooperativa bimanuale e forze interne"
+  },
+  "labs.item.bimanualImpedance.tagline": {
+    "message": "Regola la forza interna target, il coefficiente di attrito e gli impulsi esterni per osservare il cono di Coulomb, il clamping nello spazio nullo e l'invarianza di scala."
+  },
+  "labs.item.bimanualImpedance.tags": {
+    "message": "Catena chiusa 6-DoF · Cono d'attrito · Spazio nullo"
+  },
+  "labs.item.cs123Pd.title": {
+    "message": "Laboratorio controllo ad anello chiuso PD / PID"
+  },
+  "labs.item.cs123Pd.tagline": {
+    "message": "Dagli attuatori e riduttori fino all'hovering PID, al braccio a singolo giunto e al windup integrale: regola i guadagni in tempo reale e osserva risposta ed errore."
+  },
+  "labs.item.cs123Pd.tags": {
+    "message": "Kp / Ki / Kd · Anti-windup"
+  },
+  "labs.item.cs123Fk.title": {
+    "message": "Laboratorio di cinematica diretta (FK)"
+  },
+  "labs.item.cs123Fk.tagline": {
+    "message": "Trascina gli angoli di giunto di un braccio planare 3-DoF per comprendere posa, trasformazioni omogenee, nuvola dello spazio di lavoro e matrice Jacobiana."
+  },
+  "labs.item.cs123Fk.tags": {
+    "message": "3-DoF · Trasformazione omogenea · Jacobiana"
+  },
+  "labs.item.cs123Ik.title": {
+    "message": "Laboratorio di cinematica inversa (IK)"
+  },
+  "labs.item.cs123Ik.tagline": {
+    "message": "Sposta il punto bersaglio per osservare soluzione analitica e IK numerica DLS (minimi quadrati smorzati), configurazioni singolari ed errore di inseguimento."
+  },
+  "labs.item.cs123Ik.tags": {
+    "message": "Smorzamento DLS · Singolarità · IK"
+  },
+  "labs.item.vlnTopo.title": {
+    "message": "Dashboard pianificazione topologica VLN anti-ciclo"
+  },
+  "labs.item.vlnTopo.tagline": {
+    "message": "Blocca o riapri corridoi in tempo reale su 5 mappe interne, confrontando deviazioni Dijkstra, isolamento dei candidati e criteri di arresto onesto."
+  },
+  "labs.item.vlnTopo.tags": {
+    "message": "Dijkstra · Punteggio frontiere · Guardia anti-ciclo"
+  },
+  "labs.item.sensorCalibration.title": {
+    "message": "Laboratorio di calibrazione online degli estrinseci"
+  },
+  "labs.item.sensorCalibration.tagline": {
+    "message": "Mappa l'errore di imbardata degli estrinseci della camera sugli errori di compito di braccio, rover e quadrupede, regolando il guadagno per verificare la convergenza."
+  },
+  "labs.item.sensorCalibration.tags": {
+    "message": "Deriva Yaw · Aggiornamento online · Validazione"
+  },
+  "labs.item.dqnViz.title": {
+    "message": "Visualizzazione iterazione del valore DQN"
+  },
+  "labs.item.dqnViz.tagline": {
+    "message": "Esegui addestramento e valutazione su una griglia 5×5 osservando mappe di calore, replay buffer, esplorazione ε-greedy e curva della perdita TD."
+  },
+  "labs.item.dqnViz.tags": {
+    "message": "Valori Q · Replay buffer · ε-greedy"
+  },
+  "labs.item.cartpolePyodide.title": {
+    "message": "CartPole-v1 in Python nel browser"
+  },
+  "labs.item.cartpolePyodide.tagline": {
+    "message": "Esegui direttamente nel browser con Pyodide il ciclo interattivo reset/step di CartPole in stile Gymnasium."
+  },
+  "labs.item.cartpolePyodide.tags": {
+    "message": "Pyodide · Gymnasium · Pendolo inverso"
+  },
+  "labs.item.microduckLesson.title": {
+    "message": "Lezione interattiva MicroDuck: ricompense e addestramento"
+  },
+  "labs.item.microduckLesson.tagline": {
+    "message": "Passa tra tre moduli didattici: compromessi sui pesi di ricompensa, ciclo di addestramento PPO in 5 fasi e galleria video dei rollout in simulazione."
+  },
+  "labs.item.microduckLesson.tags": {
+    "message": "Ricompense · Ciclo PPO · Video"
+  },
   "home.stat.chapters": {
     "message": "capitoli in cinese"
   },
