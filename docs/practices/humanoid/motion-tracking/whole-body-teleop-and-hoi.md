@@ -262,7 +262,8 @@ flowchart TD
 - **运动跟踪与动态平衡主线**（三语已译）：[人形全身运动跟踪（Motion Tracking）](/docs/practices/humanoid/motion-tracking/placeholder) · [新一代人形全身通用控制与物理对齐前沿（HOVER / ExBody2 / ASAP / GEAR-SONIC）](/docs/practices/humanoid/motion-tracking/wbc-foundation-models) · [足式/人形感知跑酷与柔顺上肢交互前沿（Extreme Parkour / PHP / GentleHumanoid / KungfuBot）](/docs/practices/humanoid/motion-tracking/agile-parkour-and-compliance) · [双足动态平衡与抗扰控制](/docs/practices/humanoid/balance-control/placeholder) · [LIPM + Capture Point 抗推沙盒](/docs/practices/humanoid/balance-control/lipm-sandbox)
 - **硬件、遥操作与物理安全底座**（三语已译）：[执行器、遥操作与总线选型](/docs/foundations/hardware/actuators-teleop-and-bus-architecture)（含 ALOHA / GELLO / SO-101 / UMI / Open-TeleVision 对比、阻尼最小二乘 IK 与 CAN-FD / EtherCAT 预算） · [物理安全工程与故障树分析](/docs/foundations/hardware/physical-safety-and-fault-trees) · [视触觉感知与灵巧手操作](/docs/foundations/perception/tactile-and-dexterous-manipulation)
 - **上层双臂与人类视频迁移前沿**（三语已译）：[VLA 第 15 章：双臂协同与全身移动操作前沿](/docs/foundations/vla/bimanual-and-loco-manipulation) · [VLA 第 16 章：人类第一视角视频迁移与跨本体数据](/docs/foundations/vla/human-video-and-cross-embodiment-data)
-- **仓内人形实操与回退页说明**（以下三组当前仅中文，EN/IT 页面会自动回退显示中文原页）：[Unitree G1 第 3 章：AMP / 起身与 GR00T 全身控制](/docs/practices/humanoid/unitree-g1/whole-body-extensions) · [MicroDuck 12 步跳墙课程](/docs/practices/humanoid/microduck-rl/wall-curriculum) · [Flamingo ONNX 导出与 MuJoCo Sim2Sim](/docs/practices/humanoid/flamingo-isaaclab/onnx-and-sim2sim)
+- **跨引擎 Sim2Sim 实战对照**（三语已译）：[Flamingo ONNX 导出与 MuJoCo Sim2Sim](/docs/practices/humanoid/flamingo-isaaclab/onnx-and-sim2sim)
+- **仓内人形实操与回退页说明**（以下两组当前仅中文，EN/IT 页面会自动回退显示中文原页）：[Unitree G1 第 3 章：AMP / 起身与 GR00T 全身控制](/docs/practices/humanoid/unitree-g1/whole-body-extensions) · [MicroDuck 12 步跳墙课程](/docs/practices/humanoid/microduck-rl/wall-curriculum)
 - **零配置在线试玩**：打开[在线仿真实验室](/simulation)，直接在 **Unitree G1 / H1 / H1-2 / MicroDuck** 上体验闭环推撞恢复。
 
 ---

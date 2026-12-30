@@ -286,8 +286,8 @@ flowchart TD
 
 - **人形运动跟踪、通用 WBC 与遥操作主线**（三语已译）：[人形全身运动跟踪（Motion Tracking）](/docs/practices/humanoid/motion-tracking/placeholder) · [新一代人形全身通用控制与物理对齐前沿（HOVER / ExBody2 / ASAP / GEAR-SONIC）](/docs/practices/humanoid/motion-tracking/wbc-foundation-models) · [人形全身遥操作、闭环纠偏与视频学交互前沿（OmniH2O / TWIST / TWIST2 / AMO / CLONE / HDMI）](/docs/practices/humanoid/motion-tracking/whole-body-teleop-and-hoi) · [双足动态平衡与抗扰控制](/docs/practices/humanoid/balance-control/placeholder) · [LIPM + Capture Point 抗推沙盒](/docs/practices/humanoid/balance-control/lipm-sandbox)
 - **阻抗力控、触觉 VLA 与物理安全底座**（三语已译）：[控制器第 6 章：阻抗与力控](/docs/foundations/controllers/impedance-force-control) · [双臂协同阻抗与内力分配纯 CPU 沙盒](/docs/practices/robot-arm/bimanual-impedance-sandbox) · [VLA 第 17 章：力感知与视触觉 VLA 前沿](/docs/foundations/vla/tactile-and-force-aware-vla) · [物理安全工程与故障树分析](/docs/foundations/hardware/physical-safety-and-fault-trees)
-- **跨仿真与 Sim2Real 验证体系**（三语已译）：[Sim2Sim 验证实战指南](/docs/practices/quadruped/sim2sim/placeholder) · [Sim2Real 部署指南](/docs/practices/quadruped/sim2real-guide/placeholder) · [具身智能技术路线全景图](/docs/overview/embodied-ai-roadmap)
-- **仓内无动捕课程与人形实战对照**（以下三组当前仅中文，EN/IT 页面会自动回退显示中文原页）：[MicroDuck 12 步跳墙课程](/docs/practices/humanoid/microduck-rl/wall-curriculum) · [Unitree G1 第 3 章：AMP / 起身与 GR00T 全身控制](/docs/practices/humanoid/unitree-g1/whole-body-extensions) · [Flamingo ONNX 导出与 MuJoCo Sim2Sim](/docs/practices/humanoid/flamingo-isaaclab/onnx-and-sim2sim)
+- **跨仿真与 Sim2Real 验证体系**（三语已译）：[Sim2Sim 验证实战指南](/docs/practices/quadruped/sim2sim/placeholder) · [Sim2Real 部署指南](/docs/practices/quadruped/sim2real-guide/placeholder) · [Flamingo ONNX 导出与 MuJoCo Sim2Sim](/docs/practices/humanoid/flamingo-isaaclab/onnx-and-sim2sim) · [具身智能技术路线全景图](/docs/overview/embodied-ai-roadmap)
+- **仓内无动捕课程与人形实战对照**（以下两组当前仅中文，EN/IT 页面会自动回退显示中文原页）：[MicroDuck 12 步跳墙课程](/docs/practices/humanoid/microduck-rl/wall-curriculum) · [Unitree G1 第 3 章：AMP / 起身与 GR00T 全身控制](/docs/practices/humanoid/unitree-g1/whole-body-extensions)
 - **零配置在线试玩**：打开[在线仿真实验室](/simulation)，在 **Unitree G1 / H1 / H1-2 / Go2 / MicroDuck** 上直接按 `P` 体验外力推撞与闭环恢复。
 
 ---

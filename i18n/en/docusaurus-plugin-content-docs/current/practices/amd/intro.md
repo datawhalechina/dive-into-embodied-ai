@@ -176,7 +176,7 @@ Pick one of the three entry paths below based on your available hardware and lea
 
 2. **Path B | Single-GPU RL & Closed-Loop Sim2Sim Validation (Legged Locomotion Mainline)**
    - Complete the Go2 MJX trilogy in order: [1. Environment setup & hardware notes](/docs/practices/amd/unitree-rl-mjx/environment-setup) (currently in Chinese) → [2. Train the Go2 velocity policy](/docs/practices/amd/unitree-rl-mjx/training) → [3. ONNX export & official Sim2Sim](/docs/practices/amd/unitree-rl-mjx/sim2sim) (currently in Chinese) (≥ 8 GB VRAM is sufficient to start, or begin directly with the pretrained `policies/go2/velocity/v0/` checkpoint in the official stack).
-   - Continue with the [Sim2Sim Validation Practical Guide](/docs/practices/quadruped/sim2sim/placeholder) and [Flamingo ONNX Export & MuJoCo Sim2Sim](/docs/practices/humanoid/flamingo-isaaclab/onnx-and-sim2sim) (currently in Chinese) to master cross-physics-engine alignment checklists.
+   - Continue with the [Sim2Sim Validation Practical Guide](/docs/practices/quadruped/sim2sim/placeholder) and [Flamingo ONNX Export & MuJoCo Sim2Sim](/docs/practices/humanoid/flamingo-isaaclab/onnx-and-sim2sim) to master cross-physics-engine alignment checklists.
    - To contrast CPU physics + GPU PPO hybrid training, read [Explore the Pupper quadruped](/docs/practices/amd/pupper-control/intro) → [Pupper Locomotion](/docs/practices/amd/pupper-control/locomotion) (currently in Chinese); prerequisite modeling and gait control live in [Build a Quadruped from Scratch](/docs/practices/quadruped/cs123/intro) (currently in Chinese) and [Policy Training Basics](/docs/practices/quadruped/cs123/rl-gait) (currently in Chinese).
 
 3. **Path C | Biped / Bimanual Manipulation & Edge VLA Systems**

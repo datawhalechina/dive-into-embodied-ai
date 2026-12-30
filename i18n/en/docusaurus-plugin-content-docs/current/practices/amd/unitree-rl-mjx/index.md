@@ -114,6 +114,6 @@ codes/practices/amd/unitree-rl-mjx/
 
 - **Cross-Module Comparison**: Return to [AMD Track Overview](/docs/practices/amd/intro) · Compare against the CPU-physics hybrid architecture in [Explore the Pupper Quadruped](/docs/practices/amd/pupper-control/intro)
 - **Foundations**: [Controllers Overview](/docs/foundations/controllers/intro) · [PPO Algorithm](/docs/foundations/rl-for-robotics/ppo)
-- **Cross-Engine Sim2Sim**: [Quadruped Sim2Sim Validation Roadmap](/docs/practices/quadruped/sim2sim/placeholder) · [Flamingo ONNX Export and MuJoCo Sim2Sim](/docs/practices/humanoid/flamingo-isaaclab/onnx-and-sim2sim) (currently in Chinese)
+- **Cross-Engine Sim2Sim**: [Quadruped Sim2Sim Validation Roadmap](/docs/practices/quadruped/sim2sim/placeholder) · [Flamingo ONNX Export and MuJoCo Sim2Sim](/docs/practices/humanoid/flamingo-isaaclab/onnx-and-sim2sim)
 - **Edge Deployment and Safety**: [Edge Low-Latency Deployment and Tri-Rate Asynchronous Inference Architecture](/docs/foundations/vla/edge-deployment-and-tri-rate-architecture) (including the [Target Hardware Measurement Template](/docs/foundations/vla/edge-deployment-and-tri-rate-architecture#hw-latency-template)) · [RUA Runtime and Safety Guardrails](/docs/foundations/agentic-robotics/rua-runtime-and-safety)
 - **Zero-Setup Demo**: [Online Simulation Lab: Try Unitree Go2](/simulation)

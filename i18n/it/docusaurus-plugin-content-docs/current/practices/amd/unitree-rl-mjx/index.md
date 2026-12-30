@@ -114,6 +114,6 @@ codes/practices/amd/unitree-rl-mjx/
 
 - **Confronto tra moduli**: torna a [Panoramica progetti AMD](/docs/practices/amd/intro) · confronta con l'architettura ibrida fisica su CPU [Esplora il quadrupede Pupper](/docs/practices/amd/pupper-control/intro)
 - **Teoria di base**: [Panoramica dei controllori](/docs/foundations/controllers/intro) · [Fondamenti dell'algoritmo PPO](/docs/foundations/rl-for-robotics/ppo)
-- **Sim2Sim tra motori fisici**: [Roadmap di validazione Sim2Sim per quadrupedi](/docs/practices/quadruped/sim2sim/placeholder) · [Esportazione ONNX e MuJoCo Sim2Sim per Flamingo](/docs/practices/humanoid/flamingo-isaaclab/onnx-and-sim2sim) (attualmente in cinese)
+- **Sim2Sim tra motori fisici**: [Roadmap di validazione Sim2Sim per quadrupedi](/docs/practices/quadruped/sim2sim/placeholder) · [Esportazione ONNX e MuJoCo Sim2Sim per Flamingo](/docs/practices/humanoid/flamingo-isaaclab/onnx-and-sim2sim)
 - **Deployment edge e sicurezza**: [Deployment edge a bassa latenza e architettura di inferenza asincrona a tre frequenze](/docs/foundations/vla/edge-deployment-and-tri-rate-architecture) (con [modello di registrazione su hardware target](/docs/foundations/vla/edge-deployment-and-tri-rate-architecture#hw-latency-template)) · [Runtime e barriere di sicurezza RUA](/docs/foundations/agentic-robotics/rua-runtime-and-safety)
 - **Esperienza senza configurazione**: [Laboratorio di simulazione online: prova Unitree Go2](/simulation)
