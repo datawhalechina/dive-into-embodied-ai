@@ -140,6 +140,8 @@ const translatedPages = [
   'build/docs/foundations/robotics-and-ros2/kinematics_transform.html',
   'build/docs/foundations/robotics-and-ros2/fk_ik_implementation.html',
   'build/docs/foundations/robotics-and-ros2/ros2_engineering_basics.html',
+  'build/docs/foundations/robotics-and-ros2/topics.html',
+  'build/docs/foundations/robotics-and-ros2/services_actions.html',
   'build/docs/practices/quadruped/quaddle-mujoco/controller-skills.html',
   'build/docs/foundations/controllers/intro.html',
   'build/docs/foundations/controllers/feedback-pid.html',
