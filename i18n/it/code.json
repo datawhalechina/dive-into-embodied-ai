@@ -7243,5 +7243,68 @@
   },
   "sysidPlayground.baseline.unmasked": {
     "message": "unmasked_saturated (senza maschera)"
+  },
+  "cartpole.header.title": {
+    "message": "Provalo dal vivo · CartPole-v1"
+  },
+  "cartpole.header.subtitle": {
+    "message": "(eseguito nel browser)"
+  },
+  "cartpole.placeholder.initializing": {
+    "message": "Inizializzazione del componente interattivo…"
+  },
+  "cartpole.stage.loadingPyodide": {
+    "message": "Caricamento del runtime Python… (~16 MB, una sola volta)"
+  },
+  "cartpole.stage.loadingNumpy": {
+    "message": "Installazione di numpy…"
+  },
+  "cartpole.stage.loadingMicropip": {
+    "message": "Caricamento di micropip…"
+  },
+  "cartpole.stage.installingGymnasium": {
+    "message": "Installazione di gymnasium…"
+  },
+  "cartpole.stage.injectingScript": {
+    "message": "Pronto…"
+  },
+  "cartpole.button.loading": {
+    "message": "Caricamento…"
+  },
+  "cartpole.button.run": {
+    "message": "Esegui"
+  },
+  "cartpole.button.runAgain": {
+    "message": "Esegui di nuovo"
+  },
+  "cartpole.button.reset": {
+    "message": "Reimposta"
+  },
+  "cartpole.control.randomSeed": {
+    "message": "Seed casuale"
+  },
+  "cartpole.error.loadFailed": {
+    "message": "Caricamento del runtime Python non riuscito: {error}. Puoi eseguire localmente il codice qui sopra."
+  },
+  "cartpole.error.wasmUnsupported": {
+    "message": "Questo browser non supporta WebAssembly"
+  },
+  "cartpole.error.loadPyodideMissing": {
+    "message": "window.loadPyodide non è disponibile dopo il caricamento dello script Pyodide"
+  },
+  "cartpole.error.cdnLoadFailed": {
+    "message": "Caricamento dello script CDN di Pyodide non riuscito"
+  },
+  "cartpole.error.notReady": {
+    "message": "Pyodide non è pronto"
+  },
+  "cartpole.code.toggle": {
+    "message": "Codice adattato per il web"
+  },
+  "cartpole.script.comment1": {
+    "message": "render_mode=\"human\" è omesso nel browser"
+  },
+  "cartpole.script.comment2": {
+    "message": "perché pygame non funziona in Pyodide; il rendering è gestito dal Canvas della pagina"
   }
 }

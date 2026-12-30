@@ -7106,5 +7106,68 @@
   },
   "sysidPlayground.baseline.unmasked": {
     "message": "unmasked_saturated (no saturation mask)"
+  },
+  "cartpole.header.title": {
+    "message": "Try it live · CartPole-v1"
+  },
+  "cartpole.header.subtitle": {
+    "message": "(runs in browser)"
+  },
+  "cartpole.placeholder.initializing": {
+    "message": "Initializing interactive widget…"
+  },
+  "cartpole.stage.loadingPyodide": {
+    "message": "Loading Python runtime… (~16 MB, one-time)"
+  },
+  "cartpole.stage.loadingNumpy": {
+    "message": "Installing numpy…"
+  },
+  "cartpole.stage.loadingMicropip": {
+    "message": "Loading micropip…"
+  },
+  "cartpole.stage.installingGymnasium": {
+    "message": "Installing gymnasium…"
+  },
+  "cartpole.stage.injectingScript": {
+    "message": "Ready…"
+  },
+  "cartpole.error.wasmUnsupported": {
+    "message": "This browser does not support WebAssembly"
+  },
+  "cartpole.error.loadPyodideMissing": {
+    "message": "window.loadPyodide is still missing after loading the Pyodide script"
+  },
+  "cartpole.error.cdnLoadFailed": {
+    "message": "Failed to load the Pyodide CDN script"
+  },
+  "cartpole.error.notReady": {
+    "message": "Pyodide is not ready"
+  },
+  "cartpole.control.randomSeed": {
+    "message": "Random seed"
+  },
+  "cartpole.script.comment1": {
+    "message": "render_mode=\"human\" is omitted in the browser"
+  },
+  "cartpole.script.comment2": {
+    "message": "because pygame cannot run in Pyodide; the page Canvas handles rendering"
+  },
+  "cartpole.button.loading": {
+    "message": "Loading…"
+  },
+  "cartpole.button.runAgain": {
+    "message": "Run again"
+  },
+  "cartpole.button.run": {
+    "message": "Run"
+  },
+  "cartpole.button.reset": {
+    "message": "Reset"
+  },
+  "cartpole.error.loadFailed": {
+    "message": "Failed to load Python runtime: {error}. You can run the code above locally instead."
+  },
+  "cartpole.code.toggle": {
+    "message": "Web-adapted code"
   }
 }

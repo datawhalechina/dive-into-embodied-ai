@@ -58,6 +58,7 @@ const sources = [
   ...walk('src/components/docs/practices/SysidActuatorPlayground').filter(file => /\.tsx?$/.test(file)),
   ...walk('src/components/docs/foundations/vla/TriRateTimelinePlayground').filter(file => /\.tsx?$/.test(file)),
   ...walk('src/components/docs/foundations/vla/ActionChunkingPlayground').filter(file => /\.tsx?$/.test(file)),
+  ...walk('src/components/docs/tutorial/simulation/gymnasium/CartPolePyodide').filter(file => /\.[jt]sx?$/.test(file)),
 ];
 let checked = 0;
 function checkMessage(file, key, message) {
@@ -142,6 +143,8 @@ const translatedPages = [
   'build/docs/foundations/simulation/isaac_sim.html',
   'build/docs/foundations/simulation/mujoco.html',
   'build/docs/foundations/simulation/mjcf-element.html',
+  'build/docs/foundations/simulation/gymnasium.html',
+  'build/docs/foundations/simulation/pybullet.html',
   'build/docs/foundations/simulation/gpu-simulators-and-world-models.html',
   'build/docs/foundations/simulation/newton-physics-and-nextgen-benchmarks.html',
   'build/docs/foundations/vlm/intro.html',

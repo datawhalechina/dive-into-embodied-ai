@@ -99,7 +99,7 @@ Prima di alimentare per la prima volta un braccio robotico da tavolo, un quadrup
 
 ## Indice rapido dei moduli chiave e degli ingressi di frontiera \{#module-index}
 
-La tabella seguente riepiloga i moduli principali del sito e i temi di frontiera più rappresentativi per una ricerca trasversale lungo lo stack tecnologico. Tutti i link utilizzano le rotte reali del sito corrente (senza suffisso `.md`). I collegamenti marcati con `(solo cinese)` o `(EN/ZH)` rimandano a pagine non ancora tradotte in italiano che mostrano un avviso di fallback all'apertura; anche i capitoli di simulazione Gymnasium (cap. 4) e PyBullet (cap. 5) e i capitoli RL 8, 9 e 12 sono attualmente in cinese.
+La tabella seguente riepiloga i moduli principali del sito e i temi di frontiera più rappresentativi per una ricerca trasversale lungo lo stack tecnologico. Tutti i link utilizzano le rotte reali del sito corrente (senza suffisso `.md`). I collegamenti marcati con `(solo cinese)` o `(EN/ZH)` rimandano a pagine non ancora tradotte in italiano che mostrano un avviso di fallback all'apertura; anche i capitoli RL 8, 9 e 12 sono attualmente in cinese.
 
 | Livello del modulo | Tema e intervallo capitoli | Contenuti principali trattati | Ingressi diretti e frontiere chiave |
 | --- | --- | --- | --- |

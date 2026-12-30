@@ -40,10 +40,14 @@ def env_close():
 `;
 
 // 展示给读者看的代码(只读),和章节原版示例相比去掉了 render_mode。
-export const CARTPOLE_DISPLAY_SCRIPT = `import gymnasium as gym
+export function formatCartPoleDisplayScript(
+  comment1: string,
+  comment2: string
+): string {
+  return `import gymnasium as gym
 
-# 浏览器里运行时去掉了 render_mode="human"
-# 因为 pygame 无法在 Pyodide 中启用,改由页面上的 Canvas 负责渲染
+# ${comment1}
+# ${comment2}
 env = gym.make("CartPole-v1")
 
 observation, info = env.reset(seed=42)
@@ -59,3 +63,4 @@ while not episode_over:
 print(f"Episode finished! Total reward: {total_reward}")
 env.close()
 `;
+}

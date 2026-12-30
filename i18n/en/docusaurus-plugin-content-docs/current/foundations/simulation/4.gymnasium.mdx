@@ -1,0 +1,460 @@
+---
+sidebar_position: 4
+title: "4. Getting Started with Gymnasium"
+displayed_sidebar: foundationsSimulationSidebar
+---
+
+import CartPolePyodide from '@site/src/components/docs/tutorial/simulation/gymnasium/CartPolePyodide';
+
+# 4. Getting Started with Gymnasium
+
+Gymnasium is not a simulator that "puts a robot into a 3D world and runs it." Rather, it serves as the standard RL environment interface layer.
+
+The problem it solves is not "how to simulate physics," but "how an agent interacts with an environment in a unified way." Many environments you already know—whether backed by `Classic Control`, `Box2D`, `MuJoCo`, or a task you wrote yourself—converge on the exact same API in Gymnasium:
+
+- `gym.make()`
+- `env.reset()`
+- `env.step(action)`
+- `env.render()`
+- `env.close()`
+
+If this is your first time using Gymnasium, the goals of this section are straightforward:
+
+1. Distinguish the relationship between Gymnasium and simulators such as Isaac Sim or MuJoCo.
+2. Install the most commonly used setup.
+3. Run a minimal environment such as `CartPole-v1`.
+4. Understand `reset()`, `step()`, `action_space`, and `observation_space`.
+5. Learn how to move from built-in environments to your own custom environments.
+
+## 4.1 What Is Gymnasium \{#41-gymnasium-是什么}
+
+You can think of Gymnasium as the "environment protocol" of the reinforcement learning world.
+
+It provides four core benefits:
+
+- Exposes a unified interaction interface across different environments, lowering switching costs.
+- Ships a set of common reference environments suited for teaching, experiments, and algorithm verification.
+- Provides mechanisms such as `Wrapper` and `Vector Env` to modify environments and run parallel sampling.
+- Decouples training code from specific environment implementations, making it easier to plug into upper-level algorithm frameworks.
+
+Here is the point most easily confused:
+
+- `Isaac Sim` and `MuJoCo` focus more on "how the world and physics are simulated"
+- `Gymnasium` focuses more on "how the agent observes state, takes actions, and receives rewards"
+
+The two do not conflict. In real workflows, a very common combination is:
+
+`Physics engine / simulator -> Wrapped as a Gymnasium Env -> Training code`
+
+## 4.2 Two Decisions Before Installing \{#42-安装前先做两个判断}
+
+Before starting, it helps to decide two things up front.
+
+### 1. Do You Want to Learn the Environment API First, or High-Fidelity Simulation? \{#1-你是想先学环境-api还是先学高保真仿真}
+
+- If you want to understand the RL environment loop, states, actions, and rewards first: start with Gymnasium.
+- If you want to build 3D scenes, sensors, and robot assets first: start with simulators like Isaac Sim, Gazebo, or MuJoCo.
+- If you plan to work on robot learning: you will usually learn both—only the order differs.
+
+### 2. Should You Start with Built-In Environments or Write Your Own Right Away? \{#2-你是先用内置环境还是马上写自己的环境}
+
+- On your first run: start with built-in environments such as `CartPole-v1` or `Pendulum-v1`.
+- Once your task definition is clear: move on to a custom environment.
+
+The reason is simple: if you have not yet built intuition for the `reset/step` loop, jumping straight into writing your own environment makes it very easy to mix up "environment logic bugs" with "algorithm bugs."
+
+## 4.3 Installation and Version Choice as of 2026-04-14 \{#43-截至-2026-04-14版本怎么装}
+
+> Checked as of `2026-04-14`, the latest stable version of Gymnasium on PyPI is `1.2.3`, released `2025-12-18`; the PyPI page also states that it requires `Python >= 3.10`.
+
+For most first-time users, I recommend choosing as follows:
+
+- Just want to understand the API first: `pip install gymnasium`
+- Want to run `CartPole`, `Pendulum`, or `MountainCar`: `pip install "gymnasium[classic-control]"`
+- Want to run `Box2D` environments: `pip install "gymnasium[box2d]"`
+- Want to run `MuJoCo` environments: `pip install "gymnasium[mujoco]"`
+
+If you only want to get the minimal example running, installing `classic-control` is enough.
+
+### Windows \{#windows}
+
+```bat
+py -3.11 -m venv env_gymnasium
+env_gymnasium\Scripts\activate
+python -m pip install --upgrade pip
+pip install "gymnasium[classic-control]"
+```
+
+### macOS / Linux \{#macos--linux}
+
+```bash
+python3.11 -m venv env_gymnasium
+source env_gymnasium/bin/activate
+python -m pip install --upgrade pip
+pip install "gymnasium[classic-control]"
+```
+
+A few practical reminders:
+
+- If you only installed `gymnasium`, creating certain environments that need extra dependencies will fail; this usually means the corresponding extra is missing rather than Gymnasium itself being broken.
+- Docs and older blog posts frequently mix `gym` and `gymnasium`. Use `gymnasium` directly for new projects.
+- As a beginner, you do not need to install "the entire suite" on step one—getting `classic-control` running is what matters most.
+
+## 4.4 Core Mental Model of Gymnasium \{#44-gymnasium-的核心心智模型}
+
+The fastest way to get started with Gymnasium is not memorizing a long list of environment names, but remembering these six core concepts.
+
+### 1. `Env` \{#1-env}
+
+The environment object itself. It defines:
+
+- How the current state is structured
+- How actions are passed in
+- How rewards are returned
+- When an episode ends
+
+### 2. `reset()` \{#2-reset}
+
+Starts a new episode. It returns:
+
+```python
+observation, info = env.reset()
+```
+
+In other words, Gymnasium does not just return an observation—it also returns an `info` dictionary.
+
+### 3. `step(action)` \{#3-stepaction}
+
+Advances the environment by one step. It returns:
+
+```python
+observation, reward, terminated, truncated, info = env.step(action)
+```
+
+Most importantly, stop thinking of this as the single `done` flag from legacy Gym:
+
+- `terminated`: task termination—the task itself ended (e.g., the pole fell over or the goal was reached)
+- `truncated`: time truncation—stopped by a time limit or external cutoff
+
+For an introductory loop, this is typically written as:
+
+```python
+episode_over = terminated or truncated
+```
+
+### 4. `action_space` \{#4-action_space}
+
+The action space defines what the agent is "allowed to do."
+
+Common types include:
+
+- `Discrete(n)`: discrete actions, such as left / right
+- `Box(...)`: continuous actions, such as joint torques or velocity commands
+
+### 5. `observation_space` \{#5-observation_space}
+
+The observation space defines what the environment "will return."
+
+It may be:
+
+- A 1D vector
+- An image tensor
+- A dictionary structure
+
+### 6. `Wrapper` \{#6-wrapper}
+
+A `Wrapper` lets you modify the interaction interface without editing the original environment's source code—for example:
+
+- Transforming the observation format
+- Clipping actions
+- Shaping rewards
+- Adding timing information
+
+The official Gymnasium documentation also notes that most environments created via `gym.make()` are already wrapped by default with `TimeLimit`, `OrderEnforcing`, and `PassiveEnvChecker`.
+
+## 4.5 Your First Environment: Running CartPole with Random Actions \{#45-第一个环境让-cartpole-随机跑起来}
+
+This is the single best experiment to run first, because it makes Gymnasium's main loop clear all at once.
+
+Below is a minimal runnable script. It creates the `CartPole-v1` environment and samples a random action at every step:
+
+```python
+import gymnasium as gym
+
+env = gym.make("CartPole-v1", render_mode="human")
+
+observation, info = env.reset(seed=42)
+total_reward = 0.0
+episode_over = False
+
+while not episode_over:
+    action = env.action_space.sample()
+    observation, reward, terminated, truncated, info = env.step(action)
+    total_reward += reward
+    episode_over = terminated or truncated
+
+print(f"Episode finished! Total reward: {total_reward}")
+env.close()
+```
+
+<CartPolePyodide />
+
+How to run it:
+
+```bash
+python hello_cartpole.py
+```
+
+You should see a cart jittering left and right while the pole quickly tips over. That is completely normal, because the agent has not learned anything yet—it is only trying random actions.
+
+Three details in this snippet are especially worth noting:
+
+- `render_mode="human"` must be passed to `gym.make()`, not added afterward once the loop has started.
+- The first call must be `reset()`—you cannot call `step()` directly.
+- Random actions only verify that the environment works; they do not mean you have "trained an agent."
+
+## 4.6 Understanding Action and Observation Spaces \{#46-看懂动作空间和观测空间}
+
+Most of the time, whether an environment plugs cleanly into your algorithm comes down to whether you understand `action_space` and `observation_space`.
+
+```python
+import gymnasium as gym
+
+env = gym.make("CartPole-v1")
+
+print("action_space:", env.action_space)
+print("observation_space:", env.observation_space)
+
+observation, info = env.reset(seed=42)
+print("initial observation:", observation)
+print("sample action:", env.action_space.sample())
+
+env.close()
+```
+
+For `CartPole-v1`:
+
+- The action space is `Discrete(2)`, corresponding to "push left" and "push right"
+- The observation space is a `Box` containing cart position, cart velocity, pole angle, and pole angular velocity
+
+The key mental model to build in this step is:
+
+`Actions output by your algorithm` must match `action_space`  
+`Observations returned by the environment` must match `observation_space`
+
+If these two interfaces do not line up, training code usually crashes before learning even begins.
+
+## 4.7 Understanding `terminated` and `truncated` \{#47-读懂-terminated-和-truncated}
+
+This is one of the easiest points for newcomers to confuse, yet it is critical.
+
+Many older tutorials still write:
+
+```python
+observation, reward, done, info = env.step(action)
+```
+
+In Gymnasium, however, this is explicitly split into:
+
+```python
+observation, reward, terminated, truncated, info = env.step(action)
+```
+
+You can think of the distinction as:
+
+- `terminated`: task termination—the environment ended due to task logic
+- `truncated`: time truncation—the environment was cut off by a time limit or other external condition
+
+Why does this matter?
+
+Because in training code, these two termination signals sometimes need to be handled differently. The classic example: hitting a time limit does not necessarily mean the task "failed"—the episode was simply stopped at the horizon.
+
+As a beginner, one practical rule is enough to start:
+
+- When writing an interaction loop, use `terminated or truncated`
+- When implementing algorithm details (such as bootstrapping), distinguish between the two signals
+
+## 4.8 Second Experiment: Running Multiple Environments in Parallel \{#48-第二个实验并行跑多个环境}
+
+Once you start training reinforcement learning algorithms, a single environment is often too slow. Gymnasium provides the vectorized environment (`Vector Env`) mechanism to step multiple environments in batches.
+
+Here is a minimal example:
+
+```python
+import gymnasium as gym
+
+envs = gym.make_vec("CartPole-v1", num_envs=4, vectorization_mode="sync")
+
+observations, infos = envs.reset(seed=42)
+
+for _ in range(100):
+    actions = envs.action_space.sample()
+    observations, rewards, terminations, truncations, infos = envs.step(actions)
+
+envs.close()
+```
+
+There are three key intuitions here:
+
+- The returned `observations`, `rewards`, `terminations`, and `truncations` are now **batched**.
+- `envs.action_space` also becomes a batched action space across all sub-environments.
+- If you want to inspect the interface of a single sub-environment, check `envs.single_action_space` and `envs.single_observation_space`.
+
+The official Gymnasium documentation also emphasizes that vectorized environments typically reset sub-environments automatically once an episode finishes, so when connecting training code later, you should be clear on which autoreset semantics your setup uses.
+
+## 4.9 Moving from Built-In Environments to Your Own Task \{#49-从内置环境到你自己的任务}
+
+Once you can smoothly use built-in environments like `CartPole`, the next step is writing your own "task description" as a custom environment.
+
+A minimal skeleton usually looks like this:
+
+```python
+import numpy as np
+import gymnasium as gym
+from gymnasium import spaces
+
+
+class LineReachEnv(gym.Env):
+    metadata = {"render_modes": [], "render_fps": 4}
+
+    def __init__(self, goal=5):
+        self.goal = goal
+        self.action_space = spaces.Discrete(2)
+        self.observation_space = spaces.Box(
+            low=0,
+            high=goal,
+            shape=(1,),
+            dtype=np.int32,
+        )
+        self.state = 0
+
+    def reset(self, seed=None, options=None):
+        super().reset(seed=seed)
+        self.state = 0
+        observation = np.array([self.state], dtype=np.int32)
+        info = {}
+        return observation, info
+
+    def step(self, action):
+        if action == 1:
+            self.state += 1
+        else:
+            self.state -= 1
+
+        self.state = int(np.clip(self.state, 0, self.goal))
+        terminated = self.state == self.goal
+        truncated = False
+        reward = 1.0 if terminated else -0.01
+        observation = np.array([self.state], dtype=np.int32)
+        info = {}
+        return observation, reward, terminated, truncated, info
+```
+
+You can then register it as a standard environment:
+
+```python
+import gymnasium as gym
+
+gym.register(
+    id="tutorial/LineReach-v0",
+    entry_point=LineReachEnv,
+    max_episode_steps=20,
+)
+
+env = gym.make("tutorial/LineReach-v0")
+```
+
+To write a custom environment, understand these four core pieces:
+
+- `action_space` defines valid actions
+- `observation_space` defines valid observations
+- `reset()` starts an episode
+- `step()` advances one step and returns the reward and termination signals
+
+If you suspect something is wrong with your environment definition, run this high-leverage check first:
+
+```python
+from gymnasium.utils.env_checker import check_env
+
+check_env(LineReachEnv())
+```
+
+It catches many low-level interface mistakes up front.
+
+## 4.10 What Else Gymnasium Can Do for You \{#410-gymnasium-还能帮你做什么}
+
+Once you get past your first minimal environment, Gymnasium's value becomes increasingly clear across four common directions.
+
+### 1. Quickly Validating RL Algorithms \{#1-快速验证-rl-算法}
+
+- Easy to swap environments
+- Unified interface
+- Well suited for minimal experiments and regression tests
+
+### 2. Wrapping Existing Simulation Tasks \{#2-包装已有仿真任务}
+
+Many robotics tasks wrap the underlying simulator behind a Gymnasium interface so that upper-level training code does not have to care about the specific physics engine.
+
+### 3. Parallel Sampling \{#3-并行采样}
+
+When training throughput becomes the bottleneck, `Vector Env` is a standard first optimization step.
+
+### 4. Building Your Own Benchmarks \{#4-构建自己的-benchmark}
+
+If you are working on a specific robot task, control problem, or embodied benchmark, Gymnasium provides a clean way to organize and standardize environments.
+
+## 4.11 Common Pitfalls for Beginners \{#411-新手最常踩的坑}
+
+### Pitfall 1: Treating Gymnasium as an Algorithm Library \{#坑-1把-gymnasium-当成算法库}
+
+Gymnasium focuses on the environment interface; it does not provide PPO, DQN, or SAC training implementations out of the box.
+
+### Pitfall 2: Still Using the Legacy `done` Flag \{#坑-2还在用旧版-done}
+
+Copying the 4-tuple return signature from older Gym tutorials will quickly break in modern Gymnasium code.
+
+### Pitfall 3: Forgetting to Call `reset()` First \{#坑-3忘了先-reset}
+
+The official Gymnasium docs explicitly call this out as a common beginner mistake. An environment must always be reset before calling `step()`.
+
+### Pitfall 4: Mistaking `env.action_space.sample()` for Training \{#坑-4以为-envaction_spacesample-就是在训练}
+
+That only samples random actions to check that the environment runs—it is not learning.
+
+### Pitfall 5: Running an Environment Without Installing Its Extra \{#坑-5没装对应-extra就直接跑环境}
+
+For example, installing only the base package and trying to launch a `Box2D` or `MuJoCo` environment fails because dependencies are missing, not necessarily because your code logic is wrong.
+
+### Pitfall 6: Confusing `terminated` and `truncated` \{#坑-6没区分-terminated-和-truncated}
+
+When getting started, combining them with `or` is fine; once you move into algorithm implementation, make sure you track which signal indicates task termination versus time truncation.
+
+## 4.12 A Practical Learning Path \{#412-一条实用的学习路径}
+
+If you want to learn Gymnasium systematically, I suggest following this sequence:
+
+1. Run `CartPole-v1` first and understand the `reset/step/render/close` main loop.
+2. Inspect `action_space` and `observation_space` to build interface intuition.
+3. Try a continuous-action environment such as `Pendulum-v1`.
+4. Learn at least one `Wrapper`.
+5. Learn `make_vec()` and understand batched return values from parallel environments.
+6. Only then start writing your own custom environment.
+
+Once you have both "run a built-in environment with random actions" and "registered a custom environment," you have genuinely crossed the entry threshold for Gymnasium.
+
+## 4.13 Section Summary \{#413-本节小结}
+
+Four key takeaways from this section:
+
+- Gymnasium is an environment interaction standard rather than a concrete physics simulator.
+- Checked as of `2026-04-14`, the current stable release of Gymnasium is `1.2.3`, requiring `Python >= 3.10`.
+- The most effective onboarding order is `built-in env -> API loop -> spaces -> vectorization -> custom env`.
+- Many robotics and reinforcement learning projects ultimately converge on the workflow `underlying simulator + Gymnasium interface + training code`.
+
+## References \{#参考资料}
+
+- [Gymnasium Official Docs: Basic Usage](https://gymnasium.farama.org/main/introduction/basic_usage/)
+- [Gymnasium Official Docs: Create a Custom Environment](https://gymnasium.farama.org/main/introduction/create_custom_env/)
+- [Gymnasium Official Docs: Vectorize](https://gymnasium.farama.org/main/api/vector/)
+- [Gymnasium Official Docs: Gymnasium Basics](https://gymnasium.farama.org/main/tutorials/gymnasium_basics/)
+- [PyPI: gymnasium](https://pypi.org/project/gymnasium/)

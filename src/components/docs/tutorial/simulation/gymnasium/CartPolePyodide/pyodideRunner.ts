@@ -35,19 +35,29 @@ declare global {
   }
 }
 
+export const PYODIDE_ERRORS = {
+  WASM_UNSUPPORTED: 'WASM_UNSUPPORTED',
+  LOAD_PYODIDE_MISSING: 'LOAD_PYODIDE_MISSING',
+  CDN_LOAD_FAILED: 'CDN_LOAD_FAILED',
+  NOT_READY: 'NOT_READY',
+} as const;
+
+export type PyodideErrorCode =
+  (typeof PYODIDE_ERRORS)[keyof typeof PYODIDE_ERRORS];
+
 export class PyodideRunner {
   private pyodide: PyodideInstance | null = null;
   private disposed = false;
 
   async load(onProgress: (stage: LoadStage) => void): Promise<void> {
     if (typeof WebAssembly === 'undefined') {
-      throw new Error('当前浏览器不支持 WebAssembly');
+      throw new Error(PYODIDE_ERRORS.WASM_UNSUPPORTED);
     }
 
     onProgress('loading-pyodide');
     await this.injectPyodideScript();
     if (!window.loadPyodide) {
-      throw new Error('Pyodide 脚本加载后 window.loadPyodide 仍不存在');
+      throw new Error(PYODIDE_ERRORS.LOAD_PYODIDE_MISSING);
     }
     this.pyodide = await window.loadPyodide({ indexURL: `${PYODIDE_CDN_BASE}/` });
     if (this.disposed) return;
@@ -85,7 +95,7 @@ export class PyodideRunner {
       if (existing) {
         existing.addEventListener('load', () => resolve());
         existing.addEventListener('error', () =>
-          reject(new Error('Pyodide CDN 脚本加载失败'))
+          reject(new Error(PYODIDE_ERRORS.CDN_LOAD_FAILED))
         );
         return;
       }
@@ -96,14 +106,14 @@ export class PyodideRunner {
       script.addEventListener('load', () => resolve());
       script.addEventListener('error', () => {
         script.remove();
-        reject(new Error('Pyodide CDN 脚本加载失败'));
+        reject(new Error(PYODIDE_ERRORS.CDN_LOAD_FAILED));
       });
       document.head.appendChild(script);
     });
   }
 
   async initEnv(seed: number): Promise<[number, number, number, number]> {
-    if (!this.pyodide) throw new Error('Pyodide 未就绪');
+    if (!this.pyodide) throw new Error(PYODIDE_ERRORS.NOT_READY);
     const envInit = this.pyodide.globals.get('env_init') as (
       s: number
     ) => Promise<unknown> | unknown;
@@ -114,7 +124,7 @@ export class PyodideRunner {
   }
 
   async step(): Promise<StepResult> {
-    if (!this.pyodide) throw new Error('Pyodide 未就绪');
+    if (!this.pyodide) throw new Error(PYODIDE_ERRORS.NOT_READY);
     const envStep = this.pyodide.globals.get('env_step') as () =>
       | Promise<unknown>
       | unknown;
