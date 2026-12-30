@@ -74,21 +74,22 @@ Image observations + language instructions
 | 20 | VLA RL post-training frontier | How SimpleVLA-RL, RLinf / RLinf-VLA, and GRPO advance scaled simulation RL post-training via sparse outcome rewards, dynamic sampling, and heterogeneous GPU pipelines |
 | 21 | 3D spatial representations, cross-embodiment diffusion & long-horizon memory VLAs | How SpatialVLA, PointVLA, BridgeVLA / BridgeVLA++, RDT2 (VQ / FM / UltraFast), and MemoryVLA / MemoryVLA++ / SimpleMemVLA solve 3D geometric injection, orthographic heatmap alignment, 10,000+ h UMI scaling, and long-horizon memory |
 | 22 | Adaptive action chunking & asynchronous real-time correction VLAs | How A2C2, AAC, Knowing When to Stop, GeoAAC, CA³C, and VLA-Rolling deliver per-step residual correction, action/attention-entropy & denoising-geometry truncation, world-model consequence consensus, and tail reuse with confidence-guided denoising budgets |
+| 23 | VLA inference acceleration, quantization compression & speculative decoding frontier | How VLA-Cache, EfficientVLA, TinyVLA, BitVLA, and Spec-VLA deliver cross-frame static visual token KV reuse, structured pruning + head-cache synergy, compact backbone + diffusion co-design, native 1-bit ternary quantization distillation, and relaxed-acceptance speculative decoding |
 
 ## 5. Reading guide \{#5-阅读建议}
 
-- Recommended sequence: `1 -> 2 -> 3 -> ... -> 21 -> 22`
-- Engineering & deployment focus: prioritize `5 -> 10 -> 13 -> 14 -> 15 -> 16 -> 17 -> 18 -> 19 -> 20 -> 21 -> 22 -> 11`
-- Open-weights selection focus: prioritize `5 -> 8 -> 14 -> 19 -> 20 -> 21 -> 22 -> 15 -> 16 -> 17 -> 18 -> 13`
-- Action modeling focus: prioritize `6 -> 7 -> 8 -> 9 -> 15 -> 16 -> 17 -> 18 -> 19 -> 20 -> 21 -> 22`
+- Recommended sequence: `1 -> 2 -> 3 -> ... -> 22 -> 23`
+- Engineering & deployment focus: prioritize `5 -> 10 -> 13 -> 14 -> 15 -> 16 -> 17 -> 18 -> 19 -> 20 -> 21 -> 22 -> 23 -> 11`
+- Open-weights selection focus: prioritize `5 -> 8 -> 14 -> 19 -> 20 -> 21 -> 22 -> 23 -> 15 -> 16 -> 17 -> 18 -> 13`
+- Action modeling focus: prioritize `6 -> 7 -> 8 -> 9 -> 15 -> 16 -> 17 -> 18 -> 19 -> 20 -> 21 -> 22 -> 23`
 - Contact & force/tactile manipulation focus: prioritize `6 -> 7 -> 8 -> 13 -> 15 -> 17 -> 18`
 - Data & scaling focus: prioritize `4 -> 8 -> 9 -> 16 -> 19 -> 21 -> 18 -> 11 -> 20`
 - RL post-training focus: prioritize `5 -> 8 -> 11 -> 14 -> 20`
-- Frontier trends focus: prioritize `1 -> 9 -> 11 -> 12 -> 15 -> 16 -> 17 -> 18 -> 19 -> 20 -> 21 -> 22`
+- Frontier trends focus: prioritize `1 -> 9 -> 11 -> 12 -> 15 -> 16 -> 17 -> 18 -> 19 -> 20 -> 21 -> 22 -> 23`
 
 ## 6. Chapter directory \{#6-章节目录}
 
-The series guide and all 22 chapters (Chapters 1–22) are translated into English.
+The series guide and all 23 chapters (Chapters 1–23) are translated into English.
 
 - [1. A line from language to action](/docs/foundations/vla/vla_landscape)
 - [2. RT-1: why 3 Hz, why 256 bins](/docs/foundations/vla/rt1_architecture)
@@ -112,6 +113,7 @@ The series guide and all 22 chapters (Chapters 1–22) are translated into Engli
 - [20. VLA RL Post-Training Frontier: SimpleVLA-RL, RLinf / RLinf-VLA, and Scaling GRPO](/docs/foundations/vla/vla-rl-post-training)
 - [21. 3D Spatial Representations, Cross-Embodiment Diffusion, and Long-Horizon Memory VLAs: SpatialVLA, PointVLA, BridgeVLA, RDT2, and MemoryVLA](/docs/foundations/vla/spatial-3d-and-memory-vlas)
 - [22. Adaptive Action Chunking and Asynchronous Real-Time Correction VLAs: A2C2, AAC, GeoAAC, CA³C, and VLA-Rolling](/docs/foundations/vla/adaptive-action-chunking-and-correction)
+- [23. VLA Inference Acceleration, Quantization Compression, and Speculative Decoding Frontier: VLA-Cache, EfficientVLA, TinyVLA, BitVLA, and Spec-VLA](/docs/foundations/vla/vla-inference-acceleration-and-quantization)
 
 ## 7. Reading Together with the World Models (WAM) Track \{#world-model-bridge}
 

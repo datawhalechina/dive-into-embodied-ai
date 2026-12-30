@@ -175,6 +175,7 @@ const translatedPages = [
   'build/docs/foundations/vla/vla-rl-post-training.html',
   'build/docs/foundations/vla/spatial-3d-and-memory-vlas.html',
   'build/docs/foundations/vla/adaptive-action-chunking-and-correction.html',
+  'build/docs/foundations/vla/vla-inference-acceleration-and-quantization.html',
   'build/docs/foundations/world-model/intro.html',
   'build/docs/foundations/rl-for-robotics/intro.html',
   'build/docs/foundations/agentic-robotics/intro.html',
