@@ -136,6 +136,8 @@ const translatedPages = [
   'build/docs/overview/embodied-debugging-playbook.html',
   'build/docs/foundations/rl-for-robotics/quick-reference.html',
   'build/docs/foundations/robotics-and-ros2/intro.html',
+  'build/docs/foundations/robotics-and-ros2/course_introduction.html',
+  'build/docs/foundations/robotics-and-ros2/kinematics_transform.html',
   'build/docs/practices/quadruped/quaddle-mujoco/controller-skills.html',
   'build/docs/foundations/controllers/intro.html',
   'build/docs/foundations/controllers/feedback-pid.html',
