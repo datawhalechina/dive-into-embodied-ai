@@ -319,6 +319,35 @@ export function LabPreview({id}: PreviewProps): React.JSX.Element {
         </svg>
       );
 
+    case 'mpc-nav':
+      return (
+        <svg {...FRAME}>
+          <GridBg />
+          {/* Reference centerline */}
+          <line x1="26" y1="64" x2="214" y2="64" stroke="var(--lab-muted)" strokeWidth="1.2" strokeDasharray="4 4" opacity="0.65" />
+          {/* Concave U-barrier disks */}
+          <g fill="var(--lab-soft-danger)" stroke="var(--lab-danger)" strokeWidth="1.4">
+            <circle cx="118" cy="64" r="12" />
+            <circle cx="112" cy="49" r="9.5" />
+            <circle cx="112" cy="79" r="9.5" />
+            <circle cx="101" cy="39" r="8" />
+            <circle cx="101" cy="89" r="8" />
+          </g>
+          {/* Sampling trajectory fan (feasible cyan/teal arcs + colliding bimodal dashed mean) */}
+          <path d="M 46 64 Q 82 22 146 28 T 204 62" fill="none" stroke="var(--lab-teal)" strokeWidth="1.4" opacity="0.45" />
+          <path d="M 46 64 Q 84 106 146 100 T 204 66" fill="none" stroke="var(--lab-teal)" strokeWidth="1.4" opacity="0.45" />
+          <path d="M 46 64 L 110 64" fill="none" stroke="var(--lab-amber)" strokeWidth="2.1" strokeDasharray="4 3" />
+          {/* Optimal rolling-horizon escape arc */}
+          <path d="M 46 64 C 72 60, 82 24, 126 24 C 162 24, 182 48, 204 64" fill="none" stroke="var(--lab-green)" strokeWidth="2.8" strokeLinecap="round" />
+          {/* Robot & goal disk */}
+          <circle cx="46" cy="64" r="8" fill="var(--lab-soft-blue)" stroke="var(--lab-blue)" strokeWidth="2" />
+          <line x1="44" y1="64" x2="52" y2="60" stroke="var(--lab-ink)" strokeWidth="2" strokeLinecap="round" />
+          <circle cx="204" cy="64" r="10" fill="var(--lab-soft-green)" stroke="var(--lab-green)" strokeWidth="1.6" strokeDasharray="3 2" />
+          <circle cx="204" cy="64" r="3.5" fill="var(--lab-green)" />
+          <text x="160" y="114" fontSize="9.5" fontWeight="700" fill="var(--lab-teal)" fontFamily="monospace">MPPI H=28</text>
+        </svg>
+      );
+
     case 'vln-topo':
       return (
         <svg {...FRAME}>

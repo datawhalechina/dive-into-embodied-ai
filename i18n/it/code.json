@@ -2166,13 +2166,13 @@
     "message": "Manipolazione mobile e navigazione"
   },
   "hub.planningDescription": {
-    "message": "9 guide complete: navigazione autonoma SLAM + Nav2, sandbox MPC / MPPI per evitamento ostacoli su sola CPU (14 test unitari), navigazione visione-linguaggio (VLN) e frontiere dei modelli fondazionali (NaVILA / Uni-NaVid / StreamVLN / InternVLA-N1), sandbox di pianificazione topologica anti-ciclo (12 test unitari + console VlnTopoPlayground), sandbox di sincronizzazione sensori e verifica della proiezione estrinseca (15 test unitari), manipolazione coordinata base mobile + braccio e sandbox Whole-Body IK nello spazio nullo (13 test unitari)."
+    "message": "9 guide complete: navigazione autonoma SLAM + Nav2, sandbox MPC / MPPI per evitamento ostacoli su sola CPU (14 test unitari + console MpcNavPlayground), navigazione visione-linguaggio (VLN) e frontiere dei modelli fondazionali (NaVILA / Uni-NaVid / StreamVLN / InternVLA-N1), sandbox di pianificazione topologica anti-ciclo (12 test unitari + console VlnTopoPlayground), sandbox di sincronizzazione sensori e verifica della proiezione estrinseca (15 test unitari), manipolazione coordinata base mobile + braccio e sandbox Whole-Body IK nello spazio nullo (13 test unitari)."
   },
   "hub.mpcNavSandbox": {
     "message": "Sandbox MPC / MPPI di inseguimento ed evitamento ostacoli (14 test unitari)"
   },
   "hub.mpcNavSandboxDescription": {
-    "message": "Sandbox 2D unicycle RK2 e a orizzonte scorrevole per evitamento ostacoli in sola libreria standard Python: 14 test unitari, vincoli hard di velocità/accelerazione, ostacoli dinamici, MPPI / CEM con trappola a orizzonte corto, ripiegamento da media bimodale e arresto sicuro fail-closed."
+    "message": "Sandbox 2D unicycle RK2 a orizzonte scorrevole per evitamento ostacoli in sola libreria standard Python con console interattiva web (MpcNavPlayground): 14 test unitari, vincoli hard di velocità/accelerazione, ostacoli dinamici, MPPI / CEM con trappola a orizzonte corto, ripiegamento da media bimodale e arresto sicuro fail-closed."
   },
   "hub.vlnFoundationModels": {
     "message": "Frontiere dei modelli fondazionali VLN: NaVILA / Uni-NaVid / StreamVLN / InternVLA-N1"
@@ -3654,7 +3654,7 @@
     "message": "Sandbox MPC / MPPI di inseguimento ed evitamento ostacoli"
   },
   "home.more.mpcNavShort": {
-    "message": "2D unicycle RK2 in sola libreria standard con 14 test unitari per verificare vincoli hard di velocità/accelerazione, ostacoli dinamici, MPPI / CEM con trappola a orizzonte corto, ripiegamento bimodale e arresto fail-closed."
+    "message": "2D unicycle RK2 in sola libreria standard, 14 test unitari e console interattiva MpcNavPlayground per verificare vincoli hard di velocità/accelerazione, ostacoli dinamici, MPPI / CEM con trappola a orizzonte corto, ripiegamento bimodale e arresto fail-closed."
   },
   "home.more.wholeBodyIkTitle": {
     "message": "Sandbox Whole-Body IK nello spazio nullo"
@@ -7365,10 +7365,10 @@
     "message": "Arcade dei laboratori interattivi"
   },
   "labs.page.description": {
-    "message": "Raccoglie 19 esperimenti di IA incarnata nel browser senza configurazione: sfide di sicurezza, cervello VLA, fisica ed equilibrio, navigazione e percezione, apprendimento per rinforzo, pronti all'uso con monitoraggio dei progressi."
+    "message": "Raccoglie 20 esperimenti di IA incarnata nel browser senza configurazione: sfide di sicurezza, cervello VLA, fisica ed equilibrio, navigazione e percezione, apprendimento per rinforzo, pronti all'uso con monitoraggio dei progressi."
   },
   "labs.hero.eyebrow": {
-    "message": "Zero configurazione nel browser · 19 laboratori interattivi"
+    "message": "Zero configurazione nel browser · 20 laboratori interattivi"
   },
   "labs.hero.title": {
     "message": "Un arcade di IA incarnata pronto all'uso"
@@ -7416,7 +7416,7 @@
     "message": "Lezione interattiva correlata"
   },
   "labs.quaddleTip.body": {
-    "message": "L'elenco principale raccoglie esattamente 19 componenti di laboratorio nel browser; per provare le 46 abilità da gamepad di Quaddle e il controllo MJCF a catena chiusa in tempo reale, apri la lezione interattiva dedicata."
+    "message": "L'elenco principale raccoglie esattamente 20 componenti di laboratorio nel browser; per provare le 46 abilità da gamepad di Quaddle e il controllo MJCF a catena chiusa in tempo reale, apri la lezione interattiva dedicata."
   },
   "labs.quaddleTip.cta": {
     "message": "Prova la lezione Quaddle 46 abilità"
@@ -7494,7 +7494,7 @@
     "message": "Prova a cancellare i termini di ricerca o ad allargare i filtri di lingua e stato."
   },
   "labs.empty.reset": {
-    "message": "Mostra tutti i 19 laboratori"
+    "message": "Mostra tutti i 20 laboratori"
   },
   "labs.difficulty.beginner": {
     "message": "Base"
@@ -7617,7 +7617,7 @@
     "message": "Navigazione e percezione"
   },
   "labs.category.navigation.desc": {
-    "message": "Pianificazione topologica semantica anti-ciclo e calibrazione online degli estrinseci dei sensori"
+    "message": "Evitamento ostacoli MPC/MPPI a orizzonte scorrevole, pianificazione topologica semantica anti-ciclo e calibrazione degli estrinseci dei sensori"
   },
   "labs.category.rl.label": {
     "message": "Apprendimento per rinforzo"
@@ -7653,13 +7653,13 @@
     "message": "Esploratore"
   },
   "labs.badge.pathfinder.desc": {
-    "message": "Completa tutti e 2 i laboratori di «Navigazione e percezione»"
+    "message": "Completa tutti e 3 i laboratori di «Navigazione e percezione»"
   },
   "labs.badge.arcadeClear.title": {
     "message": "Maestro dell'arcade"
   },
   "labs.badge.arcadeClear.desc": {
-    "message": "Completa tutti i 19 laboratori interattivi del sito"
+    "message": "Completa tutti i 20 laboratori interattivi del sito"
   },
   "labs.item.ruaSafety.title": {
     "message": "Sandbox barriere di sicurezza RUA"
@@ -7777,6 +7777,15 @@
   },
   "labs.item.cs123Ik.tags": {
     "message": "Smorzamento DLS · Singolarità · IK"
+  },
+  "labs.item.mpcNav.title": {
+    "message": "Console MPC / MPPI a orizzonte scorrevole"
+  },
+  "labs.item.mpcNav.tagline": {
+    "message": "Regola orizzonte H, temperatura λ e velocità dell'ostacolo dinamico per confrontare MPPI / CEM con trappola a orizzonte corto, ripiegamento su media bimodale e arresto fail-closed."
+  },
+  "labs.item.mpcNav.tags": {
+    "message": "MPPI · CEM · Ripiegamento bimodale · RK2"
   },
   "labs.item.vlnTopo.title": {
     "message": "Dashboard pianificazione topologica VLN anti-ciclo"
@@ -8373,13 +8382,13 @@
     "message": "Ingresso arcade · /labs"
   },
   "home.bento.labsTitle": {
-    "message": "Sala dei 19 laboratori interattivi"
+    "message": "Sala dei 20 laboratori interattivi"
   },
   "home.bento.labsDesc": {
     "message": "Un unico spazio con sfide di sicurezza, chunking VLA e timeline tri-frequenza, equilibrio LIPM, calibrazione SysID, pianificazione topologica VLN e micro-sandbox RL, subito interattivi con tracciamento locale dei progressi."
   },
   "home.bento.labsTag": {
-    "message": "19 laboratori interattivi · Subito giocabile"
+    "message": "20 laboratori interattivi · Subito giocabile"
   },
   "home.bento.simKicker": {
     "message": "WebGL 3D · MuJoCo WASM"
@@ -9370,5 +9379,356 @@
   },
   "asyncRuaLatencyPlayground.diag.hazardHeading": {
     "message": "2. Confronto frenata d'emergenza tra sudden_hazard_stop e jitter_spike (+1.20 s)"
+  },
+  "mpcNav.eyebrow": {
+    "message": "Console interattiva di pianificazione a orizzonte scorrevole · Mirror deterministico in puro TypeScript"
+  },
+  "mpcNav.title": {
+    "message": "Console MPC / MPPI a orizzonte scorrevole per evitamento ostacoli e uscita da minimi locali (unicycle)"
+  },
+  "mpcNav.disclaimer": {
+    "message": "Dichiarazione di semplificazione didattica e limiti di sicurezza: questa console riproduce 1:1 nel browser la sandbox cinematica 2D in puro Python (zero dipendenze esterne, MT19937 a seme fisso) al solo scopo di comprendere intuitivamente orizzonte scorrevole, temperatura di Boltzmann λ, ripiegamento bimodale e proiezione sui vincoli hard; non può in alcun modo sostituire Nav2 MPPIController, solutori di dinamica a corpo intero Pinocchio / Crocoddyl, simulazione completa di contatto, PLC di sicurezza certificati o circuiti hardware di arresto d'emergenza / STO."
+  },
+  "mpcNav.controlsRegionLabel": {
+    "message": "Preset di scenario MPC / MPPI, controllore, iperparametri e controlli di riproduzione"
+  },
+  "mpcNav.presetsLabel": {
+    "message": "4 scenari didattici deterministici"
+  },
+  "mpcNav.resetPreset": {
+    "message": "Ripristina scenario"
+  },
+  "mpcNav.preset.nominalTrack": {
+    "message": "Cambio corsia nominal_track"
+  },
+  "mpcNav.preset.dynamicObstacle": {
+    "message": "Attraversamento dinamico dynamic_obstacle"
+  },
+  "mpcNav.preset.shortHorizonTrap": {
+    "message": "Trappola concava short_horizon_trap"
+  },
+  "mpcNav.preset.deadEndStop": {
+    "message": "Vicolo cieco dead_end_stop"
+  },
+  "mpcNav.presetHint.nominalTrack": {
+    "message": "Cambio di corsia su spezzata con due piloni statici sfalsati: trascina la temperatura λ (0.15–20.0) per verificare la crescita strettamente monotona dell'Effective Sample Size (ESS) e il compromesso a U della regolarità della velocità angolare."
+  },
+  "mpcNav.presetHint.dynamicObstacle": {
+    "message": "Corridoio rettilineo attraversato da un ostacolo circolare a velocità costante: MPPI / CEM sviluppano l'inviluppo di predizione sui passi futuri 1..H aggirando in anticipo (margine ≥ 0.426 m), mentre la baseline avida Greedy si avvicina fino a 0.211 m impiegando 35 passi in più."
+  },
+  "mpcNav.presetHint.shortHorizonTrap": {
+    "message": "Barriera concava a U frontale: Greedy e MPPI a orizzonte corto (H ≤ 22) restano bloccati in un minimo locale; con H = 28 si superano le ali laterali evadendo con successo e attivando 1 ripiegamento protettivo da collisione su media bimodale al passo Step 19."
+  },
+  "mpcNav.presetHint.deadEndStop": {
+    "message": "Posizione iniziale completamente accerchiata da ostacoli circolari sovrapposti: tutti e tre i controllori mantengono zero collisioni, rilevano l'assenza di progressi sicuri, frenano dolcemente lungo la rampa di accelerazione fino a (0.0, 0.0) e segnalano SAFE_STOP_NO_CORRIDOR."
+  },
+  "mpcNav.controllersLabel": {
+    "message": "Controllore principale"
+  },
+  "mpcNav.controller.mppi": {
+    "message": "MPPI soft-minimum"
+  },
+  "mpcNav.controller.cem": {
+    "message": "CEM con preservazione dell'élite"
+  },
+  "mpcNav.controller.greedy": {
+    "message": "Baseline avida Greedy"
+  },
+  "mpcNav.overlayGreedyLabel": {
+    "message": "Sovrapponi traiettoria di confronto Greedy"
+  },
+  "mpcNav.paramsTitle": {
+    "message": "Orizzonte di pianificazione e iperparametri di campionamento"
+  },
+  "mpcNav.param.horizonLabel": {
+    "message": "Orizzonte di pianificazione H (predizione {sec} s)"
+  },
+  "mpcNav.param.horizonValueFmt": {
+    "message": "H = {h}"
+  },
+  "mpcNav.param.horizonGreedyNote": {
+    "message": "La baseline avida Greedy limita il lookahead interno a min(H, 4) = {eff} passi secondo la regola del codice."
+  },
+  "mpcNav.param.temperatureLabel": {
+    "message": "Temperatura di Boltzmann λ (MPPI)"
+  },
+  "mpcNav.param.temperatureValueFmt": {
+    "message": "λ = {val}"
+  },
+  "mpcNav.param.temperatureInactiveHint": {
+    "message": "Il controllore principale attivo è {ctrl}; λ continua comunque ad aggiornare in tempo reale la riga MPPI nella tabella comparativa sottostante."
+  },
+  "mpcNav.param.obsSpeedLabel": {
+    "message": "Velocità di attraversamento ostacolo dinamico v_obs"
+  },
+  "mpcNav.param.obsSpeedValueFmt": {
+    "message": "{val} m/s"
+  },
+  "mpcNav.param.obsSpeedStaticHint": {
+    "message": "L'ostacolo in attraversamento uniforme esiste solo nello scenario dynamic_obstacle (nello scenario corrente gli ostacoli sono statici)."
+  },
+  "mpcNav.quickAblationsLabel": {
+    "message": "Riproduci subito le ablazioni"
+  },
+  "mpcNav.quick.trapShort": {
+    "message": "Trappola H=14 (blocco)"
+  },
+  "mpcNav.quick.trapLong": {
+    "message": "Trappola H=28 (uscita+bimodale)"
+  },
+  "mpcNav.quick.tempLow": {
+    "message": "Corsia λ=0.15 (aggressivo)"
+  },
+  "mpcNav.quick.tempSweet": {
+    "message": "Corsia λ=5.0 (punto ottimale)"
+  },
+  "mpcNav.quick.dynZero": {
+    "message": "Dinamico v_obs=0.00"
+  },
+  "mpcNav.quick.dynCross": {
+    "message": "Dinamico v_obs=0.32 (incrocio ortogonale)"
+  },
+  "mpcNav.transport.play": {
+    "message": "Riproduci"
+  },
+  "mpcNav.transport.pause": {
+    "message": "Pausa"
+  },
+  "mpcNav.transport.stepBack": {
+    "message": "Passo indietro"
+  },
+  "mpcNav.transport.stepForward": {
+    "message": "Passo avanti"
+  },
+  "mpcNav.transport.timelineLabel": {
+    "message": "Linea temporale ad anello chiuso"
+  },
+  "mpcNav.transport.timelineReadoutFmt": {
+    "message": "Step {step} / {total} · t = {t} s"
+  },
+  "mpcNav.transport.jumpBimodalFmt": {
+    "message": "Vai al ripiegamento bimodale (Step {step})"
+  },
+  "mpcNav.transport.jumpMinClearFmt": {
+    "message": "Vai al margine minimo (Step {step})"
+  },
+  "mpcNav.transport.jumpEnd": {
+    "message": "Vai allo stato finale"
+  },
+  "mpcNav.probe.nanBtn": {
+    "message": "Sonda ingresso NaN"
+  },
+  "mpcNav.probe.blanketBtn": {
+    "message": "Sonda blocco istantaneo"
+  },
+  "mpcNav.probe.clearBtn": {
+    "message": "Esci dalla sonda di sicurezza"
+  },
+  "mpcNav.probe.nanBanner": {
+    "message": "Iniettato stato non finito x = NaN: il controllore ha respinto immediatamente in fail-closed, restituendo stato FAIL_CLOSED_INVALID_INPUT e comando a velocità nulla (v = {v} m/s, ω = {w} rad/s)."
+  },
+  "mpcNav.probe.blanketBanner": {
+    "message": "Iniettato accerchiamento istantaneo senza corridoio dallo stato di crociera (v = {v0} m/s, ω = {w0} rad/s): tutti i campioni sono inammissibili, il controllore attiva SAFE_STOP_NO_CORRIDOR ed emette frenata fluida proiettata sulla rampa di accelerazione (v = {v1} m/s, ω = {w1} rad/s)."
+  },
+  "mpcNav.status.goalReached": {
+    "message": "GOAL_REACHED"
+  },
+  "mpcNav.status.tracking": {
+    "message": "TRACKING"
+  },
+  "mpcNav.status.avoiding": {
+    "message": "AVOIDING"
+  },
+  "mpcNav.status.safeStopNoCorridor": {
+    "message": "SAFE_STOP_NO_CORRIDOR"
+  },
+  "mpcNav.status.stalledLocalMin": {
+    "message": "STALLED_LOCAL_MIN"
+  },
+  "mpcNav.status.failClosedInvalidInput": {
+    "message": "FAIL_CLOSED_INVALID_INPUT"
+  },
+  "mpcNav.status.maxSteps": {
+    "message": "MAX_STEPS"
+  },
+  "mpcNav.badge.bimodalActive": {
+    "message": "BIMODAL FALLBACK"
+  },
+  "mpcNav.badge.bimodalCountFmt": {
+    "message": "Ripiegamento bimodale ×{count}"
+  },
+  "mpcNav.badge.limitsOk": {
+    "message": "LIMITS OK"
+  },
+  "mpcNav.badge.limitsViolated": {
+    "message": "LIMITS VIOLATED"
+  },
+  "mpcNav.canvas.title": {
+    "message": "Area 2D di pianificazione unicycle a orizzonte scorrevole ed evitamento ostacoli"
+  },
+  "mpcNav.canvas.ariaLabel": {
+    "message": "Area cinematica 2D di pianificazione: mostra il percorso di riferimento, gli ostacoli circolari statici e dinamici con anelli di inflazione, l'inviluppo di predizione dell'ostacolo dinamico, il fascio di traiettorie candidate, la linea tratteggiata di collisione della media bimodale, la traiettoria di rollout ottima, la traiettoria storica e il veicolo unicycle."
+  },
+  "mpcNav.canvas.stepTagFmt": {
+    "message": "H={h} · Ammissibili {feas}/{total}"
+  },
+  "mpcNav.canvas.pillStart": {
+    "message": "Partenza"
+  },
+  "mpcNav.canvas.pillGoal": {
+    "message": "Area goal"
+  },
+  "mpcNav.canvas.pillBimodal": {
+    "message": "Media bimodale collide→ripiego"
+  },
+  "mpcNav.canvas.pillDynPred": {
+    "message": "Predizione dinamica 1..H"
+  },
+  "mpcNav.canvas.pillSafeStop": {
+    "message": "Arresto sicuro (0,0)"
+  },
+  "mpcNav.canvas.pillStalled": {
+    "message": "Bloccato in minimo locale"
+  },
+  "mpcNav.legend.ref": {
+    "message": "Percorso di riferimento"
+  },
+  "mpcNav.legend.history": {
+    "message": "Traiettoria eseguita"
+  },
+  "mpcNav.legend.best": {
+    "message": "Rollout ottimo in lookahead"
+  },
+  "mpcNav.legend.feasible": {
+    "message": "Fascio ammissibile (più scuro = peso maggiore)"
+  },
+  "mpcNav.legend.collision": {
+    "message": "Campioni scartati in collisione"
+  },
+  "mpcNav.legend.bimodal": {
+    "message": "Tratteggio media bimodale in collisione"
+  },
+  "mpcNav.legend.greedy": {
+    "message": "Traiettoria di confronto avida Greedy"
+  },
+  "mpcNav.legend.inflation": {
+    "message": "Anello di collisione disco (r_o+r_r) / repulsione morbida (+d_safe)"
+  },
+  "mpcNav.legend.dynEnvelope": {
+    "message": "Inviluppo di predizione 1..H dell'ostacolo dinamico"
+  },
+  "mpcNav.canvas.footnoteFmt": {
+    "message": "Posa (x={x} m, y={y} m, θ={theta} rad) · Distanza al goal {goalDist} m · Margine {clear} m · Errore laterale CTE {cte} m"
+  },
+  "mpcNav.gauge.title": {
+    "message": "Strumento di proiezione sui vincoli hard attuatori e finestra di rampa accelerazione"
+  },
+  "mpcNav.gauge.ariaLabel": {
+    "message": "Strumento limiti attuatori: mostra la posizione della velocità lineare v e della velocità angolare ω al passo corrente all'interno della scatola delle velocità e della finestra di rampa di accelerazione consentita, oltre all'utilizzo di accelerazione lineare e angolare."
+  },
+  "mpcNav.gauge.linearVel": {
+    "message": "Velocità lineare v"
+  },
+  "mpcNav.gauge.angularVel": {
+    "message": "Velocità angolare ω"
+  },
+  "mpcNav.gauge.linearAcc": {
+    "message": "Accel. lineare |a_lin|"
+  },
+  "mpcNav.gauge.angularAcc": {
+    "message": "Accel. angolare |a_ang|"
+  },
+  "mpcNav.gauge.slewLegend": {
+    "message": "Zona evidenziata = finestra di rampa consentita al passo corrente [u_{k-1} ± a_max·Δt]"
+  },
+  "mpcNav.gauge.prevLegend": {
+    "message": "Tacca vuota = passo precedente u_{k-1}"
+  },
+  "mpcNav.gauge.curLegend": {
+    "message": "Cursore pieno = comando eseguito dopo proiezione u_k"
+  },
+  "mpcNav.gauge.footnoteFmt": {
+    "message": "v = {v} m/s (scatola [{vMin}, {vMax}]) · ω = {w} rad/s (scatola [±{wMax}]) · Ruote differenziali v_L = {vl} / v_R = {vr} m/s"
+  },
+  "mpcNav.metric.clearanceTitle": {
+    "message": "Margine minimo corrente c_k"
+  },
+  "mpcNav.metric.clearanceSubFmt": {
+    "message": "Margine sicurezza d_safe = {margin} m · Minimo episodio {minAll} m"
+  },
+  "mpcNav.metric.essTitle": {
+    "message": "Effective Sample Size (ESS) / Ammissibilità"
+  },
+  "mpcNav.metric.essSubFmt": {
+    "message": "Ammissibili {feas} / {total} · Media episodio {meanEss}"
+  },
+  "mpcNav.metric.cteTitle": {
+    "message": "Errore laterale CTE / Distanza goal"
+  },
+  "mpcNav.metric.cteSubFmt": {
+    "message": "Al goal {goal} m · Percorso cumulato {path} m"
+  },
+  "mpcNav.metric.wheelTitle": {
+    "message": "Velocità ruote differenziali (L = {wb} m)"
+  },
+  "mpcNav.metric.wheelSubFmt": {
+    "message": "a_lin = {alin} m/s² · a_ang = {aang} rad/s²"
+  },
+  "mpcNav.comp.title": {
+    "message": "Tabella comparativa in tempo reale dei tre controllori nello scenario (clicca una riga per cambiare controllore)"
+  },
+  "mpcNav.comp.colCtrl": {
+    "message": "Controllore"
+  },
+  "mpcNav.comp.colH": {
+    "message": "H eff."
+  },
+  "mpcNav.comp.colStatus": {
+    "message": "Stato finale"
+  },
+  "mpcNav.comp.colSteps": {
+    "message": "Passi"
+  },
+  "mpcNav.comp.colPath": {
+    "message": "Percorso (m)"
+  },
+  "mpcNav.comp.colMinClr": {
+    "message": "Margine min (m)"
+  },
+  "mpcNav.comp.colMeanCte": {
+    "message": "CTE medio (m)"
+  },
+  "mpcNav.comp.colEss": {
+    "message": "ESS medio"
+  },
+  "mpcNav.comp.colBimodal": {
+    "message": "Rip. bimodale"
+  },
+  "mpcNav.comp.colLimits": {
+    "message": "Vincoli hard"
+  },
+  "mpcNav.comp.limitsPass": {
+    "message": "OK"
+  },
+  "mpcNav.comp.limitsFail": {
+    "message": "Violati"
+  },
+  "mpcNav.comp.activeTag": {
+    "message": "Attivo"
+  },
+  "mpcNav.fmt.meters": {
+    "message": "{val} m"
+  },
+  "mpcNav.fmt.pct": {
+    "message": "{val}%"
+  },
+  "mpcNav.fmt.mps": {
+    "message": "{val} m/s"
+  },
+  "mpcNav.fmt.rps": {
+    "message": "{val} rad/s"
+  },
+  "mpcNav.fmt.wheelPair": {
+    "message": "{vl} / {vr} m/s"
   }
 }

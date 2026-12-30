@@ -53,6 +53,7 @@ export type FoundationGroup = {id: string; title: string; lead: string; descript
 //   src/components/docs/practices/LipmBalancePlayground,
 //   src/components/docs/practices/BimanualImpedancePlayground,
 //   src/components/docs/practices/VlnTopoPlayground,
+//   src/components/docs/practices/MpcNavPlayground,
 //   src/components/docs/practices/RekepConstraintPlayground,
 //   src/components/docs/practices/SafetyEnvelopePlayground,
 //   src/components/docs/practices/CbfSafetyFilterPlayground,
@@ -138,7 +139,7 @@ export function planningCourses(): Course[] {
   return [
     {title: t.mobile, to: '/docs/practices/mobile-manipulation/placeholder', meta: t.metaGuide, tone: 'free', hardware: ['cpu'], topics: ['mobile-manipulation', 'rua']},
     {title: t.mobileNav, to: '/docs/practices/mobile-manipulation/navigation-basics/placeholder', meta: t.metaGuide, tone: 'free', hardware: ['cpu'], topics: ['mobile-manipulation']},
-    {title: t.mpcNavSandbox, to: '/docs/practices/mobile-manipulation/navigation-basics/mpc-sandbox', description: t.mpcNavSandboxDescription, tags: 'MPC · MPPI · CEM · 14 Tests', meta: t.metaIntroCpu, tone: 'free', hardware: ['cpu'], topics: ['mobile-manipulation'], hasCode: true},
+    {title: t.mpcNavSandbox, to: '/docs/practices/mobile-manipulation/navigation-basics/mpc-sandbox', description: t.mpcNavSandboxDescription, tags: 'MPC · MPPI · CEM · 14 Tests', meta: t.metaBrowser, tone: 'free', hardware: ['browser', 'cpu'], topics: ['mobile-manipulation'], interactive: true, hasCode: true},
     {title: t.mobileVln, to: '/docs/practices/mobile-manipulation/vision-language-nav/placeholder', meta: t.metaGuide, tone: 'free', hardware: ['cpu', 'gpu'], topics: ['mobile-manipulation', 'vla']},
     {title: t.vlnFoundationModels, to: '/docs/practices/mobile-manipulation/vision-language-nav/vln-foundation-models', description: t.vlnFoundationModelsDescription, tags: 'NaVILA · Uni-NaVid · StreamVLN · DualVLN', meta: t.metaGuide, tone: 'free', hardware: ['cpu', 'gpu'], topics: ['mobile-manipulation', 'vla']},
     {title: t.vlnTopoSandbox, to: '/docs/practices/mobile-manipulation/vision-language-nav/topo-sandbox', meta: t.metaBrowser, tone: 'free', hardware: ['browser', 'cpu'], topics: ['mobile-manipulation', 'rua'], interactive: true, hasCode: true},

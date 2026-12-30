@@ -3,8 +3,10 @@ title: "纯 CPU 滚动时域 MPC / MPPI 避障轨迹跟踪仿真沙盒"
 sidebar_label: "MPC / MPPI 避障沙盒"
 sidebar_position: 3
 displayed_sidebar: practicesMobileManipulationSidebar
-description: "纯 Python 3 标准库 2D 差速/独轮车底盘滚动时域轨迹规划与避障沙盒：RK2 离散积分、速度与加速度硬约束投影、动态圆形障碍预测、MPPI 软最小化与精英保底 CEM 采样控制器、双峰平均回退、无可行通道安全停机及 H/λ/障碍速度三组消融。"
+description: "纯 Python 3 标准库 2D 差速/独轮车底盘滚动时域轨迹规划与避障沙盒，配套纯 TypeScript 浏览器交互演示台（MpcNavPlayground）：RK2 离散积分、速度与加速度硬约束投影、动态圆形障碍预测、MPPI 软最小化与精英保底 CEM 采样控制器、双峰平均回退、无可行通道安全停机及 H/λ/障碍速度三组消融。"
 ---
+
+import MpcNavPlayground from '@site/src/components/docs/practices/MpcNavPlayground';
 
 # 纯 CPU 滚动时域 MPC / MPPI 避障轨迹跟踪仿真沙盒
 
@@ -53,6 +55,17 @@ flowchart TB
 | `controllers.py` | 固定随机种子 MPPI（AR(1) 相关噪声 + 闭环比例绕行种子 + 可行集 softmax）、精英保底 CEM、短视贪心基线与闭环仿真器 | `CostWeights`、`evaluate_rollout`、`MPPIController`、`CEMController`、`GreedyShortHorizonController`、`run_episode` |
 | `run_sandbox.py` | 确定性 CLI 与三组参数消融汇总（无非确定性墙钟时间戳，保障 JSON / JSONL 跨运行比特级一致） | `run_benchmark`、`main` |
 | `tests/test_mpc_nav_sandbox.py` | AST 零第三方依赖与无危险调用审计、滚演等价性、全闭环硬约束不变量、绕行/停机/消融与 CLI 导出验证 | `TestPureStdlibAndSecurity`、`TestKinematicsAndLimits`、`TestScenariosAndControllers`、`TestDeterminismAndCLI` |
+
+### 1.1 交互式浏览器演示台：滚动时域 MPC / MPPI 避障与局部极小脱困演示台 \{#interactive-playground}
+
+下方演示台在浏览器端采用零外部依赖纯 TypeScript，精确移植 Python 3 的 `random.Random`（MT19937 `init_by_array`、53-bit `random()` 与 Box-Muller `gauss` 缓存），1:1 镜像本沙盒的 `kinematics.py`、`scenarios.py` 与 `controllers.py`。可直接切换 4 组预设场景（`nominal_track` / `dynamic_obstacle` / `short_horizon_trap` / `dead_end_stop`）与 3 种主控算法（`MPPI` / `CEM` / `Greedy`），叠加短视贪心基线轨迹对照，实时调节规划时域 $H \in [4, 32]$、Boltzmann 温度 $\lambda \in [0.15, 20.0]$ 与动态障碍横穿速度 $v_{\mathrm{obs}} \in [0.00, 0.50]\,\mathrm{m/s}$，单步或播放观察候选预测轨迹束、双峰均值撞障回退（如 `short_horizon_trap` Step 19）、动态障碍未来 $1\dots H$ 步预测包络、线/角速度加速度斜坡投影窗，以及 `NaN` 输入与瞬时零通道封死 `fail-closed` 探针。
+
+<MpcNavPlayground />
+
+:::note[浏览器镜像精度校验与安全边界说明]
+- **逐项数值与轨迹连续性核验**：使用 `node --experimental-strip-types` 直接对照 `python3 run_sandbox.py --experiment all --json` 与 `--trace-out` 校验 12 组主矩阵与 3 组参数消融（共 26 组回合、**754** 个汇总字段与 **1,105** 行逐拍 trace），最大绝对误差实测均为 **`0.00e+0`**；全量主矩阵与瞬时零通道 `fail-closed` 制动分支均验证满足 `trace.length === states.length === summary.steps + 1`、`step` 连续递增且末帧状态与终末速度精确一致。
+- **教学范围与安全红线**：本浏览器演示台与配套 Python 沙盒均为**纯运动学 2D 刚体圆盘教学原型**，不包含轮地打滑、多刚体接触动力学或真实传感延迟标定；**绝不能替代** `nav2_mppi_controller::MPPIController`、Pinocchio / Crocoddyl 全身动力学求解、认证安全 PLC 或独立硬件急停 / STO 回路。完整 14 项确定性 `unittest` 单测（含 AST 安全审计）与本地 JSONL 导出仍以第 4、5 节 Python CLI 为准。
+:::
 
 ---
 

@@ -111,6 +111,7 @@ export interface LabsMessages {
     | 'cs123-pd'
     | 'cs123-fk'
     | 'cs123-ik'
+    | 'mpc-nav'
     | 'vln-topo'
     | 'sensor-calibration'
     | 'dqn-viz'
@@ -125,9 +126,9 @@ export function labsText(): LabsMessages {
     pageTitle: translate({id: 'labs.page.title', message: '交互实验室游乐场'}),
     pageDescription: translate({
       id: 'labs.page.description',
-      message: '汇集 19 个零配置具身智能浏览器实验：安全闯关、VLA 大脑、物理与平衡、导航感知与强化学习，即点即玩并支持探索打卡。',
+      message: '汇集 20 个零配置具身智能浏览器实验：安全闯关、VLA 大脑、物理与平衡、导航感知与强化学习，即点即玩并支持探索打卡。',
     }),
-    heroEyebrow: translate({id: 'labs.hero.eyebrow', message: '浏览器零配置 · 19 个交互实验'}),
+    heroEyebrow: translate({id: 'labs.hero.eyebrow', message: '浏览器零配置 · 20 个交互实验'}),
     heroTitle: translate({id: 'labs.hero.title', message: '打开即玩的具身智能游乐场'}),
     heroSubtitle: translate({
       id: 'labs.hero.subtitle',
@@ -155,7 +156,7 @@ export function labsText(): LabsMessages {
     quaddleTipLabel: translate({id: 'labs.quaddleTip.label', message: '延伸互动课'}),
     quaddleTipBody: translate({
       id: 'labs.quaddleTip.body',
-      message: '本页主列表汇集 19 个浏览器实验室组件（不虚报总数）；想继续体验 Quaddle 46 项手柄技能与闭链 MJCF 实时控制，可直达配套互动课。',
+      message: '本页主列表汇集 20 个浏览器实验室组件（不虚报总数）；想继续体验 Quaddle 46 项手柄技能与闭链 MJCF 实时控制，可直达配套互动课。',
     }),
     quaddleTipCta: translate({id: 'labs.quaddleTip.cta', message: '体验 Quaddle 46 技能互动课'}),
     quaddleTipMeta: translate({id: 'labs.quaddleTip.meta', message: '另附 · 浏览器 WASM 仿真'}),
@@ -215,7 +216,7 @@ export function labsText(): LabsMessages {
     filterResultCount: translate({id: 'labs.filter.resultCount', message: '显示 {shown} / {total} 个实验室'}),
     emptyTitle: translate({id: 'labs.empty.title', message: '没有找到匹配的实验室'}),
     emptyBody: translate({id: 'labs.empty.body', message: '试着清空关键词或放宽语言与状态筛选条件。'}),
-    emptyReset: translate({id: 'labs.empty.reset', message: '显示全部 19 个实验'}),
+    emptyReset: translate({id: 'labs.empty.reset', message: '显示全部 20 个实验'}),
     difficultyBeginner: translate({id: 'labs.difficulty.beginner', message: '入门'}),
     difficultyIntermediate: translate({id: 'labs.difficulty.intermediate', message: '进阶'}),
     difficultyAdvanced: translate({id: 'labs.difficulty.advanced', message: '深入'}),
@@ -273,7 +274,7 @@ export function labsText(): LabsMessages {
       },
       navigation: {
         label: translate({id: 'labs.category.navigation.label', message: '导航感知'}),
-        desc: translate({id: 'labs.category.navigation.desc', message: '语义拓扑防死循环规划与传感器外参在线标定'}),
+        desc: translate({id: 'labs.category.navigation.desc', message: '滚动时域 MPC/MPPI 避障、语义拓扑防死循环与传感器外参标定'}),
       },
       rl: {
         label: translate({id: 'labs.category.rl.label', message: '强化学习'}),
@@ -299,11 +300,11 @@ export function labsText(): LabsMessages {
       },
       pathfinder: {
         title: translate({id: 'labs.badge.pathfinder.title', message: '寻路先锋'}),
-        desc: translate({id: 'labs.badge.pathfinder.desc', message: '集齐「导航感知」全部 2 个实验'}),
+        desc: translate({id: 'labs.badge.pathfinder.desc', message: '集齐「导航感知」全部 3 个实验'}),
       },
       'arcade-clear': {
         title: translate({id: 'labs.badge.arcadeClear.title', message: '游乐场全通'}),
-        desc: translate({id: 'labs.badge.arcadeClear.desc', message: '完成全站全部 19 个交互实验室打卡'}),
+        desc: translate({id: 'labs.badge.arcadeClear.desc', message: '完成全站全部 20 个交互实验室打卡'}),
       },
     },
     labs: {
@@ -418,6 +419,14 @@ export function labsText(): LabsMessages {
           message: '拖动目标点观察解析解与 DLS 阻尼最小二乘数值逆解、奇异位形及轨迹跟踪误差。',
         }),
         tags: translate({id: 'labs.item.cs123Ik.tags', message: 'DLS 阻尼 · 奇异点 · 逆解'}),
+      },
+      'mpc-nav': {
+        title: translate({id: 'labs.item.mpcNav.title', message: '滚动时域 MPC / MPPI 避障演示台'}),
+        tagline: translate({
+          id: 'labs.item.mpcNav.tagline',
+          message: '调节预测时域 H、温度系数 λ 与动态障碍速度，对比 MPPI / CEM 与短视陷阱、双峰平均回退及 fail-closed 停机。',
+        }),
+        tags: translate({id: 'labs.item.mpcNav.tags', message: 'MPPI · CEM · 双峰回退 · RK2'}),
       },
       'vln-topo': {
         title: translate({id: 'labs.item.vlnTopo.title', message: 'VLN 拓扑规划防死循环台'}),

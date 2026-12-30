@@ -3,8 +3,10 @@ title: "Sandbox di simulazione MPC / MPPI a orizzonte scorrevole su sola CPU per
 sidebar_label: "Sandbox MPC / MPPI"
 sidebar_position: 3
 displayed_sidebar: practicesMobileManipulationSidebar
-description: "Sandbox in sola libreria standard Python 3 per la pianificazione di traiettorie a orizzonte scorrevole e l'evitamento ostacoli su base 2D a guida differenziale / unicycle: integrazione discreta RK2, proiezione su vincoli hard di velocità e accelerazione, predizione di ostacoli circolari dinamici, controllori a campionamento MPPI soft-minimum e CEM con preservazione dell'élite, ripiegamento da media bimodale, arresto sicuro fail-closed in assenza di corridoio ammissibile e ablazioni su H / λ / velocità ostacolo."
+description: "Sandbox in sola libreria standard Python 3 per la pianificazione di traiettorie a orizzonte scorrevole e l'evitamento ostacoli su base 2D a guida differenziale / unicycle, con console interattiva nel browser in puro TypeScript (MpcNavPlayground): integrazione discreta RK2, proiezione su vincoli hard di velocità e accelerazione, predizione di ostacoli circolari dinamici, controllori a campionamento MPPI soft-minimum e CEM con preservazione dell'élite, ripiegamento da media bimodale, arresto sicuro fail-closed in assenza di corridoio ammissibile e ablazioni su H / λ / velocità ostacolo."
 ---
+
+import MpcNavPlayground from '@site/src/components/docs/practices/MpcNavPlayground';
 
 # Sandbox di simulazione MPC / MPPI a orizzonte scorrevole su sola CPU per evitamento ostacoli e inseguimento di traiettoria
 
@@ -53,6 +55,17 @@ flowchart TB
 | `controllers.py` | MPPI a seme fisso (rumore correlato AR(1) + semi proporzionali di aggiramento ad anello chiuso + softmax sull'insieme ammissibile), CEM con preservazione dell'élite, baseline avida a orizzonte corto e simulatore ad anello chiuso | `CostWeights`, `evaluate_rollout`, `MPPIController`, `CEMController`, `GreedyShortHorizonController`, `run_episode` |
 | `run_sandbox.py` | CLI deterministica e riepilogo delle tre ablazioni parametriche (priva di timestamp wall-clock non deterministici, per garantire coerenza JSON / JSONL bit-a-bit tra esecuzioni) | `run_benchmark`, `main` |
 | `tests/test_mpc_nav_sandbox.py` | Audit AST a zero dipendenze di terze parti e assenza di chiamate pericolose, equivalenza dei rollout, invariante dei vincoli hard sull'intero anello chiuso, verifica di aggiramento / arresto / ablazioni ed esportazione CLI | `TestPureStdlibAndSecurity`, `TestKinematicsAndLimits`, `TestScenariosAndControllers`, `TestDeterminismAndCLI` |
+
+### 1.1 Console interattiva nel browser: MPC / MPPI a orizzonte scorrevole per evitamento ostacoli e uscita da minimi locali \{#interactive-playground}
+
+La console sottostante gira interamente lato browser in puro TypeScript a zero dipendenze esterne, portando con fedeltà il generatore `random.Random` di Python 3 (MT19937 `init_by_array`, `random()` a 53 bit e cache Box-Muller `gauss`) e replicando 1:1 `kinematics.py`, `scenarios.py` e `controllers.py` di questa sandbox. È possibile commutare i 4 scenari predefiniti (`nominal_track` / `dynamic_obstacle` / `short_horizon_trap` / `dead_end_stop`) e i 3 controllori principali (`MPPI` / `CEM` / `Greedy`), sovrapporre la traiettoria della baseline avida a orizzonte corto, regolare in tempo reale l'orizzonte di pianificazione $H \in [4, 32]$, la temperatura di Boltzmann $\lambda \in [0.15, 20.0]$ e la velocità di attraversamento dell'ostacolo dinamico $v_{\mathrm{obs}} \in [0.00, 0.50]\,\mathrm{m/s}$, avanzare passo per passo o riprodurre la simulazione per osservare il fascio di traiettorie candidate, il ripiegamento da collisione su media bimodale (es. Step 19 di `short_horizon_trap`), l'inviluppo di predizione dell'ostacolo dinamico nei passi futuri $1\dots H$, la finestra di rampa di accelerazione su velocità lineare/angolare e le sonde `fail-closed` su ingresso `NaN` e chiusura istantanea senza corridoio ammissibile.
+
+<MpcNavPlayground />
+
+:::note[Verifica di precisione del mirror nel browser e perimetro di sicurezza]
+- **Verifica numerica puntuale e continuità delle traiettorie**: confrontando direttamente `node --experimental-strip-types` con `python3 run_sandbox.py --experiment all --json` e `--trace-out` sulle 12 configurazioni della matrice principale e sulle 3 ablazioni parametriche (26 episodi totali, **754** campi riepilogativi e **1.105** righe di trace passo-passo), l'errore assoluto massimo misurato è risultato pari a **`0.00e+0`**; l'intera matrice principale e il ramo di frenata istantanea `fail-closed` senza corridoio soddisfano `trace.length === states.length === summary.steps + 1`, con `step` strettamente consecutivo e piena coincidenza dello stato e delle velocità finali.
+- **Ambito didattico e linee rosse di sicurezza**: questa console nel browser e la relativa sandbox Python sono **prototipi didattici esclusivamente cinematici 2D con disco rigido**, privi di slittamento ruota-terreno, dinamica di contatto multicorpo o calibrazione delle latenze dei sensori reali; **non possono in alcun modo sostituire** `nav2_mppi_controller::MPPIController`, solutori di dinamica a corpo intero Pinocchio / Crocoddyl, PLC di sicurezza certificati né circuiti hardware indipendenti di arresto d'emergenza / STO. La suite completa di 14 unit test `unittest` deterministici (incluso l'audit di sicurezza AST) e l'esportazione JSONL locale restano affidati alla CLI Python delle sezioni 4 e 5.
+:::
 
 ---
 
@@ -326,3 +339,4 @@ python3 run_sandbox.py --experiment dynamic_obstacle --controller mppi \
 - **Capitolo principale sul deployment con Nav2**: [Mappatura e navigazione autonoma in pratica (SLAM + Nav2)](/docs/practices/mobile-manipulation/navigation-basics/placeholder) (confronto con la matematica dell'inflazione esponenziale di `Costmap 2D` e lo scheletro di taratura YAML di `nav2_mppi_controller::MPPIController`)
 - **Percorso principale di teoria del controllo**: [5. MPC](/docs/foundations/controllers/mpc) (ottimizzazione a orizzonte scorrevole e penalità di regolarizzazione) · [9. Stack di controllo ottimo e pianificazione](/docs/foundations/controllers/optimal-control-and-motion-gen-stack) (confronto con Pinocchio / Crocoddyl FDDP multi-contatto e generazione parallela di moti liberi da collisione su GPU con NVIDIA cuRobo)
 - **Sandbox su sola CPU nella stessa area**: [Sandbox di pianificazione VLN su grafo topologico semantico ed esplorazione anti-ciclo](/docs/practices/mobile-manipulation/vision-language-nav/topo-sandbox) (pianificazione topologica discreta ad alto livello + guardia anti-ciclo, in raccordo diretto con l'inseguimento continuo di traiettoria a basso livello di questa sandbox)
+

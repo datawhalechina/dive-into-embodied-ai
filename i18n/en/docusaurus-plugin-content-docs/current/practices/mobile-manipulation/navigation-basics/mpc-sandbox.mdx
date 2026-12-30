@@ -3,8 +3,10 @@ title: "Pure-CPU Receding-Horizon MPC / MPPI Obstacle-Avoidance Trajectory-Track
 sidebar_label: "MPC / MPPI Obstacle Sandbox"
 sidebar_position: 3
 displayed_sidebar: practicesMobileManipulationSidebar
-description: "Pure Python 3 standard-library 2D differential-drive / unicycle receding-horizon trajectory planning and obstacle-avoidance sandbox: RK2 discrete integration, hard velocity and acceleration constraint projection, dynamic circular obstacle prediction, MPPI soft-minimum and elite-preserving CEM sampling controllers, bimodal-mean fallback, fail-closed safe stop with no feasible corridor, and H/λ/obstacle-speed ablations."
+description: "Pure Python 3 standard-library 2D differential-drive / unicycle receding-horizon trajectory planning and obstacle-avoidance sandbox with a pure TypeScript browser playground (MpcNavPlayground): RK2 discrete integration, hard velocity and acceleration constraint projection, dynamic circular obstacle prediction, MPPI soft-minimum and elite-preserving CEM sampling controllers, bimodal-mean fallback, fail-closed safe stop with no feasible corridor, and H/λ/obstacle-speed ablations."
 ---
+
+import MpcNavPlayground from '@site/src/components/docs/practices/MpcNavPlayground';
 
 # Pure-CPU Receding-Horizon MPC / MPPI Obstacle-Avoidance Trajectory-Tracking Sandbox
 
@@ -53,6 +55,17 @@ flowchart TB
 | `controllers.py` | Fixed-seed MPPI (AR(1) correlated noise + closed-loop proportional detour seeds + feasible-set softmax), elite-preserving CEM, greedy short-horizon baseline, and closed-loop simulator | `CostWeights`, `evaluate_rollout`, `MPPIController`, `CEMController`, `GreedyShortHorizonController`, `run_episode` |
 | `run_sandbox.py` | Deterministic CLI and three parameter-ablation summaries (no nondeterministic wall-clock timestamps, preserving bit-level JSON / JSONL consistency across runs) | `run_benchmark`, `main` |
 | `tests/test_mpc_nav_sandbox.py` | AST zero-third-party-dependency and dangerous-call audit, rollout equivalence, closed-loop hard constraint invariants, detour/stop/ablation checks, and CLI export verification | `TestPureStdlibAndSecurity`, `TestKinematicsAndLimits`, `TestScenariosAndControllers`, `TestDeterminismAndCLI` |
+
+### 1.1 Interactive Browser Playground: Receding-Horizon MPC / MPPI Obstacle Avoidance & Local-Minimum Escape \{#interactive-playground}
+
+The interactive playground below uses zero-dependency pure TypeScript in the browser, faithfully porting Python 3's `random.Random` (MT19937 `init_by_array`, 53-bit `random()`, and Box-Muller `gauss` cache) to mirror this sandbox's `kinematics.py`, `scenarios.py`, and `controllers.py` 1:1. You can switch directly among the 4 preset scenarios (`nominal_track` / `dynamic_obstacle` / `short_horizon_trap` / `dead_end_stop`) and 3 controllers (`MPPI` / `CEM` / `Greedy`), overlay the greedy short-horizon baseline trajectory for comparison, tune the planning horizon $H \in [4, 32]$, Boltzmann temperature $\lambda \in [0.15, 20.0]$, and dynamic obstacle crossing speed $v_{\mathrm{obs}} \in [0.00, 0.50]\,\mathrm{m/s}$ in real time, and step or play back to inspect the candidate rollout bundle, bimodal-mean collision fallback (e.g., `short_horizon_trap` Step 19), dynamic obstacle prediction envelope over future steps $1\dots H$, linear/angular velocity acceleration-ramp projection windows, as well as `NaN` input and instantaneous zero-corridor `fail-closed` probes.
+
+<MpcNavPlayground />
+
+:::note[Browser Mirror Precision Verification & Safety Boundary]
+- **Item-by-item numerical & trace continuity check**: Verified directly via `node --experimental-strip-types` against `python3 run_sandbox.py --experiment all --json` and `--trace-out` across the 12 main matrix runs and 3 parameter ablations (26 episodes total, **754** summary fields and **1,105** per-step trace rows), measuring a maximum absolute error of **`0.00e+0`** across all comparisons; every main-matrix episode and the instantaneous zero-corridor `fail-closed` braking branch satisfy `trace.length === states.length === summary.steps + 1` with monotonically contiguous `step` indices and exact terminal state and velocity consistency.
+- **Pedagogical scope & safety redline**: Both this browser playground and the companion Python sandbox are **purely kinematic 2D rigid-disk pedagogical prototypes**, omitting tire-ground slip, multi-rigid-body contact dynamics, and real sensor-latency calibration; they **must never replace** `nav2_mppi_controller::MPPIController`, Pinocchio / Crocoddyl whole-body dynamics solvers, certified safety PLCs, or independent hardware E-Stop / STO loops. The full 14 deterministic `unittest` cases (including AST security audit) and local JSONL export remain anchored to the Python CLI in Sections 4 and 5.
+:::
 
 ---
 

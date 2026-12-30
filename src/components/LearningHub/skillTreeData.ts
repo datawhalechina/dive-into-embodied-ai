@@ -148,7 +148,7 @@ export const SKILL_NODES: readonly SkillNodeMeta[] = [
         to: '/docs/foundations/controllers/optimal-control-and-motion-gen-stack',
       },
     ],
-    labs: ['cs123-pd', 'cs123-fk', 'cs123-ik'],
+    labs: ['cs123-pd', 'cs123-fk', 'cs123-ik', 'mpc-nav'],
   },
   {
     id: 'simulation',
@@ -390,7 +390,7 @@ export const SKILL_NODES: readonly SkillNodeMeta[] = [
         to: '/docs/practices/mobile-manipulation/mobile-manip-demo/whole-body-ik-sandbox',
       },
     ],
-    labs: ['vln-topo', 'sensor-calibration'],
+    labs: ['mpc-nav', 'vln-topo', 'sensor-calibration'],
   },
   {
     id: 'humanoid',

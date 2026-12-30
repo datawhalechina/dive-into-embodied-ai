@@ -147,12 +147,12 @@ export default function HomepageProjects(): React.JSX.Element {
       span: 7,
       tone: 'blue',
       kicker: translate({id: 'home.bento.labsKicker', message: '游乐场入口 · /labs'}),
-      title: translate({id: 'home.bento.labsTitle', message: '19 个交互实验室游乐场'}),
+      title: translate({id: 'home.bento.labsTitle', message: '20 个交互实验室游乐场'}),
       description: translate({
         id: 'home.bento.labsDesc',
         message: '一站汇集安全闯关、VLA 动作分块与三频时序、LIPM 抗推平衡、SysID 标定、VLN 拓扑规划与强化学习微沙盒，即点即玩并支持本地探索打卡。',
       }),
-      tag: translate({id: 'home.bento.labsTag', message: '19 个交互组件 · 零配置即玩'}),
+      tag: translate({id: 'home.bento.labsTag', message: '20 个交互组件 · 零配置即玩'}),
       to: '/labs',
       icon: LayoutGrid,
       tiers: ['browser'],
@@ -340,11 +340,11 @@ export default function HomepageProjects(): React.JSX.Element {
       title: translate({id: 'home.more.mpcNavTitle', message: 'MPC / MPPI 避障跟踪沙盒'}),
       description: translate({
         id: 'home.more.mpcNavShort',
-        message: '纯标准库 2D 独轮车 RK2 与 14 项单测，验证速度/加速度硬约束、动态障碍、MPPI / CEM 与短视陷阱、双峰回退及 fail-closed 停机。',
+        message: '纯标准库 2D 独轮车 RK2、14 项单测 + MpcNavPlayground 交互台，验证速度/加速度硬约束、动态障碍、MPPI / CEM 与短视陷阱、双峰回退及 fail-closed 停机。',
       }),
       to: '/docs/practices/mobile-manipulation/navigation-basics/mpc-sandbox',
       icon: Navigation,
-      tiers: ['cpu'],
+      tiers: ['browser', 'cpu'],
     },
     {
       title: translate({id: 'home.more.wholeBodyIkTitle', message: '全身协同 IK 零空间沙盒'}),

@@ -70,6 +70,9 @@ const LAZY_LABS: Partial<Record<LabId, React.LazyExoticComponent<AnyComponent>>>
   'cs123-ik': React.lazy(
     () => import('@site/src/components/docs/projects/cs123/inverse-kinematics/IkPlayground') as Promise<{default: AnyComponent}>,
   ),
+  'mpc-nav': React.lazy(
+    () => import('@site/src/components/docs/practices/MpcNavPlayground') as Promise<{default: AnyComponent}>,
+  ),
   'vln-topo': React.lazy(
     () => import('@site/src/components/docs/practices/VlnTopoPlayground') as Promise<{default: AnyComponent}>,
   ),

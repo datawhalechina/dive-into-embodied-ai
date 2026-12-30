@@ -19,6 +19,7 @@ export type LabId =
   | 'cs123-pd'
   | 'cs123-fk'
   | 'cs123-ik'
+  | 'mpc-nav'
   | 'vln-topo'
   | 'sensor-calibration'
   | 'dqn-viz'
@@ -75,7 +76,7 @@ export const SIM_ROBOT_SUMMARIES: readonly SimRobotSummary[] = [
 ];
 
 // Ordered for symmetric 12-column Bento rows:
-// 1 (SimulationLab 12) + 4 (Safety 6×2×2) + 3 (VLA 4×3) + 6 (Physics 4×3×2) + 2 (Navigation 6×2) + 3 (RL 4×3) = 19.
+// 1 (SimulationLab 12) + 4 (Safety 6×2×2) + 3 (VLA 4×3) + 6 (Physics 4×3×2) + 3 (Navigation 4×3) + 3 (RL 4×3) = 20.
 export const LABS: readonly LabMeta[] = [
   {
     id: 'simulation-lab',
@@ -228,7 +229,17 @@ export const LABS: readonly LabMeta[] = [
     darkStage: true,
     accent: '#1d4ed8',
   },
-  // Navigation & Perception (2)
+  // Navigation & Perception (3)
+  {
+    id: 'mpc-nav',
+    componentKey: 'MpcNavPlayground',
+    category: 'navigation',
+    localeSupport: 'trilingual',
+    difficulty: 'intermediate',
+    minutes: 7,
+    docHref: '/docs/practices/mobile-manipulation/navigation-basics/mpc-sandbox#interactive-playground',
+    accent: '#0d9488',
+  },
   {
     id: 'vln-topo',
     componentKey: 'VlnTopoPlayground',

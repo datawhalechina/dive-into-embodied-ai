@@ -11,7 +11,7 @@ interface BentoArtProps {
 export function BentoArt({variant}: BentoArtProps): React.JSX.Element {
   switch (variant) {
     case 'labs': {
-      // Exact 7+6+6 = 19 component matrix colored by LabsArcade category taxonomy.
+      // Exact 7+7+6 = 20 component matrix colored by LabsArcade category taxonomy.
       const tiles: Array<{row: number; col: number; colsInRow: number; tone: string; glyph: string}> = [
         {row: 0, col: 0, colsInRow: 7, tone: 'blue', glyph: 'cube'},
         {row: 0, col: 1, colsInRow: 7, tone: 'orange', glyph: 'shield'},
@@ -20,13 +20,14 @@ export function BentoArt({variant}: BentoArtProps): React.JSX.Element {
         {row: 0, col: 4, colsInRow: 7, tone: 'orange', glyph: 'timer'},
         {row: 0, col: 5, colsInRow: 7, tone: 'violet', glyph: 'wave'},
         {row: 0, col: 6, colsInRow: 7, tone: 'violet', glyph: 'clock'},
-        {row: 1, col: 0, colsInRow: 6, tone: 'violet', glyph: 'nodes'},
-        {row: 1, col: 1, colsInRow: 6, tone: 'blue', glyph: 'pendulum'},
-        {row: 1, col: 2, colsInRow: 6, tone: 'blue', glyph: 'gauge'},
-        {row: 1, col: 3, colsInRow: 6, tone: 'blue', glyph: 'dual'},
-        {row: 1, col: 4, colsInRow: 6, tone: 'blue', glyph: 'curve'},
-        {row: 1, col: 5, colsInRow: 6, tone: 'blue', glyph: 'arm'},
-        {row: 2, col: 0, colsInRow: 6, tone: 'blue', glyph: 'target'},
+        {row: 1, col: 0, colsInRow: 7, tone: 'violet', glyph: 'nodes'},
+        {row: 1, col: 1, colsInRow: 7, tone: 'blue', glyph: 'pendulum'},
+        {row: 1, col: 2, colsInRow: 7, tone: 'blue', glyph: 'gauge'},
+        {row: 1, col: 3, colsInRow: 7, tone: 'blue', glyph: 'dual'},
+        {row: 1, col: 4, colsInRow: 7, tone: 'blue', glyph: 'curve'},
+        {row: 1, col: 5, colsInRow: 7, tone: 'blue', glyph: 'arm'},
+        {row: 1, col: 6, colsInRow: 7, tone: 'blue', glyph: 'target'},
+        {row: 2, col: 0, colsInRow: 6, tone: 'teal', glyph: 'detour'},
         {row: 2, col: 1, colsInRow: 6, tone: 'teal', glyph: 'graph'},
         {row: 2, col: 2, colsInRow: 6, tone: 'teal', glyph: 'cone'},
         {row: 2, col: 3, colsInRow: 6, tone: 'amber', glyph: 'grid'},
@@ -72,7 +73,7 @@ export function BentoArt({variant}: BentoArtProps): React.JSX.Element {
             fontFamily="monospace"
             fill="var(--bento-muted)"
           >
-            /labs · 19-LAB CONSOLE
+            /labs · 20-LAB CONSOLE
           </text>
           <text
             x="388"
@@ -83,10 +84,10 @@ export function BentoArt({variant}: BentoArtProps): React.JSX.Element {
             fontFamily="monospace"
             fill="var(--bento-blue)"
           >
-            19 ACTIVE
+            20 ACTIVE
           </text>
 
-          {/* 19 module cells */}
+          {/* 20 module cells */}
           {tiles.map((tile, i) => {
             const gap = tile.colsInRow === 7 ? 6 : 7;
             const totalW = 356;
@@ -201,6 +202,12 @@ export function BentoArt({variant}: BentoArtProps): React.JSX.Element {
                   <g fill="none" stroke={stroke} strokeWidth="1.6">
                     <circle cx={cx} cy={y + 13.5} r="7" />
                     <circle cx={cx} cy={y + 13.5} r="2.5" fill={stroke} />
+                  </g>
+                )}
+                {tile.glyph === 'detour' && (
+                  <g fill="none" stroke={stroke} strokeWidth="1.7" strokeLinecap="round">
+                    <circle cx={cx} cy={y + 16} r="3.6" fill={stroke} opacity="0.55" />
+                    <path d={`M${cx - 14} ${y + 16} Q${cx} ${y + 4} ${cx + 14} ${y + 16}`} />
                   </g>
                 )}
                 {tile.glyph === 'graph' && (

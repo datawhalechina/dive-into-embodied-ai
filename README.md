@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="https://datawhalechina.github.io/dive-into-embodied-ai/"><img alt="在线教程" src="https://img.shields.io/badge/在线教程-Live%20Site-0066cc" /></a>
-  <a href="https://datawhalechina.github.io/dive-into-embodied-ai/labs"><img alt="交互实验室" src="https://img.shields.io/badge/交互实验室-19%20Labs-7c3aed" /></a>
+  <a href="https://datawhalechina.github.io/dive-into-embodied-ai/labs"><img alt="交互实验室" src="https://img.shields.io/badge/交互实验室-20%20Labs-7c3aed" /></a>
   <a href="https://datawhalechina.github.io/dive-into-embodied-ai/simulation"><img alt="在线仿真" src="https://img.shields.io/badge/3D%20在线仿真-7%20Robots-059669" /></a>
   <a href="http://creativecommons.org/licenses/by-nc-sa/4.0/"><img alt="许可协议" src="https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-lightgrey" /></a>
 </p>
@@ -27,7 +27,7 @@
 </p>
 
 > [!TIP]
-> **📖 在线阅读：[进入互动官网 →](https://datawhalechina.github.io/dive-into-embodied-ai/)** · **[19 个浏览器交互实验室 →](https://datawhalechina.github.io/dive-into-embodied-ai/labs)** · **[3D 在线仿真 →](https://datawhalechina.github.io/dive-into-embodied-ai/simulation)**
+> **📖 在线阅读：[进入互动官网 →](https://datawhalechina.github.io/dive-into-embodied-ai/)** · **[20 个浏览器交互实验室 →](https://datawhalechina.github.io/dive-into-embodied-ai/labs)** · **[3D 在线仿真 →](https://datawhalechina.github.io/dive-into-embodied-ai/simulation)**
 
 <a id="项目定位"></a>
 
@@ -123,7 +123,7 @@
 | **🧭 具身导论** | 刚入门，先建全局地图 | 具身概念、发展脉络、技能与载体、核心挑战、技术栈、就业岗位与领域资源 | [开始阅读](https://datawhalechina.github.io/dive-into-embodied-ai/docs/introduction/intro) · [本地目录](docs/introduction/intro.md) |
 | **📐 理论基础** | 带着问题查原理、补底座 | 大脑（RL / VLA / 世界模型 / **RUA & Agentic**）、小脑（控制器 / 运动规划）、感官（VLM / 感知标定 / 视触觉）、工程（仿真 / ROS 2 / 硬件安全 / CAN） | [理论技能树](https://datawhalechina.github.io/dive-into-embodied-ai/foundations) · [本地目录](docs/foundations/intro.md) |
 | **🛠️ 项目实战** | 跑通代码、解决真实问题 | **Unitree G1 人形**、四足（CS123 / Go2 MJX / Quaddle）、双足与轮腿（MicroDuck / Flamingo）、**移动操作（Nav2 / VLN）**、机械臂与 VLA、**纯 CPU 可复现沙盒**与 AMD ROCm 专区 | [项目目录](https://datawhalechina.github.io/dive-into-embodied-ai/practices) · [实战总览](docs/practices/intro.md) |
-| **🧪 交互实验室** | 零配置边拖边学原理 | 19 个浏览器交互演示台：RUA 安全围栏、异步 RUA 时延、CBF-QP 滤波、三频异步抖动、LIPM 抗推平衡、ReKep 约束、Action Chunking vs RTC、双臂阻抗、VLN 拓扑、PD/FK/IK 等 | [打开游乐场](https://datawhalechina.github.io/dive-into-embodied-ai/labs) |
+| **🧪 交互实验室** | 零配置边拖边学原理 | 20 个浏览器交互演示台：RUA 安全围栏、异步 RUA 时延、CBF-QP 滤波、三频异步抖动、LIPM 抗推平衡、ReKep 约束、Action Chunking vs RTC、MPC / MPPI 避障、双臂阻抗、VLN 拓扑、PD/FK/IK 等 | [打开游乐场](https://datawhalechina.github.io/dive-into-embodied-ai/labs) |
 | **🎮 在线仿真** | 零配置直接操控 3D 机器人 | 7 款机器人浏览器内强化学习行走、步态对照与实时外力推撞测试（见 [模型库说明](simulation/README.md)） | [立即体验](https://datawhalechina.github.io/dive-into-embodied-ai/simulation) |
 
 <details>
@@ -132,7 +132,7 @@
 - **具身导论**：[1. 什么是具身智能](docs/introduction/1.what-is-embodied-ai.md) · [2. 发展脉络](docs/introduction/2.history.md) · [3. 机器人的技能](docs/introduction/3.tasks-and-skills.md) · [4. 具身智能的载体](docs/introduction/4.embodiments.md) · [5. 核心挑战](docs/introduction/5.challenges.md) · [6. 技术栈](docs/introduction/6.tech-stack.md) · [7. 就业岗位](docs/introduction/7.careers.md) · [领域资源](docs/introduction/resources/index.md) · [路线全景图](docs/overview/embodied-ai-roadmap.md)
 - **理论基础**：[强化学习](docs/foundations/rl-for-robotics/1.intro.md) · [VLA 大模型](docs/foundations/vla/vla-intro.md) · [World-Model](docs/foundations/world-model/0.intro.md) · [RUA & Agentic Robotics](docs/foundations/agentic-robotics/0.intro.md) · [控制器](docs/foundations/controllers/intro.md) · [VLM 与视觉](docs/foundations/vlm/0.intro.md) · [定位与视触觉感知](docs/foundations/perception/placeholder.md) · [传感器标定](docs/foundations/perception/1.sensor-calibration-sim2real.md) · [视触觉仿真与皮肤](docs/foundations/perception/tactile-simulation-and-skins.md) · [仿真引擎](docs/foundations/simulation/1.intro.md) · [ROS 2](docs/foundations/robotics-and-ros2/0.intro.md) · [机械硬件与安全](docs/foundations/hardware/placeholder.md) · [CAN 与 MCU](docs/foundations/communication/can-mcu.md)
 - **人形与双足**：[Unitree G1 人形运控](docs/practices/humanoid/unitree-g1/index.md) · [MicroDuck RL](docs/practices/humanoid/microduck-rl/index.md) · [Flamingo 两轮足](docs/practices/humanoid/flamingo-isaaclab/0.intro.md) · [双足平衡与 LIPM 沙盒](docs/practices/humanoid/balance-control/placeholder.md) · [全身运动跟踪](docs/practices/humanoid/motion-tracking/placeholder.md) · [感知跑酷与柔顺交互](docs/practices/humanoid/motion-tracking/agile-parkour-and-compliance.md) · [双足任务规划](docs/practices/humanoid/task-planning-demo/placeholder.md)
-- **四足与移动操作**：[CS123 四足（8 章）](docs/practices/quadruped/cs123/0.intro.md) · [CPU 步态搜索](docs/practices/quadruped/servo-gait-cmaes/index.md) · [Go2 MJX](docs/practices/amd/unitree-rl-mjx/index.md) · [Quaddle VLA 导航](docs/practices/quadruped/quaddle-mujoco/index.md) · [Petoi AT](docs/practices/quadruped/petoi-at-family/index.md) · [Sim2Sim 指南](docs/practices/quadruped/sim2sim/placeholder.md) · [Sim2Real 指南](docs/practices/quadruped/sim2real-guide/placeholder.md) · [移动操作（Nav2 / VLN / 全身协同）](docs/practices/mobile-manipulation/placeholder.md)
+- **四足与移动操作**：[CS123 四足（8 章）](docs/practices/quadruped/cs123/0.intro.md) · [CPU 步态搜索](docs/practices/quadruped/servo-gait-cmaes/index.md) · [Go2 MJX](docs/practices/amd/unitree-rl-mjx/index.md) · [Quaddle VLA 导航](docs/practices/quadruped/quaddle-mujoco/index.md) · [Petoi AT](docs/practices/quadruped/petoi-at-family/index.md) · [Sim2Sim 指南](docs/practices/quadruped/sim2sim/placeholder.md) · [Sim2Real 指南](docs/practices/quadruped/sim2real-guide/placeholder.md) · [移动操作（Nav2 / VLN / 全身协同）](docs/practices/mobile-manipulation/placeholder.md) · [MPC / MPPI 沙盒](docs/practices/mobile-manipulation/navigation-basics/mpc-sandbox.mdx)
 - **机械臂、RUA 沙盒与 AMD**：[π₀.₅ + RECAP](docs/practices/vla/recap/index.md) · [ACT 双臂](docs/practices/vla/act/index.md) · [RUA MCP 沙盒](docs/practices/robot-arm/rua-mcp-sandbox/index.md) · [异步 RUA 时延沙盒](docs/practices/robot-arm/async-rua-latency-sandbox/index.mdx) · [CBF-QP 安全滤波沙盒](docs/practices/robot-arm/cbf-safety-filter-sandbox/index.mdx) · [双臂阻抗沙盒](docs/practices/robot-arm/bimanual-impedance-sandbox/index.md) · [ROS 2 机械臂控制](docs/practices/robot-arm/ros2-arm-control/placeholder.md) · [数据飞轮与评测基准](docs/practices/robot-arm/imitation-learning/placeholder.md) · [SO-101 + LeRobot](docs/practices/robot-arm/data-collection/so101-lerobot-real/index.md) · [AMD ROCm 专区](docs/practices/amd/intro.md)
 
 </details>

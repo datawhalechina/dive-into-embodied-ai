@@ -1857,7 +1857,7 @@
     "message": "Mobile manipulation & navigation"
   },
   "hub.planningDescription": {
-    "message": "9 complete guides live: SLAM + Nav2 autonomous navigation, a CPU-only MPC / MPPI obstacle-avoidance sandbox (14 unit tests), vision-language navigation (VLN) & streaming VLN foundation models (NaVILA / Uni-NaVid / StreamVLN / InternVLA-N1), a topological loop-guard sandbox (12 unit tests + VlnTopoPlayground interactive lab), a sensor time synchronization & extrinsic projection verification sandbox (15 unit tests), mobile-base + arm coordination, and a null-space whole-body IK sandbox (13 unit tests)."
+    "message": "9 complete guides live: SLAM + Nav2 autonomous navigation, a CPU-only MPC / MPPI obstacle-avoidance sandbox (14 unit tests + MpcNavPlayground interactive lab), vision-language navigation (VLN) & streaming VLN foundation models (NaVILA / Uni-NaVid / StreamVLN / InternVLA-N1), a topological loop-guard sandbox (12 unit tests + VlnTopoPlayground interactive lab), a sensor time synchronization & extrinsic projection verification sandbox (15 unit tests), mobile-base + arm coordination, and a null-space whole-body IK sandbox (13 unit tests)."
   },
   "hub.mobile": {
     "message": "Mobile manipulation overview"
@@ -2313,7 +2313,7 @@
     "message": "MPC / MPPI obstacle-avoidance & tracking sandbox (14 tests)"
   },
   "hub.mpcNavSandboxDescription": {
-    "message": "Pure-stdlib Python 2D unicycle RK2 & receding-horizon obstacle-avoidance sandbox: 14 unit tests, velocity/acceleration hard bounds, dynamic obstacles, MPPI / CEM myopic traps, bimodal fallback, and fail-closed safety stopping."
+    "message": "Pure-stdlib Python 2D unicycle RK2 receding-horizon obstacle-avoidance sandbox & browser playground (MpcNavPlayground): 14 unit tests, hard velocity/acceleration bounds, dynamic obstacles, MPPI / CEM vs. myopic traps, bimodal fallback, and fail-closed safety stopping."
   },
   "hub.mobileVln": {
     "message": "Vision-language navigation (VLN)"
@@ -2754,7 +2754,7 @@
     "message": "MPC / MPPI Obstacle-Avoidance & Tracking Sandbox"
   },
   "home.more.mpcNavShort": {
-    "message": "Pure-stdlib 2D unicycle RK2 with 14 unit tests verifying velocity/acceleration hard bounds, dynamic obstacles, MPPI / CEM myopic traps, bimodal fallback, and fail-closed stopping."
+    "message": "Pure-stdlib 2D unicycle RK2, 14 unit tests + MpcNavPlayground interactive lab verifying hard velocity/acceleration bounds, dynamic obstacles, MPPI / CEM vs. myopic traps, bimodal fallback, and fail-closed stopping."
   },
   "home.more.wholeBodyIkTitle": {
     "message": "Whole-Body Coordinated IK Null-Space Sandbox"
@@ -7320,10 +7320,10 @@
     "message": "Interactive Labs Arcade"
   },
   "labs.page.description": {
-    "message": "Explore 19 zero-setup browser labs for embodied AI: safety challenges, VLA brain, physics & balance, navigation & perception, and reinforcement learning, with instant launch and progress badges."
+    "message": "Explore 20 zero-setup browser labs for embodied AI: safety challenges, VLA brain, physics & balance, navigation & perception, and reinforcement learning, with instant launch and progress badges."
   },
   "labs.hero.eyebrow": {
-    "message": "Zero-Setup Browser Arcade · 19 Interactive Labs"
+    "message": "Zero-Setup Browser Arcade · 20 Interactive Labs"
   },
   "labs.hero.title": {
     "message": "Playable Embodied AI Labs, Right in Your Browser"
@@ -7371,7 +7371,7 @@
     "message": "Companion Lesson"
   },
   "labs.quaddleTip.body": {
-    "message": "The main arcade gathers 19 standalone browser lab components (no inflated counts). Want to try Quaddle's 46 controller skills and closed-chain MJCF control? Jump straight to the companion interactive lesson."
+    "message": "The main arcade gathers 20 standalone browser lab components (no inflated counts). Want to try Quaddle’s 46 controller skills and closed-chain MJCF control? Jump straight to the companion interactive lesson."
   },
   "labs.quaddleTip.cta": {
     "message": "Try Quaddle 46-Skill Lesson"
@@ -7449,7 +7449,7 @@
     "message": "Try clearing your search query or relaxing the language and status filters."
   },
   "labs.empty.reset": {
-    "message": "Show All 19 Labs"
+    "message": "Show All 20 Labs"
   },
   "labs.difficulty.beginner": {
     "message": "Beginner"
@@ -7572,7 +7572,7 @@
     "message": "Navigation & Perception"
   },
   "labs.category.navigation.desc": {
-    "message": "Anti-loop semantic topological planning and online extrinsic sensor calibration"
+    "message": "Receding-horizon MPC/MPPI obstacle avoidance, anti-loop semantic topological planning, and online extrinsic sensor calibration"
   },
   "labs.category.rl.label": {
     "message": "Reinforcement Learning"
@@ -7608,13 +7608,13 @@
     "message": "Pathfinder"
   },
   "labs.badge.pathfinder.desc": {
-    "message": "Complete all 2 Navigation & Perception labs"
+    "message": "Complete all 3 Navigation & Perception labs"
   },
   "labs.badge.arcadeClear.title": {
     "message": "Arcade Master"
   },
   "labs.badge.arcadeClear.desc": {
-    "message": "Explore all 19 interactive labs across the arcade"
+    "message": "Explore all 20 interactive labs across the arcade"
   },
   "labs.item.ruaSafety.title": {
     "message": "RUA Safety Guardrails Sandbox"
@@ -8337,13 +8337,13 @@
     "message": "Labs Arcade · /labs"
   },
   "home.bento.labsTitle": {
-    "message": "19 Interactive Labs Arcade"
+    "message": "20 Interactive Labs Arcade"
   },
   "home.bento.labsDesc": {
     "message": "All-in-one hub for safety drills, VLA action chunking & tri-rate timing, LIPM push recovery, SysID calibration, VLN topological planning, and RL micro-sandboxes—instant play with local progress tracking."
   },
   "home.bento.labsTag": {
-    "message": "19 interactive widgets · Zero-setup play"
+    "message": "20 interactive widgets · Zero-setup play"
   },
   "home.bento.simKicker": {
     "message": "WebGL 3D · MuJoCo WASM"
@@ -9325,5 +9325,365 @@
   },
   "asyncRuaLatencyPlayground.diag.hazardHeading": {
     "message": "2. sudden_hazard_stop & jitter_spike (+1.20 s) E-Stop Comparison"
+  },
+  "labs.item.mpcNav.title": {
+    "message": "Receding-Horizon MPC / MPPI Obstacle-Avoidance Lab"
+  },
+  "labs.item.mpcNav.tagline": {
+    "message": "Tune planning horizon H, temperature λ, and dynamic obstacle speed to compare MPPI / CEM against myopic traps, bimodal-mean fallback, and fail-closed stopping."
+  },
+  "labs.item.mpcNav.tags": {
+    "message": "MPPI · CEM · Bimodal Fallback · RK2"
+  },
+  "mpcNav.eyebrow": {
+    "message": "Interactive Receding-Horizon Planning Lab · Pure TypeScript Deterministic Mirror"
+  },
+  "mpcNav.title": {
+    "message": "Receding-Horizon MPC / MPPI Unicycle Obstacle Avoidance & Local-Minimum Escape Lab"
+  },
+  "mpcNav.disclaimer": {
+    "message": "Pedagogical Simplification & Safety Boundary: This playground mirrors the pure-Python 2D kinematic sandbox 1:1 in the browser (zero external dependencies, fixed-seed MT19937) solely to build intuition for receding horizons, Boltzmann temperature λ, bimodal fallback, and hard constraint projection. It must never replace Nav2 MPPIController, Pinocchio / Crocoddyl whole-body dynamics solvers, full contact simulation, certified safety PLCs, or hardware E-Stop / STO loops."
+  },
+  "mpcNav.controlsRegionLabel": {
+    "message": "MPC / MPPI scenario presets, controllers, hyperparameters, and playback controls"
+  },
+  "mpcNav.presetsLabel": {
+    "message": "4 Deterministic Pedagogical Scenarios"
+  },
+  "mpcNav.resetPreset": {
+    "message": "Reset Scenario"
+  },
+  "mpcNav.preset.nominalTrack": {
+    "message": "Nominal Lane Change (nominal_track)"
+  },
+  "mpcNav.preset.dynamicObstacle": {
+    "message": "Dynamic Crossing (dynamic_obstacle)"
+  },
+  "mpcNav.preset.shortHorizonTrap": {
+    "message": "Concave Trap (short_horizon_trap)"
+  },
+  "mpcNav.preset.deadEndStop": {
+    "message": "Closed Dead End (dead_end_stop)"
+  },
+  "mpcNav.presetHint.nominalTrack": {
+    "message": "Piecewise lane change with two staggered static pillars: drag temperature λ (0.15–20.0) to verify strictly monotonic ESS growth and the U-shaped angular-smoothness trade-off."
+  },
+  "mpcNav.presetHint.dynamicObstacle": {
+    "message": "Straight corridor crossed by a constant-velocity circular obstacle: MPPI / CEM unroll the 1..H prediction envelope to detour early (clearance ≥ 0.426 m), whereas myopic Greedy closes to 0.211 m and takes 35 extra steps."
+  },
+  "mpcNav.presetHint.shortHorizonTrap": {
+    "message": "Concave U-shaped barrier ahead: Greedy and short-horizon MPPI (H ≤ 22) stall in a local minimum; H = 28 clears the wing tips to escape, triggering 1 bimodal-mean collision fallback at Step 19."
+  },
+  "mpcNav.presetHint.deadEndStop": {
+    "message": "Start pose completely encircled by overlapping circular obstacles: all three controllers maintain zero collisions, verify no safe progress is possible, decelerate smoothly along the acceleration ramp to (0.0, 0.0), and report SAFE_STOP_NO_CORRIDOR."
+  },
+  "mpcNav.controllersLabel": {
+    "message": "Active Controller"
+  },
+  "mpcNav.controller.mppi": {
+    "message": "MPPI Soft-Minimum"
+  },
+  "mpcNav.controller.cem": {
+    "message": "Elite-Preserving CEM"
+  },
+  "mpcNav.controller.greedy": {
+    "message": "Greedy Short-Horizon"
+  },
+  "mpcNav.overlayGreedyLabel": {
+    "message": "Overlay greedy short-horizon baseline"
+  },
+  "mpcNav.paramsTitle": {
+    "message": "Horizon & Sampling Hyperparameters"
+  },
+  "mpcNav.param.horizonLabel": {
+    "message": "Planning Horizon H (lookahead {sec} s)"
+  },
+  "mpcNav.param.horizonValueFmt": {
+    "message": "H = {h}"
+  },
+  "mpcNav.param.horizonGreedyNote": {
+    "message": "The greedy short-horizon baseline clamps its internal lookahead to min(H, 4) = {eff} steps per source rules."
+  },
+  "mpcNav.param.temperatureLabel": {
+    "message": "Boltzmann Temperature λ (MPPI)"
+  },
+  "mpcNav.param.temperatureValueFmt": {
+    "message": "λ = {val}"
+  },
+  "mpcNav.param.temperatureInactiveHint": {
+    "message": "Active controller is {ctrl}; λ still updates the MPPI row in the comparison table below in real time."
+  },
+  "mpcNav.param.obsSpeedLabel": {
+    "message": "Dynamic Obstacle Crossing Speed v_obs"
+  },
+  "mpcNav.param.obsSpeedValueFmt": {
+    "message": "{val} m/s"
+  },
+  "mpcNav.param.obsSpeedStaticHint": {
+    "message": "Constant-velocity crossing obstacle exists only in dynamic_obstacle (obstacles are static in the current scenario)."
+  },
+  "mpcNav.quickAblationsLabel": {
+    "message": "One-Click Ablation Presets"
+  },
+  "mpcNav.quick.trapShort": {
+    "message": "Trap H=14 (Stalled)"
+  },
+  "mpcNav.quick.trapLong": {
+    "message": "Trap H=28 (Escape + Bimodal)"
+  },
+  "mpcNav.quick.tempLow": {
+    "message": "Track λ=0.15 (Aggressive)"
+  },
+  "mpcNav.quick.tempSweet": {
+    "message": "Track λ=5.0 (Smooth Sweet Spot)"
+  },
+  "mpcNav.quick.dynZero": {
+    "message": "Dynamic v_obs=0.00"
+  },
+  "mpcNav.quick.dynCross": {
+    "message": "Dynamic v_obs=0.32 (Direct Intercept)"
+  },
+  "mpcNav.transport.play": {
+    "message": "Play"
+  },
+  "mpcNav.transport.pause": {
+    "message": "Pause"
+  },
+  "mpcNav.transport.stepBack": {
+    "message": "Prev Step"
+  },
+  "mpcNav.transport.stepForward": {
+    "message": "Next Step"
+  },
+  "mpcNav.transport.timelineLabel": {
+    "message": "Closed-Loop Timeline"
+  },
+  "mpcNav.transport.timelineReadoutFmt": {
+    "message": "Step {step} / {total} · t = {t} s"
+  },
+  "mpcNav.transport.jumpBimodalFmt": {
+    "message": "Jump to Bimodal Fallback (Step {step})"
+  },
+  "mpcNav.transport.jumpMinClearFmt": {
+    "message": "Jump to Min Clearance (Step {step})"
+  },
+  "mpcNav.transport.jumpEnd": {
+    "message": "Jump to End"
+  },
+  "mpcNav.probe.nanBtn": {
+    "message": "NaN Input Probe"
+  },
+  "mpcNav.probe.blanketBtn": {
+    "message": "Instant Dead-End Probe"
+  },
+  "mpcNav.probe.clearBtn": {
+    "message": "Exit Safety Probe"
+  },
+  "mpcNav.probe.nanBanner": {
+    "message": "Injected non-finite state x = NaN: controller immediately fails closed, returning FAIL_CLOSED_INVALID_INPUT and zero velocity command (v = {v} m/s, ω = {w} rad/s)."
+  },
+  "mpcNav.probe.blanketBanner": {
+    "message": "Injected an instantaneous zero-corridor enclosing obstacle from cruising state (v = {v0} m/s, ω = {w0} rad/s): all rollouts infeasible, triggering SAFE_STOP_NO_CORRIDOR with acceleration-ramp braking (v = {v1} m/s, ω = {w1} rad/s)."
+  },
+  "mpcNav.status.goalReached": {
+    "message": "GOAL_REACHED"
+  },
+  "mpcNav.status.tracking": {
+    "message": "TRACKING"
+  },
+  "mpcNav.status.avoiding": {
+    "message": "AVOIDING"
+  },
+  "mpcNav.status.safeStopNoCorridor": {
+    "message": "SAFE_STOP_NO_CORRIDOR"
+  },
+  "mpcNav.status.stalledLocalMin": {
+    "message": "STALLED_LOCAL_MIN"
+  },
+  "mpcNav.status.failClosedInvalidInput": {
+    "message": "FAIL_CLOSED_INVALID_INPUT"
+  },
+  "mpcNav.status.maxSteps": {
+    "message": "MAX_STEPS"
+  },
+  "mpcNav.badge.bimodalActive": {
+    "message": "BIMODAL FALLBACK"
+  },
+  "mpcNav.badge.bimodalCountFmt": {
+    "message": "Bimodal Fallback ×{count}"
+  },
+  "mpcNav.badge.limitsOk": {
+    "message": "LIMITS OK"
+  },
+  "mpcNav.badge.limitsViolated": {
+    "message": "LIMITS VIOLATED"
+  },
+  "mpcNav.canvas.title": {
+    "message": "2D Unicycle Receding-Horizon Planning & Obstacle-Avoidance Canvas"
+  },
+  "mpcNav.canvas.ariaLabel": {
+    "message": "2D kinematic planning canvas displaying the reference path, static and dynamic circular obstacles with inflation rings, dynamic obstacle time-unrolled prediction envelope, candidate rollout bundle, bimodal-mean collision dashed path, optimal rollout trajectory, executed history path, and unicycle robot body."
+  },
+  "mpcNav.canvas.stepTagFmt": {
+    "message": "H={h} · Feasible {feas}/{total}"
+  },
+  "mpcNav.canvas.pillStart": {
+    "message": "Start"
+  },
+  "mpcNav.canvas.pillGoal": {
+    "message": "Goal"
+  },
+  "mpcNav.canvas.pillBimodal": {
+    "message": "Bimodal collision → fallback"
+  },
+  "mpcNav.canvas.pillDynPred": {
+    "message": "Dyn pred 1..H"
+  },
+  "mpcNav.canvas.pillSafeStop": {
+    "message": "Safe stop (0,0)"
+  },
+  "mpcNav.canvas.pillStalled": {
+    "message": "Local min stall"
+  },
+  "mpcNav.legend.ref": {
+    "message": "Reference path"
+  },
+  "mpcNav.legend.history": {
+    "message": "Executed trajectory"
+  },
+  "mpcNav.legend.best": {
+    "message": "Optimal lookahead rollout"
+  },
+  "mpcNav.legend.feasible": {
+    "message": "Feasible rollout bundle (darker = higher weight)"
+  },
+  "mpcNav.legend.collision": {
+    "message": "Rejected colliding samples"
+  },
+  "mpcNav.legend.bimodal": {
+    "message": "Bimodal-mean colliding dashed path"
+  },
+  "mpcNav.legend.greedy": {
+    "message": "Greedy short-horizon overlay"
+  },
+  "mpcNav.legend.inflation": {
+    "message": "Disk collision ring (r_o+r_r) / soft repulsion (+d_safe)"
+  },
+  "mpcNav.legend.dynEnvelope": {
+    "message": "Dynamic obstacle 1..H prediction envelope"
+  },
+  "mpcNav.canvas.footnoteFmt": {
+    "message": "Pose (x={x} m, y={y} m, θ={theta} rad) · Goal dist {goalDist} m · Clearance {clear} m · CTE {cte} m"
+  },
+  "mpcNav.gauge.title": {
+    "message": "Actuator Hard Constraint Projection & Acceleration Slew Window"
+  },
+  "mpcNav.gauge.ariaLabel": {
+    "message": "Actuator limit gauge showing linear velocity v and angular velocity ω within their velocity boxes and allowed acceleration slew windows, plus linear/angular acceleration utilization bars."
+  },
+  "mpcNav.gauge.linearVel": {
+    "message": "Linear Velocity v"
+  },
+  "mpcNav.gauge.angularVel": {
+    "message": "Angular Velocity ω"
+  },
+  "mpcNav.gauge.linearAcc": {
+    "message": "Linear Accel |a_lin|"
+  },
+  "mpcNav.gauge.angularAcc": {
+    "message": "Angular Accel |a_ang|"
+  },
+  "mpcNav.gauge.slewLegend": {
+    "message": "Highlighted zone = allowed slew window [u_{k-1} ± a_max·Δt]"
+  },
+  "mpcNav.gauge.prevLegend": {
+    "message": "Hollow bar = previous u_{k-1}"
+  },
+  "mpcNav.gauge.curLegend": {
+    "message": "Solid cursor = projected u_k"
+  },
+  "mpcNav.gauge.footnoteFmt": {
+    "message": "v = {v} m/s (box [{vMin}, {vMax}]) · ω = {w} rad/s (box [±{wMax}]) · Wheel speeds v_L = {vl} / v_R = {vr} m/s"
+  },
+  "mpcNav.metric.clearanceTitle": {
+    "message": "Current Min Clearance c_k"
+  },
+  "mpcNav.metric.clearanceSubFmt": {
+    "message": "Safety margin d_safe = {margin} m · Episode min {minAll} m"
+  },
+  "mpcNav.metric.essTitle": {
+    "message": "Effective Sample Size (ESS) / Feasibility"
+  },
+  "mpcNav.metric.essSubFmt": {
+    "message": "Feasible {feas} / {total} · Episode mean {meanEss}"
+  },
+  "mpcNav.metric.cteTitle": {
+    "message": "Cross-Track Error (CTE) / Goal Dist"
+  },
+  "mpcNav.metric.cteSubFmt": {
+    "message": "Goal dist {goal} m · Path length {path} m"
+  },
+  "mpcNav.metric.wheelTitle": {
+    "message": "Differential Wheel Speeds (L = {wb} m)"
+  },
+  "mpcNav.metric.wheelSubFmt": {
+    "message": "a_lin = {alin} m/s² · a_ang = {aang} rad/s²"
+  },
+  "mpcNav.comp.title": {
+    "message": "Same-Scenario Three-Controller Comparison (Click Row to Switch)"
+  },
+  "mpcNav.comp.colCtrl": {
+    "message": "Controller"
+  },
+  "mpcNav.comp.colH": {
+    "message": "Eff. H"
+  },
+  "mpcNav.comp.colStatus": {
+    "message": "Stop Reason"
+  },
+  "mpcNav.comp.colSteps": {
+    "message": "Steps"
+  },
+  "mpcNav.comp.colPath": {
+    "message": "Path (m)"
+  },
+  "mpcNav.comp.colMinClr": {
+    "message": "Min Clr (m)"
+  },
+  "mpcNav.comp.colMeanCte": {
+    "message": "Mean CTE (m)"
+  },
+  "mpcNav.comp.colEss": {
+    "message": "Mean ESS"
+  },
+  "mpcNav.comp.colBimodal": {
+    "message": "Bimodal"
+  },
+  "mpcNav.comp.colLimits": {
+    "message": "Bounds"
+  },
+  "mpcNav.comp.limitsPass": {
+    "message": "Pass"
+  },
+  "mpcNav.comp.limitsFail": {
+    "message": "Violated"
+  },
+  "mpcNav.comp.activeTag": {
+    "message": "Active"
+  },
+  "mpcNav.fmt.meters": {
+    "message": "{val} m"
+  },
+  "mpcNav.fmt.pct": {
+    "message": "{val}%"
+  },
+  "mpcNav.fmt.mps": {
+    "message": "{val} m/s"
+  },
+  "mpcNav.fmt.rps": {
+    "message": "{val} rad/s"
+  },
+  "mpcNav.fmt.wheelPair": {
+    "message": "{vl} / {vr} m/s"
   }
 }
