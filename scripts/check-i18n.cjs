@@ -211,6 +211,7 @@ const translatedPages = [
   'build/docs/foundations/rl-for-robotics/dynamic-programming.html',
   'build/docs/foundations/rl-for-robotics/monte-carlo.html',
   'build/docs/foundations/rl-for-robotics/policy-gradient.html',
+  'build/docs/foundations/rl-for-robotics/hil-serl-and-online-robot-rl.html',
   'build/docs/foundations/vla/rt2_semantic_transfer.html',
   'build/docs/foundations/vla/openx_data_scaling.html',
   'build/docs/foundations/vla/openvla_engineering.html',
