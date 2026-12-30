@@ -6,6 +6,8 @@ displayed_sidebar: practicesRobotArmSidebar
 description: "基于纯 Python 3 标准库的 2D 点质量控制屏障函数（CBF-QP）实时安全滤波沙盒：圆盘障碍与工作空间盒边界、可选漂移项与执行器饱和、闭式单约束投影与精确 2D 有效集/顶点 KKT 求解、双障碍对称鞍点死锁检测、真实不可行 fail-closed 制动与 12 项确定性单测。"
 ---
 
+import CbfSafetyFilterPlayground from '@site/src/components/docs/practices/CbfSafetyFilterPlayground';
+
 # 控制屏障函数（CBF-QP）实时安全滤波仿真沙盒
 
 在 [RUA 第 8 章：安全对齐、抗越狱护栏与控制屏障函数](/docs/foundations/agentic-robotics/safety-alignment-and-cbf-guardrails) 中，我们从一阶 CBF 的 Lie 导数条件推导到最小范数 CBF-QP 安全滤波器、相对阶 2 高阶 CBF（HOCBF）与 `fail-closed` 包装契约。但在真正把安全滤波器接上机器人之前，只看连续时间公式仍难直观回答五个关键工程问题：
@@ -61,6 +63,18 @@ flowchart TB
 | [`rua-mcp-sandbox`](/docs/practices/robot-arm/rua-mcp-sandbox) | `20 Hz` 3D 桌面抓放 MCP 契约 | JSON-RPC 工具契约、幂等账本、免节流急停与 `UNKNOWN_STATE` 隔离 | 负责上层智能体工具调用与运行期隔离；本沙盒对应 [RUA 第 8 章](/docs/foundations/agentic-robotics/safety-alignment-and-cbf-guardrails#defense-in-depth-architecture) 中的 L3 连续滤波层 |
 | [`rekep-constraint-sandbox`](/docs/practices/robot-arm/rekep-constraint-sandbox) | 2D $\mathrm{SE}(2)$ 路径约束优化 | 刚体附着、阻尼 LM 防隧穿路径规划、四态冲突拒收与有界回溯 | 偏向离线/阶段级几何轨迹求解；本沙盒是逐拍在线最小范数速度滤波 |
 | **本沙盒 `cbf-safety-filter-sandbox`** | **`100 Hz` 2D 点质量速度级 CBF-QP** | **平方距离圆盘 + 盒边界前向不变性、可选漂移与饱和不可行 `fail-closed`、对称死锁检测** | **把 [RUA 第 8 章](/docs/foundations/agentic-robotics/safety-alignment-and-cbf-guardrails) 连续 CBF-QP 理论落为零依赖可验证代码** |
+
+### 1.2 交互式浏览器演示台：CBF-QP 控制屏障安全滤波与死锁恢复 \{#interactive-playground}
+
+下方演示台在浏览器端以纯 TypeScript（零外部依赖）1:1 镜像本沙盒的 `models.py`、`simulator.py` 与 `run_sandbox.py`。支持一键切换 5 组预设实验（`unfiltered_collision`、`single_cbf`、`multi_obstacle_deadlock`、`alpha_sweep` 与 `infeasible_saturation` 及其 `Case A / B / C` 子用例），实时调节类 $\mathcal{K}$ 增益 $\alpha$（含 $\alpha\Delta t \le 1$ 离散欧拉告警，拖动或点击快捷芯片 `110` 即可观测 $\alpha\Delta t = 1.100$ 时在真实运行中触发 `min_h = -0.000308` 穿透与 `fail-closed` 锁存）、执行器上限 $u_{\max}$、障碍中心位置/半径与外部漂移 $d=(d_x,d_y)$；同步联动 **（a）2D 工作空间安全集与矢量箭头**、**（b）逐拍 $h(x)$ / 最小净距时间序列（含 `alpha_sweep` 五曲线叠加与可聚焦关键节点）**、**（c）控制空间 $(u_x,u_y)$ 归一化可行半空间与执行器盒**，并在底部提供 **`FAIL_CLOSED_LATCHED` 严格布尔复位微演练**（对比误传 `false` / `0` / `1` / `"true"` / `"false"` / `null` / `[true]` 拒收 vs `operator_ack === true` 且 $h \ge 0$ 解锁）。
+
+<CbfSafetyFilterPlayground />
+
+:::note[浏览器代理 vs Python CLI 对照边界与免责声明]
+- **严格数值对齐的核心内核**：圆盘平方距离屏障 $h_i(x)=\|x-c_i\|_2^2-(R_i+m_i)^2$ 与精确梯度 $2(x-c_i)$、四面工作空间盒线性屏障、可选漂移项 $d$、`buildCbfConstraints`、`solveSingleCbfQp` 闭式欧氏投影、单位归一化 `solveMultiCbfQp` 精确 2D 有效集 / Cramer 顶点枚举与确定性破平、`filterCbfQp` `fail-closed` 包装器、100 Hz 前向欧拉推进、对称鞍点死锁检测、锁存与严格 `operator_ack === true`（对应 Python `operator_ack is True`）复位均逐项镜像 Python 源码。使用 `node --experimental-strip-types` 直接对照 `python3 run_sandbox.py --experiment all --json` 核验全部 5 组预设实验（共 **352** 个字段），最大绝对误差实测为 **`2.22e-16`**（IEEE-754 单步舍入量级，远低于 $10^{-10}$ 门禁阈值）。
+- **浏览器端独有的教学对照开关**：在 `multi_obstacle_deadlock` 预设下，组件额外提供默认关闭的「**浏览器端对称破缺演示开关（绕行航点）**」。在默认关闭状态下，数值轨迹与 Python CLI 100% 一致（停滞在 `(0.6800, 0.0000)`）；开启后，仅在浏览器端注入临时侧向绕行航点（非 Python 内核默认场景），演示如何脱离双障碍法向锥并在 CBF-QP 护航下于第 `416` 拍零碰撞抵达目标（`min_h = 0.0397`）。
+- **合成教学参数与验证口径声明**：全部几何尺寸、安全裕度、漂移速度 $d$、类 $\mathcal{K}$ 增益 $\alpha$ 与执行器限幅均为**合成教学示例参数**；本演示台仅用于教学直觉与确定性单元测试验证，**绝不可替代**经认证的安全控制器、安全 PLC、硬接线 STO / SS1 回路、正式 ISO 10218-1/2:2025 风险评估或全动力学高维 `OSCBF` 实现。全部 12 项确定性 `unittest` 单测（含 AST 纯标准库审计）及本地 JSONL 导出仍以第 3、4 节 Python CLI 为准。
+:::
 
 ## 2. 物理直觉与数学推导 \{#math-derivation}
 

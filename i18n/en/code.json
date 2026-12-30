@@ -6405,6 +6405,381 @@
   "safetyEnvelopePlayground.diag.ssmHeading": {
     "message": "3. SSM Reaction Time T_r Sweep & Closed-Form Inverse Round-Trip Error (v_h=1.60, v_r=0.80, a=5.00)"
   },
+  "cbfSafetyFilterPlayground.eyebrow": {
+    "message": "Interactive CBF-QP Safety Filter Playground · Pure TypeScript 100 Hz Exact 2D Solver"
+  },
+  "cbfSafetyFilterPlayground.title": {
+    "message": "Control Barrier Function (CBF-QP) Real-Time Safety Filter & Deadlock Recovery Playground"
+  },
+  "cbfSafetyFilterPlayground.disclaimer": {
+    "message": "Pedagogical disclaimer: All disk radii, margins, drift velocities d, gains α, and actuator limits are synthetic teaching example parameters (2D point-mass first-order velocity interface). This component is strictly for educational intuition and unit-test verification, and can never replace certified safety controllers, safety PLCs, hardwired STO/SS1 circuits, ISO 10218-1/2:2025 risk assessments, or full-dynamics high-DoF OSCBF implementations."
+  },
+  "cbfSafetyFilterPlayground.controlsRegionLabel": {
+    "message": "CBF-QP presets and playback controls"
+  },
+  "cbfSafetyFilterPlayground.presetsLabel": {
+    "message": "5 reproducible teaching presets"
+  },
+  "cbfSafetyFilterPlayground.resetPreset": {
+    "message": "Reset preset"
+  },
+  "cbfSafetyFilterPlayground.preset.unfilteredCollision": {
+    "message": "Unfiltered collision unfiltered_collision"
+  },
+  "cbfSafetyFilterPlayground.preset.singleCbf": {
+    "message": "Single obstacle single_cbf"
+  },
+  "cbfSafetyFilterPlayground.preset.multiObstacleDeadlock": {
+    "message": "Dual-obstacle deadlock multi_obstacle_deadlock"
+  },
+  "cbfSafetyFilterPlayground.preset.alphaSweep": {
+    "message": "α sweep alpha_sweep"
+  },
+  "cbfSafetyFilterPlayground.preset.infeasibleSaturation": {
+    "message": "Drift-saturation infeasible infeasible_saturation"
+  },
+  "cbfSafetyFilterPlayground.presetHint.unfilteredCollision": {
+    "message": "With CBF filtering disabled and only actuator speed clipping active, the point mass cuts straight through the disk obstacle (min_h = -0.0864, min clearance -0.2400 m). Toggle \"Enable CBF-QP real-time safety filter\" to compare under identical geometry."
+  },
+  "cbfSafetyFilterPlayground.presetHint.singleCbf": {
+    "message": "First-order CBF-QP (α = 2.0, α·Δt = 0.020 ≤ 1) solves the minimum-norm projection each tick, steering smoothly tangent to the inflated disk with zero collisions and reaching the goal at tick 308. Try dragging α to 110 to observe the discrete-Euler warning when α·Δt > 1."
+  },
+  "cbfSafetyFilterPlayground.presetHint.multiObstacleDeadlock": {
+    "message": "With two overlapping symmetric disks, the two normal gradients add at the intersection (0.6800, 0.0000) to enforce u_x ≤ 0; the QP legally solves to u* = (0, 0) and flags symmetric_cbf_saddle deadlock at tick 449. Enable the \"Browser-side symmetry-breaking demo toggle\" below to compare detour-waypoint escape (off by default for 100% Python CLI alignment)."
+  },
+  "cbfSafetyFilterPlayground.presetHint.alphaSweep": {
+    "message": "Overlays five trajectories and h(t) curves for α = 0.5 / 1.0 / 2.0 / 5.0 / 10.0: smaller α intervenes earlier and more conservatively (min_h drops strictly from 0.1559 to 0.0011), while larger α hugs closer and reaches the goal faster (431 → 290 ticks)."
+  },
+  "cbfSafetyFilterPlayground.presetHint.infeasibleSaturation": {
+    "message": "Rightward drift d = (0.60, 0.0) m/s plus tight actuator saturation u_max = 0.40 m/s creates a strictly empty feasible set inside the safe set (h > 0): closed-loop Case C latches FAIL_CLOSED_INFEASIBLE and zeroes output at tick 55; switch to Case A / Case B for single-step infeasibility and initial OOB."
+  },
+  "cbfSafetyFilterPlayground.subcaseLabel": {
+    "message": "Infeasible scenario subcase selector"
+  },
+  "cbfSafetyFilterPlayground.subcase.closedLoop": {
+    "message": "Case C closed-loop drift latch"
+  },
+  "cbfSafetyFilterPlayground.subcase.caseA": {
+    "message": "Case A infeasible inside safe set (x=0.95)"
+  },
+  "cbfSafetyFilterPlayground.subcase.caseB": {
+    "message": "Case B initial OOB (x=1.02)"
+  },
+  "cbfSafetyFilterPlayground.badge.nominal": {
+    "message": "SAFE_NOMINAL · Pass-through"
+  },
+  "cbfSafetyFilterPlayground.badge.filtered": {
+    "message": "SAFE_FILTERED · Projected"
+  },
+  "cbfSafetyFilterPlayground.badge.collision": {
+    "message": "COLLISION · Barrier violated"
+  },
+  "cbfSafetyFilterPlayground.badge.deadlock": {
+    "message": "DEADLOCK · Saddle stall"
+  },
+  "cbfSafetyFilterPlayground.badge.failClosed": {
+    "message": "FAIL_CLOSED · Zeroed & latched"
+  },
+  "cbfSafetyFilterPlayground.badge.eulerWarn": {
+    "message": "α·Δt > 1 · Euler overshoot risk"
+  },
+  "cbfSafetyFilterPlayground.transport.play": {
+    "message": "Play"
+  },
+  "cbfSafetyFilterPlayground.transport.pause": {
+    "message": "Pause"
+  },
+  "cbfSafetyFilterPlayground.transport.prev": {
+    "message": "Prev tick"
+  },
+  "cbfSafetyFilterPlayground.transport.next": {
+    "message": "Next tick"
+  },
+  "cbfSafetyFilterPlayground.transport.skip10": {
+    "message": "+10 ticks"
+  },
+  "cbfSafetyFilterPlayground.transport.scrubLabel": {
+    "message": "Playback time step tick"
+  },
+  "cbfSafetyFilterPlayground.paramsHeading": {
+    "message": "Real-time filter & geometry parameters"
+  },
+  "cbfSafetyFilterPlayground.cbfToggleLabel": {
+    "message": "Enable CBF-QP real-time safety filter (off = actuator clipping only)"
+  },
+  "cbfSafetyFilterPlayground.alphaLabel": {
+    "message": "Class-K gain α"
+  },
+  "cbfSafetyFilterPlayground.alphaEulerOk": {
+    "message": "α·Δt = {val} ≤ 1.0 (forward-Euler condition satisfied)"
+  },
+  "cbfSafetyFilterPlayground.alphaEulerBad": {
+    "message": "α·Δt = {val} > 1.0 (violates discrete-Euler invariance!)"
+  },
+  "cbfSafetyFilterPlayground.uMaxLabel": {
+    "message": "Actuator limit u_max"
+  },
+  "cbfSafetyFilterPlayground.obsXLabel": {
+    "message": "Obstacle center x"
+  },
+  "cbfSafetyFilterPlayground.obsYSingleLabel": {
+    "message": "Obstacle center y"
+  },
+  "cbfSafetyFilterPlayground.obsYDualLabel": {
+    "message": "Dual-disk half-spacing |y_c|"
+  },
+  "cbfSafetyFilterPlayground.obsRadiusLabel": {
+    "message": "Obstacle physical radius R"
+  },
+  "cbfSafetyFilterPlayground.driftXLabel": {
+    "message": "External drift d_x"
+  },
+  "cbfSafetyFilterPlayground.driftYLabel": {
+    "message": "External drift d_y"
+  },
+  "cbfSafetyFilterPlayground.symBreakLabel": {
+    "message": "Browser-side symmetry-breaking demo toggle (detour waypoint, non-Python default)"
+  },
+  "cbfSafetyFilterPlayground.symBreakHint": {
+    "message": "Active only in the dual-obstacle deadlock preset: off by default for 100% numerical alignment with the Python CLI. Tiny lateral nudges remain trapped inside the dual normal cone; enabling this injects a temporary lateral detour waypoint to demonstrate escaping the saddle deadlock (still guarded by CBF-QP throughout)."
+  },
+  "cbfSafetyFilterPlayground.symBreakBadge": {
+    "message": "Browser demo detour active (non-Python default)"
+  },
+  "cbfSafetyFilterPlayground.verdict.failClosedTitle": {
+    "message": "Fail-closed emergency stop triggered & latched"
+  },
+  "cbfSafetyFilterPlayground.verdict.failClosedBody": {
+    "message": "Reason: {reason}; output forced to u_safe = (0.00, 0.00). In physical hardware, zeroing a velocity command cannot counteract external drift—mechanical brakes or hardwired STO/SS1 must take over."
+  },
+  "cbfSafetyFilterPlayground.verdict.collisionTitle": {
+    "message": "Safety barrier penetrated (h < 0)"
+  },
+  "cbfSafetyFilterPlayground.verdict.collisionBody": {
+    "message": "Rollout minimum barrier min_h = {h}, min obstacle clearance = {clr} m. Velocity clipping alone or violating α·Δt ≤ 1 cannot preserve forward invariance."
+  },
+  "cbfSafetyFilterPlayground.verdict.deadlockTitle": {
+    "message": "Symmetric saddle deadlock detected (feasible yet stalled)"
+  },
+  "cbfSafetyFilterPlayground.verdict.deadlockBody": {
+    "message": "First flagged at tick = {tick} ({reason}), stalled at ({x}, {y}) with min_h = {h} (zero penetration), unable to reach the goal. Enable the lateral detour waypoint toggle to observe escape."
+  },
+  "cbfSafetyFilterPlayground.verdict.eulerTitle": {
+    "message": "Discrete forward-Euler condition warning: α·Δt > 1"
+  },
+  "cbfSafetyFilterPlayground.verdict.eulerBody": {
+    "message": "Current α·Δt = {val} > 1.0: even when continuous CBF inequalities hold each tick, a single Euler step can overshoot a box or disk boundary and trigger fail-closed."
+  },
+  "cbfSafetyFilterPlayground.verdict.safeTitle": {
+    "message": "Forward invariance preserved throughout (h ≥ 0)"
+  },
+  "cbfSafetyFilterPlayground.verdict.safeBody": {
+    "message": "Minimum barrier min_h = {h}, CBF intervention ticks = {intTicks}, goal status: {goalText} (educational proxy only, not a certified safety controller)."
+  },
+  "cbfSafetyFilterPlayground.goalReachedFmt": {
+    "message": "Reached at tick {tick}"
+  },
+  "cbfSafetyFilterPlayground.goalNotReached": {
+    "message": "Not reached"
+  },
+  "cbfSafetyFilterPlayground.kpi.status": {
+    "message": "Tick status / latch"
+  },
+  "cbfSafetyFilterPlayground.kpi.minH": {
+    "message": "Current h / rollout min_h"
+  },
+  "cbfSafetyFilterPlayground.kpi.clearance": {
+    "message": "Min obstacle clearance"
+  },
+  "cbfSafetyFilterPlayground.kpi.alphaDt": {
+    "message": "α·Δt Euler condition"
+  },
+  "cbfSafetyFilterPlayground.kpi.kkt": {
+    "message": "KKT residual / ||Δu||"
+  },
+  "cbfSafetyFilterPlayground.kpi.active": {
+    "message": "Active constraints"
+  },
+  "cbfSafetyFilterPlayground.kpi.none": {
+    "message": "None"
+  },
+  "cbfSafetyFilterPlayground.kpi.latched": {
+    "message": "Latched"
+  },
+  "cbfSafetyFilterPlayground.kpi.unlocked": {
+    "message": "Unlatched"
+  },
+  "cbfSafetyFilterPlayground.kpi.eulerOk": {
+    "message": "≤ 1 satisfied"
+  },
+  "cbfSafetyFilterPlayground.kpi.eulerWarn": {
+    "message": "> 1 violated"
+  },
+  "cbfSafetyFilterPlayground.chart1.heading": {
+    "message": "(a) 2D Workspace Safe Set, Trajectory & Live Velocity Vectors"
+  },
+  "cbfSafetyFilterPlayground.chart1.badge": {
+    "message": "100 Hz forward Euler"
+  },
+  "cbfSafetyFilterPlayground.chart1.aria": {
+    "message": "2D workspace safe-set canvas showing box bounds, physical and inflated disk radii, point-mass trajectory history, dashed nominal velocity u_nom vector, solid safe velocity u_safe vector, optional drift vector, and deadlock intersection."
+  },
+  "cbfSafetyFilterPlayground.chart1.legendSafeSet": {
+    "message": "Disk physical R / inflated R+m"
+  },
+  "cbfSafetyFilterPlayground.chart1.legendTraj": {
+    "message": "Trajectory history"
+  },
+  "cbfSafetyFilterPlayground.chart1.legendUnom": {
+    "message": "Nominal u_nom"
+  },
+  "cbfSafetyFilterPlayground.chart1.legendUsafe": {
+    "message": "Safe command u_safe"
+  },
+  "cbfSafetyFilterPlayground.chart1.legendDrift": {
+    "message": "External drift d"
+  },
+  "cbfSafetyFilterPlayground.chart1.legendActive": {
+    "message": "Active constraint boundary"
+  },
+  "cbfSafetyFilterPlayground.chart1.tagStart": {
+    "message": "Start"
+  },
+  "cbfSafetyFilterPlayground.chart1.tagGoal": {
+    "message": "Goal"
+  },
+  "cbfSafetyFilterPlayground.chart1.tagDeadlock": {
+    "message": "Saddle deadlock"
+  },
+  "cbfSafetyFilterPlayground.chart1.tagFailClosed": {
+    "message": "Latched halt"
+  },
+  "cbfSafetyFilterPlayground.chart1.tagStaticProbe": {
+    "message": "Single-step probe"
+  },
+  "cbfSafetyFilterPlayground.chart1.footnote": {
+    "message": "t={t} s · tick={tick} · x=({x},{y})"
+  },
+  "cbfSafetyFilterPlayground.chart2.heading": {
+    "message": "(b) Per-Tick Barrier h(x) & Min Clearance Time Series"
+  },
+  "cbfSafetyFilterPlayground.chart2.badge": {
+    "message": "Red line h = 0 safety boundary"
+  },
+  "cbfSafetyFilterPlayground.chart2.aria": {
+    "message": "Time-series line chart of per-tick barrier h(x) and minimum obstacle clearance, with the h=0 red safety boundary, first intervention, deadlock or latch markers; overlays five α curves in alpha_sweep mode."
+  },
+  "cbfSafetyFilterPlayground.chart2.legendMinH": {
+    "message": "Min barrier min_h"
+  },
+  "cbfSafetyFilterPlayground.chart2.legendClr": {
+    "message": "Min clearance (m)"
+  },
+  "cbfSafetyFilterPlayground.chart2.legendZero": {
+    "message": "h = 0 boundary"
+  },
+  "cbfSafetyFilterPlayground.chart2.tagFirstInt": {
+    "message": "1st int t={t}s"
+  },
+  "cbfSafetyFilterPlayground.chart2.tagDeadlock": {
+    "message": "Deadlock #{tick}"
+  },
+  "cbfSafetyFilterPlayground.chart2.tagFailClosed": {
+    "message": "Latch #{tick}"
+  },
+  "cbfSafetyFilterPlayground.chart2.inspectHint": {
+    "message": "Click or keyboard-focus key nodes on the chart to jump to that simulation tick and inspect constraint diagnostics"
+  },
+  "cbfSafetyFilterPlayground.chart2.inspectFmt": {
+    "message": "Key node [{tag}]: tick={tick} · t={t} s · min_h={h} · clearance={clr} m"
+  },
+  "cbfSafetyFilterPlayground.chart3.heading": {
+    "message": "(c) Control Space (u_x, u_y) Feasible Half-Spaces & Actuator Box"
+  },
+  "cbfSafetyFilterPlayground.chart3.badge": {
+    "message": "Unit-normal projection"
+  },
+  "cbfSafetyFilterPlayground.chart3.aria": {
+    "message": "2D control-space feasible region plot showing actuator box bounds, normalized CBF half-space boundary lines, shaded feasible polygon, nominal control u_nom, and projected optimum u_safe."
+  },
+  "cbfSafetyFilterPlayground.chart3.legendFeasible": {
+    "message": "Feasible control set"
+  },
+  "cbfSafetyFilterPlayground.chart3.legendActuator": {
+    "message": "Actuator box U"
+  },
+  "cbfSafetyFilterPlayground.chart3.legendConstraint": {
+    "message": "CBF half-space boundary"
+  },
+  "cbfSafetyFilterPlayground.chart3.legendEmpty": {
+    "message": "Empty feasible set → fail-closed"
+  },
+  "cbfSafetyFilterPlayground.chart3.tagEmpty": {
+    "message": "Empty feasible set"
+  },
+  "cbfSafetyFilterPlayground.chart3.tagUnom": {
+    "message": "u_nom"
+  },
+  "cbfSafetyFilterPlayground.chart3.tagUsafe": {
+    "message": "u_safe"
+  },
+  "cbfSafetyFilterPlayground.chart3.footnote": {
+    "message": "u_nom=({ux0},{uy0}) → u_safe=({ux1},{uy1})"
+  },
+  "cbfSafetyFilterPlayground.drill.heading": {
+    "message": "FAIL_CLOSED_LATCHED Strict Boolean Reset Micro-Drill (operator_ack === true)"
+  },
+  "cbfSafetyFilterPlayground.drill.modeSafe": {
+    "message": "Infeasible in safe set x=(0.95, 0.0) [h=+0.05]"
+  },
+  "cbfSafetyFilterPlayground.drill.modeOob": {
+    "message": "Initial OOB x=(1.02, 0.0) [h=-0.02]"
+  },
+  "cbfSafetyFilterPlayground.drill.triggerBtn": {
+    "message": "Step & trigger latch"
+  },
+  "cbfSafetyFilterPlayground.drill.resetTrueBtn": {
+    "message": "Strict reset reset_fail_closed(true)"
+  },
+  "cbfSafetyFilterPlayground.drill.restartBtn": {
+    "message": "Reset drill"
+  },
+  "cbfSafetyFilterPlayground.drill.invalidLabel": {
+    "message": "Test invalid / non-boolean truthy acks (all must be rejected and keep latch):"
+  },
+  "cbfSafetyFilterPlayground.drill.logReady": {
+    "message": "Drill ready: x=({x}, 0.00), d=(0.60, 0.0), u_max=0.40. Click \"Step & trigger latch\" to enter fail-closed."
+  },
+  "cbfSafetyFilterPlayground.drill.logTriggered": {
+    "message": "tick={tick}: status={status}, u_cmd=(0.0, 0.0), fail_closed_latched=true ({reason})."
+  },
+  "cbfSafetyFilterPlayground.drill.logRejectInvalid": {
+    "message": "reset_fail_closed({val}) → false (rejected: strictly requires operator_ack === true; latch remains active)."
+  },
+  "cbfSafetyFilterPlayground.drill.logRejectUnsafe": {
+    "message": "reset_fail_closed(true) → false (rejected: current min_h = {h} < 0; OOB state cannot unlatch)."
+  },
+  "cbfSafetyFilterPlayground.drill.logResetOk": {
+    "message": "reset_fail_closed(true) → true (boolean check passed and min_h ≥ 0; latch cleared)."
+  },
+  "cbfSafetyFilterPlayground.diag.title": {
+    "message": "Python CLI Numerical Alignment Tables (5 Presets, α Sweep & Infeasible Subcases)"
+  },
+  "cbfSafetyFilterPlayground.diag.show": {
+    "message": "Show tables"
+  },
+  "cbfSafetyFilterPlayground.diag.hide": {
+    "message": "Hide tables"
+  },
+  "cbfSafetyFilterPlayground.diag.presetsHeading": {
+    "message": "1. Closed-loop scenario summary (default parameters 1:1 aligned with run_sandbox.py)"
+  },
+  "cbfSafetyFilterPlayground.diag.alphaHeading": {
+    "message": "2. alpha_sweep monotonic conservatism sweep (500 ticks, dt = 0.01 s)"
+  },
+  "cbfSafetyFilterPlayground.diag.infHeading": {
+    "message": "3. infeasible_saturation three fail-closed subcases"
+  },
   "sysidPlayground.eyebrow": {
     "message": "Interactive Actuator SysID Playground · Pure TypeScript 1:1 Mirror of Python Stdlib Core"
   },

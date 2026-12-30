@@ -6542,6 +6542,381 @@
   "safetyEnvelopePlayground.diag.ssmHeading": {
     "message": "3. Scansione tempo di reazione T_r SSM ed errore round-trip inversione chiusa (v_h=1.60, v_r=0.80, a=5.00)"
   },
+  "cbfSafetyFilterPlayground.eyebrow": {
+    "message": "Laboratorio interattivo di filtraggio sicuro CBF-QP · Risolutore esatto 2D a 100 Hz in puro TypeScript"
+  },
+  "cbfSafetyFilterPlayground.title": {
+    "message": "Laboratorio di filtraggio di sicurezza in tempo reale CBF-QP e recupero dallo stallo"
+  },
+  "cbfSafetyFilterPlayground.disclaimer": {
+    "message": "Avviso didattico: tutti i raggi dei dischi, i margini, la velocità di deriva d, il guadagno α e i limiti dell'attuatore sono parametri esemplificativi sintetici (interfaccia di velocità del primo ordine per punto materiale 2D). Questo componente serve esclusivamente per intuizione didattica e verifica tramite unit test e non può in alcun modo sostituire controllori di sicurezza certificati, PLC di sicurezza, circuiti cablati STO/SS1, valutazioni formali dei rischi ISO 10218-1/2:2025 o implementazioni OSCBF ad alta dimensione con dinamica completa."
+  },
+  "cbfSafetyFilterPlayground.controlsRegionLabel": {
+    "message": "Controlli dei preset CBF-QP e della riproduzione"
+  },
+  "cbfSafetyFilterPlayground.presetsLabel": {
+    "message": "5 preset didattici riproducibili"
+  },
+  "cbfSafetyFilterPlayground.resetPreset": {
+    "message": "Ripristina preset"
+  },
+  "cbfSafetyFilterPlayground.preset.unfilteredCollision": {
+    "message": "Senza filtro unfiltered_collision"
+  },
+  "cbfSafetyFilterPlayground.preset.singleCbf": {
+    "message": "Singolo ostacolo single_cbf"
+  },
+  "cbfSafetyFilterPlayground.preset.multiObstacleDeadlock": {
+    "message": "Stallo doppio ostacolo multi_obstacle_deadlock"
+  },
+  "cbfSafetyFilterPlayground.preset.alphaSweep": {
+    "message": "Scansione α alpha_sweep"
+  },
+  "cbfSafetyFilterPlayground.preset.infeasibleSaturation": {
+    "message": "Deriva + saturazione infeasible_saturation"
+  },
+  "cbfSafetyFilterPlayground.presetHint.unfilteredCollision": {
+    "message": "Con il filtro CBF disattivato si applica solo il limite di velocità dell'attuatore: il punto materiale attraversa in linea retta l'ostacolo a disco (min_h = -0.0864, distanza netta minima -0.2400 m). Attiva «Abilita filtro CBF-QP» per confrontare subito sulla stessa geometria."
+  },
+  "cbfSafetyFilterPlayground.presetHint.singleCbf": {
+    "message": "La CBF-QP del primo ordine (α = 2.0, α·Δt = 0.020 ≤ 1) calcola a ogni tick la proiezione a norma minima, aggirando fluidamente il bordo espanso del disco lungo la tangente senza collisioni fino al bersaglio al tick 308. Prova a portare α a 110 per osservare l'avviso di Eulero discreto con α·Δt > 1."
+  },
+  "cbfSafetyFilterPlayground.presetHint.multiObstacleDeadlock": {
+    "message": "Con due dischi simmetrici sovrapposti, nel punto di intersezione (0.6800, 0.0000) la somma dei gradienti normali impone u_x ≤ 0: il QP restituisce legittimamente u* = (0, 0) e al tick 449 attiva lo stallo symmetric_cbf_saddle. Spunta sotto «Interruttore dimostrativo di rottura della simmetria lato browser» per confrontare la fuga tramite waypoint di aggiramento (disattivato di default per garantire il 100% di allineamento con la CLI Python)."
+  },
+  "cbfSafetyFilterPlayground.presetHint.alphaSweep": {
+    "message": "Sovrappone cinque traiettorie e curve h(t) per α = 0.5 / 1.0 / 2.0 / 5.0 / 10.0: un α più piccolo interviene prima ed è più conservativo (min_h cala monotonicamente da 0.1559 a 0.0011), mentre un α maggiore sfiora l'ostacolo raggiungendo prima il bersaglio (431 → 290 tick)."
+  },
+  "cbfSafetyFilterPlayground.presetHint.infeasibleSaturation": {
+    "message": "La deriva verso destra d = (0.60, 0.0) m/s combinata con il limite stretto u_max = 0.40 m/s crea un insieme ammissibile rigorosamente vuoto dentro l'insieme sicuro (h > 0): Case C ad anello chiuso attiva il latch FAIL_CLOSED_INFEASIBLE al tick 55 azzerando l'uscita; passa a Case A / Case B per esaminare l'inammissibilità a passo singolo e la violazione iniziale."
+  },
+  "cbfSafetyFilterPlayground.subcaseLabel": {
+    "message": "Selezione sottocaso scenario inammissibile"
+  },
+  "cbfSafetyFilterPlayground.subcase.closedLoop": {
+    "message": "Case C Latch deriva ad anello chiuso"
+  },
+  "cbfSafetyFilterPlayground.subcase.caseA": {
+    "message": "Case A Inammissibile in sicurezza (x=0.95)"
+  },
+  "cbfSafetyFilterPlayground.subcase.caseB": {
+    "message": "Case B Violazione iniziale (x=1.02)"
+  },
+  "cbfSafetyFilterPlayground.badge.nominal": {
+    "message": "SAFE_NOMINAL · Nominale diretto"
+  },
+  "cbfSafetyFilterPlayground.badge.filtered": {
+    "message": "SAFE_FILTERED · Intervento proiettato"
+  },
+  "cbfSafetyFilterPlayground.badge.collision": {
+    "message": "COLLISION · Barriera penetrata"
+  },
+  "cbfSafetyFilterPlayground.badge.deadlock": {
+    "message": "DEADLOCK · Stallo a punto di sella"
+  },
+  "cbfSafetyFilterPlayground.badge.failClosed": {
+    "message": "FAIL_CLOSED · Latch a uscita zero"
+  },
+  "cbfSafetyFilterPlayground.badge.eulerWarn": {
+    "message": "α·Δt > 1 · Rischio instabilità Eulero"
+  },
+  "cbfSafetyFilterPlayground.transport.play": {
+    "message": "Riproduci"
+  },
+  "cbfSafetyFilterPlayground.transport.pause": {
+    "message": "Pausa"
+  },
+  "cbfSafetyFilterPlayground.transport.prev": {
+    "message": "Tick prec."
+  },
+  "cbfSafetyFilterPlayground.transport.next": {
+    "message": "Tick succ."
+  },
+  "cbfSafetyFilterPlayground.transport.skip10": {
+    "message": "+10 tick"
+  },
+  "cbfSafetyFilterPlayground.transport.scrubLabel": {
+    "message": "Cursore temporale tick"
+  },
+  "cbfSafetyFilterPlayground.paramsHeading": {
+    "message": "Parametri del filtro in tempo reale e geometria"
+  },
+  "cbfSafetyFilterPlayground.cbfToggleLabel": {
+    "message": "Abilita filtro di sicurezza CBF-QP in tempo reale (off = solo saturazione attuatore)"
+  },
+  "cbfSafetyFilterPlayground.alphaLabel": {
+    "message": "Parametro α di classe K"
+  },
+  "cbfSafetyFilterPlayground.alphaEulerOk": {
+    "message": "α·Δt = {val} ≤ 1.0 (condizione di Eulero esplicito soddisfatta)"
+  },
+  "cbfSafetyFilterPlayground.alphaEulerBad": {
+    "message": "α·Δt = {val} > 1.0 (viola l'invarianza discreta di Eulero!)"
+  },
+  "cbfSafetyFilterPlayground.uMaxLabel": {
+    "message": "Limite ampiezza attuatore u_max"
+  },
+  "cbfSafetyFilterPlayground.obsXLabel": {
+    "message": "Centro ostacolo x"
+  },
+  "cbfSafetyFilterPlayground.obsYSingleLabel": {
+    "message": "Centro ostacolo y"
+  },
+  "cbfSafetyFilterPlayground.obsYDualLabel": {
+    "message": "Semidistanza doppi ostacoli |y_c|"
+  },
+  "cbfSafetyFilterPlayground.obsRadiusLabel": {
+    "message": "Raggio fisico ostacolo R"
+  },
+  "cbfSafetyFilterPlayground.driftXLabel": {
+    "message": "Deriva esterna d_x"
+  },
+  "cbfSafetyFilterPlayground.driftYLabel": {
+    "message": "Deriva esterna d_y"
+  },
+  "cbfSafetyFilterPlayground.symBreakLabel": {
+    "message": "Interruttore dimostrativo di rottura della simmetria lato browser (waypoint di aggiramento, non predefinito in Python)"
+  },
+  "cbfSafetyFilterPlayground.symBreakHint": {
+    "message": "Attivo solo nel preset di stallo con due ostacoli: disattivato di default per mantenere il 100% di allineamento numerico con la CLI Python. Una minima perturbazione trasversale resta comunque intrappolata nel cono delle due normali; attivandolo si inietta un waypoint laterale temporaneo per dimostrare la fuga dallo stallo a punto di sella (sempre sotto protezione CBF-QP)."
+  },
+  "cbfSafetyFilterPlayground.symBreakBadge": {
+    "message": "Aggiramento demo lato browser attivo (non Python default)"
+  },
+  "cbfSafetyFilterPlayground.verdict.failClosedTitle": {
+    "message": "Attivata chiusura fail-closed con latch"
+  },
+  "cbfSafetyFilterPlayground.verdict.failClosedBody": {
+    "message": "Motivo: {reason}; uscita azzerata forzatamente a u_safe = (0.00, 0.00). In un sistema fisico reale l'azzeramento software non annulla la deriva esterna: devono intervenire un freno meccanico o circuiti cablati STO/SS1."
+  },
+  "cbfSafetyFilterPlayground.verdict.collisionTitle": {
+    "message": "Barriera di sicurezza penetrata (h < 0)"
+  },
+  "cbfSafetyFilterPlayground.verdict.collisionBody": {
+    "message": "Barriera minima complessiva min_h = {h}, distanza minima netta dagli ostacoli = {clr} m. La sola saturazione in velocità o un passo che viola α·Δt ≤ 1 non preservano l'invarianza in avanti."
+  },
+  "cbfSafetyFilterPlayground.verdict.deadlockTitle": {
+    "message": "Rilevato stallo simmetrico a punto di sella (ammissibile ma fermo)"
+  },
+  "cbfSafetyFilterPlayground.verdict.deadlockBody": {
+    "message": "Primo rilevamento tick = {tick} ({reason}), arresto in ({x}, {y}), min_h = {h} (zero penetrazioni), ma impossibile raggiungere il bersaglio. Attiva il waypoint di aggiramento laterale per osservare la fuga."
+  },
+  "cbfSafetyFilterPlayground.verdict.eulerTitle": {
+    "message": "Avviso condizione discreta di Eulero esplicito: α·Δt > 1"
+  },
+  "cbfSafetyFilterPlayground.verdict.eulerBody": {
+    "message": "Attualmente α·Δt = {val} > 1.0: pur soddisfacendo a ogni tick la disuguaglianza CBF continua, un singolo passo di Eulero può scavalcare i bordi della scatola o del disco innescando fail-closed."
+  },
+  "cbfSafetyFilterPlayground.verdict.safeTitle": {
+    "message": "Invarianza in avanti mantenuta per tutta la traiettoria (h ≥ 0)"
+  },
+  "cbfSafetyFilterPlayground.verdict.safeBody": {
+    "message": "Barriera minima min_h = {h}, tick di intervento CBF = {intTicks}, stato bersaglio: {goalText} (solo proxy didattico, non controllore di sicurezza certificato)."
+  },
+  "cbfSafetyFilterPlayground.goalReachedFmt": {
+    "message": "Raggiunto al tick {tick}"
+  },
+  "cbfSafetyFilterPlayground.goalNotReached": {
+    "message": "Non raggiunto"
+  },
+  "cbfSafetyFilterPlayground.kpi.status": {
+    "message": "Stato tick corrente / Latch"
+  },
+  "cbfSafetyFilterPlayground.kpi.minH": {
+    "message": "h corrente / min_h globale"
+  },
+  "cbfSafetyFilterPlayground.kpi.clearance": {
+    "message": "Distanza netta minima"
+  },
+  "cbfSafetyFilterPlayground.kpi.alphaDt": {
+    "message": "Condizione Eulero α·Δt"
+  },
+  "cbfSafetyFilterPlayground.kpi.kkt": {
+    "message": "Residuo KKT / ||Δu||"
+  },
+  "cbfSafetyFilterPlayground.kpi.active": {
+    "message": "Vincoli attivi (active)"
+  },
+  "cbfSafetyFilterPlayground.kpi.none": {
+    "message": "Nessuno"
+  },
+  "cbfSafetyFilterPlayground.kpi.latched": {
+    "message": "Con latch"
+  },
+  "cbfSafetyFilterPlayground.kpi.unlocked": {
+    "message": "Sbloccato"
+  },
+  "cbfSafetyFilterPlayground.kpi.eulerOk": {
+    "message": "≤ 1 OK"
+  },
+  "cbfSafetyFilterPlayground.kpi.eulerWarn": {
+    "message": "> 1 Violata"
+  },
+  "cbfSafetyFilterPlayground.chart1.heading": {
+    "message": "(a) Insieme sicuro 2D nello spazio di lavoro, traiettoria e vettori in tempo reale"
+  },
+  "cbfSafetyFilterPlayground.chart1.badge": {
+    "message": "Eulero in avanti 100 Hz"
+  },
+  "cbfSafetyFilterPlayground.chart1.aria": {
+    "message": "Area grafica dello spazio di lavoro 2D con bordi della scatola, raggio fisico ed espanso dei dischi, traiettoria storica del punto materiale, freccia tratteggiata della velocità nominale u_nom, freccia continua del comando filtrato sicuro u_safe, deriva esterna opzionale e punto di stallo."
+  },
+  "cbfSafetyFilterPlayground.chart1.legendSafeSet": {
+    "message": "Disco fisico R / espanso R+m"
+  },
+  "cbfSafetyFilterPlayground.chart1.legendTraj": {
+    "message": "Traiettoria storica"
+  },
+  "cbfSafetyFilterPlayground.chart1.legendUnom": {
+    "message": "Velocità nominale u_nom"
+  },
+  "cbfSafetyFilterPlayground.chart1.legendUsafe": {
+    "message": "Comando sicuro u_safe"
+  },
+  "cbfSafetyFilterPlayground.chart1.legendDrift": {
+    "message": "Deriva esterna d"
+  },
+  "cbfSafetyFilterPlayground.chart1.legendActive": {
+    "message": "Bordo vincolo attivo"
+  },
+  "cbfSafetyFilterPlayground.chart1.tagStart": {
+    "message": "Inizio"
+  },
+  "cbfSafetyFilterPlayground.chart1.tagGoal": {
+    "message": "Target"
+  },
+  "cbfSafetyFilterPlayground.chart1.tagDeadlock": {
+    "message": "Stallo sella"
+  },
+  "cbfSafetyFilterPlayground.chart1.tagFailClosed": {
+    "message": "Latch stop"
+  },
+  "cbfSafetyFilterPlayground.chart1.tagStaticProbe": {
+    "message": "Sonda passo"
+  },
+  "cbfSafetyFilterPlayground.chart1.footnote": {
+    "message": "t={t} s · tick={tick} · x=({x},{y})"
+  },
+  "cbfSafetyFilterPlayground.chart2.heading": {
+    "message": "(b) Serie temporale della barriera h(x) e della distanza minima netta"
+  },
+  "cbfSafetyFilterPlayground.chart2.badge": {
+    "message": "Linea rossa h = 0 sicurezza"
+  },
+  "cbfSafetyFilterPlayground.chart2.aria": {
+    "message": "Grafico temporale di h(x) e della distanza netta minima dagli ostacoli con soglia rossa h=0, marcatori di primo intervento, stallo o latch; in modalità alpha_sweep sovrappone le cinque curve α."
+  },
+  "cbfSafetyFilterPlayground.chart2.legendMinH": {
+    "message": "Barriera minima min_h"
+  },
+  "cbfSafetyFilterPlayground.chart2.legendClr": {
+    "message": "Distanza netta min (m)"
+  },
+  "cbfSafetyFilterPlayground.chart2.legendZero": {
+    "message": "Soglia h = 0"
+  },
+  "cbfSafetyFilterPlayground.chart2.tagFirstInt": {
+    "message": "1° int. t={t}s"
+  },
+  "cbfSafetyFilterPlayground.chart2.tagDeadlock": {
+    "message": "Stallo #{tick}"
+  },
+  "cbfSafetyFilterPlayground.chart2.tagFailClosed": {
+    "message": "Latch #{tick}"
+  },
+  "cbfSafetyFilterPlayground.chart2.inspectHint": {
+    "message": "Clicca o focalizza un nodo chiave nel grafico per saltare al tick corrispondente e ispezionare i vincoli"
+  },
+  "cbfSafetyFilterPlayground.chart2.inspectFmt": {
+    "message": "Nodo chiave [{tag}]: tick={tick} · t={t} s · min_h={h} · dist={clr} m"
+  },
+  "cbfSafetyFilterPlayground.chart3.heading": {
+    "message": "(c) Semispazi ammissibili nello spazio di controllo (u_x, u_y) e scatola attuatore"
+  },
+  "cbfSafetyFilterPlayground.chart3.badge": {
+    "message": "Proiezione a normale unitaria"
+  },
+  "cbfSafetyFilterPlayground.chart3.aria": {
+    "message": "Grafico dell'insieme ammissibile nello spazio di controllo 2D con limiti a scatola dell'attuatore, rette dei semispazi CBF normalizzati, poligono ombreggiato ammissibile, controllo nominale u_nom e soluzione ottima proiettata u_safe."
+  },
+  "cbfSafetyFilterPlayground.chart3.legendFeasible": {
+    "message": "Regione ammissibile"
+  },
+  "cbfSafetyFilterPlayground.chart3.legendActuator": {
+    "message": "Scatola attuatore U"
+  },
+  "cbfSafetyFilterPlayground.chart3.legendConstraint": {
+    "message": "Bordo semispazio CBF"
+  },
+  "cbfSafetyFilterPlayground.chart3.legendEmpty": {
+    "message": "Insieme vuoto → fail-closed"
+  },
+  "cbfSafetyFilterPlayground.chart3.tagEmpty": {
+    "message": "Insieme vuoto"
+  },
+  "cbfSafetyFilterPlayground.chart3.tagUnom": {
+    "message": "u_nom"
+  },
+  "cbfSafetyFilterPlayground.chart3.tagUsafe": {
+    "message": "u_safe"
+  },
+  "cbfSafetyFilterPlayground.chart3.footnote": {
+    "message": "u_nom=({ux0},{uy0}) → u_safe=({ux1},{uy1})"
+  },
+  "cbfSafetyFilterPlayground.drill.heading": {
+    "message": "Micro-esercitazione sul reset booleano rigoroso di FAIL_CLOSED_LATCHED (operator_ack === true)"
+  },
+  "cbfSafetyFilterPlayground.drill.modeSafe": {
+    "message": "Inammissibile in sicurezza x=(0.95, 0.0) [h=+0.05]"
+  },
+  "cbfSafetyFilterPlayground.drill.modeOob": {
+    "message": "Violazione iniziale x=(1.02, 0.0) [h=-0.02]"
+  },
+  "cbfSafetyFilterPlayground.drill.triggerBtn": {
+    "message": "Attiva latch a passo singolo"
+  },
+  "cbfSafetyFilterPlayground.drill.resetTrueBtn": {
+    "message": "Reset rigoroso reset_fail_closed(true)"
+  },
+  "cbfSafetyFilterPlayground.drill.restartBtn": {
+    "message": "Riavvia esercitazione"
+  },
+  "cbfSafetyFilterPlayground.drill.invalidLabel": {
+    "message": "Testa conferme non booleane o illecite (devono tutte essere respinte mantenendo il latch):"
+  },
+  "cbfSafetyFilterPlayground.drill.logReady": {
+    "message": "Esercitazione pronta: x=({x}, 0.00), d=(0.60, 0.0), u_max=0.40. Clicca «Attiva latch a passo singolo» per entrare in fail-closed."
+  },
+  "cbfSafetyFilterPlayground.drill.logTriggered": {
+    "message": "tick={tick}: status={status}, u_cmd=(0.0, 0.0), fail_closed_latched=true ({reason})."
+  },
+  "cbfSafetyFilterPlayground.drill.logRejectInvalid": {
+    "message": "reset_fail_closed({val}) → false (respinto: richiesto rigorosamente operator_ack === true, latch mantenuto)."
+  },
+  "cbfSafetyFilterPlayground.drill.logRejectUnsafe": {
+    "message": "reset_fail_closed(true) → false (respinto: stato corrente min_h = {h} < 0, sblocco vietato fuori dall'insieme sicuro)."
+  },
+  "cbfSafetyFilterPlayground.drill.logResetOk": {
+    "message": "reset_fail_closed(true) → true (verifica booleana superata e min_h ≥ 0, latch sbloccato)."
+  },
+  "cbfSafetyFilterPlayground.diag.title": {
+    "message": "Tabelle di riferimento allineate alla CLI Python (5 preset, scansione α e sottocasi inammissibili)"
+  },
+  "cbfSafetyFilterPlayground.diag.show": {
+    "message": "Espandi tabelle"
+  },
+  "cbfSafetyFilterPlayground.diag.hide": {
+    "message": "Comprimi tabelle"
+  },
+  "cbfSafetyFilterPlayground.diag.presetsHeading": {
+    "message": "1. Riepilogo scenari ad anello chiuso (parametri di default allineati 1:1 a run_sandbox.py)"
+  },
+  "cbfSafetyFilterPlayground.diag.alphaHeading": {
+    "message": "2. Scansione di conservatività monotona alpha_sweep (500 tick, dt = 0.01 s)"
+  },
+  "cbfSafetyFilterPlayground.diag.infHeading": {
+    "message": "3. Tre sottocasi fail-closed di infeasible_saturation"
+  },
   "sysidPlayground.eyebrow": {
     "message": "Console interattiva SysID attuatore · Mirror 1:1 in puro TypeScript del nucleo in libreria standard Python"
   },
