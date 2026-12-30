@@ -6,6 +6,8 @@ displayed_sidebar: practicesRobotArmSidebar
 description: "Pure Python 3 standard-library 2D SE(2) relational keypoint constraint optimization sandbox: rigid-body attachment propagation, hinge residuals, damped Levenberg-Marquardt sub-goal and path solving, infeasible conflict rejection, bounded backtrack monitor, and 11 deterministic unit tests."
 ---
 
+import RekepConstraintPlayground from '@site/src/components/docs/practices/RekepConstraintPlayground';
+
 # ReKep-Style 2D Relational Keypoint Constraint Optimization Sandbox
 
 In [6. Constraint-Based and Code-as-Policies Planning: Code as Policies, MOKA, and ReKep](/docs/foundations/agentic-robotics/constraint-and-code-as-policies), we traced how ReKep bridges high-level semantics and continuous trajectory optimization using scalar relational constraints $c(\mathbf{K}) \le 0$, alongside the stage-backtracking blueprint in [Section 5.3](/docs/foundations/agentic-robotics/constraint-and-code-as-policies#rekep-hierarchy-backtrack). Reading equations and pseudocode alone, however, makes it difficult to observe four engineering details that determine whether an implementation succeeds or fails:
@@ -72,6 +74,18 @@ The sandbox uses a side-view tabletop $x\text{–}y$ plane ($+y$ vertically upwa
 | Hard-constraint feasibility tolerance `eps_feas` | `1e-3` (`1 mm` position / `0.001` direction cosine) | Idealized example parameter |
 | Regularization & smoothness weights | `reg_weight=1e-4`, `smooth_vel_weight=1e-3`, `smooth_acc_weight=3e-3`, `path_constraint_scale=50.0` | Idealized example parameter |
 | Backtrack hysteresis & breaker | `sat_tol=0.0`, `bt_tol=0.03`, `max_backtracks=3` (`2` for the abort drill) | Idealized example parameter |
+
+### 1.2 Interactive Browser Playground: ReKep 2D Relational Keypoint Constraint Optimization and Detour \{#interactive-playground}
+
+The interactive playground below mirrors `geometry.py`, `constraints.py`, `optimizer.py`, and `run_sandbox.py` 1:1 in pure TypeScript (zero external dependencies) directly in your browser. It lets you switch across the 4 educational presets (`nominal`, `detour`, `conflict-obstacle`, `conflict-contradiction`) in one click, adjust obstacle disk coordinates `(x, y)`, radius `R`, and safety margin `m_safe` in real time, toggle the segment-midpoint anti-tunneling constraint (`s = 0.5`) to reproduce chord-tunneling rejection live, compare `straight_only` vs. `multi_init` path metrics, and step frame-by-frame through optimization iteration snapshots (including the objective convergence curve, residual bar chart, and `ε_feas = 1e-3` threshold line).
+
+<RekepConstraintPlayground />
+
+:::note[Browser Proxy vs. Python CLI Equivalence Scope and Disclaimers]
+- **Strictly numerically aligned core solver**: `Pose2D`, `WorkspaceBounds2D`, `wrap_angle` (wrapping $-\pi$ back to $+\pi$), rigid-body attachment propagation, partial-pivoted Gaussian elimination, the four scalar constraint builders and `FAIL_CLOSED_VIOLATION = 1.0`, the active-set central finite-difference Jacobian, Marquardt diagonal-damped LM, projected Armijo line search, deduplicated multi-start seeds, and left/right sinusoidal detour initializations all mirror the Python source item by item. Verification via `node --experimental-strip-types` against `python3 run_sandbox.py --experiment all --json` across all 4 default presets (`nominal`, `detour`, `conflict-obstacle`, `conflict-contradiction`) confirmed identical status codes, `safe_to_execute`, `selected_start_index` / `selected_init`, `path_length_m`, `max_hard_violation`, `pose` (forced to `null`/`None` when infeasible), and `conflicting_constraints`, with a maximum absolute floating-point difference of $1.431 \times 10^{-12} \le 10^{-10}$. Under the `detour` ablation with segment-midpoint constraints disabled, both `straight_only` (max violation `2.5021e-03`, `obj = 1.0686e-05`, `node_index = 3`) and `multi_init` (`detour_left_0.20`, max violation `2.4306e-03`, `obj = 1.0505e-05`, `node_index = 2`) are accurately rejected as `INFEASIBLE_CONFLICT` with an empty trajectory `()`.
+- **Intentional interactive and scope differences**: The browser stores optimization iteration snapshots in memory for playback (without reading or writing local JSONL logs). Dashed red teapots/paths and red markers rendered on the canvas during infeasibility or tunneling are **non-executable diagnostic snapshots only**—the returned values strictly remain `pose = None` and `trajectory = ()`. Because the `conflict-contradiction` baseline includes no obstacle disk constraint, obstacle sliders are explicitly disabled for that preset. The `monitor.py` stage backtracking state machine and all 11 deterministic regression unit tests (including the AST zero-dependency audit) remain anchored to the Python CLI in Sections 3 and 5.
+- **Educational parameter notice**: All geometric dimensions, keypoint offsets, obstacle radii, safety margins, and solver tolerances are idealized educational example parameters (NOT hardware calibration values) and do NOT reproduce the original paper's 3D `SE(3)` ReKep (DINOv2 / VLM / Dual Annealing / SLSQP / OmniGibson).
+:::
 
 ## 2. Core Mathematical Model and Solving Mechanism \{#math-model}
 

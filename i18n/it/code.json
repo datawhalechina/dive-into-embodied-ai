@@ -5761,5 +5761,347 @@
   },
   "vlnTopoPlayground.noLabel": {
     "message": "No"
+  },
+  "rekepConstraintPlayground.eyebrow": {
+    "message": "Laboratorio interattivo di ottimizzazione a vincoli 2D ReKep · Proxy LM smorzato in puro TypeScript"
+  },
+  "rekepConstraintPlayground.title": {
+    "message": "Laboratorio ReKep: ottimizzazione a vincoli relazionali sui punti chiave 2D e aggiramento ostacoli"
+  },
+  "rekepConstraintPlayground.disclaimer": {
+    "message": "Dichiarazione: questo componente replica 1:1 nel browser in puro TypeScript (zero dipendenze esterne) i moduli geometry.py, constraints.py, optimizer.py e run_sandbox.py della sandbox. Tutti i limiti dello spazio di lavoro, gli scostamenti dei punti chiave della teiera, i raggi degli ostacoli, i margini di sicurezza e le tolleranze di risoluzione sono parametri esemplificativi idealizzati per uso didattico (non valori calibrati su hardware reale), e non costituiscono una riproduzione del ReKep 3D SE(3) con DINOv2 / VLM / Dual Annealing / SLSQP / OmniGibson."
+  },
+  "rekepConstraintPlayground.controlsRegionLabel": {
+    "message": "Preset didattici e controlli di riproduzione delle istantanee di ottimizzazione"
+  },
+  "rekepConstraintPlayground.presetsLabel": {
+    "message": "4 preset didattici riproducibili"
+  },
+  "rekepConstraintPlayground.preset.nominal": {
+    "message": "Aggiramento basso nominal"
+  },
+  "rekepConstraintPlayground.preset.detour": {
+    "message": "Vaso alto detour"
+  },
+  "rekepConstraintPlayground.preset.conflictObstacle": {
+    "message": "Bersaglio in ostacolo conflict-obstacle"
+  },
+  "rekepConstraintPlayground.preset.conflictContradiction": {
+    "message": "Doppia tazza mutua conflict-contradiction"
+  },
+  "rekepConstraintPlayground.presetHint.nominal": {
+    "message": "Il vaso basso si trova sotto la corda rettilinea: multi_init seleziona l'inizializzazione straight e converge in appena 1 iterazione (max_viol = -5.99e-02). Prova a spostare verso l'alto la y dell'ostacolo o ad aumentarne il raggio per osservare aggiramento e rifiuto."
+  },
+  "rekepConstraintPlayground.presetHint.detour": {
+    "message": "Il vaso alto blocca direttamente la corda rettilinea (raggio vietato 0.105 m). Disattivando il «vincolo sul punto medio di segmento» è possibile riprodurre online il rifiuto INFEASIBLE_CONFLICT causato dal tunneling della corda (straight_only 2.5021e-03, multi_init 2.4306e-03)."
+  },
+  "rekepConstraintPlayground.presetHint.conflictObstacle": {
+    "message": "Il punto di allineamento del beccuccio per il sotto-obiettivo coincide esattamente con il centro del disco vietato: i vincoli rigidi contrapposti si arrestano simmetricamente al limite inferiore teorico (0.12 - 0.01)/2 = 0.0550; il risolutore rifiuta e forza pose = None. Prova a spostare l'ostacolo (x, y) per osservare il ripristino della convergenza."
+  },
+  "rekepConstraintPlayground.presetHint.conflictContradiction": {
+    "message": "Questa baseline non contiene vincoli di ostacolo: richiede simultaneamente che il beccuccio si allinei al bordo della tazza sinistra (0.25, 0.26) e di quella destra (0.60, 0.26) (distanza 0.35 m, tolleranza 0.012 m ciascuna), con residuo minimax teorico pari a 0.1630; il risolutore determina correttamente INFEASIBLE_CONFLICT con pose = None."
+  },
+  "rekepConstraintPlayground.status.converged": {
+    "message": "CONVERGED · Esecuzione sicura"
+  },
+  "rekepConstraintPlayground.status.infeasible": {
+    "message": "INFEASIBLE_CONFLICT · Rifiutato"
+  },
+  "rekepConstraintPlayground.status.maxIter": {
+    "message": "MAX_ITER_EXCEEDED · Rifiutato"
+  },
+  "rekepConstraintPlayground.status.invalidNan": {
+    "message": "INVALID_INPUT_NAN · Blocco guasto"
+  },
+  "rekepConstraintPlayground.play": {
+    "message": "Riproduci"
+  },
+  "rekepConstraintPlayground.pause": {
+    "message": "Pausa"
+  },
+  "rekepConstraintPlayground.prevStep": {
+    "message": "Passo prec."
+  },
+  "rekepConstraintPlayground.nextStep": {
+    "message": "Passo succ."
+  },
+  "rekepConstraintPlayground.resetScenario": {
+    "message": "Ripristina preset"
+  },
+  "rekepConstraintPlayground.paramsHeading": {
+    "message": "Parametri ostacolo e ablazione anti-tunneling"
+  },
+  "rekepConstraintPlayground.stageLabel": {
+    "message": "Fase di riproduzione"
+  },
+  "rekepConstraintPlayground.stageSubgoal": {
+    "message": "Sotto-obiettivo solve_subgoal"
+  },
+  "rekepConstraintPlayground.stagePath": {
+    "message": "Percorso solve_path"
+  },
+  "rekepConstraintPlayground.candidateLabel": {
+    "message": "Confronto schemi di inizializzazione percorso"
+  },
+  "rekepConstraintPlayground.candidateMultiInit": {
+    "message": "Multi-inizializzazione multi_init"
+  },
+  "rekepConstraintPlayground.candidateStraightOnly": {
+    "message": "Solo rettilinea straight_only"
+  },
+  "rekepConstraintPlayground.obstacleDisabledNote": {
+    "message": "Avviso: la baseline conflict-contradiction non include alcun vincolo di ostacolo circolare, pertanto i cursori dell'ostacolo seguenti sono disattivati; per sperimentare conflitti bersaglio-ostacolo passa a conflict-obstacle o detour."
+  },
+  "rekepConstraintPlayground.obstacleXLabel": {
+    "message": "Centro ostacolo x (m)"
+  },
+  "rekepConstraintPlayground.obstacleYLabel": {
+    "message": "Centro ostacolo y (m)"
+  },
+  "rekepConstraintPlayground.obstacleRadiusLabel": {
+    "message": "Raggio ostacolo R (m)"
+  },
+  "rekepConstraintPlayground.safetyMarginLabel": {
+    "message": "Margine di sicurezza m_safe (m)"
+  },
+  "rekepConstraintPlayground.keepoutSumPrefix": {
+    "message": "Raggio vietato effettivo R + m_safe"
+  },
+  "rekepConstraintPlayground.midpointToggle": {
+    "message": "Attiva vincolo sul punto medio di segmento anti-tunneling (s = 0.5)"
+  },
+  "rekepConstraintPlayground.midpointHintPath": {
+    "message": "Disattivandolo, la porzione dei residui e le righe jacobiane sul punto medio vengono rese inattive ottimizzando solo i nodi discreti; la verifica finale controlla comunque il tunneling ad arco con segment_subsamples = 4."
+  },
+  "rekepConstraintPlayground.midpointHintDisabled": {
+    "message": "Il preset corrente risolve solo il sotto-obiettivo (nessuna fase solve_path): il vincolo sul punto medio di segmento si applica solo nella fase di ottimizzazione del percorso."
+  },
+  "rekepConstraintPlayground.verdictSafeTitle": {
+    "message": "safe_to_execute = True · Soluzione eseguibile autorizzata"
+  },
+  "rekepConstraintPlayground.verdictSafeBody": {
+    "message": "Tutti i residui dei vincoli rigidi (incluso il sottocampionamento dei segmenti s ∈ {0.25, 0.5, 0.75}) soddisfano ≤ ε_feas = 1e-3: il risolutore restituisce una posa o traiettoria valida."
+  },
+  "rekepConstraintPlayground.verdictRejectTitle": {
+    "message": "safe_to_execute = False · Divieto rigoroso di emissione di pseudo-soluzioni"
+  },
+  "rekepConstraintPlayground.verdictRejectSubgoalNull": {
+    "message": "Restituito forzatamente pose = None (nessun sotto-obiettivo eseguibile). La teiera tratteggiata nell'area grafica rappresenta solo un'istantanea diagnostica nel punto di stagnazione e non deve mai essere inviata all'attuatore."
+  },
+  "rekepConstraintPlayground.verdictRejectPathEmpty": {
+    "message": "Restituito forzatamente trajectory = () (nessuna traiettoria eseguibile). La linea tratteggiata rossa e i punti rossi nell'area grafica rappresentano solo un candidato diagnostico che non ha superato il controllo di sottocampionamento."
+  },
+  "rekepConstraintPlayground.verdictRejectSubgoalBlocksPath": {
+    "message": "Sotto-obiettivo irrealizzabile (pose = None): l'ottimizzazione del percorso è stata bloccata a monte e non è stata generata alcuna traiettoria."
+  },
+  "rekepConstraintPlayground.verdictConflictsLabel": {
+    "message": "Vincoli rigidi in conflitto (ordine decrescente)"
+  },
+  "rekepConstraintPlayground.kpiStatusLabel": {
+    "message": "Stato / safe_to_execute"
+  },
+  "rekepConstraintPlayground.kpiInitLabel": {
+    "message": "Inizializzazione scelta / Valutazioni"
+  },
+  "rekepConstraintPlayground.kpiMaxViolLabel": {
+    "message": "Violazione rigida max (soglia 1e-3)"
+  },
+  "rekepConstraintPlayground.kpiGeomLabelPath": {
+    "message": "Lunghezza percorso / Dist. min corpo"
+  },
+  "rekepConstraintPlayground.kpiGeomLabelSubgoal": {
+    "message": "Posa emessa pose"
+  },
+  "rekepConstraintPlayground.kpiIterLabel": {
+    "message": "Iterazioni totali / Smorzamento λ"
+  },
+  "rekepConstraintPlayground.kpiObjLabel": {
+    "message": "Obiettivo istantanea corrente J(q)"
+  },
+  "rekepConstraintPlayground.kpiNullLabel": {
+    "message": "None (rifiutato)"
+  },
+  "rekepConstraintPlayground.kpiEmptyTrajLabel": {
+    "message": "() (rifiutato)"
+  },
+  "rekepConstraintPlayground.kpiSubPrefix": {
+    "message": "richiesto ≥"
+  },
+  "rekepConstraintPlayground.kpiSeedPrefix": {
+    "message": "seme #"
+  },
+  "rekepConstraintPlayground.sceneHeading": {
+    "message": "Scena vista laterale da tavolo 2D SE(2) sui punti chiave (in scala)"
+  },
+  "rekepConstraintPlayground.sceneBadge": {
+    "message": "DEFAULT_BOUNDS · Percorso a 10 segmenti"
+  },
+  "rekepConstraintPlayground.sceneAriaLabel": {
+    "message": "Scena 2D SE(2) vista laterale con limiti dello spazio di lavoro, collegamenti del corpo rigido teiera tra i punti chiave, bersaglio e anello di tolleranza del bordo tazza, disco ostacolo e anello tratteggiato del margine di sicurezza, nodi della traiettoria ottimizzata e punti rossi di tunneling della corda; fai clic o sposta il focus sui nodi del percorso per ispezionarne la posa."
+  },
+  "rekepConstraintPlayground.scrubberLabel": {
+    "message": "Riproduzione istantanee delle iterazioni"
+  },
+  "rekepConstraintPlayground.scrubberMeta": {
+    "message": "Istantanea {idx}/{total} · iter={iter} · J={obj} · λ={lam}"
+  },
+  "rekepConstraintPlayground.waypointInspectLabel": {
+    "message": "Nodo selezionato q_{idx}: x={x} m, y={y} m, θ={theta} rad"
+  },
+  "rekepConstraintPlayground.waypointInspectHint": {
+    "message": "Fai clic o seleziona da tastiera un nodo del percorso nell'area grafica per leggerne le coordinate"
+  },
+  "rekepConstraintPlayground.svgTagStart": {
+    "message": "Partenza q₀"
+  },
+  "rekepConstraintPlayground.svgTagGoal": {
+    "message": "Posa bersaglio"
+  },
+  "rekepConstraintPlayground.svgTagDiagnostic": {
+    "message": "Snapshot rifiutato"
+  },
+  "rekepConstraintPlayground.svgTagCup": {
+    "message": "Bordo tazza"
+  },
+  "rekepConstraintPlayground.svgTagCupLeft": {
+    "message": "Tazza sx"
+  },
+  "rekepConstraintPlayground.svgTagCupRight": {
+    "message": "Tazza dx"
+  },
+  "rekepConstraintPlayground.svgTagObstacle": {
+    "message": "Divieto R+m={req}m"
+  },
+  "rekepConstraintPlayground.svgTagTunnel": {
+    "message": "Tunneling {count}"
+  },
+  "rekepConstraintPlayground.legendTeapot": {
+    "message": "Teiera rigida (body-spout-top)"
+  },
+  "rekepConstraintPlayground.legendSafePath": {
+    "message": "Traiettoria eseguibile"
+  },
+  "rekepConstraintPlayground.legendDiagPath": {
+    "message": "Traiettoria diagnostica (rifiutata)"
+  },
+  "rekepConstraintPlayground.legendStraightRef": {
+    "message": "Riferimento rettilineo / corda di confronto"
+  },
+  "rekepConstraintPlayground.legendObstacle": {
+    "message": "Ostacolo + anello m_safe"
+  },
+  "rekepConstraintPlayground.legendTunnel": {
+    "message": "Punto di violazione tunneling"
+  },
+  "rekepConstraintPlayground.costChartHeading": {
+    "message": "Curva di convergenza dell'obiettivo J(q)"
+  },
+  "rekepConstraintPlayground.costChartBadge": {
+    "message": "Scala log₁₀"
+  },
+  "rekepConstraintPlayground.costChartAriaLabel": {
+    "message": "Curva di convergenza logaritmica della funzione obiettivo J(q) lungo le istantanee di ottimizzazione con cursore di riproduzione."
+  },
+  "rekepConstraintPlayground.residualChartHeading": {
+    "message": "Residui dei vincoli rigidi c_k (≤ ε_feas)"
+  },
+  "rekepConstraintPlayground.residualChartBadge": {
+    "message": "ε_feas = 1e-3"
+  },
+  "rekepConstraintPlayground.residualChartAriaLabel": {
+    "message": "Grafico a barre del residuo massimo corrente per ciascun vincolo rigido, con la soglia zero e la linea di ammissibilità ε_feas = 1e-3."
+  },
+  "rekepConstraintPlayground.compareHeading": {
+    "message": "Confronto percorsi straight_only vs multi_init"
+  },
+  "rekepConstraintPlayground.compareColScheme": {
+    "message": "Schema"
+  },
+  "rekepConstraintPlayground.compareColStatus": {
+    "message": "Stato / safe"
+  },
+  "rekepConstraintPlayground.compareColInit": {
+    "message": "Inizializzazione scelta"
+  },
+  "rekepConstraintPlayground.compareColLen": {
+    "message": "Lunghezza"
+  },
+  "rekepConstraintPlayground.compareColViol": {
+    "message": "Violazione rigida max"
+  },
+  "rekepConstraintPlayground.compareColObj": {
+    "message": "Obiettivo J"
+  },
+  "rekepConstraintPlayground.compareColIters": {
+    "message": "Iter."
+  },
+  "rekepConstraintPlayground.diagToggleTitle": {
+    "message": "Tabella diagnostica numerica (dettaglio residui, configurazione del risolutore e coordinate dei nodi)"
+  },
+  "rekepConstraintPlayground.diagToggleShow": {
+    "message": "Espandi diagnostica"
+  },
+  "rekepConstraintPlayground.diagToggleHide": {
+    "message": "Comprimi diagnostica"
+  },
+  "rekepConstraintPlayground.diagIntro": {
+    "message": "Mostra i residui dei singoli vincoli rigidi nell'istantanea corrente, il verdetto e i parametri di configurazione del risolutore; in presenza di tunneling della corda o conflitti irrealizzabili, le voci sono ordinate per violazione decrescente."
+  },
+  "rekepConstraintPlayground.diagColConstraint": {
+    "message": "Vincolo"
+  },
+  "rekepConstraintPlayground.diagColKind": {
+    "message": "Tipo"
+  },
+  "rekepConstraintPlayground.diagColNode": {
+    "message": "Nodo peggiore"
+  },
+  "rekepConstraintPlayground.diagColResidual": {
+    "message": "Residuo c_k"
+  },
+  "rekepConstraintPlayground.diagColVerdict": {
+    "message": "Esito (ε=1e-3)"
+  },
+  "rekepConstraintPlayground.diagPass": {
+    "message": "Soddisfatto"
+  },
+  "rekepConstraintPlayground.diagFail": {
+    "message": "Conflitto oltre soglia"
+  },
+  "rekepConstraintPlayground.diagReasonPrefix": {
+    "message": "Diagnostica di arresto"
+  },
+  "rekepConstraintPlayground.diagWaypointsTitle": {
+    "message": "Nodi del percorso nell'istantanea corrente q₀…q₁₀"
+  },
+  "rekepConstraintPlayground.diagColIdx": {
+    "message": "Nodo"
+  },
+  "rekepConstraintPlayground.diagColX": {
+    "message": "x (m)"
+  },
+  "rekepConstraintPlayground.diagColY": {
+    "message": "y (m)"
+  },
+  "rekepConstraintPlayground.diagColTheta": {
+    "message": "θ (rad)"
+  },
+  "rekepConstraintPlayground.diagSeedTitle": {
+    "message": "Semi multi-start deduplicati (default_subgoal_starts)"
+  },
+  "rekepConstraintPlayground.diagConfigSummary": {
+    "message": "eps_feas={eps} · reg_weight={reg} · smooth_vel={vel} · smooth_acc={acc} · path_scale={pscale} · subsamples={sub} · midpoint={mid}"
+  },
+  "rekepConstraintPlayground.onLabel": {
+    "message": "Attivo"
+  },
+  "rekepConstraintPlayground.offLabel": {
+    "message": "Disattivo"
+  },
+  "rekepConstraintPlayground.yesLabel": {
+    "message": "True"
+  },
+  "rekepConstraintPlayground.noLabel": {
+    "message": "False"
   }
 }

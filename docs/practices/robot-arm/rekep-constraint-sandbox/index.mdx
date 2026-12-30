@@ -6,6 +6,8 @@ displayed_sidebar: practicesRobotArmSidebar
 description: "基于纯 Python 3 标准库的 2D SE(2) 关系关键点约束优化沙盒：刚体附着传播、铰链残差、阻尼 Levenberg-Marquardt 子目标与路径求解、不可行冲突拒收、有界回溯监控器及 11 项确定性单测。"
 ---
 
+import RekepConstraintPlayground from '@site/src/components/docs/practices/RekepConstraintPlayground';
+
 # ReKep 风格 2D 关系关键点约束优化沙盒
 
 在 [6. 约束式与代码化具身规划：Code as Policies、MOKA 与 ReKep](/docs/foundations/agentic-robotics/constraint-and-code-as-policies) 中，我们梳理了 ReKep 用标量关系约束 $c(\mathbf{K}) \le 0$ 桥接高层语义与连续轨迹优化的思想，以及 [第 5.3 节](/docs/foundations/agentic-robotics/constraint-and-code-as-policies#rekep-hierarchy-backtrack) 的阶段回溯蓝图。但只看数学式与伪代码，读者很难亲手观察四类决定工程成败的细节：
@@ -72,6 +74,18 @@ flowchart TB
 | 硬约束可行容差 `eps_feas` | `1e-3`（位置 `1 mm` / 方向余弦 `0.001`） | 理想化示例参数 |
 | 正则与平滑权重 | `reg_weight=1e-4`、`smooth_vel_weight=1e-3`、`smooth_acc_weight=3e-3`、`path_constraint_scale=50.0` | 理想化示例参数 |
 | 回溯迟滞与熔断 | `sat_tol=0.0`、`bt_tol=0.03`、`max_backtracks=3`（中止演练用 `2`） | 理想化示例参数 |
+
+### 1.2 交互式浏览器演示台：ReKep 2D 关系关键点约束优化与绕障 \{#interactive-playground}
+
+下方交互演示台在浏览器端以纯 TypeScript（零外部依赖）1:1 镜像本沙盒的 `geometry.py`、`constraints.py`、`optimizer.py` 与 `run_sandbox.py`。支持一键切换 4 组教学预设（`nominal`、`detour`、`conflict-obstacle`、`conflict-contradiction`），实时拖动障碍圆盘位置 `(x, y)`、半径 `R` 与安全裕度 `m_safe`，开关“段中点防隧穿约束（`s = 0.5`）”在线复现弦隧穿拒收，对比 `straight_only` vs `multi_init` 路径指标，并逐帧回放优化迭代快照（含目标收敛曲线、残差条形图与 `ε_feas = 1e-3` 阈值线）。
+
+<RekepConstraintPlayground />
+
+:::note[浏览器代理 vs Python CLI 对照边界与免责声明]
+- **严格数值对齐的核心求解器**：`Pose2D`、`WorkspaceBounds2D`、`wrap_angle`（在 $-\pi$ 处折回 $+\pi$）、刚体附着传播、列主元高斯消元、四类标量约束与 `FAIL_CLOSED_VIOLATION = 1.0`、活跃约束集中心有限差分雅可比、Marquardt 对角阻尼 LM、投影 Armijo 线搜索、去重多起点与左右正弦绕行初值均与 Python 源码逐项镜像。本轮使用 `node --experimental-strip-types` 对比 `python3 run_sandbox.py --experiment all --json` 核验全部 4 组默认预设（`nominal`、`detour`、`conflict-obstacle`、`conflict-contradiction`）：状态码、`safe_to_execute`、`selected_start_index` / `selected_init`、`path_length_m`、`max_hard_violation`、`pose`（不可行时强制 `null`/`None`）与 `conflicting_constraints` 全部一致，浮点最大绝对误差为 $1.431 \times 10^{-12} \le 10^{-10}$；在 `detour` 关闭段中点约束消融下，`straight_only`（最大违背 `2.5021e-03`，`obj = 1.0686e-05`，`node_index = 3`）与 `multi_init`（`detour_left_0.20`，最大违背 `2.4306e-03`，`obj = 1.0505e-05`，`node_index = 2`）均被正确拒收为 `INFEASIBLE_CONFLICT` 且返回空轨迹 `()`。
+- **有意保留的交互与范围差异**：浏览器端在内存中保存优化迭代快照用于回放（不读写本地 JSONL 日志）；不可行或隧穿时画布中绘制的红色虚线茶壶/路径与红点仅为**不可执行的诊断快照**，实际返回值仍严格保持 `pose = None` 与 `trajectory = ()`；`conflict-contradiction` 基线不含障碍圆盘约束，故在演示台内明确禁用障碍滑块；`monitor.py` 的阶段回溯状态机与全部 11 项确定性回归单测（含 AST 零依赖审计）仍以第 3、5 节 Python CLI 为准。
+- **教学参数声明**：所有几何尺寸、关键点偏置、障碍半径、安全裕度与求解容差均为教学理想化示例参数（非真机标定值），并非原论文 3D `SE(3)` ReKep（DINOv2 / VLM / Dual Annealing / SLSQP / OmniGibson）复现。
+:::
 
 ## 2. 核心数学模型与求解机制 \{#math-model}
 

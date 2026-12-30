@@ -5624,5 +5624,347 @@
   },
   "vlnTopoPlayground.noLabel": {
     "message": "No"
+  },
+  "rekepConstraintPlayground.eyebrow": {
+    "message": "Interactive ReKep 2D Constraint Optimization Playground · Pure TypeScript Damped LM Proxy"
+  },
+  "rekepConstraintPlayground.title": {
+    "message": "ReKep-Style 2D Relational Keypoint Constraint Optimization and Detour Playground"
+  },
+  "rekepConstraintPlayground.disclaimer": {
+    "message": "Note: This component mirrors geometry.py, constraints.py, optimizer.py, and run_sandbox.py in pure TypeScript (zero external dependencies) inside the browser. All workspace bounds, teapot keypoint offsets, obstacle radii, safety margins, and solver tolerances are idealized educational example parameters (NOT hardware calibration values), and this proxy is NOT a reproduction of 3D SE(3) DINOv2 / VLM / Dual Annealing / SLSQP / OmniGibson."
+  },
+  "rekepConstraintPlayground.controlsRegionLabel": {
+    "message": "Educational presets and optimization snapshot playback controls"
+  },
+  "rekepConstraintPlayground.presetsLabel": {
+    "message": "4 reproducible educational presets"
+  },
+  "rekepConstraintPlayground.preset.nominal": {
+    "message": "Low-obstacle nominal"
+  },
+  "rekepConstraintPlayground.preset.detour": {
+    "message": "Tall-vase detour"
+  },
+  "rekepConstraintPlayground.preset.conflictObstacle": {
+    "message": "Goal-in-obstacle conflict-obstacle"
+  },
+  "rekepConstraintPlayground.preset.conflictContradiction": {
+    "message": "Dual-cup conflict-contradiction"
+  },
+  "rekepConstraintPlayground.presetHint.nominal": {
+    "message": "The low vase sits below the straight chord; multi_init picks the straight seed and converges in 1 iteration (max_viol = -5.99e-02). Try raising obstacle y or increasing its radius to observe detouring and rejection."
+  },
+  "rekepConstraintPlayground.presetHint.detour": {
+    "message": "The tall vase directly blocks the straight chord (keep-out radius 0.105 m). Disabling the segment-midpoint anti-tunneling constraint reproduces INFEASIBLE_CONFLICT rejection caused by chord sag into the obstacle (straight_only 2.5021e-03, multi_init 2.4306e-03)."
+  },
+  "rekepConstraintPlayground.presetHint.conflictObstacle": {
+    "message": "The sub-goal spout alignment target coincides with the keep-out disk center. Both hard constraints stall symmetrically at the theoretical lower bound (0.12 - 0.01)/2 = 0.0550; the solver rejects and forces pose = None. Move obstacle (x, y) aside to restore convergence."
+  },
+  "rekepConstraintPlayground.presetHint.conflictContradiction": {
+    "message": "This baseline preset has no obstacle constraint and simultaneously requires the spout to align with both the left cup rim (0.25, 0.26) and right cup rim (0.60, 0.26) (0.35 m apart, 0.012 m tolerance each). Theoretical min-max residual is 0.1630; the solver reports INFEASIBLE_CONFLICT with pose = None."
+  },
+  "rekepConstraintPlayground.status.converged": {
+    "message": "CONVERGED · Safe to execute"
+  },
+  "rekepConstraintPlayground.status.infeasible": {
+    "message": "INFEASIBLE_CONFLICT · Rejected"
+  },
+  "rekepConstraintPlayground.status.maxIter": {
+    "message": "MAX_ITER_EXCEEDED · Rejected"
+  },
+  "rekepConstraintPlayground.status.invalidNan": {
+    "message": "INVALID_INPUT_NAN · Fault halted"
+  },
+  "rekepConstraintPlayground.play": {
+    "message": "Play"
+  },
+  "rekepConstraintPlayground.pause": {
+    "message": "Pause"
+  },
+  "rekepConstraintPlayground.prevStep": {
+    "message": "Prev"
+  },
+  "rekepConstraintPlayground.nextStep": {
+    "message": "Next"
+  },
+  "rekepConstraintPlayground.resetScenario": {
+    "message": "Reset preset"
+  },
+  "rekepConstraintPlayground.paramsHeading": {
+    "message": "Obstacle parameters & anti-tunneling ablation"
+  },
+  "rekepConstraintPlayground.stageLabel": {
+    "message": "Playback stage"
+  },
+  "rekepConstraintPlayground.stageSubgoal": {
+    "message": "Sub-goal solve_subgoal"
+  },
+  "rekepConstraintPlayground.stagePath": {
+    "message": "Path solve_path"
+  },
+  "rekepConstraintPlayground.candidateLabel": {
+    "message": "Path initialization comparison"
+  },
+  "rekepConstraintPlayground.candidateMultiInit": {
+    "message": "Multi-seed multi_init"
+  },
+  "rekepConstraintPlayground.candidateStraightOnly": {
+    "message": "Straight straight_only"
+  },
+  "rekepConstraintPlayground.obstacleDisabledNote": {
+    "message": "Note: The conflict-contradiction baseline has no obstacle disk constraint, so the obstacle sliders below are disabled. Switch to conflict-obstacle or detour to experiment with obstacle collisions."
+  },
+  "rekepConstraintPlayground.obstacleXLabel": {
+    "message": "Obstacle center x (m)"
+  },
+  "rekepConstraintPlayground.obstacleYLabel": {
+    "message": "Obstacle center y (m)"
+  },
+  "rekepConstraintPlayground.obstacleRadiusLabel": {
+    "message": "Obstacle radius R (m)"
+  },
+  "rekepConstraintPlayground.safetyMarginLabel": {
+    "message": "Safety margin m_safe (m)"
+  },
+  "rekepConstraintPlayground.keepoutSumPrefix": {
+    "message": "Effective keep-out radius R + m_safe"
+  },
+  "rekepConstraintPlayground.midpointToggle": {
+    "message": "Enable segment-midpoint anti-tunneling constraint (s = 0.5)"
+  },
+  "rekepConstraintPlayground.midpointHintPath": {
+    "message": "When off, segment-midpoint residual slices and Jacobian rows are marked inactive so only discrete nodes are optimized; final validation still checks chord tunneling at segment_subsamples = 4."
+  },
+  "rekepConstraintPlayground.midpointHintDisabled": {
+    "message": "The active preset solves only a sub-goal (no solve_path stage); segment-midpoint constraints apply only during path optimization."
+  },
+  "rekepConstraintPlayground.verdictSafeTitle": {
+    "message": "safe_to_execute = True · Executable solution released"
+  },
+  "rekepConstraintPlayground.verdictSafeBody": {
+    "message": "All hard-constraint residuals (including path subsamples s ∈ {0.25, 0.5, 0.75}) satisfy ≤ ε_feas = 1e-3; the solver returns a valid pose/trajectory."
+  },
+  "rekepConstraintPlayground.verdictRejectTitle": {
+    "message": "safe_to_execute = False · Never dispatch pseudo-solutions"
+  },
+  "rekepConstraintPlayground.verdictRejectSubgoalNull": {
+    "message": "Forced return pose = None (no executable sub-goal). The dashed teapot on the canvas is a stalled diagnostic snapshot only and must never be sent to an actuator."
+  },
+  "rekepConstraintPlayground.verdictRejectPathEmpty": {
+    "message": "Forced return trajectory = () (no executable trajectory). Red dashed lines and red markers on the canvas show only the rejected diagnostic candidate that failed subsample checks."
+  },
+  "rekepConstraintPlayground.verdictRejectSubgoalBlocksPath": {
+    "message": "Sub-goal is infeasible (pose = None); path optimization was blocked upfront and no trajectory was generated."
+  },
+  "rekepConstraintPlayground.verdictConflictsLabel": {
+    "message": "Conflicting hard constraints (descending)"
+  },
+  "rekepConstraintPlayground.kpiStatusLabel": {
+    "message": "Status / safe_to_execute"
+  },
+  "rekepConstraintPlayground.kpiInitLabel": {
+    "message": "Selected init / evaluations"
+  },
+  "rekepConstraintPlayground.kpiMaxViolLabel": {
+    "message": "Max hard violation (threshold 1e-3)"
+  },
+  "rekepConstraintPlayground.kpiGeomLabelPath": {
+    "message": "Path length / min body dist"
+  },
+  "rekepConstraintPlayground.kpiGeomLabelSubgoal": {
+    "message": "Dispatched pose"
+  },
+  "rekepConstraintPlayground.kpiIterLabel": {
+    "message": "Total iters / current damping λ"
+  },
+  "rekepConstraintPlayground.kpiObjLabel": {
+    "message": "Snapshot objective J(q)"
+  },
+  "rekepConstraintPlayground.kpiNullLabel": {
+    "message": "None (rejected)"
+  },
+  "rekepConstraintPlayground.kpiEmptyTrajLabel": {
+    "message": "() (rejected)"
+  },
+  "rekepConstraintPlayground.kpiSubPrefix": {
+    "message": "req ≥"
+  },
+  "rekepConstraintPlayground.kpiSeedPrefix": {
+    "message": "seed #"
+  },
+  "rekepConstraintPlayground.sceneHeading": {
+    "message": "2D SE(2) side-view tabletop keypoint scene (isotropic)"
+  },
+  "rekepConstraintPlayground.sceneBadge": {
+    "message": "DEFAULT_BOUNDS · 10-seg path"
+  },
+  "rekepConstraintPlayground.sceneAriaLabel": {
+    "message": "2D SE(2) side-view tabletop keypoint constraint scene showing workspace bounds, rigidly attached teapot keypoint links, cup rim target and tolerance ring, obstacle disk and safety-margin dashed ring, optimized path nodes, and chord-tunneling red markers; click or focus a path node to inspect its pose."
+  },
+  "rekepConstraintPlayground.scrubberLabel": {
+    "message": "Optimization iteration snapshot playback"
+  },
+  "rekepConstraintPlayground.scrubberMeta": {
+    "message": "Snapshot {idx}/{total} · iter={iter} · J={obj} · λ={lam}"
+  },
+  "rekepConstraintPlayground.waypointInspectLabel": {
+    "message": "Selected node q_{idx}: x={x} m, y={y} m, θ={theta} rad"
+  },
+  "rekepConstraintPlayground.waypointInspectHint": {
+    "message": "Click or focus a path node on the canvas to inspect its coordinates"
+  },
+  "rekepConstraintPlayground.svgTagStart": {
+    "message": "Start q₀"
+  },
+  "rekepConstraintPlayground.svgTagGoal": {
+    "message": "Goal pose"
+  },
+  "rekepConstraintPlayground.svgTagDiagnostic": {
+    "message": "Diag. (rejected)"
+  },
+  "rekepConstraintPlayground.svgTagCup": {
+    "message": "Cup target"
+  },
+  "rekepConstraintPlayground.svgTagCupLeft": {
+    "message": "Left cup"
+  },
+  "rekepConstraintPlayground.svgTagCupRight": {
+    "message": "Right cup"
+  },
+  "rekepConstraintPlayground.svgTagObstacle": {
+    "message": "Keepout R+m={req}m"
+  },
+  "rekepConstraintPlayground.svgTagTunnel": {
+    "message": "Tunneling ({count})"
+  },
+  "rekepConstraintPlayground.legendTeapot": {
+    "message": "Rigid teapot (body-spout-top)"
+  },
+  "rekepConstraintPlayground.legendSafePath": {
+    "message": "Executable trajectory"
+  },
+  "rekepConstraintPlayground.legendDiagPath": {
+    "message": "Diagnostic trajectory (rejected)"
+  },
+  "rekepConstraintPlayground.legendStraightRef": {
+    "message": "Straight ref / chord"
+  },
+  "rekepConstraintPlayground.legendObstacle": {
+    "message": "Obstacle + m_safe ring"
+  },
+  "rekepConstraintPlayground.legendTunnel": {
+    "message": "Subsample tunneling point"
+  },
+  "rekepConstraintPlayground.costChartHeading": {
+    "message": "Objective convergence curve J(q)"
+  },
+  "rekepConstraintPlayground.costChartBadge": {
+    "message": "Log y-axis log₁₀"
+  },
+  "rekepConstraintPlayground.costChartAriaLabel": {
+    "message": "Log-scale convergence curve of objective J(q) across optimization snapshots with current playback cursor."
+  },
+  "rekepConstraintPlayground.residualChartHeading": {
+    "message": "Hard-constraint residuals c_k (≤ ε_feas)"
+  },
+  "rekepConstraintPlayground.residualChartBadge": {
+    "message": "ε_feas = 1e-3"
+  },
+  "rekepConstraintPlayground.residualChartAriaLabel": {
+    "message": "Bar chart of maximum residuals per hard constraint showing the zero boundary and the ε_feas = 1e-3 feasibility threshold line."
+  },
+  "rekepConstraintPlayground.compareHeading": {
+    "message": "straight_only vs multi_init path comparison"
+  },
+  "rekepConstraintPlayground.compareColScheme": {
+    "message": "Scheme"
+  },
+  "rekepConstraintPlayground.compareColStatus": {
+    "message": "Status / safe"
+  },
+  "rekepConstraintPlayground.compareColInit": {
+    "message": "Selected init"
+  },
+  "rekepConstraintPlayground.compareColLen": {
+    "message": "Path length"
+  },
+  "rekepConstraintPlayground.compareColViol": {
+    "message": "Max hard violation"
+  },
+  "rekepConstraintPlayground.compareColObj": {
+    "message": "Objective J"
+  },
+  "rekepConstraintPlayground.compareColIters": {
+    "message": "Iters"
+  },
+  "rekepConstraintPlayground.diagToggleTitle": {
+    "message": "Numerical diagnostics table (residuals, solver config, and waypoints)"
+  },
+  "rekepConstraintPlayground.diagToggleShow": {
+    "message": "Show diagnostics"
+  },
+  "rekepConstraintPlayground.diagToggleHide": {
+    "message": "Hide diagnostics"
+  },
+  "rekepConstraintPlayground.diagIntro": {
+    "message": "Lists per-constraint residuals, feasibility verdict, and solver config for the current snapshot; any chord tunneling or infeasible conflicts are sorted by descending violation."
+  },
+  "rekepConstraintPlayground.diagColConstraint": {
+    "message": "Constraint"
+  },
+  "rekepConstraintPlayground.diagColKind": {
+    "message": "Kind"
+  },
+  "rekepConstraintPlayground.diagColNode": {
+    "message": "Worst node"
+  },
+  "rekepConstraintPlayground.diagColResidual": {
+    "message": "Residual c_k"
+  },
+  "rekepConstraintPlayground.diagColVerdict": {
+    "message": "Verdict (ε=1e-3)"
+  },
+  "rekepConstraintPlayground.diagPass": {
+    "message": "Satisfied"
+  },
+  "rekepConstraintPlayground.diagFail": {
+    "message": "Violated"
+  },
+  "rekepConstraintPlayground.diagReasonPrefix": {
+    "message": "Stop diagnosis"
+  },
+  "rekepConstraintPlayground.diagWaypointsTitle": {
+    "message": "Current snapshot path waypoints q₀…q₁₀"
+  },
+  "rekepConstraintPlayground.diagColIdx": {
+    "message": "Node"
+  },
+  "rekepConstraintPlayground.diagColX": {
+    "message": "x (m)"
+  },
+  "rekepConstraintPlayground.diagColY": {
+    "message": "y (m)"
+  },
+  "rekepConstraintPlayground.diagColTheta": {
+    "message": "θ (rad)"
+  },
+  "rekepConstraintPlayground.diagSeedTitle": {
+    "message": "Deduplicated multi-start seeds (default_subgoal_starts)"
+  },
+  "rekepConstraintPlayground.diagConfigSummary": {
+    "message": "eps_feas={eps} · reg_weight={reg} · smooth_vel={vel} · smooth_acc={acc} · path_scale={pscale} · subsamples={sub} · midpoint={mid}"
+  },
+  "rekepConstraintPlayground.onLabel": {
+    "message": "On"
+  },
+  "rekepConstraintPlayground.offLabel": {
+    "message": "Off"
+  },
+  "rekepConstraintPlayground.yesLabel": {
+    "message": "True"
+  },
+  "rekepConstraintPlayground.noLabel": {
+    "message": "False"
   }
 }
