@@ -66,7 +66,7 @@ export function useSimulation(
       localScene.setCameraMode(latest.current.cameraMode);
       localScene.setBackdrop(latest.current.backdrop);
       scene.current = localScene;
-      localWorker = new Worker(`${assetBase}worker.mjs?v=game-hud-8`, {type: 'module'});
+      localWorker = new Worker(`${assetBase}worker.mjs?v=game-hud-9`, {type: 'module'});
       worker.current = localWorker;
       localWorker.onerror = event => fail(event.message);
       localWorker.onmessage = ({data}) => {

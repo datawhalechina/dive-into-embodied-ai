@@ -63,8 +63,8 @@ _RAW_SKILLS = json.loads(SKILLS_PATH.read_text())['skills']
 PRIM_NAMES = ('dogWalk', 'kbkF', 'kvtL', 'kvtR', 'ksideL', 'ksideR')
 PRIMS: Dict[str, Dict[str, object]] = {
     'dogWalk': {
-        'amp': np.array([0.475, 0.435, 0.435, 0.475], dtype=np.float64),
-        'bias': np.array([0.08, 0.12, -0.42, -0.38], dtype=np.float64),
+        'amp': np.array([0.46, 0.46, 0.46, 0.46], dtype=np.float64),
+        'bias': np.array([0.10, 0.10, -0.40, -0.40], dtype=np.float64),
         'phase': np.array([0.0, math.pi, 1.5 * math.pi, 0.5 * math.pi], dtype=np.float64),
         'freq': 3.30,
         'waveform': 'cosine_duty',
@@ -548,15 +548,15 @@ class VecQuaddlePmtgEnv:
         r_glide = p_track * 2.2 * np.exp(-((dv_fwd / 0.032) ** 2 + (dv_lat / 0.025) ** 2))
         # Multi-scale non-saturating chassis flatness + angular-rate damping (fixes old vanishing gradient!)
         r_flat_wide = np.exp(-((pitch / 0.16) ** 2 + (roll / 0.24) ** 2 + (v_loc[:, 2] / 0.065) ** 2))
-        r_flat_tight = np.exp(-((pitch / 0.065) ** 2 + (roll / 0.095) ** 2 + (v_loc[:, 2] / 0.030) ** 2 + ((z_height - 0.046) / 0.008) ** 2))
+        r_flat_tight = np.exp(-((pitch / 0.065) ** 2 + (roll / 0.095) ** 2 + (v_loc[:, 2] / 0.030) ** 2 + ((z_height - 0.044) / 0.008) ** 2))
         r_ang_calm = np.exp(-((w_loc[:, 0] / 0.90) ** 2 + (w_loc[:, 1] / 1.15) ** 2))
         r_flat = p_track * (1.8 * r_flat_wide + 2.2 * r_flat_tight + 2.0 * r_ang_calm)
         r_stability = (
             -3.0 * (pitch ** 2)
-            - 3.2 * (roll ** 2)
+            - 3.5 * (roll ** 2)
             - 0.30 * (w_loc[:, 0] ** 2 + w_loc[:, 1] ** 2)
             - 6.0 * (v_loc[:, 2] ** 2)
-            - 180.0 * ((z_height - 0.046) ** 2)
+            - 180.0 * ((z_height - 0.044) ** 2)
         )
 
         r_primary = 6.5 * p_track
@@ -726,6 +726,7 @@ def evaluate_policy(
                 'spd_std': round(float(np.std(speeds)), 4),
                 'z_bounce_mm': round((max(zs) - min(zs)) * 1000.0, 1),
                 'pitch_pp_deg': round(max(pitches) - min(pitches), 1),
+                'roll_mean_deg': round(float(np.mean(rolls)), 2),
                 'roll_pp_deg': round(max(rolls) - min(rolls), 1),
                 'wy_rms_deg_s': round(float(np.sqrt(np.mean(np.square(wys)))), 1),
                 'min_up': round(min_up, 4),
@@ -763,7 +764,7 @@ def main() -> None:
     print('=== Base Continuous PMTG (a=0) Eval ===', flush=True)
     for k, v in base_eval.items():
         print(f'  {k:10s}: ok={int(v["phys_ok"])} vf={v["v_fwd"]:+.3f} vl={v["v_lat"]:+.3f} wz={v["wz"]:+.2f} '
-              f'spdStd={v["spd_std"]:.3f} zBnc={v["z_bounce_mm"]:4.1f}mm pitchPP={v["pitch_pp_deg"]:4.1f} rollPP={v["roll_pp_deg"]:4.1f} wy={v["wy_rms_deg_s"]:4.0f} up={v["min_up"]:.3f} dq={v["max_dq"]:4.1f} bh={v["body_hits"]}', flush=True)
+              f'spdStd={v["spd_std"]:.3f} zBnc={v["z_bounce_mm"]:4.1f}mm pitchPP={v["pitch_pp_deg"]:4.1f} rollM={v["roll_mean_deg"]:+5.2f} rollPP={v["roll_pp_deg"]:4.1f} wy={v["wy_rms_deg_s"]:4.0f} up={v["min_up"]:.3f} dq={v["max_dq"]:4.1f} bh={v["body_hits"]}', flush=True)
 
     env = VecQuaddlePmtgEnv(n_envs=args.envs, n_threads=args.threads, seed=args.seed)
     obs_rms = RunningMeanStd(OBS_DIM)
@@ -950,7 +951,7 @@ def main() -> None:
                 f'  {k:10s}: ok={int(p["phys_ok"])} vf={b["v_fwd"]:+.3f}->{p["v_fwd"]:+.3f} '
                 f'vl={b["v_lat"]:+.3f}->{p["v_lat"]:+.3f} wz={b["wz"]:+.2f}->{p["wz"]:+.2f} '
                 f'spdStd={b["spd_std"]:.3f}->{p["spd_std"]:.3f} zBnc={b["z_bounce_mm"]:4.1f}->{p["z_bounce_mm"]:4.1f}mm '
-                f'rollPP={b["roll_pp_deg"]:4.1f}->{p["roll_pp_deg"]:4.1f} wy={b["wy_rms_deg_s"]:3.0f}->{p["wy_rms_deg_s"]:3.0f} '
+                f'rollM={b["roll_mean_deg"]:+5.2f}->{p["roll_mean_deg"]:+5.2f} rollPP={b["roll_pp_deg"]:4.1f}->{p["roll_pp_deg"]:4.1f} wy={b["wy_rms_deg_s"]:3.0f}->{p["wy_rms_deg_s"]:3.0f} '
                 f'|a|={p["mean_act"]:.2f} dq={p["max_dq"]:4.1f} bh={p["body_hits"]}',
                 flush=True,
             )

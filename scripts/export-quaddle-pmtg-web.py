@@ -20,7 +20,7 @@ import torch
 
 ROOT = Path(__file__).resolve().parents[1]
 LAB = ROOT / 'codes/practices/quadruped/quaddle-mujoco'
-POLICY_DIR = LAB / 'outputs/pmtg_ppo_v5'
+POLICY_DIR = LAB / 'outputs/pmtg_ppo_v6'
 CHECKPOINT = POLICY_DIR / 'policy.pt'
 OBS_STATS = POLICY_DIR / 'obs_stats.npz'
 METADATA = POLICY_DIR / 'metadata.json'

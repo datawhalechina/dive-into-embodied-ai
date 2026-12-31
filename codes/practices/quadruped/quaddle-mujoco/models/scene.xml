@@ -139,7 +139,7 @@
               </body>
               <geom name="right_front_wheel_contact_0" type="mesh" mesh="lower4wheel" contype="2" conaffinity="1" group="3" rgba="0.2 0.9 0.5 0.3" mass="0" friction="0.8 0.001 0.0001" pos="0.0135402 -0.0472392 -0.00395" quat="1.326794897e-06 1 0 0" />
             </body>
-            <geom name="right_front_leg_contact" type="mesh" mesh="tip" contype="2" conaffinity="1" group="3" rgba="0.2 0.9 0.5 0.3" mass="0" pos="-0.00490733 0.0297472 -0.0024" quat="4.537911747e-07 0.342020591 0.9396924578 1.246779158e-06" />
+            <geom name="right_front_leg_contact" type="mesh" mesh="leg_right" contype="2" conaffinity="1" group="3" rgba="0.2 0.9 0.5 0.3" mass="0" pos="-0.0108657 0.0319159 -0.0024" quat="1.326794897e-06 1 0 0" />
           </body>
         </body>
       </body>
@@ -185,7 +185,7 @@
               </body>
               <geom name="right_back_wheel_contact_0" type="mesh" mesh="lower4wheel" contype="2" conaffinity="1" group="3" rgba="0.2 0.9 0.5 0.3" mass="0" friction="0.8 0.001 0.0001" pos="0.0135402 -0.0472392 -0.00395" quat="1.326794897e-06 1 0 0" />
             </body>
-            <geom name="right_back_leg_contact" type="mesh" mesh="tip" contype="2" conaffinity="1" group="3" rgba="0.2 0.9 0.5 0.3" mass="0" pos="-0.00490733 0.0297472 -0.0024" quat="4.537911747e-07 0.342020591 0.9396924578 1.246779158e-06" />
+            <geom name="right_back_leg_contact" type="mesh" mesh="leg_right" contype="2" conaffinity="1" group="3" rgba="0.2 0.9 0.5 0.3" mass="0" pos="-0.0108657 0.0319159 -0.0024" quat="-1.326794897e-06 1 0 0" />
           </body>
         </body>
       </body>
